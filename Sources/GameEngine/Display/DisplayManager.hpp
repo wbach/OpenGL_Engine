@@ -2,7 +2,7 @@
 #include <memory>
 #include <string>
 
-#include "GameEngine/Time/Time.h"
+#include "GameEngine/Time/GameTimeContext.h"
 #include "GraphicsApi/WindowType.h"
 #include "Time/TimeMeasurer.h"
 #include "Utils.h"
@@ -42,7 +42,7 @@ public:
     void SetRefreshRate(uint32);
     void SetFullScreen(bool);
 
-    inline const Time& GetTime() const;
+    inline const GameTimeContext& GetTime() const;
 
     void ChangeTimeMultiplayer(float);
     float GetTimeMultiplayer() const;
@@ -55,7 +55,7 @@ private:
     Utils::MeasurementHandler& measurementHandler_;
     Utils::Time::CTimeMeasurer timeMeasurer_;
 
-    Time time_;
+    GameTimeContext time_;
     float timeMultiplayer_;
     bool isFullScreen_;
 
@@ -64,7 +64,7 @@ private:
     IdType fpsLimitParamSub_;
 };
 
-const Time& DisplayManager::GetTime() const
+const GameTimeContext& DisplayManager::GetTime() const
 {
     return time_;
 }

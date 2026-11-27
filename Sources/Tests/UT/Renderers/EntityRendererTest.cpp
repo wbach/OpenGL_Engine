@@ -163,7 +163,7 @@ struct EntityRendererShould : public EngineBasedTest
         LOG_DEBUG << "LoadAllGpuTask end";
     }
 
-    Time time_;
+    GameTimeContext time_;
     Frustrum frustrum;
     GpuResourceLoaderMock gpuResourceLoaderMock;
 

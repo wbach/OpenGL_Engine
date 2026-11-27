@@ -2,6 +2,8 @@
 #include <GraphicsApi/IGraphicsApi.h>
 #include <Types.h>
 
+#include "GameEngine/Time/GameTimeContext.h"
+
 #include "magic_enum/magic_enum.hpp"
 
 namespace Utils
@@ -11,7 +13,7 @@ class MeasurementHandler;
 
 namespace GameEngine
 {
-struct Time;
+struct GameTimeContext;
 class Scene;
 class Projection;
 class PostprocessFrameBuffer;
@@ -34,7 +36,7 @@ enum class SharedTextures
 struct RendererContext
 {
     RendererContext(Frustrum& frustrum, GraphicsApi::IGraphicsApi& api, IGpuResourceLoader& gpuLoader,
-                    Utils::MeasurementHandler& measurmentHandler, const Time& time)
+                    Utils::MeasurementHandler& measurmentHandler, const GameTimeContext& time)
         : frustrum_(frustrum)
         , graphicsApi_(api)
         , gpuLoader_(gpuLoader)
@@ -50,7 +52,7 @@ struct RendererContext
     GraphicsApi::IGraphicsApi& graphicsApi_;
     IGpuResourceLoader& gpuLoader_;
     Utils::MeasurementHandler& measurmentHandler_;
-    const Time& time_;
+    const GameTimeContext& time_;
     Scene* scene_;
     ICamera* camera_;
     vec3 fogColor_;

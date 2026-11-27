@@ -2,7 +2,7 @@
 #include <Utils/Time/ITimerService.h>
 
 #include "ComponentController.h"
-#include "GameEngine/Time/Time.h"
+#include "GameEngine/Time/GameTimeContext.h"
 
 namespace Input
 {
@@ -50,7 +50,7 @@ struct ComponentContext
     ISceneManager& sceneManager_;
     GraphicsApi::IGraphicsApi& graphicsApi_;
     IGpuResourceLoader& gpuResourceLoader_;
-    Time& time_;
+    GameTimeContext& time_;
     Input::InputManager& inputManager_;
     Physics::IPhysicsApi& physicsApi_;
     IResourceManager& resourceManager_;

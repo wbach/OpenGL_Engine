@@ -105,7 +105,7 @@ public:
     inline const DayNightCycle& GetDayNightCycle() const;
     inline DayNightCycle& GetDayNightCycle();
     inline float GetGlobalTime() const;
-    inline const Time& GetTime() const;
+    inline const GameTimeContext& GetTime() const;
     inline IResourceManager& GetResourceManager();
 
     std::optional<Physics::RayHit> getHeightPositionInWorld(float, float) const;
@@ -173,7 +173,7 @@ protected:
     File file_;
 
     // Minimum one light on scene only (night - decrease strength)
-    Time time_;
+    GameTimeContext time_;
     float gloabalTime = 0.f;
     DayNightCycle dayNightCycle;
 
@@ -262,7 +262,7 @@ inline float Scene::GetGlobalTime() const
     return gloabalTime;
 }
 
-inline const Time& Scene::GetTime() const
+inline const GameTimeContext& Scene::GetTime() const
 {
     return time_;
 }

@@ -63,7 +63,7 @@ namespace Renderer
 {
 RenderersManager::RenderersManager(GraphicsApi::IGraphicsApi& graphicsApi, Physics::IPhysicsApi& physicsApi,
                                    IGpuResourceLoader& gpuLoader, Utils::MeasurementHandler& measurmentHandler,
-                                   Utils::Thread::IThreadSync& threadSync, const Time& renderThreadTime,
+                                   Utils::Thread::IThreadSync& threadSync, const GameTimeContext& renderThreadTime,
                                    std::unique_ptr<IRendererFactory> rendererFactory)
     : graphicsApi_(graphicsApi)
     , gpuLoader_(gpuLoader)

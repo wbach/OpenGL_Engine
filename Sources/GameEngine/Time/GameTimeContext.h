@@ -3,7 +3,7 @@
 
 namespace GameEngine
 {
-struct Time
+struct GameTimeContext
 {
     DeltaTime deltaTime;
     DeltaTime deltaTimeNoModified{0.f};

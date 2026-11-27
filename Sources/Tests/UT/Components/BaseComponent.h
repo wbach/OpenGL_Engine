@@ -21,7 +21,7 @@
 #include "GameEngine/Resources/GpuResourceLoader.h"
 #include "GameEngine/Resources/ResourceManager.h"
 #include "GameEngine/Scene/Scene.hpp"
-#include "GameEngine/Time/Time.h"
+#include "GameEngine/Time/GameTimeContext.h"
 #include "GraphicsApi/IFrameBuffer.h"
 #include "Narrative/FactionManager.h"
 #include "Scene/Navigation/NavigationManager.h"
@@ -65,7 +65,7 @@ public:
     Input::InputManagerMock inputManagerMock_;
     std::unique_ptr<GUI::Manager> guiManager_;
     GraphicsApi::FrameBufferMock frameBufferMock_;
-    Time time_;
+    GameTimeContext time_;
     ComponentController componentController_;
     GraphicsApi::WindowApiMock windowApiMock_;
 

@@ -50,7 +50,7 @@ class RenderersManager
 {
 public:
     RenderersManager(GraphicsApi::IGraphicsApi&, Physics::IPhysicsApi&, IGpuResourceLoader&, Utils::MeasurementHandler&,
-                     Utils::Thread::IThreadSync&, const Time&, std::unique_ptr<IRendererFactory>);
+                     Utils::Thread::IThreadSync&, const GameTimeContext&, std::unique_ptr<IRendererFactory>);
 
     ~RenderersManager();
 
