@@ -1,7 +1,7 @@
 #include "HeightPainter.h"
 
-#include <Core/Time/DeltaTime.h>
 #include <Logger/Log.h>
+#include <Time/Time.h>
 
 #include "GameEngine/Components/Renderer/Terrain/TerrainRendererComponent.h"
 #include "GameEngine/Resources/Textures/HeightMap.h"
@@ -19,7 +19,7 @@ HeightPainter::~HeightPainter()
     LOG_DEBUG << "";
 }
 void HeightPainter::Apply(Texture& texture, const vec2ui& paintedPoint, const Influance& influancePoint,
-                          Core::Time::DeltaTime deltaTime)
+                          Core::Time::Delta deltaTime)
 {
     try
     {
@@ -37,7 +37,7 @@ void HeightPainter::Apply(Texture& texture, const vec2ui& paintedPoint, const In
             return;
         }
 
-        auto newHeight = *currentHeightOpt + (influancePoint.influance * deltaTime.GetSecondsFloat());
+        auto newHeight = *currentHeightOpt + (influancePoint.influance * Core::Time::Sec(deltaTime));
         heightmap.SetHeight(paintedPoint, newHeight);
     }
     catch (const std::bad_cast& e)

@@ -6,20 +6,20 @@ namespace GameEngine
 {
 GameTime::GameTime()
     : currentTime_(0.5f)
-    , deltaTime_(0.f)
-    , deltaGameTime_(0.f)
+    , deltaTime_(0)
+    , deltaGameTime_(0)
     , dayLengthSeconds_{7200.f}
 {
 }
 
-void GameTime::Update(DeltaTime dt)
+void GameTime::Update(Core::Time::Delta dt)
 {
-    currentTime_ = WrapNormalized(currentTime_ + dt / dayLengthSeconds_);
+    currentTime_ = WrapNormalized(currentTime_ + Core::Time::Sec(dt) / dayLengthSeconds_);
 
     deltaGameTime_ = dt;
     deltaTime_     = dt;
 }
-void GameTime::SetTime(Time time)
+void GameTime::SetTime(float time)
 {
     currentTime_ = time;
 }
@@ -39,11 +39,11 @@ float GameTime::GetTime() const
 {
     return currentTime_;
 }
-float GameTime::GetDeltaTime() const
+Core::Time::Delta GameTime::GetDeltaTime() const
 {
     return deltaTime_;
 }
-float GameTime::GetDeltaGameTime() const
+Core::Time::Delta GameTime::GetDeltaGameTime() const
 {
     return deltaGameTime_;
 }
@@ -58,7 +58,7 @@ GameTime::HourMinuteSecond GameTime::GetHourMinuteSecond() const
 void GameTime::SetHourMinuteSecond(const HourMinuteSecond& hms)
 {
     auto totalSeconds = hms.hour * 3600 + hms.minute * 60 + hms.second;
-    currentTime_      = static_cast<Time>(totalSeconds) / (24.0f * 3600.0f);
+    currentTime_      = static_cast<float>(totalSeconds) / (24.0f * 3600.0f);
 }
 void GameTime::SetHour(float hours)
 {

@@ -12,7 +12,7 @@ namespace Utils
 {
 namespace Thread
 {
-typedef std::function<void(const Core::Time::DeltaTime&)> FrameFunc;
+typedef std::function<void(const Core::Time::Delta&)> FrameFunc;
 
 class ThreadSubscriber
 {

@@ -18,13 +18,6 @@ namespace Input
 {
 class InputManager;
 }
-namespace Utils
-{
-namespace Time
-{
-class DeltaTime;
-}
-}  // namespace Utils
 
 namespace GameEngine
 {
@@ -62,7 +55,7 @@ public:
     PlantPainter(Dependencies&&, const File&, std::unique_ptr<IBrush>, PaintMode, const Color&, const vec3&, float, float, float);
     ~PlantPainter() override;
 
-    void Paint(const Core::Time::DeltaTime&) override;
+    void Paint(Core::Time::Delta) override;
     void Generate(const File&);
     void Generate(const std::optional<IdType>&);
 

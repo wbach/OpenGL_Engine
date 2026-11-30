@@ -16,7 +16,7 @@ public:
     ~SmoothingHeightPainter() override;
 
     void Apply(Texture& texture, const vec2ui& paintedPoint, const Influance& influancePoint,
-               Core::Time::DeltaTime deltaTime) override;
+               Core::Time::Delta deltaTime) override;
     void UpdateTexture(Components::TerrainRendererComponent&) override;
 
 private:

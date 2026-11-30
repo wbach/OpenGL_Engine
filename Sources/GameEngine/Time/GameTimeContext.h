@@ -1,12 +1,12 @@
 #pragma once
-#include <Core/Time/DeltaTime.h>
+#include <Time/Time.h>
 
 namespace GameEngine
 {
 struct GameTimeContext
 {
-    DeltaTime deltaTime;
-    DeltaTime deltaTimeNoModified{0.f};
+    Core::Time::Delta deltaTime{0};
+    Core::Time::Delta deltaTimeNoModified{0};
 
     float startTime{0.f};
     float fps{0.f};

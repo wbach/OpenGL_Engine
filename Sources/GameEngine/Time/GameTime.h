@@ -1,4 +1,5 @@
 #pragma once
+#include <Time/Time.h>
 #include <math.h>
 
 #include <ostream>
@@ -20,21 +21,18 @@ public:
         int second{0};
     };
 
-    using DeltaTime = float;
-    using Time      = float;
-
     GameTime();
     virtual ~GameTime() = default;
 
-    virtual void Update(DeltaTime);
-    virtual void SetTime(Time time);
+    virtual void Update(Core::Time::Delta);
+    virtual void SetTime(float);
 
     float GetHours() const;
     float GetMinutes() const;
     float GetSeconds() const;
     float GetTime() const;
-    float GetDeltaTime() const;
-    float GetDeltaGameTime() const;
+    Core::Time::Delta GetDeltaTime() const;
+    Core::Time::Delta GetDeltaGameTime() const;
     HourMinuteSecond GetHourMinuteSecond() const;
 
     void SetHourMinuteSecond(const HourMinuteSecond& hms);
@@ -47,9 +45,9 @@ private:
     float WrapNormalized(float);
 
 protected:
-    Time currentTime_;
-    DeltaTime deltaTime_;
-    DeltaTime deltaGameTime_;
+    float currentTime_;
+    Core::Time::Delta deltaTime_;
+    Core::Time::Delta deltaGameTime_;
     float dayLengthSeconds_;
 };
 

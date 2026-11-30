@@ -41,7 +41,7 @@ CTimeMeasurer::CTimeMeasurer(uint32 lockFps, uint32 frequency)
 
 CTimeMeasurer::~CTimeMeasurer() = default;
 
-DeltaTime CTimeMeasurer::GetDeltaTime() const
+Core::Time::Delta CTimeMeasurer::GetDeltaTime() const
 {
     return deltaTime_;
 }
@@ -67,9 +67,9 @@ void CTimeMeasurer::clearCallbacks()
     callbacks_.clear();
 }
 
-int64 CTimeMeasurer::CalculateTime(const Timepoint& t1, const Timepoint& t2) const
+Nanoseconds CTimeMeasurer::CalculateTime(const Timepoint& t1, const Timepoint& t2) const
 {
-    return std::chrono::duration_cast<Nanoseconds>(t1 - t2).count();
+    return std::chrono::duration_cast<Nanoseconds>(t1 - t2);
 }
 
 void CTimeMeasurer::AddOnTickCallback(Callback c)
@@ -88,7 +88,7 @@ void CTimeMeasurer::StartFrame()
 
 void CTimeMeasurer::EndFrame()
 {
-    frameTime_ = CalculateTime(Clock::now(), currentTime_);
+    frameTime_ = CalculateTime(Clock::now(), currentTime_).count();
     Lock();
 }
 
@@ -105,7 +105,7 @@ void CTimeMeasurer::RunCallbacks() const
 
 void CTimeMeasurer::CalculateFpsAndCallIfTimeElapsed()
 {
-    periodTime_ += deltaTime_.GetNanoseconds();
+    periodTime_ += deltaTime_.count();
     ++frameCount_;
 
     if (periodTime_ < frequency_)

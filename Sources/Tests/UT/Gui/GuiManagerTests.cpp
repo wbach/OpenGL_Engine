@@ -39,7 +39,7 @@ TEST_F(GuiManagerTests, addRemoveButton)
         {
             while (isRunning)
             {
-                sut.update(0.1f);
+                sut.update(Core::Time::Ms(100));
                 std::this_thread::sleep_for(std::chrono::microseconds(static_cast<int>(getRandomFloat() * 100)));
             }
         });

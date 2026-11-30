@@ -169,7 +169,7 @@ void RoutineComponent::Update()
         std::visit([&](auto e) { stateMachine_->handle(e); }, event);
     }
 
-    std::visit([&](auto statePtr) { statePtr->update(componentContext_.time_.deltaTime); }, stateMachine_->currentState);
+    std::visit([&](auto statePtr) { statePtr->update(Core::Time::Sec(componentContext_.time_.deltaTime)); }, stateMachine_->currentState);
 }
 
 void RoutineComponent::RegisterProfession(ProfessionComponent& component)

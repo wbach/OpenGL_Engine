@@ -1,4 +1,5 @@
 #pragma once
+#include <Time/Time.h>
 #include <Types.h>
 
 #include <string>
@@ -7,14 +8,6 @@ namespace Utils::Thread
 {
 class IThreadSync;
 }
-
-namespace Core
-{
-namespace Time
-{
-class DeltaTime;
-}
-}  // namespace Utils
 
 namespace GameEngine
 {
@@ -34,7 +27,7 @@ public:
     }
 
 protected:
-    virtual void Paint(const Core::Time::DeltaTime&) = 0;
+    virtual void Paint(Core::Time::Delta) = 0;
     void StartThread();
 
 protected:

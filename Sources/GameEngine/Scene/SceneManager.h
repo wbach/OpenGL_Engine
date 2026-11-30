@@ -29,7 +29,7 @@ public:
     void ProcessEvent(const ChangeSceneConfirmEvent&) override;
 
 private:
-    void UpdateScene(float dt);
+    void UpdateScene(Core::Time::Delta);
 
     void LoadNextScene();
     void LoadPreviousScene();

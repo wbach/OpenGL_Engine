@@ -35,7 +35,7 @@ TEST_F(ParicleComponentTestSchould, EmitParticlesCountTest)
     GameEngine::Particle particle;
     EXPECT_CALL(*this, EmitParticle(_)).WillRepeatedly(Return(particle));
 
-    time_.deltaTime = 0.1f;
+    time_.deltaTime = Core::Time::Ms(100);
     sut_.SetParticlesPerSec(100);
     sut_.ReqisterFunctions();
     componentController_.Update();

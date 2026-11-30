@@ -1,5 +1,5 @@
 #pragma once
-#include <Core/Time/DeltaTime.h>
+#include <Time/Time.h>
 #include <Types.h>
 
 #include <atomic>
@@ -28,7 +28,7 @@ public:
     Worker(Worker&&)      = delete;
 
     void AddTask(std::function<void()> task, std::function<void()> callback);
-    void Work(const Core::Time::DeltaTime&);
+    void Work(const Core::Time::Delta&);
 
     uint32 id_;
 

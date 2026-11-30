@@ -108,7 +108,7 @@ void AIController::Update()
 
     if (impl->stateMachine_)
     {
-        std::visit([&](auto statePtr) { statePtr->update(componentContext_.time_.deltaTime); },
+        std::visit([&](auto statePtr) { statePtr->update(Core::Time::Sec(componentContext_.time_.deltaTime)); },
                    impl->stateMachine_->currentState);
     }
 }

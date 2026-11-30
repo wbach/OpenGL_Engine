@@ -19,7 +19,7 @@ const std::string ROOT_MONTION_CLIP{"RootMontionAnimationClip"};
 const uint32 BONE_COUNT{100};
 const std::string boneName{"bone_"};
 const int FRAMES_COUNT{4};
-const float FRAMES_DELTA{0.33f};
+const Core::Time::Delta FRAMES_DELTA{Core::Time::Ms(330)};
 }  // namespace
 
 struct AnimatorTestWrapper : public Animator
@@ -44,7 +44,7 @@ struct AnimatorTestWrapper : public Animator
     {
         return {};
     }
-    void setDeltaTime(float t)
+    void setDeltaTime(Core::Time::Delta t)
     {
         componentContext_.time_.deltaTime = t;
     }
@@ -61,7 +61,7 @@ struct AnimatorTestSchould : public BaseComponentTestSchould
     }
     virtual void SetUp() override
     {
-        sut_.setDeltaTime(.01f);
+        sut_.setDeltaTime(Core::Time::Ms(10));
         createClip(CLIP_NAME);
         createClip(CLIP_NAME2);
         createClip(ROOT_MONTION_CLIP, true);
@@ -78,7 +78,7 @@ struct AnimatorTestSchould : public BaseComponentTestSchould
 
         for (int i = 0; i < FRAMES_COUNT; i++)
         {
-            frame.timeStamp              = static_cast<float>(i) * FRAMES_DELTA;
+            frame.timeStamp              = static_cast<float>(i) * Core::Time::Sec(FRAMES_DELTA);
             frame.transforms[1].position = vec3(static_cast<float>(i), 0.f, 0.f);
             clip.AddFrame(frame);
         }
@@ -104,10 +104,11 @@ struct AnimatorTestSchould : public BaseComponentTestSchould
 
 TEST_F(AnimatorTestSchould, GetLastNextFrame)
 {
-    float currentTime{.5f};
+    auto currentTime{Core::Time::Ms(500)};
     sut_.setDeltaTime(currentTime);
-    const auto& anim            = sut_.getAnimationClips().at(CLIP_NAME).clip;
-    auto [prevFrame, nextFrame] = getPreviousAndNextFrames(anim, currentTime);
+    const auto& anim = sut_.getAnimationClips().at(CLIP_NAME).clip;
+    LOG_DEBUG << " Core::Time::Sec(currentTime) " << Core::Time::Sec(currentTime);
+    auto [prevFrame, nextFrame] = getPreviousAndNextFrames(anim, Core::Time::Sec(currentTime));
     ASSERT_FLOAT_EQ(prevFrame->timeStamp.value, 0.33f);
     ASSERT_FLOAT_EQ(nextFrame->timeStamp.value, 0.66f);
 }
@@ -157,7 +158,7 @@ TEST_F(AnimatorTestSchould, DISABLED_rootMontion)
     sut_.SetAnimation(ROOT_MONTION_CLIP);
 
     LOG_DEBUG << "Update deltaTime: " << DEFAULT_ANIMATION_TRANSITION_TIME;
-    context_.time_.deltaTime = DEFAULT_ANIMATION_TRANSITION_TIME;
+    context_.time_.deltaTime = Core::Time::Sec(DEFAULT_ANIMATION_TRANSITION_TIME);
     // componentController_.CallFunctions(FunctionType::Update);
     sut_.Update();
     sut_.Update();

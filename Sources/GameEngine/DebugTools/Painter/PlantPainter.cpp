@@ -190,7 +190,7 @@ PlantPainter::PlantPainter(Dependencies&& dependencies, const File& plantTexture
 PlantPainter::~PlantPainter()
 {
 }
-void PlantPainter::Paint(const Core::Time::DeltaTime&)
+void PlantPainter::Paint(Core::Time::Delta)
 {
     auto mousePosition      = dependencies.inputManager.GetMousePosition();
     auto lmouseKeyIsPressed = dependencies.inputManager.GetMouseKey(KeyCodes::LMOUSE);

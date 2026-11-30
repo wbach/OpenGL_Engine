@@ -130,7 +130,7 @@ Layers& Manager::getLayers()
 {
     return layers_;
 }
-void Manager::update(float deltaTime)
+void Manager::update(Core::Time::Delta deltaTime)
 {
     for (auto iter = animations.begin(); iter != animations.end();)
     {

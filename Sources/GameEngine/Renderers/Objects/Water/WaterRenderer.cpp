@@ -117,7 +117,7 @@ void WaterRenderer::render()
             waterTileMeshBuffer.params.value.w = useSimpleRender;
         }
 
-        component.increaseFactors(context_.time_.deltaTime);
+        component.increaseFactors(Core::Time::Sec(context_.time_.deltaTime));
 
         waterTileMeshBuffer.waterColor                   = component.GetWaterColor();
         waterTileMeshBuffer.params.value.x               = component.moveFactor();

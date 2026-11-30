@@ -1,4 +1,5 @@
 #pragma once
+#include <Time/Time.h>
 #include <Types.h>
 
 #include "Element.h"
@@ -28,8 +29,9 @@ public:
     {
     }
 
-    Status update(DeltaTime deltaTime)
+    Status update(Core::Time::Delta dt)
     {
+        auto deltaTime = Core::Time::Sec(dt);
         elapsedTime += deltaTime;
 
         if (element and updateFunc and elapsedTime < duration)

@@ -1,6 +1,6 @@
 #include "SmoothingHeightPainter.h"
 
-#include <Core/Time/DeltaTime.h>
+#include <Time/Time.h>
 #include <Input/InputManager.h>
 #include <Input/KeyCodes.h>
 #include <Logger/Log.h>
@@ -26,7 +26,7 @@ SmoothingHeightPainter::~SmoothingHeightPainter()
 {
 }
 void SmoothingHeightPainter::Apply(Texture& texture, const vec2ui& paintedPoint, const Influance& influancePoint,
-                                   Core::Time::DeltaTime deltaTime)
+                                   Core::Time::Delta deltaTime)
 {
     try
     {

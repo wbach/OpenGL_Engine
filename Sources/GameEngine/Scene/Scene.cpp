@@ -172,8 +172,9 @@ void Scene::PostInit()
 {
 }
 
-void Scene::FullUpdate(const Core::Time::DeltaTime& deltaTime)
+void Scene::FullUpdate(const Core::Time::Delta& deltaTime)
 {
+    auto dt = Core::Time::Sec(deltaTime);
     if (inputManager_)
     {
         inputManager_->ProcessKeysEvents();
@@ -181,7 +182,7 @@ void Scene::FullUpdate(const Core::Time::DeltaTime& deltaTime)
 
     if (guiManager_)
     {
-        guiManager_->update(deltaTime.GetSecondsFloat());
+        guiManager_->update(deltaTime);
     }
 
     if (debugOverlay_)
@@ -190,7 +191,7 @@ void Scene::FullUpdate(const Core::Time::DeltaTime& deltaTime)
     }
     if (displayManager_)
     {
-        time_.deltaTime = deltaTime.GetSecondsFloat();
+        time_.deltaTime = deltaTime;
     }
     if (console_)
     {
@@ -199,12 +200,12 @@ void Scene::FullUpdate(const Core::Time::DeltaTime& deltaTime)
 
     if (start_.load())
     {
-        Update(deltaTime.GetSecondsFloat());
-        dayNightCycle.Update(deltaTime.GetSecondsFloat());
+        Update(deltaTime);
+        dayNightCycle.Update(deltaTime);
         componentController_.Update();
     }
 
-    tweenManager.Update(deltaTime.GetSecondsFloat());
+    tweenManager.Update(deltaTime);
 
     if (dialogueManager_)
     {
@@ -614,7 +615,7 @@ int Scene::Initialize()
 void Scene::PostInitialize()
 {
 }
-int Scene::Update(float)
+int Scene::Update(Core::Time::Delta)
 {
     if (hourGuiText_)
     {

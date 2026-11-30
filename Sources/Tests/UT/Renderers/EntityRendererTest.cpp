@@ -177,8 +177,7 @@ TEST_F(EntityRendererShould, RenderSingleObject)
     scene->Start();
     auto go = AddGameObject();
     go->SetWorldPosition(vec3(10));
-    scene->FullUpdate(Core::Time::DeltaTime(
-        static_cast<int64>(0.1f * Core::Time::DeltaTime::NANOSECONDS_PER_SECOND)));  // Apply object addition etc
+    scene->FullUpdate(Core::Time::Ms(100));  // Apply object addition etc
     EXPECT_CALL(*graphicsApi, CreateMesh(_, _)).WillRepeatedly(Return(GraphicsApi::ID(IdPool.getId())));
     LoadAllGpuTask();
 
@@ -273,8 +272,7 @@ TEST_F(EntityRendererShould, ParallelAddRemove)
                         scene->RemoveGameObject(*maybeGo->first);
                     }
                 }
-                scene->FullUpdate(
-                    Core::Time::DeltaTime(static_cast<int64>(0.1f * Core::Time::DeltaTime::NANOSECONDS_PER_SECOND)));
+                scene->FullUpdate(Core::Time::Ms(100));
                 std::this_thread::sleep_for(std::chrono::microseconds(static_cast<int>(getRandomFloat() * 1000)));
             }
             removeStop = true;

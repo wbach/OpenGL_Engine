@@ -45,8 +45,6 @@ typedef std::string OutputFileName;
 using IdType  = uint32_t;
 using MaybeId = std::optional<IdType>;
 
-using DeltaTime = float;
-
 static constexpr IdType INVALID_ID = std::numeric_limits<IdType>::max();
 
 #define ZERO_MEM(a) memset(a, 0, sizeof(a))

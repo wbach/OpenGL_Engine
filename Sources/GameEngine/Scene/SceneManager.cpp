@@ -131,9 +131,9 @@ void SceneManager::Reset()
     LOG_DEBUG << "Reset current scene done";
 }
 
-void SceneManager::UpdateScene(float dt)
+void SceneManager::UpdateScene(Core::Time::Delta dt)
 {
-    sceneWrapper_.UpdateScene(Core::Time::DeltaTime(static_cast<int64>(dt * Core::Time::DeltaTime::NANOSECONDS_PER_SECOND)));
+    sceneWrapper_.UpdateScene(dt);
 }
 
 void SceneManager::LoadNextScene()
@@ -176,7 +176,7 @@ void SceneManager::StartUpdateThreadIfNeeded()
     if (not isRunning_)
     {
         LOG_DEBUG << "Starting scene update thread";
-        updateSceneThreadId_ = engineContext_.GetThreadSync().Subscribe([this](const Core::Time::DeltaTime& deltaTime)
+        updateSceneThreadId_ = engineContext_.GetThreadSync().Subscribe([this](const Core::Time::Delta& deltaTime)
                                                                         { sceneWrapper_.UpdateScene(deltaTime); },
                                                                         "UpdateScene", EngineConf.renderer.fpsLimt);
         isRunning_           = true;

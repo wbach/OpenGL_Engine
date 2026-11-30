@@ -34,7 +34,7 @@ public:
     BulletAdapter();
     ~BulletAdapter() override;
 
-    void Simulate(const Core::Time::DeltaTime&) override;
+    void Simulate(const Core::Time::Delta&) override;
     const GraphicsApi::LineMesh& DebugDraw(const vec3&) override;
     void EnableSimulation() override;
     void DisableSimulation() override;
@@ -85,7 +85,7 @@ private:
     void executeTasks();
     CollisionContactInfos contactTest(const Rigidbody&);
     void checkCollisions();
-    void stepSimulation(const Core::Time::DeltaTime&);
+    void stepSimulation(Core::Time::Delta);
 
 private:
     std::unique_ptr<BulletDebugDrawer> bulletDebugDrawer_;

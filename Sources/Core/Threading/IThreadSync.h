@@ -1,5 +1,5 @@
 #pragma once
-#include <Core/Time/DeltaTime.h>
+#include <Time/Time.h>
 #include <Types.h>
 
 namespace Utils
@@ -9,7 +9,7 @@ namespace Thread
 class Worker;
 class ThreadSubscriber;
 
-typedef std::function<void(const Core::Time::DeltaTime&)> FrameFunc;
+typedef std::function<void(const Core::Time::Delta&)> FrameFunc;
 
 class IThreadSync
 {

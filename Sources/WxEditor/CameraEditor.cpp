@@ -55,7 +55,7 @@ void CameraEditor::Update()
     if (glm::length(moveVector) > std::numeric_limits<float>::epsilon())
     {
         moveVector = moveVector * glm::normalize(GetRotation().value_);
-        moveVector = moveVector * defaultCamSpeed * displayManager_.GetTime().deltaTime;
+        moveVector = moveVector * defaultCamSpeed * Core::Time::Sec(displayManager_.GetTime().deltaTime);
         IncreasePosition(moveVector);
     }
 }

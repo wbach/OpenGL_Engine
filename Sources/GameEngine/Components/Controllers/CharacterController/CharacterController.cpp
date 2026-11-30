@@ -481,7 +481,7 @@ void CharacterController::Update()
 
     if (impl->stateMachine_ and rigidbody_ and rigidbody_->IsReady())
     {
-        std::visit([&](auto statePtr) { statePtr->update(componentContext_.time_.deltaTime); },
+        std::visit([&](auto statePtr) { statePtr->update(Core::Time::Sec(componentContext_.time_.deltaTime)); },
                    impl->stateMachine_->currentState);
     }
 }

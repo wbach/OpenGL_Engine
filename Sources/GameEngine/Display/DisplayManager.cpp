@@ -121,8 +121,8 @@ void DisplayManager::ProcessEvents()
 void DisplayManager::UpdateWindow()
 {
     graphicsApi_.EndFrame();
-    time_.deltaTimeNoModified = timeMeasurer_.GetDeltaTime().GetSecondsFloat();
-    time_.deltaTime           = time_.deltaTimeNoModified * timeMultiplayer_;
+    time_.deltaTimeNoModified = timeMeasurer_.GetDeltaTime();
+    time_.deltaTime           = Core::Time::Scale(time_.deltaTimeNoModified, timeMultiplayer_);
 }
 
 void DisplayManager::SetRefreshRate(uint32 rate)

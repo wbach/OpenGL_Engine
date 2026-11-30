@@ -13,7 +13,7 @@ class BachPhysicsAdapter : public IPhysicsApi
 public:
     BachPhysicsAdapter();
     ~BachPhysicsAdapter();
-    void Simulate(const Core::Time::DeltaTime&) override;
+    void Simulate(const Core::Time::Delta&) override;
     const GraphicsApi::LineMesh& DebugDraw(const vec3&) override;
     void EnableSimulation() override;
     void DisableSimulation() override;

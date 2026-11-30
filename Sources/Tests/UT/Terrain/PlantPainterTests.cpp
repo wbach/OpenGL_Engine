@@ -138,7 +138,7 @@ TEST_F(PlantPainterShould, PaintInTheMiddle)
 
     EXPECT_CALL(inputManagerMock, GetMousePosition()).WillRepeatedly(Return(vec2(0.f)));
     EXPECT_CALL(inputManagerMock, GetMouseKey(KeyCodes::LMOUSE)).WillRepeatedly(Return(true));
-    const Core::Time::DeltaTime deltaTime{static_cast<int64>(1.0f * Core::Time::DeltaTime::NANOSECONDS_PER_SECOND)};
+    const Core::Time::Delta deltaTime{Core::Time::Ms(1000)};
     threads_.at(PAINTER_THREAD_NAME)(deltaTime);
 
     // GrassRendererComponent should be implicit added

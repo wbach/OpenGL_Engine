@@ -5,8 +5,10 @@
 
 namespace GameEngine
 {
-void TweenManager::Update(float dt)
+void TweenManager::Update(Core::Time::Delta deltaTime)
 {
+    auto dt = Core::Time::Sec(deltaTime);
+
     for (auto it = activeTweens.begin(); it != activeTweens.end();)
     {
         if (it->Update(dt))

@@ -48,8 +48,7 @@ void ThreadSubscriber::Update()
     while (isRunning.load())
     {
         timeMeasurer.StartFrame();
-        const auto& deltaTime = timeMeasurer.GetDeltaTime();
-        func(deltaTime * timeMultiplayer_);
+        func(Core::Time::Scale(timeMeasurer.GetDeltaTime() , timeMultiplayer_));
         timeMeasurer.EndFrame();
     }
 

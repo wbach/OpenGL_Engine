@@ -31,7 +31,7 @@ void SceneWrapper::Set(ScenePtr scene)
     activeScene = std::move(scene);
 }
 
-void SceneWrapper::UpdateScene(const Core::Time::DeltaTime& deltaTime)
+void SceneWrapper::UpdateScene(const Core::Time::Delta& deltaTime)
 {
     std::lock_guard<std::mutex> lk(sceneMutex);
     if (not activeScene)

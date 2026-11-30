@@ -404,7 +404,7 @@ void Animator::updateShaderBuffers()
 }
 void Animator::Update()
 {
-    auto status = machine_.update(componentContext_.time_.deltaTime);
+    auto status = machine_.update(Core::Time::Sec(componentContext_.time_.deltaTime));
 
     if (status == PoseUpdateAction::update)
     {

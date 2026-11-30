@@ -1,6 +1,6 @@
 #include "SlopeHeightPainter.h"
 
-#include <Core/Time/DeltaTime.h>
+#include <Time/Time.h>
 #include <Input/InputManager.h>
 #include <Input/KeyCodes.h>
 #include <Logger/Log.h>
@@ -25,7 +25,7 @@ SlopeHeightPainter::~SlopeHeightPainter()
     inputManager_.UnsubscribeOnKeyDown(KeyCodes::LMOUSE, keySubId);
 }
 void SlopeHeightPainter::Apply(Texture& texture, const vec2ui& paintedPoint, const Influance& influancePoint,
-                               Core::Time::DeltaTime deltaTime)
+                               Core::Time::Delta deltaTime)
 {
     try
     {

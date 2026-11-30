@@ -134,8 +134,7 @@ TEST_F(ShapeAndRigidbodyTests, StabilityTestAddRemoveManyObjects)
         {
             while (isrunning)
             {
-                scene->FullUpdate(
-                    Core::Time::DeltaTime(static_cast<int64>(0.1f * Core::Time::DeltaTime::NANOSECONDS_PER_SECOND)));
+                scene->FullUpdate(Core::Time::Ms(100));
                 std::this_thread::sleep_for(std::chrono::microseconds(static_cast<int>(getRandomFloat() * 100.f)));
             }
         });

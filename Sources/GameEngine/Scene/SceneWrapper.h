@@ -1,16 +1,9 @@
 #pragma once
+#include <Time/Time.h>
 #include <Types.h>
 
 #include <memory>
 #include <mutex>
-
-namespace Core
-{
-namespace Time
-{
-class DeltaTime;
-}
-}  // namespace Utils
 
 namespace GraphicsApi
 {
@@ -35,7 +28,7 @@ public:
     void StartActiveScene();
     void Reset();
     void Set(ScenePtr);
-    void UpdateScene(const Core::Time::DeltaTime&);
+    void UpdateScene(const Core::Time::Delta&);
 
 private:
     ISceneFactory& sceneFactory_;

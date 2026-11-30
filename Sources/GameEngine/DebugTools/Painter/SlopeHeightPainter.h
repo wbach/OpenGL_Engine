@@ -21,7 +21,7 @@ public:
     ~SlopeHeightPainter() override;
 
     void Apply(Texture& texture, const vec2ui& paintedPoint, const Influance& influancePoint,
-               Core::Time::DeltaTime deltaTime) override;
+               Core::Time::Delta deltaTime) override;
 
 private:
     void OnClick();

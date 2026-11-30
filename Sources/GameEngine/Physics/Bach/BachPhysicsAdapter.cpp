@@ -133,7 +133,7 @@ BachPhysicsAdapter::~BachPhysicsAdapter()
 {
     LOG_DEBUG << "destructor";
 }
-void BachPhysicsAdapter::Simulate(const Core::Time::DeltaTime&)
+void BachPhysicsAdapter::Simulate(const Core::Time::Delta&)
 {
     if (not impl_->enableSimulation_)
     {

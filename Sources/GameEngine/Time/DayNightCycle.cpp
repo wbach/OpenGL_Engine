@@ -29,14 +29,14 @@ DayNightCycle::DayNightCycle()
 
     CalculateBlendFactor();
 }
-void DayNightCycle::Update(GameTime::DeltaTime delta_time)
+void DayNightCycle::Update(Core::Time::Delta deltaTime)
 {
-    GameTime::Update(delta_time);
+    GameTime::Update(deltaTime);
     CalculateBlendFactor();
     UpdateSunLight();
 }
 
-void DayNightCycle::SetTime(GameTime::Time time)
+void DayNightCycle::SetTime(float time)
 {
     GameTime::SetTime(time);
     CalculateBlendFactor();

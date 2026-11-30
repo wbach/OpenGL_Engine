@@ -1,14 +1,23 @@
 #pragma once
+#include <algorithm>
 #include <chrono>
 #include <concepts>
 #include <cstdint>
 
 namespace Core::Time
 {
-using Nanoseconds  = std::chrono::nanoseconds;
-using Microseconds = std::chrono::microseconds;
-using Milliseconds = std::chrono::milliseconds;
-using Seconds      = std::chrono::seconds;
+using Nanoseconds      = std::chrono::nanoseconds;
+using Microseconds     = std::chrono::microseconds;
+using Milliseconds     = std::chrono::milliseconds;
+using Seconds          = std::chrono::seconds;
+using Minutes          = std::chrono::minutes;
+using Hours            = std::chrono::hours;
+using HourMinuteSecond = std::chrono::hh_mm_ss<Nanoseconds>;
+
+using Clock    = std::chrono::steady_clock;
+using Point    = std::chrono::steady_clock::time_point;
+using Delta    = Nanoseconds;
+using Duration = Nanoseconds;
 
 constexpr Nanoseconds Ns(std::integral auto value) noexcept
 {
@@ -39,4 +48,24 @@ inline Nanoseconds Sec(std::floating_point auto value) noexcept
 {
     return std::chrono::round<Nanoseconds>(std::chrono::duration<double>{static_cast<double>(value)});
 }
+
+inline float Progress(Nanoseconds current, Nanoseconds total)
+{
+    if (total <= Nanoseconds::zero())
+        return 0.f;
+
+    const double progress = std::chrono::duration<double>{current}.count() / std::chrono::duration<double>{total}.count();
+    return std::clamp(static_cast<float>(progress), 0.f, 1.f);
+}
+
+constexpr float Sec(Nanoseconds value) noexcept
+{
+    return std::chrono::duration<float>{value}.count();
+}
+
+inline Nanoseconds Scale(Nanoseconds value, double multiplier) noexcept
+{
+    return std::chrono::round<Nanoseconds>(value * static_cast<double>(multiplier));
+}
+
 }  // namespace Core::Time

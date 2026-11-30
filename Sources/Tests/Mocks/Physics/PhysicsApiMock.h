@@ -6,19 +6,11 @@
 #include "GameEngine/Resources/Textures/HeightMap.h"
 #include "gmock/gmock.h"
 
-namespace Utils
-{
-namespace Time
-{
-class DeltaTime;
-}
-}  // namespace Utils
-
 namespace GameEngine
 {
 struct PhysicsApiMock : public Physics::IPhysicsApi
 {
-    MOCK_METHOD1(Simulate, void(const Core::Time::DeltaTime&));
+    MOCK_METHOD1(Simulate, void(const Core::Time::Delta&));
     MOCK_METHOD1(DebugDraw, const GraphicsApi::LineMesh&(const vec3&));
     MOCK_METHOD0(EnableSimulation, void());
     MOCK_METHOD0(DisableSimulation, void());

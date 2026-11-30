@@ -154,7 +154,7 @@ void GrassRenderer::RenderSubscribes()
 void GrassRenderer::prepareShader()
 {
     shader_.Start();
-    grassShaderBuffer_.variables.value.y += 0.1f * context_.time_.deltaTime;
+    grassShaderBuffer_.variables.value.y += 0.1f * Core::Time::Sec(context_.time_.deltaTime);
 
     const auto& windParams = context_.scene_->getWindParams();
 

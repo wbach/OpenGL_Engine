@@ -163,7 +163,7 @@ void ParticleEffectComponent::UpdateParticlesState()
 {
     for (auto iter = particles_.begin(); iter != particles_.end();)
     {
-        auto isAlive = iter->update(componentContext_.time_.deltaTime, -9.81f);
+        auto isAlive = iter->update(Core::Time::Sec(componentContext_.time_.deltaTime), -9.81f);
         if (!isAlive)
             iter = particles_.erase(iter);
         else
@@ -173,7 +173,7 @@ void ParticleEffectComponent::UpdateParticlesState()
 uint32 ParticleEffectComponent::CalculateToEmitParticles()
 {
     auto countF  = static_cast<float>(particlesPerSecond_);
-    auto toEmitF = countF * componentContext_.time_.deltaTime;
+    auto toEmitF = countF * Core::Time::Sec(componentContext_.time_.deltaTime);
     auto toEmit  = static_cast<uint32>(toEmitF);
 
     if (toEmitF > std::numeric_limits<float>::min())

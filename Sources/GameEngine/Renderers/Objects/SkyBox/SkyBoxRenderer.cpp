@@ -68,7 +68,7 @@ void SkyBoxRenderer::prepareToRendering()
 
 void SkyBoxRenderer::updateBuffer()
 {
-    rotation_.y += context_.time_.deltaTime * rotationSpeed_;
+    rotation_.y += Core::Time::Sec(context_.time_.deltaTime) * rotationSpeed_;
 
     auto position = context_.scene_ ? context_.camera_->GetPosition() : vec3(0);
 

@@ -24,6 +24,6 @@ Painter::~Painter()
 void Painter::StartThread()
 {
     threadSubId =
-        threadSync_.Subscribe([&](const Core::Time::DeltaTime& deltaTime) { Paint(deltaTime); }, PAINTER_THREAD_NAME, 30);
+        threadSync_.Subscribe([&](const Core::Time::Delta& deltaTime) { Paint(deltaTime); }, PAINTER_THREAD_NAME, 30);
 }
 }  // namespace GameEngine

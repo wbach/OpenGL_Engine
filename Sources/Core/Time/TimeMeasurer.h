@@ -4,8 +4,9 @@
 #include <functional>
 #include <vector>
 
-#include "DeltaTime.h"
 #include "EngineApi.h"
+#include "Time/Time.h"
+#include "Types.h"
 
 namespace Core::Time
 {
@@ -20,7 +21,7 @@ public:
     CTimeMeasurer(uint32 lockFps, uint32 frequency = 1000);
     ~CTimeMeasurer();
 
-    DeltaTime GetDeltaTime() const;
+    Core::Time::Delta GetDeltaTime() const;
     void setLockFps(uint32 lockFps);
 
     int64 GetFps() const;
@@ -32,7 +33,7 @@ public:
     void clearCallbacks();
 
 private:
-    int64 CalculateTime(const Timepoint& t1, const Timepoint& t2) const;
+    Nanoseconds CalculateTime(const Timepoint&, const Timepoint&) const;
     void CalculateFpsAndCallIfTimeElapsed();
     void RunCallbacks() const;
     void Lock();
@@ -49,7 +50,7 @@ private:
     int64 frameTime_{0};      // ns
     int64 periodTime_{0};     // ns
     int64 lockframeTime_{0};  // ns
-    DeltaTime deltaTime_;
+    Core::Time::Delta deltaTime_;
 
     std::chrono::nanoseconds frameDuration_{};
 

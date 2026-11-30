@@ -322,7 +322,7 @@ void CharacterControllerTests::addDummyClip(const std::string& name, AnimationCl
 void CharacterControllerTests::Update(float time)
 {
     LOG_DEBUG << "Update deltaTime: " << time;
-    context_.time_.deltaTime = time;
+    context_.time_.deltaTime = Core::Time::Sec(time);
     LOG_DEBUG << "CallFunctions state: " << sut_.getCurrentStateName();
     componentController_.CallFunctions(FunctionType::Update);
     LOG_DEBUG << "Update end";

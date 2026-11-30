@@ -53,7 +53,7 @@ void ScoutProfessionComponent::ExecuteWork(const vec3& targetPosition)
 
     if (hasActiveTarget_)
     {
-        currentTargetTimer_ += componentContext_.time_.deltaTime;
+        currentTargetTimer_ += Core::Time::Sec(componentContext_.time_.deltaTime);
     }
 
     const bool isStuckOrTimedOut = (currentTargetTimer_ >= maxPatrolTime);

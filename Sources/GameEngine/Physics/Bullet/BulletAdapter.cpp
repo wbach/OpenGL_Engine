@@ -95,7 +95,7 @@ void BulletAdapter::EnableSimulation()
     simualtePhysics_ = true;
 }
 
-void BulletAdapter::Simulate(const Core::Time::DeltaTime& deltaTime)
+void BulletAdapter::Simulate(const Core::Time::Delta& deltaTime)
 {
     executeTasks();
 
@@ -844,7 +844,7 @@ void BulletAdapter::checkCollisions()
         impl_->collisionContactInfoSub_.erase(id);
     }
 }
-void BulletAdapter::stepSimulation(const Core::Time::DeltaTime& deltaTime)
+void BulletAdapter::stepSimulation(Core::Time::Delta deltaTime)
 {
     if (!btDynamicWorld)
     {
@@ -853,7 +853,8 @@ void BulletAdapter::stepSimulation(const Core::Time::DeltaTime& deltaTime)
     }
 
     std::lock_guard<std::mutex> lk(dynamicWorldMutex);
-    btDynamicWorld->stepSimulation(deltaTime.GetSecondsFloat(), 1, deltaTime.GetSecondsFloat());
+    auto dt = Core::Time::Sec(deltaTime);
+    btDynamicWorld->stepSimulation(dt, 1, dt);
 }
 const GraphicsApi::LineMesh& BulletAdapter::DebugDraw(const vec3& cameraPos)
 {

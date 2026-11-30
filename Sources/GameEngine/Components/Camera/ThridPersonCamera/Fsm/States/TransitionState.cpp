@@ -82,7 +82,7 @@ bool TransitionState::leaveCondition(const StartAimEvent& event)
 }
 void TransitionState::update()
 {
-    progress += context.displayManager.GetTime().deltaTime / transitionLength;
+    progress += Core::Time::Sec(context.displayManager.GetTime().deltaTime) / transitionLength;
 
     if (progress > 1.0f)
     {

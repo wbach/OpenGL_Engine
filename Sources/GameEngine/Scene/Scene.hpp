@@ -58,7 +58,7 @@ public:
     void InitResources(EngineContext&);
     void Init();
     void PostInit();
-    void FullUpdate(const Core::Time::DeltaTime& deltaTime);
+    void FullUpdate(const Core::Time::Delta& deltaTime);
     void PostUpdate();
     void Start();
     void Stop();
@@ -139,7 +139,7 @@ public:
 protected:
     virtual int Initialize();
     virtual void PostInitialize();
-    virtual int Update(float /*deltaTime*/);
+    virtual int Update(Core::Time::Delta);
 
 protected:
     std::unique_ptr<IResourceManager> resourceManager_;

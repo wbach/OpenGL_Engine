@@ -37,7 +37,7 @@ public:
     Layer& createLayer(std::string_view);
     void add(std::unique_ptr<Element>);
     void add(Animation);
-    void update(float);
+    void update(Core::Time::Delta);
     void removeLayer(std::string_view);
     void removeAllFromLayer(const std::string&);
     void removeLayersExpect(const std::set<std::string>& = {});

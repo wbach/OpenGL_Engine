@@ -402,7 +402,7 @@ void RenderersManager::updatePerFrameBuffer(ICamera& camera)
     if (perFrameId_)
     {
         // const auto& buffer = camera.GetPerFrameBuffer();
-        time += rendererContext_.time_.deltaTime;
+        time += Core::Time::Sec(rendererContext_.time_.deltaTime);
 
         auto bufferCopy                 = camera.GetPerFrameBuffer();
         bufferCopy.ProjectionViewMatrix = rendererContext_.graphicsApi_.PrepareMatrixToLoad(bufferCopy.ProjectionViewMatrix);

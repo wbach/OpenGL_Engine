@@ -14,8 +14,8 @@ class DayNightCycle : public GameTime
 {
 public:
     DayNightCycle();
-    void Update(GameTime::DeltaTime) override;
-    void SetTime(GameTime::Time) override;
+    void Update(Core::Time::Delta) override;
+    void SetTime(float) override;
 
     void UpdateSunLight();
     void UpdateSunColor();

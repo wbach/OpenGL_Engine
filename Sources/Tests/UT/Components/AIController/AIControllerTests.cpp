@@ -1,4 +1,3 @@
-#include <Core/Time/DeltaTime.h>
 #include <GameEngine/Components/Controllers/AI/AIController.h>
 #include <GameEngine/Components/Controllers/AI/Professions/ScoutProfessionComponent.h>
 #include <GameEngine/Components/Controllers/AI/ReactionStateMachine/States/CombatState/CombatState.h>
@@ -9,6 +8,7 @@
 #include <GameEngine/Components/Physics/CapsuleShape.h>
 #include <GameEngine/Components/Physics/Rigidbody.h>
 #include <GameEngine/Time/DayNightCycle.h>
+#include <Time/Time.h>
 
 #include <GameEngine/Components/Controllers/AI/AIControllerImpl.inl>
 
@@ -32,8 +32,7 @@ struct AIControllerTests : public EngineBasedTest
         PrintCurrentTime();
         for (int i = 0; i < steps; ++i)
         {
-            scene->FullUpdate(
-                Core::Time::DeltaTime(static_cast<int64>(deltaTime * Core::Time::DeltaTime::NANOSECONDS_PER_SECOND)));
+            scene->FullUpdate(Core::Time::Sec(deltaTime));
         }
         PrintCurrentTime();
     }
@@ -65,8 +64,7 @@ struct AIControllerTests : public EngineBasedTest
 
         for (int i = 0; i < steps; ++i)
         {
-            scene->FullUpdate(
-                Core::Time::DeltaTime(static_cast<int64>(deltaTime * Core::Time::DeltaTime::NANOSECONDS_PER_SECOND)));
+            scene->FullUpdate(Core::Time::Sec(deltaTime));
             PrintCurrentTime();
 
             if (routine_->GetCurrentBehaviorState() != expectedRoutineState)
