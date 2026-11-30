@@ -20,6 +20,16 @@ glm::vec3 ColorLerpRGB(const glm::vec3& c1, const glm::vec3& c2, const float& bl
     return color;
 }
 
+Color ColorLerpRGB(const Color& c1, const Color& c2, float blend)
+{
+    Color color;
+    color.value.x = c1.value.x + (c2.value.x - c1.value.x) * blend;
+    color.value.y = c1.value.y + (c2.value.y - c1.value.y) * blend;
+    color.value.z = c1.value.z + (c2.value.z - c1.value.z) * blend;
+    color.value.a = c1.value.a + (c2.value.a - c1.value.a) * blend;
+    return color;
+}
+
 glm::vec3 TransformPoint(const glm::vec3& point, const glm::mat4& matrix)
 {
     glm::vec4 n = matrix * glm::vec4(point, 1.0f);

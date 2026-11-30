@@ -1,5 +1,8 @@
 #include "ParseUtils.h"
 
+#include <charconv>
+
+
 float Get::Float(const std::string& line)
 {
     return std::stof(line);
@@ -49,3 +52,28 @@ bool Get::Boolean(const std::string& line)
 {
     return std::stof(line) > 0 ? true : false;
 }
+
+namespace Utils
+{
+std::optional<ParsedNumber> ParseNumber(std::string_view value)
+{
+    const char* begin = value.data();
+    const char* end   = begin + value.size();
+
+    std::int64_t integer{};
+    auto [intEnd, intError] = std::from_chars(begin, end, integer);
+
+    if (intError == std::errc{} && intEnd == end)
+        return ParsedNumber{integer};
+
+    double floating{};
+    auto [floatEnd, floatError] = std::from_chars(begin, end, floating, std::chars_format::general);
+
+    if (floatError == std::errc{} && floatEnd == end && std::isfinite(floating))
+    {
+        return ParsedNumber{floating};
+    }
+
+    return std::nullopt;
+}
+}  // namespace Utils

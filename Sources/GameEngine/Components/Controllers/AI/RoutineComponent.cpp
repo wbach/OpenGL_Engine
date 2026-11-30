@@ -201,7 +201,7 @@ std::optional<RoutineStep> RoutineComponent::UpdateAndGetCurrentStep(const GameT
     if (schedule_.empty())
         return std::nullopt;
 
-    const int currentMinutes = static_cast<int>(gameTime.GetMinutes()) % 1440;
+    const auto currentMinutes = gameTime.GetMinutes().count();
 
     auto it = std::ranges::upper_bound(schedule_, currentMinutes, {}, &RoutineStep::GetMinutesFromStartOfDay);
 

@@ -4,38 +4,59 @@
 
 namespace GameEngine
 {
+namespace
+{
+constexpr auto GAME_DAY_DURATION = std::chrono::duration_cast<Core::Time::Delta>(std::chrono::hours{24});
+
+int hourminutes_index()
+{
+    static const int index = std::ios_base::xalloc();
+    return index;
+}
+}  // namespace
+
 GameTime::GameTime()
-    : currentTime_(0.5f)
-    , deltaTime_(0)
-    , deltaGameTime_(0)
-    , dayLengthSeconds_{7200.f}
+    : currentTime_(std::chrono::duration_cast<Core::Time::Delta>(std::chrono::hours{12}))
+    , deltaTime_(Core::Time::Delta::zero())
+    , deltaGameTime_(Core::Time::Delta::zero())
+    , realTimePerGameDay_(Core::Time::Seconds{7200})
 {
 }
 
 void GameTime::Update(Core::Time::Delta dt)
 {
-    currentTime_ = WrapNormalized(currentTime_ + Core::Time::Sec(dt) / dayLengthSeconds_);
+    deltaTime_ = dt;
 
-    deltaGameTime_ = dt;
-    deltaTime_     = dt;
+    if (realTimePerGameDay_ <= Core::Time::Seconds::zero())
+    {
+        deltaGameTime_ = Core::Time::Delta::zero();
+        return;
+    }
+
+    const double gameSpeed =
+        std::chrono::duration<double>{GAME_DAY_DURATION}.count() / std::chrono::duration<double>{realTimePerGameDay_}.count();
+
+    deltaGameTime_ = std::chrono::round<Core::Time::Delta>(dt * gameSpeed);
+
+    currentTime_ = WrapTimeOfDay(currentTime_ + deltaGameTime_);
 }
-void GameTime::SetTime(float time)
+void GameTime::SetTime(Core::Time::Nanoseconds time)
 {
-    currentTime_ = time;
+    currentTime_ = WrapTimeOfDay(time);
 }
-float GameTime::GetHours() const
+Core::Time::Hours GameTime::GetHours() const
 {
-    return currentTime_ * 24.f;
+    return std::chrono::duration_cast<Core::Time::Hours>(currentTime_);
 }
-float GameTime::GetMinutes() const
+Core::Time::Minutes GameTime::GetMinutes() const
 {
-    return currentTime_ * 24.f * 60.f;
+    return std::chrono::duration_cast<Core::Time::Minutes>(currentTime_);
 }
-float GameTime::GetSeconds() const
+Core::Time::Seconds GameTime::GetSeconds() const
 {
-    return currentTime_ * 24.f * 60.f * 60.f;
+    return std::chrono::duration_cast<Core::Time::Seconds>(currentTime_);
 }
-float GameTime::GetTime() const
+Core::Time::Nanoseconds GameTime::GetTime() const
 {
     return currentTime_;
 }
@@ -47,49 +68,54 @@ Core::Time::Delta GameTime::GetDeltaGameTime() const
 {
     return deltaGameTime_;
 }
-GameTime::HourMinuteSecond GameTime::GetHourMinuteSecond() const
+Core::Time::HourMinuteSecond GameTime::GetHourMinuteSecond() const
 {
-    auto totalSeconds = static_cast<int>(GetSeconds());
-    auto hour         = totalSeconds / 3600;
-    auto minute       = (totalSeconds % 3600) / 60;
-    auto second       = totalSeconds % 60;
-    return {hour, minute, second};
+    return Core::Time::HourMinuteSecond{currentTime_};
 }
-void GameTime::SetHourMinuteSecond(const HourMinuteSecond& hms)
+void GameTime::SetHourMinuteSecond(const Core::Time::HourMinuteSecond& hms)
 {
-    auto totalSeconds = hms.hour * 3600 + hms.minute * 60 + hms.second;
-    currentTime_      = static_cast<float>(totalSeconds) / (24.0f * 3600.0f);
+    currentTime_ = WrapTimeOfDay(std::chrono::duration_cast<Core::Time::Delta>(hms.to_duration()));
 }
-void GameTime::SetHour(float hours)
+void GameTime::SetHour(Core::Time::Hours hours)
 {
-    auto v = GetHourMinuteSecond();
-    v.hour = hours;
-    SetHourMinuteSecond(v);
+    const auto hms  = GetHourMinuteSecond();
+    const auto time = hours + hms.minutes() + hms.seconds() + hms.subseconds();
+    currentTime_    = WrapTimeOfDay(std::chrono::duration_cast<Core::Time::Delta>(time));
 }
-void GameTime::SetMinute(float minutes)
+void GameTime::SetMinute(Core::Time::Minutes minutes)
 {
-    auto v   = GetHourMinuteSecond();
-    v.minute = minutes;
-    SetHourMinuteSecond(v);
+    const auto hms  = GetHourMinuteSecond();
+    const auto time = hms.hours() + minutes + hms.seconds() + hms.subseconds();
+    currentTime_    = WrapTimeOfDay(std::chrono::duration_cast<Core::Time::Delta>(time));
 }
-void GameTime::SetSecond(float seconds)
+void GameTime::SetSecond(Core::Time::Seconds seconds)
 {
-    auto v   = GetHourMinuteSecond();
-    v.second = seconds;
-    SetHourMinuteSecond(v);
+    const auto hms  = GetHourMinuteSecond();
+    const auto time = hms.hours() + hms.minutes() + seconds + hms.subseconds();
+    currentTime_    = WrapTimeOfDay(std::chrono::duration_cast<Core::Time::Delta>(time));
 }
-void GameTime::SetDayLengthInSeconds(float seconds)
+void GameTime::SetDayLengthInSeconds(Core::Time::Seconds seconds)
 {
-    dayLengthSeconds_ = seconds;
-}
-float GameTime::WrapNormalized(float t)
-{
-    t = std::fmod(t, 1.0f);
-    if (t < 0.0f)
+    if (seconds <= Core::Time::Seconds::zero())
     {
-        t += 1.0f;
+        throw std::invalid_argument("Game day length must be greater than zero.");
     }
-    return t;
+
+    realTimePerGameDay_ = seconds;
+}
+Core::Time::Seconds GameTime::GetDayLengthInSeconds() const
+{
+    return realTimePerGameDay_;
+}
+Core::Time::Delta GameTime::WrapTimeOfDay(Core::Time::Delta time) noexcept
+{
+    const auto dayTicks = GAME_DAY_DURATION.count();
+    auto ticks          = time.count() % dayTicks;
+    if (ticks < 0)
+    {
+        ticks += dayTicks;
+    }
+    return Core::Time::Delta{ticks};
 }
 std::ostream& operator<<(std::ostream& os, const GameTime& gameTime)
 {
@@ -97,28 +123,23 @@ std::ostream& operator<<(std::ostream& os, const GameTime& gameTime)
     os << "Current time: " << hms;
     return os;
 }
-
-int hourminutes_index()
-{
-    static const int index = std::ios_base::xalloc();
-    return index;
-}
 std::ostream& hourminutes(std::ostream& os)
 {
     os.iword(hourminutes_index()) = 1;
     return os;
 }
-std::ostream& operator<<(std::ostream& os, const GameTime::HourMinuteSecond& hms)
+std::ostream& operator<<(std::ostream& os, const Core::Time::HourMinuteSecond& hms)
 {
     const bool shortFormat        = os.iword(hourminutes_index()) == 1;
     os.iword(hourminutes_index()) = 0;
 
-    os << std::setfill('0') << std::setw(2) << hms.hour << ":" << std::setw(2) << hms.minute;
+    os << std::setfill('0') << std::setw(2) << hms.hours().count() << ":" << std::setw(2) << hms.minutes().count();
 
-    if (not shortFormat)
+    if (!shortFormat)
     {
-        os << ":" << std::setw(2) << hms.second;
+        os << ":" << std::setw(2) << hms.seconds().count();
     }
+
     return os;
 }
 }  // namespace GameEngine

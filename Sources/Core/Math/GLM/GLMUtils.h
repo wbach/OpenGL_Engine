@@ -74,6 +74,7 @@ glm::vec2 xz(const vec3&);
 glm::vec2 toScreenSpace(glm::vec2& position, glm::vec2& window_size);
 glm::vec3 Vec4ToVec3(const glm::vec4& v);
 glm::vec3 ColorLerpRGB(const glm::vec3& c1, const glm::vec3& c2, const float& blend);
+Color ColorLerpRGB(const Color& c1, const Color& c2, float blend);
 glm::vec3 TransformPoint(const glm::vec3& point, const glm::mat4& matrix);
 glm::vec3 RGBtoFloat(const glm::vec3& color);
 float RGBtoFloat(float rgb);

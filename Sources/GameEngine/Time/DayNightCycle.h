@@ -15,7 +15,7 @@ class DayNightCycle : public GameTime
 public:
     DayNightCycle();
     void Update(Core::Time::Delta) override;
-    void SetTime(float) override;
+    void SetTime(Core::Time::Nanoseconds) override;
 
     void UpdateSunLight();
     void UpdateSunColor();
@@ -33,18 +33,18 @@ public:
 
 private:
     Components::DirectionalLightComponent* directionalLight;
-    vec3 sunRiseColor;
-    vec3 midDayColor;
-    vec3 sunSetColor;
-    vec3 nightColor;
+    Color sunRiseColor;
+    Color midDayColor;
+    Color sunSetColor;
+    Color nightColor;
 
     float dayNightBlendFactor;
-    float dayStart;
-    float dayEnd;
-    float nightStart;
-    float nightEnd;
-    float morningDuration;
-    float eveningDuration;
+    Core::Time::Nanoseconds dayStart;
+    Core::Time::Nanoseconds dayEnd;
+    Core::Time::Nanoseconds nightStart;
+    Core::Time::Nanoseconds nightEnd;
+    Core::Time::Nanoseconds morningDuration;
+    Core::Time::Nanoseconds eveningDuration;
 
     vec3 defaultSunPos;
 };

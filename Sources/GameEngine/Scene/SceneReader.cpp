@@ -1,9 +1,12 @@
 #include "SceneReader.h"
 
+#include <Containers/Variant.h>
+#include <Serialization/ParseUtils.h>
 #include <Serialization/TreeNodeReadFunctions.h>
 #include <Serialization/TreeNodeWriteFunctions.h>
 #include <Serialization/XML/XMLUtils.h>
 #include <Serialization/XML/XmlReader.h>
+#include <Utils/Utils.h>
 
 #include "GameEngine/Engine/Configuration.h"
 #include "GameEngine/Objects/GameObject.h"
@@ -12,7 +15,6 @@
 #include "Logger/Log.h"
 #include "Scene.hpp"
 #include "SceneDef.h"
-#include "Utils/Utils.h"
 
 using namespace Utils;
 
@@ -69,7 +71,12 @@ void SceneReader::readNode(const TreeNode& node)
         auto timeStr = node.getAttributeValue(CSTR_TIME);
         if (not timeStr.empty())
         {
-            scene.GetDayNightCycle().SetTime(std::stof(timeStr));
+            if (auto maybeTimeValue = Utils::ParseNumber(timeStr))
+            {
+                std::visit(visitor{[&](double v) { scene.GetDayNightCycle().SetTime(Core::Time::Sec(v)); },
+                                   [&](int64 v) { scene.GetDayNightCycle().SetTime(Core::Time::Nanoseconds(v)); }},
+                           *maybeTimeValue);
+            }
         }
         else
         {

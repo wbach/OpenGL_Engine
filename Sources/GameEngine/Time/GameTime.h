@@ -6,52 +6,49 @@
 
 namespace GameEngine
 {
-inline float CalculateTime(int hour, int minute)
+inline Core::Time::Delta CalculateTime(int hour, int minute, int second = 0)
 {
-    return (hour + minute / 60.0f) / 24.0f;
+    return std::chrono::duration_cast<Core::Time::Delta>(std::chrono::hours{hour} + std::chrono::minutes{minute} +
+                                                         std::chrono::seconds{second});
 }
 
 class GameTime
 {
 public:
-    struct HourMinuteSecond
-    {
-        int hour{0};
-        int minute{0};
-        int second{0};
-    };
-
     GameTime();
     virtual ~GameTime() = default;
 
     virtual void Update(Core::Time::Delta);
-    virtual void SetTime(float);
+    virtual void SetTime(Core::Time::Nanoseconds);
 
-    float GetHours() const;
-    float GetMinutes() const;
-    float GetSeconds() const;
-    float GetTime() const;
+    Core::Time::Hours GetHours() const;
+    Core::Time::Minutes GetMinutes() const;
+    Core::Time::Seconds GetSeconds() const;
+    Core::Time::Nanoseconds GetTime() const;
     Core::Time::Delta GetDeltaTime() const;
     Core::Time::Delta GetDeltaGameTime() const;
-    HourMinuteSecond GetHourMinuteSecond() const;
+    Core::Time::HourMinuteSecond GetHourMinuteSecond() const;
 
-    void SetHourMinuteSecond(const HourMinuteSecond& hms);
-    void SetHour(float hours);
-    void SetMinute(float minutes);
-    void SetSecond(float seconds);
-    void SetDayLengthInSeconds(float seconds);
+    void SetHourMinuteSecond(const Core::Time::HourMinuteSecond&);
+    void SetHour(Core::Time::Hours);
+    void SetMinute(Core::Time::Minutes);
+    void SetSecond(Core::Time::Seconds);
+    void SetDayLengthInSeconds(Core::Time::Seconds);
+
+    Core::Time::Seconds GetDayLengthInSeconds() const;
 
 private:
-    float WrapNormalized(float);
+    static Core::Time::Delta WrapTimeOfDay(Core::Time::Delta) noexcept;
 
 protected:
-    float currentTime_;
+    Core::Time::Nanoseconds currentTime_;
     Core::Time::Delta deltaTime_;
     Core::Time::Delta deltaGameTime_;
-    float dayLengthSeconds_;
+
+    Core::Time::Seconds realTimePerGameDay_;
 };
 
 std::ostream& hourminutes(std::ostream&);
 std::ostream& operator<<(std::ostream&, const GameTime&);
-std::ostream& operator<<(std::ostream&, const GameTime::HourMinuteSecond&);
+std::ostream& operator<<(std::ostream&, const Core::Time::HourMinuteSecond&);
 }  // namespace GameEngine

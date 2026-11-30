@@ -20,9 +20,9 @@ using namespace ::testing;
 
 namespace
 {
-static constexpr int SECONDS_PER_DAY = 24 * 60 * 60;
-const GameEngine::GameTime::HourMinuteSecond SLEEP_START{22, 0};
-const GameEngine::GameTime::HourMinuteSecond WORK_START{6, 0};
+const Core::Time::Seconds SECONDS_PER_DAY{24 * 60 * 60};
+const Core::Time::HourMinuteSecond SLEEP_START{Core::Time::MakeTime(22, 0, 0)};
+const Core::Time::HourMinuteSecond WORK_START{Core::Time::MakeTime(6, 0, 0)};
 }  // namespace
 
 struct AIControllerTests : public EngineBasedTest
@@ -32,7 +32,7 @@ struct AIControllerTests : public EngineBasedTest
         PrintCurrentTime();
         for (int i = 0; i < steps; ++i)
         {
-            scene->FullUpdate(Core::Time::Sec(deltaTime));
+            scene->FullUpdate(deltaTime);
         }
         PrintCurrentTime();
     }
@@ -44,27 +44,27 @@ struct AIControllerTests : public EngineBasedTest
             SimulateTimeSteps(minutes);
         }
     }
-    void AdvanceToTime(const GameEngine::GameTime::HourMinuteSecond& time)
+    void AdvanceToTime(const Core::Time::HourMinuteSecond& time)
     {
         LOG_DEBUG << scene->GetDayNightCycle() << ", Target time: " << time;
-        auto diff = CalculateStepsToTime(time);
-        if (diff > 0)
+        auto steps = CalculateStepsToTime(time);
+        if (steps > 0)
         {
             const auto lastDeltaTime = deltaTime;
-            deltaTime                = diff * 1000;
+            deltaTime                = Core::Time::Seconds(steps);
             SimulateTimeSteps(1);
             deltaTime = lastDeltaTime;
         }
         PrintCurrentTime();
     }
 
-    void SimulateTimeStepsToTime(const GameEngine::GameTime::HourMinuteSecond& time, AIBehaviorState expectedRoutineState)
+    void SimulateTimeStepsToTime(const Core::Time::HourMinuteSecond& time, AIBehaviorState expectedRoutineState)
     {
         const int steps = CalculateStepsToTime(time);
 
         for (int i = 0; i < steps; ++i)
         {
-            scene->FullUpdate(Core::Time::Sec(deltaTime));
+            scene->FullUpdate(deltaTime);
             PrintCurrentTime();
 
             if (routine_->GetCurrentBehaviorState() != expectedRoutineState)
@@ -77,21 +77,30 @@ struct AIControllerTests : public EngineBasedTest
         }
     }
 
-    int CalculateStepsToTime(const GameEngine::GameTime::HourMinuteSecond& time)
+    std::int64_t CalculateStepsToTime(const Core::Time::HourMinuteSecond& time)
     {
-        constexpr double SECONDS_PER_DAY = 86400.0;
-        const auto hms                   = scene->GetDayNightCycle().GetHourMinuteSecond();
-        const int current                = hms.hour * 3600 + hms.minute * 60 + hms.second;
-        const int target = (time.hour * 3600 + time.minute * 60 + time.second) % static_cast<int>(SECONDS_PER_DAY);
-        const int diff   = (target - current + static_cast<int>(SECONDS_PER_DAY)) % static_cast<int>(SECONDS_PER_DAY);
+        using Delta = Core::Time::Delta;
 
-        if (diff == 0)
+        constexpr auto DAY_DURATION = std::chrono::duration_cast<Delta>(std::chrono::hours{24});
+
+        const Delta current = scene->GetDayNightCycle().GetTime();
+        const Delta target  = time.to_duration();
+
+        auto diff = target - current;
+
+        if (diff < Delta::zero())
+            diff += DAY_DURATION;
+
+        if (diff == Delta::zero())
             return 0;
 
-        if (deltaTime <= 0.f)
+        if (deltaTime <= Delta::zero())
             throw std::runtime_error("deltaTime must be positive");
 
-        return static_cast<int>(std::ceil(static_cast<double>(diff) / deltaTime));
+        // Integer division rounded up.
+        const auto steps = diff.count() / deltaTime.count() + (diff.count() % deltaTime.count() != 0);
+
+        return steps;
     }
 
     void PrintCurrentTime()
@@ -99,7 +108,7 @@ struct AIControllerTests : public EngineBasedTest
         LOG_DEBUG << scene->GetDayNightCycle();
     }
 
-    void SetHour(const GameTime::HourMinuteSecond& hour)
+    void SetHour(const Core::Time::HourMinuteSecond& hour)
     {
         auto& dnc = scene->GetDayNightCycle();
         dnc.SetHourMinuteSecond(hour);
@@ -122,10 +131,12 @@ struct AIControllerTests : public EngineBasedTest
         scene->AddGameObject(std::move(gameObject));
         scene->ProcessEvents();
 
-        routine_->AddStep(RoutineStep{
-            .startHour = SLEEP_START.hour, .startMinute = SLEEP_START.minute, .behaviorState = AIBehaviorState::Sleep});
-        routine_->AddStep(
-            RoutineStep{.startHour = WORK_START.hour, .startMinute = WORK_START.minute, .behaviorState = AIBehaviorState::Work});
+        routine_->AddStep(RoutineStep{.startHour     = static_cast<int>(SLEEP_START.hours().count()),
+                                      .startMinute   = static_cast<int>(SLEEP_START.minutes().count()),
+                                      .behaviorState = AIBehaviorState::Sleep});
+        routine_->AddStep(RoutineStep{.startHour     = static_cast<int>(WORK_START.hours().count()),
+                                      .startMinute   = static_cast<int>(WORK_START.minutes().count()),
+                                      .behaviorState = AIBehaviorState::Work});
         routine_->InitializeStateMachine();
 
         auto& dnc = scene->GetDayNightCycle();
@@ -152,12 +163,12 @@ struct AIControllerTests : public EngineBasedTest
     RoutineComponent* routine_{nullptr};
     ReactionState* reactionState{nullptr};
     ScoutProfessionComponent* profession_{nullptr};
-    float deltaTime{1.f};
+    Core::Time::Delta deltaTime{Core::Time::Ms(1000)};
 };
 
 TEST_F(AIControllerTests, Routine_SleepToWork)
 {
-    SetHour(GameTime::HourMinuteSecond{.hour = 21, .minute = 59, .second = 59});
+    SetHour(Core::Time::MakeTime(21, 59, 59));
 
     ASSERT_EQ(routine_->GetCurrentBehaviorState(), AIBehaviorState::Work);
 
@@ -178,8 +189,8 @@ TEST_F(AIControllerTests, DISABLED_FullDayCycle_AllFourStates)  // WIP
     routine_->AddStep(RoutineStep{.startHour = 15, .startMinute = 0, .behaviorState = AIBehaviorState::Rest});
     routine_->AddStep(RoutineStep{.startHour = 21, .startMinute = 0, .behaviorState = AIBehaviorState::Sleep});
 
-    SetHour(GameTime::HourMinuteSecond{.hour = 6, .minute = 0, .second = 0});
-    SimulateTimeStepsToTime(GameTime::HourMinuteSecond{.hour = 6, .minute = 59, .second = 59}, AIBehaviorState::Sleep);
+    SetHour(Core::Time::MakeTime(6, 0, 0));
+    SimulateTimeStepsToTime(Core::Time::MakeTime(6, 59, 59), AIBehaviorState::Sleep);
 }
 
 TEST_F(AIControllerTests, Jump_DailyCycleContinuity)
@@ -187,15 +198,15 @@ TEST_F(AIControllerTests, Jump_DailyCycleContinuity)
     routine_->AddStep(RoutineStep{.startHour = 12, .startMinute = 0, .behaviorState = AIBehaviorState::Eat});
     routine_->AddStep(RoutineStep{.startHour = 14, .startMinute = 0, .behaviorState = AIBehaviorState::Rest});
 
-    SetHour(GameTime::HourMinuteSecond{.hour = 21, .minute = 59, .second = 59});
+    SetHour(Core::Time::MakeTime(21, 59, 59));
     ASSERT_EQ(routine_->GetCurrentBehaviorState(), AIBehaviorState::Work);
     EXPECT_TRUE(routine_->IsRoutineStateOfType<WorkState>());
 
-    AdvanceToTime(GameTime::HourMinuteSecond{.hour = 22, .minute = 0});
+    AdvanceToTime(Core::Time::MakeTime(22, 0, 0));
     ASSERT_EQ(routine_->GetCurrentBehaviorState(), AIBehaviorState::Sleep);
     EXPECT_TRUE(routine_->IsRoutineStateOfType<SleepState>());
 
-    AdvanceToTime(GameTime::HourMinuteSecond{.hour = 14, .minute = 0});
+    AdvanceToTime(Core::Time::MakeTime(14, 0, 0));
     ASSERT_EQ(routine_->GetCurrentBehaviorState(), AIBehaviorState::Rest);
     EXPECT_TRUE(routine_->IsRoutineStateOfType<RestState>());
 }
@@ -206,7 +217,7 @@ TEST_F(AIControllerTests, InterruptRoutineByDamageTakenEventAndBackWhenTargetLos
     routine_->AddStep(RoutineStep{.startHour = 13, .startMinute = 15, .behaviorState = AIBehaviorState::Work});
     routine_->AddStep(RoutineStep{.startHour = 15, .startMinute = 0, .behaviorState = AIBehaviorState::Rest});
 
-    SetHour(GameTime::HourMinuteSecond{.hour = 20, .minute = 13, .second = 59});
+    SetHour(Core::Time::MakeTime(20, 13, 59));
     SimulateTimeSteps(1);
 
     ASSERT_EQ(routine_->GetCurrentBehaviorState(), AIBehaviorState::Rest);

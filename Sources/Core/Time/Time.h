@@ -68,4 +68,9 @@ inline Nanoseconds Scale(Nanoseconds value, double multiplier) noexcept
     return std::chrono::round<Nanoseconds>(value * static_cast<double>(multiplier));
 }
 
+constexpr HourMinuteSecond MakeTime(int h, int m = 0, int s = 0, Nanoseconds ns = Nanoseconds::zero())
+{
+    using namespace std::chrono;
+    return HourMinuteSecond{hours{h} + minutes{m} + seconds{s} + nanoseconds{ns}};
+}
 }  // namespace Core::Time

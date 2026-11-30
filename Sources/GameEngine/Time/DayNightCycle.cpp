@@ -10,6 +10,16 @@
 
 namespace GameEngine
 {
+namespace
+{
+bool inRange(Core::Time::Nanoseconds t, Core::Time::Nanoseconds a, Core::Time::Nanoseconds b)
+{
+    if (a < b)
+        return (t >= a && t <= b);
+    return (t >= a || t <= b);  // wrap-around przez zero
+}
+}  // namespace
+
 DayNightCycle::DayNightCycle()
     : GameTime()
     , directionalLight{nullptr}
@@ -36,7 +46,7 @@ void DayNightCycle::Update(Core::Time::Delta deltaTime)
     UpdateSunLight();
 }
 
-void DayNightCycle::SetTime(float time)
+void DayNightCycle::SetTime(Core::Time::Nanoseconds time)
 {
     GameTime::SetTime(time);
     CalculateBlendFactor();
@@ -75,43 +85,37 @@ void DayNightCycle::UpdateSunColor()
     }
     if (IsMorning())
     {
-        vec3 color;
-        float half_moorning_duration = morningDuration / 2.f;
+        Color color;
+        auto half_moorning_duration = std::chrono::duration<float>{morningDuration}.count() / 2.f;
         if (IsFirstHalfMorning())
         {
-            float r = (currentTime_ - nightEnd) * 1.f / half_moorning_duration;
-            color   = Utils::ColorLerpRGB(nightColor, sunRiseColor, r);
+            auto r = std::chrono::duration<float>{currentTime_ - nightEnd}.count() * 1.f / half_moorning_duration;
+            color  = Utils::ColorLerpRGB(nightColor, sunRiseColor, r);
         }
         else
         {
-            float r = (currentTime_ - nightEnd - half_moorning_duration) * 1.f / half_moorning_duration;
-            color   = Utils::ColorLerpRGB(sunRiseColor, midDayColor, r);
+            auto r = (std::chrono::duration<float>{currentTime_ - nightEnd}.count() - half_moorning_duration) * 1.f /
+                     half_moorning_duration;
+            color = Utils::ColorLerpRGB(sunRiseColor, midDayColor, r);
         }
         directionalLight->color = color;
     }
     if (IsEvening())
     {
-        vec3 color;
-        float half_evening = eveningDuration / 2.f;
+        Color color;
+        float half_evening = std::chrono::duration<float>{eveningDuration}.count() / 2.f;
         if (IsFirstHalfEvening())
         {
-            float r = (currentTime_ - dayEnd) * 1.f / half_evening;
-            color   = Utils::ColorLerpRGB(midDayColor, sunSetColor, r);
+            auto r = std::chrono::duration<float>{currentTime_ - dayEnd}.count() * 1.f / half_evening;
+            color  = Utils::ColorLerpRGB(midDayColor, sunSetColor, r);
         }
         else
         {
-            float r = (currentTime_ - dayEnd - half_evening) * 1.f / half_evening;
-            color   = Utils::ColorLerpRGB(sunSetColor, nightColor, r);
+            auto r = (std::chrono::duration<float>{currentTime_ - dayEnd}.count() - half_evening) * 1.f / half_evening;
+            color  = Utils::ColorLerpRGB(sunSetColor, nightColor, r);
         }
         directionalLight->color = color;
     }
-}
-
-bool inRange(float t, float a, float b)
-{
-    if (a < b)
-        return (t >= a && t <= b);
-    return (t >= a || t <= b);  // wrap-around przez zero
 }
 
 void DayNightCycle::UpdateSunPosition()
@@ -127,19 +131,22 @@ void DayNightCycle::UpdateSunPosition()
     glm::vec3 pos;
     float angle;
 
-    const bool night = inRange(currentTime_, nightStart, nightEnd);
+    const bool night            = inRange(currentTime_, nightStart, nightEnd);
+    constexpr auto DAY_DURATION = std::chrono::duration_cast<Core::Time::Delta>(std::chrono::hours{24});
 
-    if (!night)
+    if (not night)
     {
-        float dayLength = (nightStart - nightEnd + 1.0f);
-        if (dayLength > 1.0f)
-            dayLength -= 1.0f;
+        auto dayLength = nightStart - nightEnd;
 
-        float dayProgress;
-        if (currentTime_ >= nightEnd)
-            dayProgress = (currentTime_ - nightEnd) / dayLength;
-        else
-            dayProgress = (currentTime_ + 1.0f - nightEnd) / dayLength;
+        if (dayLength <= Core::Time::Delta::zero())
+            dayLength += DAY_DURATION;
+
+        auto elapsed = currentTime_ - nightEnd;
+
+        if (elapsed < Core::Time::Delta::zero())
+            elapsed += DAY_DURATION;
+
+        const float dayProgress = Core::Time::Progress(elapsed, dayLength);
 
         // SUN: angle from -10° to 190°
         angle = SHIFT + ARC * dayProgress;
@@ -152,15 +159,15 @@ void DayNightCycle::UpdateSunPosition()
     }
     else
     {
-        float nightLength = (nightEnd - nightStart + 1.0f);
-        if (nightLength > 1.0f)
-            nightLength -= 1.0f;
+        auto nightLength = nightEnd - nightStart;
+        if (nightLength <= Core::Time::Delta::zero())
+            nightLength += DAY_DURATION;
 
-        float nightProgress;
-        if (currentTime_ >= nightStart)
-            nightProgress = (currentTime_ - nightStart) / nightLength;
-        else
-            nightProgress = (currentTime_ + 1.0f - nightStart) / nightLength;
+        auto elapsed = currentTime_ - nightStart;
+        if (elapsed < Core::Time::Delta::zero())
+            elapsed += DAY_DURATION;
+
+        const float nightProgress = Core::Time::Progress(elapsed, nightLength);
 
         // MOON: reverse angle from 190° to -10°
         angle = SHIFT + ARC * (1.0f - nightProgress);

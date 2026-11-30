@@ -1284,11 +1284,11 @@ void MainFrame::CreateToolBarForEngine()
     timeSlider->Bind(wxEVT_SLIDER,
                      [this](wxCommandEvent& evt)
                      {
-                         int minutes      = evt.GetInt();       // 0-1440
-                         float normalized = minutes / 1440.0f;  // w [0.0 - 1.0]
-                         canvas->GetScene().GetDayNightCycle().SetTime(normalized);
-                         int hour   = minutes / 60;
-                         int minute = minutes % 60;
+                         const int totalMinutes = evt.GetInt();
+                         const int hour         = totalMinutes / 60;
+                         const int minute       = totalMinutes % 60;
+                         const auto time = std::chrono::duration_cast<Core::Time::Delta>(Core::Time::Minutes{totalMinutes});
+                         canvas->GetScene().GetDayNightCycle().SetTime(time);
                          hourCtrl->SetValue(hour);
                          minuteCtrl->SetValue(minute);
                      });
@@ -1296,12 +1296,12 @@ void MainFrame::CreateToolBarForEngine()
     hourCtrl->Bind(wxEVT_SPINCTRL,
                    [this](wxSpinEvent& evt)
                    {
-                       int hour         = evt.GetInt();
-                       int minute       = minuteCtrl->GetValue();
-                       int totalMinutes = hour * 60 + minute;
-
-                       float normalized = totalMinutes / 1440.0f;
-                       canvas->GetScene().GetDayNightCycle().SetTime(normalized);
+                       const int hour         = evt.GetInt();
+                       const int minute       = minuteCtrl->GetValue();
+                       const int totalMinutes = hour * 60 + minute;
+                       const auto time =
+                           std::chrono::duration_cast<Core::Time::Delta>(Core::Time::Hours{hour} + Core::Time::Minutes{minute});
+                       canvas->GetScene().GetDayNightCycle().SetTime(time);
 
                        timeSlider->SetValue(totalMinutes);
                    });
@@ -1310,63 +1310,39 @@ void MainFrame::CreateToolBarForEngine()
     minuteCtrl->Bind(wxEVT_SPINCTRL,
                      [this](wxSpinEvent& evt)
                      {
-                         int val = evt.GetInt();
+                         int minute = evt.GetInt();
+                         int hour   = hourCtrl->GetValue();
 
-                         // -------------------------
-                         // WRAP UP (59 → 60 → 0)
-                         // -------------------------
-                         if (val == 60)
+                         // WRAP UP (59 -> 60 -> 0)
+                         if (minute == 60)
                          {
-                             minuteCtrl->SetValue(0);
-
-                             int hour = hourCtrl->GetValue();
-                             hour     = (hour + 1) % 24;
-                             hourCtrl->SetValue(hour);
-
-                             int totalMinutes = hour * 60;
-                             float normalized = totalMinutes / 1440.0f;
-                             canvas->GetScene().GetDayNightCycle().SetTime(normalized);
-                             timeSlider->SetValue(totalMinutes);
-                             return;
+                             minute = 0;
+                             hour   = (hour + 1) % 24;
+                         }
+                         // WRAP DOWN (0 -> -1 -> 59)
+                         else if (minute == -1)
+                         {
+                             minute = 59;
+                             hour   = (hour - 1 + 24) % 24;
                          }
 
-                         // -------------------------
-                         // WRAP DOWN (0 → -1 → 59)
-                         // -------------------------
-                         if (val == -1)
-                         {
-                             minuteCtrl->SetValue(59);
-
-                             int hour = hourCtrl->GetValue();
-                             hour     = (hour - 1 + 24) % 24;
-                             hourCtrl->SetValue(hour);
-
-                             int totalMinutes = hour * 60 + 59;
-                             float normalized = totalMinutes / 1440.0f;
-                             canvas->GetScene().GetDayNightCycle().SetTime(normalized);
-                             timeSlider->SetValue(totalMinutes);
-                             return;
-                         }
-
-                         // -------------------------
-                         // NORMAL CASE
-                         // -------------------------
-                         int hour         = hourCtrl->GetValue();
-                         int totalMinutes = hour * 60 + val;
-
-                         float normalized = totalMinutes / 1440.0f;
-                         canvas->GetScene().GetDayNightCycle().SetTime(normalized);
-
+                         hourCtrl->SetValue(hour);
+                         minuteCtrl->SetValue(minute);
+                         const int totalMinutes = hour * 60 + minute;
+                         const auto time = std::chrono::duration_cast<Core::Time::Delta>(Core::Time::Minutes{totalMinutes});
+                         canvas->GetScene().GetDayNightCycle().SetTime(time);
                          timeSlider->SetValue(totalMinutes);
                      });
 }
 
 void MainFrame::UpdateTimeOnToolbar()
 {
-    auto [hour, minute, _] = canvas->GetScene().GetDayNightCycle().GetHourMinuteSecond();
-    int totalMinutes       = hour * 60 + minute;
-
+    const auto hms = canvas->GetScene().GetDayNightCycle().GetHourMinuteSecond();
+    const int hour   = static_cast<int>(hms.hours().count());
+    const int minute = static_cast<int>(hms.minutes().count());
+    const int totalMinutes = hour * 60 + minute;
     LOG_DEBUG << "hour: " << hour << " minute: " << minute;
+
     timeSlider->SetValue(totalMinutes);
     hourCtrl->SetValue(hour);
     minuteCtrl->SetValue(minute);
