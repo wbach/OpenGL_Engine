@@ -3,7 +3,7 @@
 #include <concepts>
 #include <cstdint>
 
-namespace Time
+namespace Core::Time
 {
 using Nanoseconds  = std::chrono::nanoseconds;
 using Microseconds = std::chrono::microseconds;
@@ -39,4 +39,4 @@ inline Nanoseconds Sec(std::floating_point auto value) noexcept
 {
     return std::chrono::round<Nanoseconds>(std::chrono::duration<double>{static_cast<double>(value)});
 }
-}  // namespace Time
+}  // namespace Core::Time

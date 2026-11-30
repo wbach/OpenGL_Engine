@@ -9,7 +9,7 @@ namespace Thread
 class Worker;
 class ThreadSubscriber;
 
-typedef std::function<void(const Time::DeltaTime&)> FrameFunc;
+typedef std::function<void(const Core::Time::DeltaTime&)> FrameFunc;
 
 class IThreadSync
 {

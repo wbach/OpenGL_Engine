@@ -1,7 +1,7 @@
 #pragma once
 #include <Types.h>
 
-namespace Utils
+namespace Core::Time
 {
 class CClock
 {

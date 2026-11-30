@@ -4,7 +4,7 @@
 
 #include "Logger/Log.h"
 
-namespace Utils::Time
+namespace Core::Time
 {
 TimerService::TimerService()
     : running_(true)
@@ -145,4 +145,4 @@ void TimerService::finish(IdType id)
 
     LOG_DEBUG << "Timer finished manually " << id;
 }
-}  // namespace Utils::Time
+}  // namespace Core::Time

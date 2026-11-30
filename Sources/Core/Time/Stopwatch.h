@@ -4,7 +4,7 @@
 #include <chrono>
 #include <functional>
 
-namespace Utils
+namespace Core::Time
 {
 class ENGINE_API Stopwatch
 {
@@ -21,4 +21,4 @@ public:
 private:
     Timepoint start_;
 };
-}  // namespace Utils
+}  // namespace Core::Time

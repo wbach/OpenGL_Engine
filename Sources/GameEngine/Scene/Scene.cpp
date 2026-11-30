@@ -172,7 +172,7 @@ void Scene::PostInit()
 {
 }
 
-void Scene::FullUpdate(const Utils::Time::DeltaTime& deltaTime)
+void Scene::FullUpdate(const Core::Time::DeltaTime& deltaTime)
 {
     if (inputManager_)
     {

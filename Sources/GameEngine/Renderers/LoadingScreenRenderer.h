@@ -32,7 +32,7 @@ private:
     Texture& circleTexture;
     Texture& backgroundTexture;
     mat4 circleMatrix_;
-    Utils::Time::CTimeMeasurer timer_;
+    Core::Time::CTimeMeasurer timer_;
     bool isInit_;
 };
 }  // namespace GameEngine

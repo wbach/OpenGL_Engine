@@ -29,7 +29,7 @@ struct TextureLoaderTest : public ::testing::Test
 // Disabled because of data needed
 TEST_F(TextureLoaderTest, DISABLED_FreeImageForValgrind)
 {
-    Utils::Stopwatch timer;
+    Core::Time::Stopwatch timer;
     EngineConf.renderer.textures.maxSize = vec2ui(2048, 2048);
     File textureFile{"Textures/textureNotFound.png"};
     EXPECT_TRUE(std::filesystem::exists(textureFile.GetAbsolutePath()));
@@ -39,7 +39,7 @@ TEST_F(TextureLoaderTest, DISABLED_FreeImageForValgrind)
 // Disabled because of data needed
 TEST_F(TextureLoaderTest, DISABLED_FreeImageResizedForValgrind)
 {
-    Utils::Stopwatch timer;
+    Core::Time::Stopwatch timer;
     EngineConf.renderer.textures.maxSize = vec2ui(320, 240);
     File textureFile{"Textures/textureNotFound.png"};
     EXPECT_TRUE(std::filesystem::exists(textureFile.GetAbsolutePath()));

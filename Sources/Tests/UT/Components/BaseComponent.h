@@ -72,7 +72,7 @@ public:
     Frustrum frustrum_;
 
     Utils::Thread::ThreadSync threadSync_;
-    Utils::Time::TimerServiceMock timerService_;
+    Core::Time::TimerServiceMock timerService_;
     ResourceManagerMock resourcesManager_;
     ::testing::NiceMock<GraphicsApi::GraphicsApiMock> graphicsApiMock_;
     SceneManagerMock sceneManager;

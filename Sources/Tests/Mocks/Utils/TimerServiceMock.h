@@ -3,9 +3,7 @@
 #include <Time/ITimerService.h>
 #include <gmock/gmock.h>
 
-namespace Utils
-{
-namespace Time
+namespace Core::Time
 {
 class TimerServiceMock : public ITimerService
 {
@@ -15,5 +13,4 @@ public:
     MOCK_METHOD(void, cancel, (IdType), (override));
     MOCK_METHOD(void, finish, (IdType), (override));
 };
-}  // namespace Time
-}  // namespace Utils
+}  // namespace Core::Time

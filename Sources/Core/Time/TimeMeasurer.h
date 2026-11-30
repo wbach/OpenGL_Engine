@@ -7,9 +7,7 @@
 #include "DeltaTime.h"
 #include "EngineApi.h"
 
-namespace Utils
-{
-namespace Time
+namespace Core::Time
 {
 class ENGINE_API CTimeMeasurer
 {
@@ -60,5 +58,4 @@ private:
 
     std::vector<Callback> callbacks_;
 };
-}  // namespace Time
-}  // namespace Utils
+}  // namespace Core::Time

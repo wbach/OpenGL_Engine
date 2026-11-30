@@ -5,9 +5,7 @@
 
 #include "EngineApi.h"
 
-namespace Utils
-{
-namespace Time
+namespace Core::Time
 {
 struct ENGINE_API Timer
 {
@@ -16,5 +14,4 @@ struct ENGINE_API Timer
     std::function<void()> callback;
     bool periodic;
 };
-}  // namespace Time
-}  // namespace Utils
+}  // namespace Core::Time

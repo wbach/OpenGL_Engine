@@ -9,7 +9,7 @@ using namespace std::chrono_literals;
 class TimerServiceTest : public ::testing::Test
 {
 protected:
-    Utils::Time::TimerService service;
+    Core::Time::TimerService service;
 };
 
 TEST_F(TimerServiceTest, SingleTimerExecutes)

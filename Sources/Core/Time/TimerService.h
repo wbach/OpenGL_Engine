@@ -15,9 +15,7 @@
 #include "TimeMeasurer.h"
 #include "Timer.h"
 
-namespace Utils
-{
-namespace Time
+namespace Core::Time
 {
 class ENGINE_API TimerService : public ITimerService
 {
@@ -45,7 +43,6 @@ private:
 
     std::unordered_map<IdType, Timer> timers_;
 
-    IdPool idPool_;
+    Utils::IdPool idPool_;
 };
-}  // namespace Time
-}  // namespace Utils
+}  // namespace Core::Time

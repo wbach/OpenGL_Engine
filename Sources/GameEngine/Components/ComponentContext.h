@@ -58,7 +58,7 @@ struct ComponentContext
     Renderer::RenderersManager& renderersManager_;
     GUI::Manager& guiManager_;
     GUI::IElementFactory& guiElementFactory_;
-    Utils::Time::ITimerService& timerService_;
+    Core::Time::ITimerService& timerService_;
     DialogueManager& dialogueManager_;
     ITweenManager& tweenManager;
     IAudioManager& audioManager;

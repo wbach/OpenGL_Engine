@@ -36,7 +36,7 @@ class Scene;
 
 struct DialogContext
 {
-    Utils::Time::ITimerService& timerService;
+    Core::Time::ITimerService& timerService;
     IAudioManager& audioManager;
     Input::InputManager& inputManager;
     GUI::IElementFactory& guiFactory;

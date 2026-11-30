@@ -210,7 +210,7 @@ void WaterReflectionRefractionRenderer::prepare()
         waterTexturesRendererdMeshesMeasurementValue_->SetValue("0");
         return;
     }
-    Utils::Stopwatch timer;
+    Core::Time::Stopwatch timer;
 
     waterTexturesRendererdMeshesCounter_ = 0;
     context_.graphicsApi_.EnableDepthTest();

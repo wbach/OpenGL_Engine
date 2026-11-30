@@ -58,7 +58,7 @@ public:
     void InitResources(EngineContext&);
     void Init();
     void PostInit();
-    void FullUpdate(const Utils::Time::DeltaTime& deltaTime);
+    void FullUpdate(const Core::Time::DeltaTime& deltaTime);
     void PostUpdate();
     void Start();
     void Stop();
@@ -165,7 +165,7 @@ protected:
     Renderer::RenderersManager* renderersManager_{nullptr};
     Physics::IPhysicsApi* physicsApi_{nullptr};
     Utils::Thread::IThreadSync* threadSync_{nullptr};
-    Utils::Time::TimerService* timerService_{nullptr};
+    Core::Time::TimerService* timerService_{nullptr};
     TweenManager tweenManager;
     std::unique_ptr<NavigationManager> navigationManager;
 

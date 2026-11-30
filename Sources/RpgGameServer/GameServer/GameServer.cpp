@@ -48,7 +48,7 @@ GameServer::GameServer()
 
 void GameServer::Update()
 {
-    Utils::Time::CTimeMeasurer timeMeasurer(120, false);
+    Core::Time::CTimeMeasurer timeMeasurer(120, false);
 
     while (running_)
     {

@@ -176,7 +176,7 @@ bool TexturePainter::PreparePaint(TerrainPoint& point)
 }
 
 void TexturePainter::Apply(Texture&, const vec2ui& paintedPoint, const Influance& influancePoint,
-                           Utils::Time::DeltaTime deltaTime)
+                           Core::Time::DeltaTime deltaTime)
 {
     if (not currentPaintingContext)
         return;

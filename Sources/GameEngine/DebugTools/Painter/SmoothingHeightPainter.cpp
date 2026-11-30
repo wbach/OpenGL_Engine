@@ -26,7 +26,7 @@ SmoothingHeightPainter::~SmoothingHeightPainter()
 {
 }
 void SmoothingHeightPainter::Apply(Texture& texture, const vec2ui& paintedPoint, const Influance& influancePoint,
-                                   Utils::Time::DeltaTime deltaTime)
+                                   Core::Time::DeltaTime deltaTime)
 {
     try
     {

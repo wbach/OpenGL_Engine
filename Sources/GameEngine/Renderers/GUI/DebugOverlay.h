@@ -40,6 +40,6 @@ private:
     GUI::Window* rootWindow_;
     GUI::Layer* layer_;
     IdType isShowSub_;
-    Utils::Stopwatch updateTimer;
+    Core::Time::Stopwatch updateTimer;
 };
 }  // namespace GameEngine

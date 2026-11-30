@@ -54,7 +54,7 @@ public:
 private:
     GraphicsApi::IGraphicsApi& graphicsApi_;
     Utils::MeasurementHandler& measurementHandler_;
-    Utils::Time::CTimeMeasurer timeMeasurer_;
+    Core::Time::CTimeMeasurer timeMeasurer_;
 
     GameTimeContext time_;
     float timeMultiplayer_;

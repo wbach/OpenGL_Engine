@@ -1,9 +1,7 @@
 #pragma once
 #include <Types.h>
 
-namespace Utils
-{
-namespace Time
+namespace Core::Time
 {
 class ENGINE_API ITimerService
 {
@@ -15,5 +13,4 @@ public:
     virtual void cancel(IdType)                                                           = 0;
     virtual void finish(IdType)                                                           = 0;
 };
-}  // namespace Time
-}  // namespace Utils
+}  // namespace Core::Time

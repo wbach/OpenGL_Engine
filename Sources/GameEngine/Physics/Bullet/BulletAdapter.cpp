@@ -95,7 +95,7 @@ void BulletAdapter::EnableSimulation()
     simualtePhysics_ = true;
 }
 
-void BulletAdapter::Simulate(const Utils::Time::DeltaTime& deltaTime)
+void BulletAdapter::Simulate(const Core::Time::DeltaTime& deltaTime)
 {
     executeTasks();
 
@@ -844,7 +844,7 @@ void BulletAdapter::checkCollisions()
         impl_->collisionContactInfoSub_.erase(id);
     }
 }
-void BulletAdapter::stepSimulation(const Utils::Time::DeltaTime& deltaTime)
+void BulletAdapter::stepSimulation(const Core::Time::DeltaTime& deltaTime)
 {
     if (!btDynamicWorld)
     {

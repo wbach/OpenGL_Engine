@@ -16,11 +16,11 @@
 namespace Network
 {
 Gateway::Gateway()
-    : Gateway(Utils::Time::CTimeMeasurer(120, false))
+    : Gateway(Core::Time::CTimeMeasurer(120, false))
 {
 }
 
-Gateway::Gateway(Utils::Time::CTimeMeasurer timeMeasurer)
+Gateway::Gateway(Core::Time::CTimeMeasurer timeMeasurer)
     : timeMeasurer_(timeMeasurer)
     , sdlNetWrapper_(std::make_unique<SDLNetWrapper>())
     , sender_(*sdlNetWrapper_, messageConverters_)

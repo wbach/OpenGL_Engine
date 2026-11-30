@@ -99,7 +99,7 @@ private:
 
     Theme::Button theme;
 
-    Utils::Stopwatch activeTimer_;
+    Core::Time::Stopwatch activeTimer_;
     State currentState_;
     bool stickyActiveState_{false};
     bool toggleMode_{false};

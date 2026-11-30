@@ -133,7 +133,7 @@ void SceneManager::Reset()
 
 void SceneManager::UpdateScene(float dt)
 {
-    sceneWrapper_.UpdateScene(Utils::Time::DeltaTime(static_cast<int64>(dt * Utils::Time::DeltaTime::NANOSECONDS_PER_SECOND)));
+    sceneWrapper_.UpdateScene(Core::Time::DeltaTime(static_cast<int64>(dt * Core::Time::DeltaTime::NANOSECONDS_PER_SECOND)));
 }
 
 void SceneManager::LoadNextScene()
@@ -176,7 +176,7 @@ void SceneManager::StartUpdateThreadIfNeeded()
     if (not isRunning_)
     {
         LOG_DEBUG << "Starting scene update thread";
-        updateSceneThreadId_ = engineContext_.GetThreadSync().Subscribe([this](const Utils::Time::DeltaTime& deltaTime)
+        updateSceneThreadId_ = engineContext_.GetThreadSync().Subscribe([this](const Core::Time::DeltaTime& deltaTime)
                                                                         { sceneWrapper_.UpdateScene(deltaTime); },
                                                                         "UpdateScene", EngineConf.renderer.fpsLimt);
         isRunning_           = true;
@@ -221,7 +221,7 @@ void SceneManager::ResetCurrentScene()
 
     LOG_DEBUG << "Execute gpu cleaning by scene objects. (Moved to release update pass after close)";
 
-    Utils::Stopwatch t;
+    Core::Time::Stopwatch t;
     engineContext_.GetGpuResourceLoader().RuntimeGpuTasks();
     LOG_DEBUG << "Clean gpu time : " << t.GetTimeMilliseconds() << " ms";
 }

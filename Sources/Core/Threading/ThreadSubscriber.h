@@ -12,7 +12,7 @@ namespace Utils
 {
 namespace Thread
 {
-typedef std::function<void(const Time::DeltaTime&)> FrameFunc;
+typedef std::function<void(const Core::Time::DeltaTime&)> FrameFunc;
 
 class ThreadSubscriber
 {
@@ -34,7 +34,7 @@ private:
     FrameFunc func;
     std::thread thread;
     std::atomic_bool isRunning;
-    Time::CTimeMeasurer timeMeasurer;
+    Core::Time::CTimeMeasurer timeMeasurer;
     std::string label_;
     float timeMultiplayer_;
 };

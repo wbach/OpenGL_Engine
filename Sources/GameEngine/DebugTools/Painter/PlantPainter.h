@@ -62,7 +62,7 @@ public:
     PlantPainter(Dependencies&&, const File&, std::unique_ptr<IBrush>, PaintMode, const Color&, const vec3&, float, float, float);
     ~PlantPainter() override;
 
-    void Paint(const Utils::Time::DeltaTime&) override;
+    void Paint(const Core::Time::DeltaTime&) override;
     void Generate(const File&);
     void Generate(const std::optional<IdType>&);
 

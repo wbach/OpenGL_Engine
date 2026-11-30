@@ -43,6 +43,6 @@ protected:
     bool isRelativeModeEnabled_;
     bool lockInputs_;
 
-    Utils::CClock clock_;
+    Core::Time::CClock clock_;
 };
 }  // namespace GameEngine

@@ -94,7 +94,7 @@ void updateGameStateFlags(DialogContext& context, const T& dialog)
 }
 
 template <typename T>
-std::variant<AudioId, IdType, std::monostate> playAudioOrStartTimer(Utils::Time::ITimerService& timerService,
+std::variant<AudioId, IdType, std::monostate> playAudioOrStartTimer(Core::Time::ITimerService& timerService,
                                                                     IAudioManager& audioManager, const T& dialog,
                                                                     std::function<void()> callback)
 {

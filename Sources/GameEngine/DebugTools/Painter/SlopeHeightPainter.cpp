@@ -25,7 +25,7 @@ SlopeHeightPainter::~SlopeHeightPainter()
     inputManager_.UnsubscribeOnKeyDown(KeyCodes::LMOUSE, keySubId);
 }
 void SlopeHeightPainter::Apply(Texture& texture, const vec2ui& paintedPoint, const Influance& influancePoint,
-                               Utils::Time::DeltaTime deltaTime)
+                               Core::Time::DeltaTime deltaTime)
 {
     try
     {

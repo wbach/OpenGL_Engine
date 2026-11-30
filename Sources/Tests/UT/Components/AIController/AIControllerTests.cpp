@@ -33,7 +33,7 @@ struct AIControllerTests : public EngineBasedTest
         for (int i = 0; i < steps; ++i)
         {
             scene->FullUpdate(
-                Utils::Time::DeltaTime(static_cast<int64>(deltaTime * Utils::Time::DeltaTime::NANOSECONDS_PER_SECOND)));
+                Core::Time::DeltaTime(static_cast<int64>(deltaTime * Core::Time::DeltaTime::NANOSECONDS_PER_SECOND)));
         }
         PrintCurrentTime();
     }
@@ -66,7 +66,7 @@ struct AIControllerTests : public EngineBasedTest
         for (int i = 0; i < steps; ++i)
         {
             scene->FullUpdate(
-                Utils::Time::DeltaTime(static_cast<int64>(deltaTime * Utils::Time::DeltaTime::NANOSECONDS_PER_SECOND)));
+                Core::Time::DeltaTime(static_cast<int64>(deltaTime * Core::Time::DeltaTime::NANOSECONDS_PER_SECOND)));
             PrintCurrentTime();
 
             if (routine_->GetCurrentBehaviorState() != expectedRoutineState)

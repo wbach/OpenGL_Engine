@@ -69,7 +69,7 @@ public:
     inline Utils::Thread::IThreadSync& GetThreadSync();
     inline GraphicsApi::IGraphicsApi& GetGraphicsApi();
     inline Renderer::RenderersManager& GetRenderersManager();
-    inline Utils::Time::TimerService& GetTimerService();
+    inline Core::Time::TimerService& GetTimerService();
     inline ISceneManager& GetSceneManager();
     inline IResourceManagerFactory& GetResourceManagerFactory();
     inline GameState& GetGameState();
@@ -86,7 +86,7 @@ private:
     Input::InputManager& inputManager_;
     std::unique_ptr<IResourceManagerFactory> resourceManagerFactory;
     std::unique_ptr<Physics::IPhysicsApi> physicsApi_;
-    Utils::Time::TimerService timerService_;
+    Core::Time::TimerService timerService_;
     Renderer::RenderersManager renderersManager_;
     std::unique_ptr<ISceneManager> sceneManager_;
     std::unique_ptr<IAudioManager> audioManager;
@@ -138,7 +138,7 @@ Renderer::RenderersManager& EngineContext::GetRenderersManager()
 {
     return renderersManager_;
 }
-Utils::Time::TimerService& EngineContext::GetTimerService()
+Core::Time::TimerService& EngineContext::GetTimerService()
 {
     return timerService_;
 }

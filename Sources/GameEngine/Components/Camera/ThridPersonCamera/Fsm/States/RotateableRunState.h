@@ -32,7 +32,7 @@ public:
     void update() override;
 
 private:
-    Utils::Stopwatch timer;
+    Core::Time::Stopwatch timer;
 };
 }  // namespace Camera
 }  // namespace Components

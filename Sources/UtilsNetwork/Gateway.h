@@ -21,7 +21,7 @@ class Gateway
 {
 public:
     Gateway();
-    Gateway(Utils::Time::CTimeMeasurer timeMeasurer);
+    Gateway(Core::Time::CTimeMeasurer timeMeasurer);
     virtual ~Gateway();
     bool StartServer(uint32 maxClients, uint32 port);
     bool ConnectToServer(const std::string& username, const std::string& password, const std::string& host, uint32 port);
@@ -41,7 +41,7 @@ protected:
     void DisconnectUser(uint32 id);
 
 protected:
-    Utils::Time::CTimeMeasurer timeMeasurer_;
+    Core::Time::CTimeMeasurer timeMeasurer_;
     std::unique_ptr<ISDLNetWrapper> sdlNetWrapper_;
     std::vector<std::unique_ptr<IMessageConverter>> messageConverters_;
 

@@ -88,7 +88,7 @@ Worker& ThreadSync::AddWorker()
 {
     workers_.emplace_back();
     auto& worker = workers_.back();
-    worker.id_   = Subscribe([&worker](const Time::DeltaTime& dt) { worker.Work(dt); }, "Worker");
+    worker.id_   = Subscribe([&worker](const Core::Time::DeltaTime& dt) { worker.Work(dt); }, "Worker");
     return worker;
 }
 

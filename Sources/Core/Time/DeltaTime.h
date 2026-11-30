@@ -1,9 +1,7 @@
 #pragma once
 #include <Types.h>
 
-namespace Utils
-{
-namespace Time
+namespace Core::Time
 {
 class DeltaTime
 {
@@ -51,5 +49,4 @@ private:
     double deltaTimeDouble_{0.0};  // Seconds
     float deltaTimeFloat_{0.f};    // Seconds
 };
-}  // namespace Time
-}  // namespace Utils
+}  // namespace Core::Time

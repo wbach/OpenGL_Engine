@@ -44,7 +44,7 @@ void BaseRenderer::prepare()
 {
     for (auto& renderer : renderers)
     {
-        Utils::Stopwatch timer;
+        Core::Time::Stopwatch timer;
         renderer.ptr->prepare();
         if (renderer.prepareTime)
             renderer.prepareTime->value = timer.FormatElapsed();
@@ -119,7 +119,7 @@ void BaseRenderer::renderImpl()
 
     for (auto& renderer : renderers)
     {
-        Utils::Stopwatch timer;
+        Core::Time::Stopwatch timer;
         renderer.ptr->render();
         if (renderer.renderTime)
             renderer.renderTime->value = timer.FormatElapsed();

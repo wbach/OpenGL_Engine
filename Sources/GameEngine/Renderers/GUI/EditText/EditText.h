@@ -49,7 +49,7 @@ private:
 
     std::unique_ptr<TextInput> textInput_;
     std::function<void(const std::string&)> onEnterAction_;
-    Utils::Time::CTimeMeasurer timer_;
+    Core::Time::CTimeMeasurer timer_;
 };
 }  // namespace GUI
 }  // namespace GameEngine

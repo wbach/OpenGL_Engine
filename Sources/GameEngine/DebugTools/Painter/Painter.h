@@ -8,7 +8,7 @@ namespace Utils::Thread
 class IThreadSync;
 }
 
-namespace Utils
+namespace Core
 {
 namespace Time
 {
@@ -34,7 +34,7 @@ public:
     }
 
 protected:
-    virtual void Paint(const Utils::Time::DeltaTime&) = 0;
+    virtual void Paint(const Core::Time::DeltaTime&) = 0;
     void StartThread();
 
 protected:

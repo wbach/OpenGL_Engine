@@ -185,7 +185,7 @@ void ShadowMapRenderer::prepare()
         return;
     }
 
-    Utils::Stopwatch timer;
+    Core::Time::Stopwatch timer;
 
     if (not prepareFrameBuffer())
     {

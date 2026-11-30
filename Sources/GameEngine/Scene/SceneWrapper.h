@@ -4,7 +4,7 @@
 #include <memory>
 #include <mutex>
 
-namespace Utils
+namespace Core
 {
 namespace Time
 {
@@ -35,7 +35,7 @@ public:
     void StartActiveScene();
     void Reset();
     void Set(ScenePtr);
-    void UpdateScene(const Utils::Time::DeltaTime&);
+    void UpdateScene(const Core::Time::DeltaTime&);
 
 private:
     ISceneFactory& sceneFactory_;

@@ -28,7 +28,7 @@ public:
     Worker(Worker&&)      = delete;
 
     void AddTask(std::function<void()> task, std::function<void()> callback);
-    void Work(const Time::DeltaTime&);
+    void Work(const Core::Time::DeltaTime&);
 
     uint32 id_;
 

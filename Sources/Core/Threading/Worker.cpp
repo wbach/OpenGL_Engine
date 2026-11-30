@@ -18,7 +18,7 @@ void Worker::AddTask(std::function<void()> task, std::function<void()> callback)
     }
 }
 
-void Worker::Work(const Time::DeltaTime&)
+void Worker::Work(const Core::Time::DeltaTime&)
 {
     processingFirstList_.store(true);
     {

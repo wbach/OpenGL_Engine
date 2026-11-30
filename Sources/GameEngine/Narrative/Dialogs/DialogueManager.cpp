@@ -28,7 +28,7 @@
 
 namespace GameEngine
 {
-DialogueManager::DialogueManager(IAudioManager& audioManager, Utils::Time::ITimerService& timerService,
+DialogueManager::DialogueManager(IAudioManager& audioManager, Core::Time::ITimerService& timerService,
                                  Input::InputManager& inputManager, GUI::IElementFactory& factory, GUI::Manager& manager,
                                  GameState& gs, ITweenManager& tweenManager, std::function<void(EngineEvent)> addEngineEvent)
     : dialogContext{.timerService = timerService,

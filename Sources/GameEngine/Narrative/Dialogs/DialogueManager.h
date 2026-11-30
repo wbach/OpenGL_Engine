@@ -40,7 +40,7 @@ class DialogueComponent;
 class ENGINE_API DialogueManager
 {
 public:
-    DialogueManager(IAudioManager&, Utils::Time::ITimerService&, Input::InputManager&, GUI::IElementFactory&, GUI::Manager&,
+    DialogueManager(IAudioManager&, Core::Time::ITimerService&, Input::InputManager&, GUI::IElementFactory&, GUI::Manager&,
                     GameState&, ITweenManager&, std::function<void(EngineEvent)>);
 
     void startDialogue(GameObject&, Components::DialogueComponent&);

@@ -234,7 +234,7 @@ Engine::Engine(std::unique_ptr<Physics::IPhysicsApi> physicsApi, std::unique_ptr
 
     engineContext_.GetPhysicsApi().DisableSimulation();
     physicsThreadId_ = engineContext_.GetThreadSync().Subscribe(
-        [this](const Utils::Time::DeltaTime& deltaTime)
+        [this](const Core::Time::DeltaTime& deltaTime)
         {
             auto tm = engineContext_.GetDisplayManager().GetTimeMultiplayer();
             engineContext_.GetPhysicsApi().Simulate(deltaTime * tm);

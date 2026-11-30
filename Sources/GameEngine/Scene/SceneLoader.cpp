@@ -89,7 +89,7 @@ void SceneLoader::LoadScene(const T& t)
         [&, requestedScene = t]()
         {
             LOG_DEBUG << "Load scene thread started.";
-            Utils::Stopwatch timer;
+            Core::Time::Stopwatch timer;
             resultScene = sceneFactory_.Create(requestedScene);
             LOG_DEBUG << "scene created";
             resultScene->Init();

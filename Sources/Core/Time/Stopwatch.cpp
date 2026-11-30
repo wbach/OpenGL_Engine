@@ -3,7 +3,7 @@
 #include <iomanip>
 #include <sstream>
 
-namespace Utils
+namespace Core::Time
 {
 Stopwatch::Stopwatch()
 {

@@ -3,9 +3,7 @@
 #include <chrono>
 #include <thread>
 
-namespace Utils
-{
-namespace Time
+namespace Core::Time
 {
 
 using Clock       = std::chrono::steady_clock;
@@ -142,5 +140,4 @@ void CTimeMeasurer::Lock()
     nextFrameTime_ += frameDuration_;
 }
 
-}  // namespace Time
-}  // namespace Utils
+}  // namespace Core::Time
