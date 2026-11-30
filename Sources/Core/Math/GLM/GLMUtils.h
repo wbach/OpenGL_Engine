@@ -1,4 +1,5 @@
 #pragma once
+#include <Types.h>
 #include <bitsery/bitsery.h>
 
 #include <iostream>
@@ -6,7 +7,6 @@
 #include <tuple>
 #include <vector>
 
-#include <Types.h>
 #include "Math/Glm.h"
 
 namespace bitsery

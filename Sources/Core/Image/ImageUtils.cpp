@@ -1,8 +1,8 @@
 #include "ImageUtils.h"
 
+#include <Containers/Variant.h>
 #include <FreeImage.h>
 #include <Logger/Log.h>
-#include <Containers/Variant.h>
 
 #include <cstddef>
 #include <execution>

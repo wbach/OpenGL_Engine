@@ -1,6 +1,7 @@
 #pragma once
-#include "Leaf.h"
 #include <vector>
+
+#include "Leaf.h"
 
 namespace GraphicsApi
 {
@@ -11,4 +12,3 @@ namespace GameEngine
 {
 
 }  // namespace GameEngine
-

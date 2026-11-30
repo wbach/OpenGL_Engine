@@ -1,5 +1,6 @@
 #include <GameEngine/Components/ComponentController.h>
 #include <GameEngine/Objects/GameObject.h>
+#include <Types.h>
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
@@ -7,7 +8,6 @@
 
 #include "Components/ComponentType.h"
 #include "Logger/Log.h"
-#include <Types.h>
 
 using namespace GameEngine::Components;
 

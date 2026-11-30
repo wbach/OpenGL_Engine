@@ -1,8 +1,8 @@
 #include "TerrainHeightGenerator.h"
 
+#include <Core/Image/ImageFilters.h>
 #include <Logger/Log.h>
 #include <Types.h>
-#include <Core/Image/ImageFilters.h>
 #include <Utils/Utils.h>
 
 #include <algorithm>
@@ -95,7 +95,8 @@ void TerrainHeightGenerator::generateHeightMapsImage()
 
     if (terrains_.size() != 1)
     {
-        LOG_WARN << "Multiple terrains generation. Heightmaps could be not correlated right now. Current terrain size : " << terrains_.size();
+        LOG_WARN << "Multiple terrains generation. Heightmaps could be not correlated right now. Current terrain size : "
+                 << terrains_.size();
     }
 
     perlinNoise2D();
@@ -392,9 +393,8 @@ float TerrainHeightGenerator::getNoiseSample(uint32 x, uint32 y)
 std::ostream& operator<<(std::ostream& os, const TerrainHeightGenerator::EntryParamters& p)
 {
     os << "EntryParamters{"
-       << "bias=" << p.bias
-       << ", octaves=" << p.octaves
-       << ", perTerrainHeightMapsize=(" << p.perTerrainHeightMapsize.x << ", " << p.perTerrainHeightMapsize.y << ")"
+       << "bias=" << p.bias << ", octaves=" << p.octaves << ", perTerrainHeightMapsize=(" << p.perTerrainHeightMapsize.x << ", "
+       << p.perTerrainHeightMapsize.y << ")"
        << ", gameObjectId=";
 
     if (p.gameObjectId)

@@ -13,8 +13,7 @@ struct AnimationTransitionTests : public AnimationStateFixture
 {
     AnimationTransitionTests()
     {
-        machine.transitionTo<AnimationTransition>(context, animationClipInfo, 0.f,
-                                                  [&]() { isMainTransitionEnd = true; });
+        machine.transitionTo<AnimationTransition>(context, animationClipInfo, 0.f, [&]() { isMainTransitionEnd = true; });
     }
 
     bool isMainTransitionEnd{false};

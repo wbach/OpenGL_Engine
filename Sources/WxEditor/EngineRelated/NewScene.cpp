@@ -2,9 +2,10 @@
 
 #include <GameEngine/Components/Camera/CameraComponent.h>
 #include <GameEngine/Components/Lights/DirectionalLightComponent.h>
-#include <GameEngine/Components/Renderer/Entity/RendererComponent.hpp>
-#include <GameEngine/Resources/Models/Primitive.h>
 #include <GameEngine/Objects/GameObject.h>
+#include <GameEngine/Resources/Models/Primitive.h>
+
+#include <GameEngine/Components/Renderer/Entity/RendererComponent.hpp>
 
 namespace WxEditor
 {

@@ -192,13 +192,13 @@ void GLCanvas::InitializeEngine()
 {
     wxSize size               = GetClientSize();
     auto windowApiPtr         = std::make_unique<WxEditor::WxWindowApi>(vec2i{static_cast<int>(size.x), static_cast<int>(size.y)},
-                                                                        [&](int x, int y)
-                                                                        {
+                                                                [&](int x, int y)
+                                                                {
                                                                     if (GetHandle())
                                                                     {
                                                                         WarpPointer(x, y);
                                                                     }
-                                                                        });
+                                                                });
     wxWindowApi               = windowApiPtr.get();
     auto wxEditorSceneFactory = std::make_unique<WxEditor::WxEditorSceneFactory>();
     wxSceneFactory            = wxEditorSceneFactory.get();
@@ -464,7 +464,7 @@ void GLCanvas::HandleMousePickerInteraction(wxMouseEvent& event)
     if (useMousePicker && engine->GetSceneManager().GetActiveScene() && !mousePicker && !dragGameObject)
     {
         mousePicker          = std::make_unique<GameEngine::MousePicker>(*GetScene().GetCameraManager().GetMainCamera(),
-                                                                         GameEngine::MousePicker::IntersectMode::FrontOnly);
+                                                                GameEngine::MousePicker::IntersectMode::FrontOnly);
         auto maybeGameObject = mousePicker->SelectObject(engine->GetEngineContext().GetInputManager().GetMousePosition(),
                                                          GetScene().GetGameObjects());
         if (maybeGameObject)

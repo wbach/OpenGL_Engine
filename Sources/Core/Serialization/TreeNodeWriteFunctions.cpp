@@ -2,7 +2,7 @@
 
 #include "Utils/Utils.h"
 
-inline const std::string CSTR_STR  = "string";
+inline const std::string CSTR_STR = "string";
 
 void write(TreeNode& node, float v)
 {
@@ -76,7 +76,7 @@ void write(TreeNode& node, const std::vector<vec3>& v)
 }
 void write(TreeNode& node, const std::vector<std::string>& v)
 {
-     for (const auto& value : v)
+    for (const auto& value : v)
     {
         ::write(node.addChild(CSTR_STR), value);
     }

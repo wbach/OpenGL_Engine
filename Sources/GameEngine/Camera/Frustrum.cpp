@@ -1,7 +1,7 @@
 #include "Frustrum.h"
 
-#include <Math/Glm.h>
 #include <Logger/Log.h>
+#include <Math/Glm.h>
 
 #include <algorithm>
 

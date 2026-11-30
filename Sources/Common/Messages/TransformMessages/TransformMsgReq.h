@@ -2,6 +2,7 @@
 #include <Math/GLM/GLMUtils.h>
 #include <UtilsNetwork/IMessage.h>
 #include <UtilsNetwork/MessageTarget.h>
+
 #include "Common/Messages/MessageTypes.h"
 #include "TransformMessageTypes.h"
 
@@ -22,4 +23,4 @@ struct TransformMsgReq : public Network::IMessage
         return "ID: " + std::to_string(id) + "\nType: " + std::to_string(type) + "\nAction: " + std::to_string(action);
     }
 };
-}  // namespace Network
+}  // namespace common

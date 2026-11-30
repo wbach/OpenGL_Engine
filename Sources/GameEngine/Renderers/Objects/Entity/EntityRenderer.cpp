@@ -356,7 +356,8 @@ void EntityRenderer::renderModel(const Components::RendererComponent& renderComp
         }
         else
         {
-            LOG_ERROR << "not meshBuffer" << renderComponent.getParentGameObject().GetName() << ", meshId: " << mesh.GetGpuObjectId();
+            LOG_ERROR << "not meshBuffer" << renderComponent.getParentGameObject().GetName()
+                      << ", meshId: " << mesh.GetGpuObjectId();
             continue;
         }
 
@@ -367,7 +368,8 @@ void EntityRenderer::renderModel(const Components::RendererComponent& renderComp
         }
         else
         {
-            LOG_ERROR << "not perMeshUpdateBuffer " << renderComponent.getParentGameObject().GetName() << ", meshId: " << mesh.GetGpuObjectId();
+            LOG_ERROR << "not perMeshUpdateBuffer " << renderComponent.getParentGameObject().GetName()
+                      << ", meshId: " << mesh.GetGpuObjectId();
             continue;
         }
 
@@ -378,13 +380,15 @@ void EntityRenderer::renderModel(const Components::RendererComponent& renderComp
         }
         else
         {
-            LOG_ERROR << "not perMeshConstantBuffer " << renderComponent.getParentGameObject().GetName() << ", meshId: " << mesh.GetGpuObjectId();
+            LOG_ERROR << "not perMeshConstantBuffer " << renderComponent.getParentGameObject().GetName()
+                      << ", meshId: " << mesh.GetGpuObjectId();
             continue;
         }
 
         if (not materialData)
         {
-            LOG_WARN << "Something goes wrong, material is empty. Model: " << model.GetFile().GetFilename() << ", meshId: " << mesh.GetGpuObjectId();
+            LOG_WARN << "Something goes wrong, material is empty. Model: " << model.GetFile().GetFilename()
+                     << ", meshId: " << mesh.GetGpuObjectId();
             continue;
         }
 

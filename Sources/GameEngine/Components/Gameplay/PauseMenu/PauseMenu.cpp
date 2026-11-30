@@ -1,6 +1,5 @@
 #include "PauseMenu.h"
 
-#include <Math/GLM/GLMUtils.h>
 #include <GameEngine/Components/ComponentContext.h>
 #include <GameEngine/Components/Input/PlayerInputController.h>
 #include <GameEngine/Engine/Configuration.h>
@@ -18,6 +17,7 @@
 #include <GameEngine/Resources/ResourceManager.h>
 #include <GameEngine/Resources/Textures/HeightMap.h>
 #include <Logger/Log.h>
+#include <Math/GLM/GLMUtils.h>
 
 #include <GameEngine/Scene/Scene.hpp>
 #include <Threading/Thread.hpp>

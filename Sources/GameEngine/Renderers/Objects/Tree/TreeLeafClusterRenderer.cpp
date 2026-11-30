@@ -2,6 +2,7 @@
 
 #include <Common/Transform.h>
 #include <Core/Diagnostics/MeasurementHandler.h>
+#include <Types.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
 #include <algorithm>
@@ -32,7 +33,6 @@
 #include "Image/Image.h"
 #include "Image/ImageUtils.h"
 #include "Logger/Log.h"
-#include <Types.h>
 #include "glm/ext/matrix_clip_space.hpp"
 #include "glm/geometric.hpp"
 

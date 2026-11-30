@@ -14,7 +14,7 @@ void prepareState(CharacterControllerTests& test)
         {test.sut_.animationClipsNames_.armed.posture.stand.idle},
         {ADVANCED_TIME_TRANSITION_TIME, ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_TRANSITION_TIME});
     test.triggerAndExpect<AttackEvent>({test.sut_.animationClipsNames_.armed.attack.front().clipsSequence.front()},
-                                      {ADVANCED_TIME_TRANSITION_TIME});
+                                       {ADVANCED_TIME_TRANSITION_TIME});
 }
 }  // namespace
 
@@ -172,7 +172,7 @@ TEST_F(CharacterControllerTests, ArmedAttackStateTests_OneSequnece)
 
     expectAnimsToBeSet({sut_.animationClipsNames_.disarmed.posture.stand.idle});
     triggerAndExpect<WeaponStateEvent>({sut_.animationClipsNames_.armed.posture.stand.idle},
-                                      {ADVANCED_TIME_TRANSITION_TIME, ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_TRANSITION_TIME});
+                                       {ADVANCED_TIME_TRANSITION_TIME, ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_TRANSITION_TIME});
 
     triggerAndExpect<AttackEvent>({clipsSequence[0]}, {ADVANCED_TIME_TRANSITION_TIME, ADVANCED_TIME_CLIP_TIME});
 

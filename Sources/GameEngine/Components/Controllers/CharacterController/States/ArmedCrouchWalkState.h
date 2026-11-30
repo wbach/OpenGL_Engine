@@ -1,8 +1,8 @@
 #pragma once
-#include "Crouch.h"
-#include "CharacterControllerCommonDefs.h"
-#include "RotatingMoveState.h"
 #include "Armed.h"
+#include "CharacterControllerCommonDefs.h"
+#include "Crouch.h"
+#include "RotatingMoveState.h"
 
 namespace GameEngine
 {

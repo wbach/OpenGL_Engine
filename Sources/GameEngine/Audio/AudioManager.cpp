@@ -1,6 +1,7 @@
 #include "AudioManager.h"
 
 #include <Logger/Log.h>
+#include <Types.h>
 #include <miniaudio.h>
 
 #include <limits>
@@ -8,12 +9,11 @@
 #include <memory>
 #include <string>
 
+#include "Containers/IdPool.h"
 #include "GameEngine/Audio/AudioId.h"
 #include "GameEngine/Audio/PlayParameters.h"
 #include "GameEngine/Engine/Configuration.h"
 #include "GameEngine/Resources/File.h"
-#include "Containers/IdPool.h"
-#include <Types.h>
 #include "Utils/Utils.h"
 
 namespace GameEngine

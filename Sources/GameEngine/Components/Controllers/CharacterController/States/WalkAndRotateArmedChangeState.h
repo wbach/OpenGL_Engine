@@ -45,8 +45,8 @@ public:
 
     void onEnter();
 
-    using RotatingMoveAndRotateStateBase::onEnter;
     using RotatingMoveAndRotateStateBase::leaveCondition;
+    using RotatingMoveAndRotateStateBase::onEnter;
     using RotatingMoveAndRotateStateBase::update;
 
     void onEnter(DisarmedCrouchWalkAndRotateState&, const WeaponStateEvent&);

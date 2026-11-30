@@ -1,5 +1,6 @@
 #pragma once
 #include <Logger/Log.h>
+#include <Types.h>
 #include <Utils/Utils.h>
 
 #include <optional>
@@ -7,7 +8,6 @@
 #include <vector>
 
 #include "ImageFilters.h"
-#include <Types.h>
 
 namespace Utils
 {

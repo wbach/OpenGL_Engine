@@ -1,11 +1,12 @@
 #pragma once
+#include <Types.h>
+
 #include <functional>
 #include <memory>
 #include <optional>
 #include <variant>
 
 #include "Math/Rotation.h"
-#include <Types.h>
 
 namespace GameEngine
 {

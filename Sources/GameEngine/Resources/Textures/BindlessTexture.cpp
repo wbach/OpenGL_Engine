@@ -10,7 +10,7 @@
 namespace GameEngine
 {
 BindlessTexture::BindlessTexture(GraphicsApi::IGraphicsApi& graphicsApi, Utils::Image&& image, const TextureParameters& paramters,
-                               const std::optional<FileHandle>& file)
+                                 const std::optional<FileHandle>& file)
     : Texture(graphicsApi, paramters, vec2ui(image.width, image.height), file)
     , image_(std::move(image))
     , paramters_(paramters)

@@ -33,7 +33,8 @@ TEST_F(CharacterControllerTests, DrawArrowWalkAndRotate_CrouchChangeStateEvent)
 TEST_F(CharacterControllerTests, DrawArrowWalkAndRotate_RotateLeft)
 {
     prepareState(*this);
-    triggerAndExpect<RotateLeftEvent>({sut_.animationClipsNames_.aim.draw, sut_.animationClipsNames_.armed.movement.walk.forward});
+    triggerAndExpect<RotateLeftEvent>(
+        {sut_.animationClipsNames_.aim.draw, sut_.animationClipsNames_.armed.movement.walk.forward});
 }
 TEST_F(CharacterControllerTests, DrawArrowWalkAndRotate_RotateRight)
 {

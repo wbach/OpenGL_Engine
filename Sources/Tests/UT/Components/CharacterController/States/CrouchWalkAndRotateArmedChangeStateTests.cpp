@@ -36,14 +36,14 @@ TEST_F(CharacterControllerTests, CrouchWalkAndRotateArmedChangeState_EquipEndSta
     prepareState(*this);
     expectRotationRight(ADVANCED_TIME_CLIP_TIME);
     triggerAndExpect<EquipEndStateEvent>({sut_.animationClipsNames_.armed.movement.crouch.forward},
-                                        {ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_CLIP_TIME});
+                                         {ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_CLIP_TIME});
 }
 TEST_F(CharacterControllerTests, CrouchWalkAndRotateArmedChangeState_DisarmEndStateEvent)
 {
     prepareState(*this);
     expectRotationRight(ADVANCED_TIME_CLIP_TIME);
     triggerAndExpect<DisarmEndStateEvent>({sut_.animationClipsNames_.disarmed.movement.crouch.forward},
-                                         {ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_CLIP_TIME});
+                                          {ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_CLIP_TIME});
 }
 TEST_F(CharacterControllerTests, CrouchWalkAndRotateArmedChangeState_MoveForwardEvent)
 {
@@ -298,7 +298,7 @@ TEST_F(CharacterControllerTests, CrouchWalkAndRotateArmedChangeState_StartDialog
     expectNoRotation();
 
     triggerAndExpect({sut_.animationClipsNames_.disarm.front()}, {ADVANCED_TIME_TRANSITION_TIME},
-                    StartDialogEvent{.role = StartDialogEvent::Role::Listener});
+                     StartDialogEvent{.role = StartDialogEvent::Role::Listener});
 
     Update(ADVANCED_TIME_CLIP_TIME);
     Update(ADVANCED_TIME_TRANSITION_TIME);

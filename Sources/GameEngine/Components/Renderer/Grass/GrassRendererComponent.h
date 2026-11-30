@@ -1,11 +1,12 @@
 #pragma once
+#include <Types.h>
+
 #include <memory>
 #include <vector>
 
 #include "GameEngine/Components/Component.h"
 #include "GameEngine/Resources/Models/Material.h"
 #include "GameEngine/Resources/ShaderStorageVectorBufferObject.h"
-#include <Types.h>
 
 namespace GameEngine
 {

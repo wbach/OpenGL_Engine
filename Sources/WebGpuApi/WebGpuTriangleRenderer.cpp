@@ -61,8 +61,8 @@ bool WebGpuTriangleRenderer::Initialize(WGPUDevice device, WGPUTextureFormat sur
         return false;
     }
 
-    device_ = device;
-    queue_  = queue;
+    device_        = device;
+    queue_         = queue;
     surfaceFormat_ = surfaceFormat;
 
     if (!CreateTrianglePipeline())
@@ -140,11 +140,11 @@ bool WebGpuTriangleRenderer::CreateTrianglePipeline()
     WGPUShaderSourceWGSL wgslSource{};
     wgslSource.chain.sType = WGPUSType_ShaderSourceWGSL;
     wgslSource.chain.next  = nullptr;
-    wgslSource.code = WGPUStringView{kTriangleShader, WGPU_STRLEN};
+    wgslSource.code        = WGPUStringView{kTriangleShader, WGPU_STRLEN};
 
     WGPUShaderModuleDescriptor shaderDescriptor{};
     shaderDescriptor.nextInChain = &wgslSource.chain;
-    shaderDescriptor.label = WGPUStringView{"Triangle Shader", WGPU_STRLEN};
+    shaderDescriptor.label       = WGPUStringView{"Triangle Shader", WGPU_STRLEN};
 
     triangleShaderModule = wgpuDeviceCreateShaderModule(device_, &shaderDescriptor);
     if (!triangleShaderModule)
@@ -154,31 +154,31 @@ bool WebGpuTriangleRenderer::CreateTrianglePipeline()
     }
 
     WGPUColorTargetState colorTarget{};
-    colorTarget.format = surfaceFormat_;
+    colorTarget.format    = surfaceFormat_;
     colorTarget.writeMask = WGPUColorWriteMask_All;
 
     WGPUFragmentState fragmentState{};
-    fragmentState.module = triangleShaderModule;
-    fragmentState.entryPoint = WGPUStringView{"fs_main", WGPU_STRLEN};
+    fragmentState.module      = triangleShaderModule;
+    fragmentState.entryPoint  = WGPUStringView{"fs_main", WGPU_STRLEN};
     fragmentState.targetCount = 1;
-    fragmentState.targets = &colorTarget;
+    fragmentState.targets     = &colorTarget;
 
     WGPURenderPipelineDescriptor pipelineDescriptor{};
-    pipelineDescriptor.label = WGPUStringView{"Triangle Render Pipeline", WGPU_STRLEN};
-    pipelineDescriptor.layout = nullptr;
-    pipelineDescriptor.vertex.module = triangleShaderModule;
-    pipelineDescriptor.vertex.entryPoint = WGPUStringView{"vs_main", WGPU_STRLEN};
-    pipelineDescriptor.vertex.bufferCount = 0;
-    pipelineDescriptor.vertex.buffers = nullptr;
-    pipelineDescriptor.primitive.topology = WGPUPrimitiveTopology_TriangleList;
-    pipelineDescriptor.primitive.stripIndexFormat = WGPUIndexFormat_Undefined;
-    pipelineDescriptor.primitive.frontFace = WGPUFrontFace_CCW;
-    pipelineDescriptor.primitive.cullMode = WGPUCullMode_None;
-    pipelineDescriptor.primitive.unclippedDepth = WGPU_FALSE;
-    pipelineDescriptor.multisample.count = 1;
-    pipelineDescriptor.multisample.mask = 0xFFFFFFFF;
+    pipelineDescriptor.label                              = WGPUStringView{"Triangle Render Pipeline", WGPU_STRLEN};
+    pipelineDescriptor.layout                             = nullptr;
+    pipelineDescriptor.vertex.module                      = triangleShaderModule;
+    pipelineDescriptor.vertex.entryPoint                  = WGPUStringView{"vs_main", WGPU_STRLEN};
+    pipelineDescriptor.vertex.bufferCount                 = 0;
+    pipelineDescriptor.vertex.buffers                     = nullptr;
+    pipelineDescriptor.primitive.topology                 = WGPUPrimitiveTopology_TriangleList;
+    pipelineDescriptor.primitive.stripIndexFormat         = WGPUIndexFormat_Undefined;
+    pipelineDescriptor.primitive.frontFace                = WGPUFrontFace_CCW;
+    pipelineDescriptor.primitive.cullMode                 = WGPUCullMode_None;
+    pipelineDescriptor.primitive.unclippedDepth           = WGPU_FALSE;
+    pipelineDescriptor.multisample.count                  = 1;
+    pipelineDescriptor.multisample.mask                   = 0xFFFFFFFF;
     pipelineDescriptor.multisample.alphaToCoverageEnabled = WGPU_FALSE;
-    pipelineDescriptor.fragment = &fragmentState;
+    pipelineDescriptor.fragment                           = &fragmentState;
 
     trianglePipeline = wgpuDeviceCreateRenderPipeline(device_, &pipelineDescriptor);
     if (!trianglePipeline)
@@ -198,9 +198,9 @@ bool WebGpuTriangleRenderer::CreateTriangleVertexBuffer()
     static constexpr float vertices[] = {0.0f, 0.7f, 0.0f, -0.7f, -0.65f, 0.0f, 0.7f, -0.65f, 0.0f};
 
     WGPUBufferDescriptor descriptor{};
-    descriptor.label = WGPUStringView{"Triangle Vertex Buffer", WGPU_STRLEN};
-    descriptor.size = sizeof(vertices);
-    descriptor.usage = WGPUBufferUsage_Vertex | WGPUBufferUsage_CopyDst;
+    descriptor.label            = WGPUStringView{"Triangle Vertex Buffer", WGPU_STRLEN};
+    descriptor.size             = sizeof(vertices);
+    descriptor.usage            = WGPUBufferUsage_Vertex | WGPUBufferUsage_CopyDst;
     descriptor.mappedAtCreation = WGPU_FALSE;
 
     triangleVertexBuffer = wgpuDeviceCreateBuffer(device_, &descriptor);
@@ -219,12 +219,12 @@ bool WebGpuTriangleRenderer::CreateTriangleVertexBufferPipeline()
 {
     WGPUShaderSourceWGSL wgslSource{};
     wgslSource.chain.sType = WGPUSType_ShaderSourceWGSL;
-    wgslSource.chain.next = nullptr;
-    wgslSource.code = WGPUStringView{kTriangleVertexShader, WGPU_STRLEN};
+    wgslSource.chain.next  = nullptr;
+    wgslSource.code        = WGPUStringView{kTriangleVertexShader, WGPU_STRLEN};
 
     WGPUShaderModuleDescriptor shaderDescriptor{};
     shaderDescriptor.nextInChain = &wgslSource.chain;
-    shaderDescriptor.label = WGPUStringView{"Triangle Vertex Buffer Shader", WGPU_STRLEN};
+    shaderDescriptor.label       = WGPUStringView{"Triangle Vertex Buffer Shader", WGPU_STRLEN};
 
     triangleVertexBufferShaderModule = wgpuDeviceCreateShaderModule(device_, &shaderDescriptor);
     if (!triangleVertexBufferShaderModule)
@@ -234,45 +234,45 @@ bool WebGpuTriangleRenderer::CreateTriangleVertexBufferPipeline()
     }
 
     WGPUVertexAttribute positionAttribute{};
-    positionAttribute.format = WGPUVertexFormat_Float32x3;
-    positionAttribute.offset = 0;
+    positionAttribute.format         = WGPUVertexFormat_Float32x3;
+    positionAttribute.offset         = 0;
     positionAttribute.shaderLocation = 0;
 
     WGPUVertexBufferLayout vertexBufferLayout{};
-    vertexBufferLayout.arrayStride = sizeof(float) * 3;
-    vertexBufferLayout.stepMode = WGPUVertexStepMode_Vertex;
+    vertexBufferLayout.arrayStride    = sizeof(float) * 3;
+    vertexBufferLayout.stepMode       = WGPUVertexStepMode_Vertex;
     vertexBufferLayout.attributeCount = 1;
-    vertexBufferLayout.attributes = &positionAttribute;
+    vertexBufferLayout.attributes     = &positionAttribute;
 
     WGPUVertexState vertexState{};
-    vertexState.module = triangleVertexBufferShaderModule;
-    vertexState.entryPoint = WGPUStringView{"vs_main", WGPU_STRLEN};
+    vertexState.module      = triangleVertexBufferShaderModule;
+    vertexState.entryPoint  = WGPUStringView{"vs_main", WGPU_STRLEN};
     vertexState.bufferCount = 1;
-    vertexState.buffers = &vertexBufferLayout;
+    vertexState.buffers     = &vertexBufferLayout;
 
     WGPUColorTargetState colorTarget{};
-    colorTarget.format = surfaceFormat_;
+    colorTarget.format    = surfaceFormat_;
     colorTarget.writeMask = WGPUColorWriteMask_All;
 
     WGPUFragmentState fragmentState{};
-    fragmentState.module = triangleVertexBufferShaderModule;
-    fragmentState.entryPoint = WGPUStringView{"fs_main", WGPU_STRLEN};
+    fragmentState.module      = triangleVertexBufferShaderModule;
+    fragmentState.entryPoint  = WGPUStringView{"fs_main", WGPU_STRLEN};
     fragmentState.targetCount = 1;
-    fragmentState.targets = &colorTarget;
+    fragmentState.targets     = &colorTarget;
 
     WGPURenderPipelineDescriptor pipelineDescriptor{};
-    pipelineDescriptor.label = WGPUStringView{"Triangle Vertex Buffer Pipeline", WGPU_STRLEN};
-    pipelineDescriptor.layout = nullptr;
-    pipelineDescriptor.vertex = vertexState;
-    pipelineDescriptor.primitive.topology = WGPUPrimitiveTopology_TriangleList;
-    pipelineDescriptor.primitive.stripIndexFormat = WGPUIndexFormat_Undefined;
-    pipelineDescriptor.primitive.frontFace = WGPUFrontFace_CCW;
-    pipelineDescriptor.primitive.cullMode = WGPUCullMode_None;
-    pipelineDescriptor.primitive.unclippedDepth = WGPU_FALSE;
-    pipelineDescriptor.multisample.count = 1;
-    pipelineDescriptor.multisample.mask = 0xFFFFFFFF;
+    pipelineDescriptor.label                              = WGPUStringView{"Triangle Vertex Buffer Pipeline", WGPU_STRLEN};
+    pipelineDescriptor.layout                             = nullptr;
+    pipelineDescriptor.vertex                             = vertexState;
+    pipelineDescriptor.primitive.topology                 = WGPUPrimitiveTopology_TriangleList;
+    pipelineDescriptor.primitive.stripIndexFormat         = WGPUIndexFormat_Undefined;
+    pipelineDescriptor.primitive.frontFace                = WGPUFrontFace_CCW;
+    pipelineDescriptor.primitive.cullMode                 = WGPUCullMode_None;
+    pipelineDescriptor.primitive.unclippedDepth           = WGPU_FALSE;
+    pipelineDescriptor.multisample.count                  = 1;
+    pipelineDescriptor.multisample.mask                   = 0xFFFFFFFF;
     pipelineDescriptor.multisample.alphaToCoverageEnabled = WGPU_FALSE;
-    pipelineDescriptor.fragment = &fragmentState;
+    pipelineDescriptor.fragment                           = &fragmentState;
 
     triangleVertexBufferPipeline = wgpuDeviceCreateRenderPipeline(device_, &pipelineDescriptor);
     if (!triangleVertexBufferPipeline)

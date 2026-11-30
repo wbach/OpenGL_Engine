@@ -1,6 +1,6 @@
 #pragma once
-#include <Core/Containers/Container.h>
 #include <Containers/IdPool.h>
+#include <Core/Containers/Container.h>
 
 #include <functional>
 #include <memory>
@@ -84,6 +84,7 @@ public:
             f(id, value);
         }
     }
+
 private:
     Values values;
     mutable std::mutex mutex;

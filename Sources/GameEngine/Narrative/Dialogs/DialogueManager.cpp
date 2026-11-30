@@ -7,7 +7,6 @@
 #include <mutex>
 #include <utility>
 
-#include "Math/GLM/GLMUtils.h"
 #include "GameEngine/Audio/IAudioManager.h"
 #include "GameEngine/Components/Camera/CameraComponent.h"
 #include "GameEngine/Components/Camera/ThridPersonCamera/Fsm/ThridPersonCameraEvents.h"
@@ -25,6 +24,7 @@
 #include "GameEngine/Scene/Tween.h"
 #include "Input/InputManager.h"
 #include "Input/KeyCodes.h"
+#include "Math/GLM/GLMUtils.h"
 
 namespace GameEngine
 {

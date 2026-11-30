@@ -1,6 +1,7 @@
 #pragma once
-#include "Math/Rotation.h"
 #include <Types.h>
+
+#include "Math/Rotation.h"
 
 namespace GameEngine
 {

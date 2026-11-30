@@ -11,4 +11,4 @@ enum class ShaderType
     TESS_EVALUATION_SHADER,
     COMPUTE_SHADER
 };
-}  // GraphicsApi
+}  // namespace GraphicsApi

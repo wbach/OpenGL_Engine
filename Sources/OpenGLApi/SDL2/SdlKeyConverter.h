@@ -1,7 +1,8 @@
 #pragma once
-#include "../../Input/KeyCodes.h"
 #include <Containers/BidirectionalUnorderedMap.h>
 #include <Types.h>
+
+#include "../../Input/KeyCodes.h"
 
 namespace OpenGLApi
 {
@@ -13,4 +14,4 @@ struct SdlKeyConverter
     static uint32 Convert(KeyCodes::Type);
     static SdlKeysMap keys;
 };
-}  // OpenGLApi
+}  // namespace OpenGLApi

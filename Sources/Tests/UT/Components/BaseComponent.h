@@ -1,6 +1,6 @@
 #pragma once
-#include <Logger/Log.h>
 #include <Core/Diagnostics/MeasurementHandler.h>
+#include <Logger/Log.h>
 #include <Threading/ThreadSync.h>
 #include <Time/TimerService.h>
 #include <gtest/gtest.h>
@@ -83,7 +83,6 @@ public:
     ComponentContext context_;
     ComponentFactory componentFactory_;
     std::unique_ptr<GameObject> obj_;
-
 
     virtual void onEngineEvent(const EngineEvent&);
 };

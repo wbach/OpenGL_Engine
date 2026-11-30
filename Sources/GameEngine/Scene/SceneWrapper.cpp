@@ -1,6 +1,7 @@
 #include "SceneWrapper.h"
 
 #include <Logger/Log.h>
+
 #include <memory>
 
 #include "Scene.hpp"

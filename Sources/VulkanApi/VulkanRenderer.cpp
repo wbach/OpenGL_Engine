@@ -1,7 +1,7 @@
 #include "VulkanRenderer.h"
 
-#include <Logger/Log.h>
 #include <Containers/Variant.h>
+#include <Logger/Log.h>
 
 #include "VulkanTextureManager.h"
 #include "VulkanUtils.h"
@@ -417,7 +417,7 @@ bool VulkanRenderer::SubmitCommandBuffer(VkCommandBuffer commandBuffer)
 }
 void VulkanRenderer::FilterDrawCallForProgram(const VulkanProgram& program, VulkanDrawCall& drawCall) const
 {
-    const auto& descriptorBindings = program.pipelineConfig.descriptorBindings;
+    const auto& descriptorBindings   = program.pipelineConfig.descriptorBindings;
     const auto& descriptorSetLayouts = program.descriptorSetLayouts;
 
     for (uint32 binding = 0; binding < drawCall.boundShaderBuffers.size(); ++binding)

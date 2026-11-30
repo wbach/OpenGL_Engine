@@ -1,4 +1,5 @@
 #include "ConnectionManager.h"
+
 #include "Logger/Log.h"
 #include "Messages/Connection/AuthenticationMessage.h"
 #include "Messages/Connection/ConnectionMessage.h"
@@ -64,7 +65,7 @@ bool ConnectionManager::ProccessAuthentication(Users::iterator& userIter)
     {
         --clientsCount_;
         userIter = notAuthenticatedUsers.erase(userIter);
-        /* LOG TO FIX*/  LOG_ERROR << ("Disconnected. There are now " + std::to_string(clientsCount_) + " client(s) connected.");
+        /* LOG TO FIX*/ LOG_ERROR << ("Disconnected. There are now " + std::to_string(clientsCount_) + " client(s) connected.");
         return true;
     }
 
@@ -114,14 +115,16 @@ bool ConnectionManager::ProccessAuthentication(Users::iterator& userIter)
         for (auto s : newUserSubscribes_)
             s(name, connectedUserId);
 
-        /* LOG TO FIX*/  LOG_ERROR << (name + " connected. There are now " + std::to_string(clientsCount_) + " client(s) connected.");
+        /* LOG TO FIX*/ LOG_ERROR << (name + " connected. There are now " + std::to_string(clientsCount_) +
+                                      " client(s) connected.");
     }
     else
     {
         ConnectionMessage conMsg(errorConnectionStatus);
         sender_.SendTcp(user->socket, conMsg);
         --clientsCount_;
-        /* LOG TO FIX*/  LOG_ERROR << (errorString + name + ". Disconnected. There are now " + std::to_string(clientsCount_) + " client(s) connected.");
+        /* LOG TO FIX*/ LOG_ERROR << (errorString + name + ". Disconnected. There are now " + std::to_string(clientsCount_) +
+                                      " client(s) connected.");
     }
 
     userIter = notAuthenticatedUsers.erase(userIter);
@@ -147,7 +150,8 @@ void ConnectionManager::CreateClientSocketIfAvailable()
     ConnectionMessage conMsg(ConnectionStatus::WAIT_FOR_AUTHENTICATION);
     sender_.SendTcp(usr->socket, conMsg);
 
-    /* LOG TO FIX*/  LOG_ERROR << ("Client connected. Wait for authentication. There are now " + std::to_string(clientsCount_) + " client(s) connected.");
+    /* LOG TO FIX*/ LOG_ERROR << ("Client connected. Wait for authentication. There are now " + std::to_string(clientsCount_) +
+                                  " client(s) connected.");
 }
 
 bool ConnectionManager::CheckSocketsActivity()
@@ -168,7 +172,7 @@ void ConnectionManager::DisconectUser(uint32 id)
 {
     sdlNetWrapper_.TCPCloseAndDeleteSocket(context_.socketSet, context_.users[id]->socket);
     --clientsCount_;
-    /* LOG TO FIX*/  LOG_ERROR << ("User disconnected. There are now " + std::to_string(clientsCount_) + " client(s) connected.");
+    /* LOG TO FIX*/ LOG_ERROR << ("User disconnected. There are now " + std::to_string(clientsCount_) + " client(s) connected.");
 }
 
 void ConnectionManager::DissmissConection()
@@ -176,7 +180,7 @@ void ConnectionManager::DissmissConection()
     if (IsSpace())
         return;
 
-    /* LOG TO FIX*/  LOG_ERROR << ("*** Maximum client count reached - rejecting client connection ***");
+    /* LOG TO FIX*/ LOG_ERROR << ("*** Maximum client count reached - rejecting client connection ***");
 
     TCPsocket tempSock = sdlNetWrapper_.TCPAccept(context_.socket);
 

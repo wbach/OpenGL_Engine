@@ -366,7 +366,7 @@ TEST_F(GridNavigationTest, BakeTerrainWithRealHeightMap)
 
     // Wizualizacja - powinniśmy zobaczyć pionową linię '#' na środku
     DumpGrid(path, startPos, endPos);
-    
+
     EXPECT_FALSE(path.empty()) << "NPC powinien wygenerować częściową ścieżkę do momentu napotkania ściany!";
 
     vec3 finalPathPos = path.back();

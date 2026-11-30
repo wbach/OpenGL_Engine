@@ -1,8 +1,8 @@
 #pragma once
+#include "ConnectionStatus.h"
 #include "UtilsNetwork/IMessage.h"
 #include "UtilsNetwork/MessageTarget.h"
 #include "UtilsNetwork/Messages/MessageTypes.h"
-#include "ConnectionStatus.h"
 
 namespace Network
 {

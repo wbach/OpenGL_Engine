@@ -1,18 +1,17 @@
 #include "AnimationTransitionToMixed.h"
 
-#include <Logger/Log.h>
 #include <Containers/Container.h>
+#include <Logger/Log.h>
 
-#include "Context.h"
-
+#include "AnimationClipInfo.h"
 #include "AnimationTransition.h"
 #include "AnimationTransitionMixedToSingle.h"
+#include "Context.h"
+#include "CurrentGroupsPlayingInfo.h"
 #include "EmptyState.h"
 #include "PlayAnimation.h"
 #include "PlayMixedAnimation.h"
 #include "StateMachine.h"
-#include "AnimationClipInfo.h"
-#include "CurrentGroupsPlayingInfo.h"
 #include "TransitionGroupsPlaying.h"
 
 namespace GameEngine

@@ -81,7 +81,7 @@ std::vector<float> BuildInterleavedVertexBuffer(const MeshRawData& meshData)
             for (uint32 j = 0; j < 4u; ++j)
             {
                 const int32_t boneId = meshData.joinIds_[boneOffset + j];
-                float bitFloat = 0.0f;
+                float bitFloat       = 0.0f;
                 std::memcpy(&bitFloat, &boneId, sizeof(float));
                 vertices.push_back(bitFloat);
             }
@@ -102,19 +102,19 @@ std::vector<float> BuildInterleavedVertexBuffer(const MeshRawData& meshData)
 void WebGpuMeshManager::SetDevice(WGPUDevice device, WGPUQueue queue)
 {
     device_ = device;
-    queue_ = queue;
+    queue_  = queue;
 }
 
 ID WebGpuMeshManager::CreateMesh(const MeshRawData& meshData, RenderType renderType)
 {
     const uint32 meshId = nextMeshId_++;
     WebGpuMeshResource resource{};
-    resource.meshData = meshData;
-    resource.renderType = renderType;
-    resource.vertexCount = static_cast<uint32>(meshData.positions_.size() / 3u);
+    resource.meshData     = meshData;
+    resource.renderType   = renderType;
+    resource.vertexCount  = static_cast<uint32>(meshData.positions_.size() / 3u);
     resource.vertexStride = 19u;
-    resource.hasIndices = !meshData.indices_.empty();
-    resource.indexCount = static_cast<uint32>(meshData.indices_.size());
+    resource.hasIndices   = !meshData.indices_.empty();
+    resource.indexCount   = static_cast<uint32>(meshData.indices_.size());
 
     if (device_ && !meshData.positions_.empty())
     {
@@ -142,11 +142,11 @@ void WebGpuMeshManager::UpdateMesh(uint32 id, const MeshRawData& meshData, const
         return;
     }
 
-    it->second.meshData = meshData;
-    it->second.vertexCount = static_cast<uint32>(meshData.positions_.size() / 3u);
+    it->second.meshData     = meshData;
+    it->second.vertexCount  = static_cast<uint32>(meshData.positions_.size() / 3u);
     it->second.vertexStride = 19u;
-    it->second.hasIndices = !meshData.indices_.empty();
-    it->second.indexCount = static_cast<uint32>(meshData.indices_.size());
+    it->second.hasIndices   = !meshData.indices_.empty();
+    it->second.indexCount   = static_cast<uint32>(meshData.indices_.size());
 
     if (device_)
     {
@@ -235,9 +235,9 @@ bool WebGpuMeshManager::CreateVertexBuffer(WebGpuMeshResource& resource)
     }
 
     WGPUBufferDescriptor descriptor{};
-    descriptor.label = WGPUStringView{"WebGPU Mesh Vertex Buffer", WGPU_STRLEN};
-    descriptor.size = vertices.size() * sizeof(float);
-    descriptor.usage = WGPUBufferUsage_Vertex | WGPUBufferUsage_CopyDst;
+    descriptor.label            = WGPUStringView{"WebGPU Mesh Vertex Buffer", WGPU_STRLEN};
+    descriptor.size             = vertices.size() * sizeof(float);
+    descriptor.usage            = WGPUBufferUsage_Vertex | WGPUBufferUsage_CopyDst;
     descriptor.mappedAtCreation = WGPU_FALSE;
 
     resource.vertexBuffer = wgpuDeviceCreateBuffer(device_, &descriptor);
@@ -258,9 +258,9 @@ bool WebGpuMeshManager::CreateIndexBuffer(WebGpuMeshResource& resource)
     }
 
     WGPUBufferDescriptor descriptor{};
-    descriptor.label = WGPUStringView{"WebGPU Mesh Index Buffer", WGPU_STRLEN};
-    descriptor.size = resource.meshData.indices_.size() * sizeof(uint32_t);
-    descriptor.usage = WGPUBufferUsage_Index | WGPUBufferUsage_CopyDst;
+    descriptor.label            = WGPUStringView{"WebGPU Mesh Index Buffer", WGPU_STRLEN};
+    descriptor.size             = resource.meshData.indices_.size() * sizeof(uint32_t);
+    descriptor.usage            = WGPUBufferUsage_Index | WGPUBufferUsage_CopyDst;
     descriptor.mappedAtCreation = WGPU_FALSE;
 
     resource.indexBuffer = wgpuDeviceCreateBuffer(device_, &descriptor);

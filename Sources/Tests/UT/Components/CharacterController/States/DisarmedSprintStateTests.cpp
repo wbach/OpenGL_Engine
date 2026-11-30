@@ -154,7 +154,7 @@ TEST_F(CharacterControllerTests, DisarmedSprintState_AimStopEvent)
         {sut_.animationClipsNames_.armed.movement.run.forward, sut_.animationClipsNames_.equip.front()},
         {ADVANCED_TIME_TRANSITION_TIME, ADVANCED_TIME_CLIP_TIME / 2.f});
     triggerAndExpect<AimStopEvent>({sut_.animationClipsNames_.armed.movement.run.forward},
-                                  {ADVANCED_TIME_CLIP_TIME / 2.f, ADVANCED_TIME_TRANSITION_TIME});
+                                   {ADVANCED_TIME_CLIP_TIME / 2.f, ADVANCED_TIME_TRANSITION_TIME});
 }
 
 TEST_F(CharacterControllerTests, DisarmedSprintState_MoveEvent)
@@ -295,7 +295,7 @@ TEST_F(CharacterControllerTests, DisarmedSprintState_StartDialogEvent)
     expectNoMove();
     expectNoRotation();
     triggerAndExpect({sut_.animationClipsNames_.disarmed.dialog.listen}, {ADVANCED_TIME_TRANSITION_TIME},
-                    StartDialogEvent{.role = StartDialogEvent::Role::Listener});
+                     StartDialogEvent{.role = StartDialogEvent::Role::Listener});
     triggerAndExpect<EndDialogEvent>({sut_.animationClipsNames_.disarmed.posture.stand.idle}, {ADVANCED_TIME_TRANSITION_TIME});
 }
 

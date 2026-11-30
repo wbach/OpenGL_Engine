@@ -1,11 +1,12 @@
 #pragma once
 
+#include <webgpu/webgpu.h>
+
 #include <filesystem>
 #include <optional>
 #include <string>
 #include <unordered_map>
 #include <vector>
-#include <webgpu/webgpu.h>
 
 #include "GraphicsApi/GraphicsApiDef.h"
 #include "GraphicsApi/ShaderFiles.h"
@@ -21,12 +22,12 @@ struct WebGpuShaderProgram
     std::string name;
     GraphicsApi::ShaderProgramType type{GraphicsApi::ShaderProgramType::Loading};
     GraphicsApi::ShadersFiles sources;
-    WGPUShaderModule vertexModule = nullptr;
-    WGPUShaderModule fragmentModule = nullptr;
-    WGPUPipelineLayout pipelineLayout = nullptr;
+    WGPUShaderModule vertexModule       = nullptr;
+    WGPUShaderModule fragmentModule     = nullptr;
+    WGPUPipelineLayout pipelineLayout   = nullptr;
     WGPUBindGroupLayout bindGroupLayout = nullptr;
-    WGPURenderPipeline pipeline = nullptr;
-    WGPUBindGroup bindGroup = nullptr;
+    WGPURenderPipeline pipeline         = nullptr;
+    WGPUBindGroup bindGroup             = nullptr;
     std::vector<WGPUBindGroupLayoutEntry> requiredBindings;
 };
 
@@ -53,9 +54,9 @@ private:
     std::optional<GraphicsApi::ShadersFiles> GetShaderFiles(GraphicsApi::ShaderProgramType shaderType) const;
 
 private:
-    uint32 nextShaderId_ = 1;
-    uint32 currentShader_ = 0;
-    WGPUDevice device_ = nullptr;
+    uint32 nextShaderId_             = 1;
+    uint32 currentShader_            = 0;
+    WGPUDevice device_               = nullptr;
     WGPUTextureFormat surfaceFormat_ = WGPUTextureFormat_Undefined;
     std::filesystem::path shadersFileLocation_;
     GraphicsApi::ShaderQuaility shaderQuality_{GraphicsApi::ShaderQuaility::SimpleForwardRendering};

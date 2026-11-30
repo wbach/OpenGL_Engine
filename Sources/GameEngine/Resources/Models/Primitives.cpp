@@ -558,12 +558,12 @@ GraphicsApi::MeshRawData GenerateTorus(float radius, float tubeRadius, unsigned 
     // Tworzymy wierzcholki i normalne
     for (unsigned int i = 0; i <= radialSegs; ++i)
     {
-        float u = i * 2.0f * glm::pi<float>() / radialSegs;
+        float u    = i * 2.0f * glm::pi<float>() / radialSegs;
         float cosU = cos(u), sinU = sin(u);
 
         for (unsigned int j = 0; j <= tubularSegs; ++j)
         {
-            float v = j * 2.0f * glm::pi<float>() / tubularSegs;
+            float v    = j * 2.0f * glm::pi<float>() / tubularSegs;
             float cosV = cos(v), sinV = sin(v);
 
             glm::vec3 pos((radius + tubeRadius * cosV) * cosU, tubeRadius * sinV, (radius + tubeRadius * cosV) * sinU);
@@ -578,7 +578,7 @@ GraphicsApi::MeshRawData GenerateTorus(float radius, float tubeRadius, unsigned 
             mesh.normals_.push_back(normal.y);
             mesh.normals_.push_back(normal.z);
 
-            glm::vec3 tangent = glm::normalize(glm::vec3(-sinU, 0.0f, cosU));
+            glm::vec3 tangent   = glm::normalize(glm::vec3(-sinU, 0.0f, cosU));
             glm::vec3 bitangent = glm::normalize(glm::cross(normal, tangent));
 
             mesh.tangents_.push_back(tangent.x);
@@ -592,15 +592,17 @@ GraphicsApi::MeshRawData GenerateTorus(float radius, float tubeRadius, unsigned 
             mesh.textCoords_.push_back(float(i) / radialSegs);
             mesh.textCoords_.push_back(float(j) / tubularSegs);
 
-            for (int b = 0; b < 4; ++b) mesh.bonesWeights_.push_back(0.0f);
-            for (int b = 0; b < 4; ++b) mesh.joinIds_.push_back(-1);
+            for (int b = 0; b < 4; ++b)
+                mesh.bonesWeights_.push_back(0.0f);
+            for (int b = 0; b < 4; ++b)
+                mesh.joinIds_.push_back(-1);
         }
     }
 
     // Tworzymy indeksy (CCW) - ostroznie przy ostatnim segmencie
     for (unsigned int i = 0; i < radialSegs; ++i)
     {
-        unsigned int nextI = (i + 1) % radialSegs; // ostatni segment laczy sie z pierwszym
+        unsigned int nextI = (i + 1) % radialSegs;  // ostatni segment laczy sie z pierwszym
         for (unsigned int j = 0; j < tubularSegs; ++j)
         {
             unsigned int a = i * (tubularSegs + 1) + j;
@@ -621,7 +623,6 @@ GraphicsApi::MeshRawData GenerateTorus(float radius, float tubeRadius, unsigned 
 
     return mesh;
 }
-
 
 GraphicsApi::MeshRawData GeneratePyramid(float size, float height)
 {

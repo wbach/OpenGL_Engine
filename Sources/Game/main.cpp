@@ -18,7 +18,7 @@ void Start(const char* executablePath)
     CLogger::Instance().EnableLogs();
     CLogger::Instance().UseAsyncLogging(false);
 
-    const auto projectPath      = Game::Startup::ResolveRuntimeProjectPath(executablePath);
+    const auto projectPath = Game::Startup::ResolveRuntimeProjectPath(executablePath);
 
     auto startupConfig = Game::Startup::LoadStartupSceneConfig(projectPath);
     if (!startupConfig.sceneFactory)

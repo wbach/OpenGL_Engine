@@ -1,5 +1,6 @@
 #pragma once
 #include <GraphicsApi/IGraphicsApi.h>
+#include <Types.h>
 
 #include <optional>
 #include <vector>
@@ -9,7 +10,6 @@
 #include "GameEngine/Resources/Models/ModelWrapper.h"
 #include "GameEngine/Shaders/ShaderProgram.h"
 #include "GraphicsApi/ShaderProgramType.h"
-#include <Types.h>
 
 namespace GameEngine
 {

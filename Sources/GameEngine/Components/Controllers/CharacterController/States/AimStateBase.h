@@ -1,7 +1,6 @@
 #pragma once
-#include "CharacterControllerCommonDefs.h"
-
 #include "AimingStateBase.h"
+#include "CharacterControllerCommonDefs.h"
 
 namespace GameEngine
 {

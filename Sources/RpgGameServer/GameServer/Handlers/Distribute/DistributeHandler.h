@@ -2,24 +2,23 @@
 #include "../../Context.h"
 #include "Common/MessageHandling/AbstractHandler.h"
 
-
 namespace GameServer
 {
 namespace Handler
 {
 class DistributeHandler : public common::AbstractHandler
 {
-   public:
+public:
     DistributeHandler(Context& context)
         : common::AbstractHandler({common::MessageTypes::Any})
         , context_(context)
     {
     }
 
-   protected:
+protected:
     virtual void ProcessMessage(Network::UserId userId, const Network::IMessage& message) override;
 
-   private:
+private:
     Context& context_;
 };
 }  // namespace Handler

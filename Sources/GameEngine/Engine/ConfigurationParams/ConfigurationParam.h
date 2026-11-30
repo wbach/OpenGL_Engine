@@ -1,9 +1,9 @@
 #pragma once
+#include <Core/Containers/IdPool.h>
 #include <Logger/Log.h>
+#include <Serialization/TreeNodeReadFunctions.h>
 #include <Types.h>
 #include <Utils/Utils.h>
-#include <Core/Containers/IdPool.h>
-#include <Serialization/TreeNodeReadFunctions.h>
 
 #include <Threading/Mutex.hpp>
 #include <algorithm>

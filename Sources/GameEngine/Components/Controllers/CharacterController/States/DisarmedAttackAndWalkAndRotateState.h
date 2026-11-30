@@ -2,9 +2,9 @@
 
 #include "AttackStateBase.h"
 #include "CharacterControllerCommonDefs.h"
+#include "Disarmed.h"
 #include "RotateStateBase.h"
 #include "RotatingMoveState.h"
-#include "Disarmed.h"
 #include "Stand.h"
 
 namespace GameEngine

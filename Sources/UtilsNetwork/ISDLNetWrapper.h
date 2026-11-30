@@ -1,7 +1,8 @@
 #pragma once
 #include <SDL2/SDL_net.h>
-#include <memory>
 #include <Types.h>
+
+#include <memory>
 
 namespace Network
 {

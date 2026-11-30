@@ -1,8 +1,8 @@
 #include "MouseUtils.h"
 
+#include <Logger/Log.h>
 #include <Math/GLM/GLMUtils.h>
 #include <Math/Glm.h>
-#include <Logger/Log.h>
 
 #include "GameEngine/Camera/ICamera.h"
 #include "GameEngine/Renderers/Projection/IProjection.h"

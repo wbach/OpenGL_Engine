@@ -9,7 +9,7 @@ class DeltaTime
 {
 public:
     static constexpr double NANOSECONDS_PER_SECOND = 1'000'000'000.0;
-    constexpr DeltaTime() = default;
+    constexpr DeltaTime()                          = default;
     explicit DeltaTime(int64 nanoseconds) noexcept
         : deltaTime_{nanoseconds}
         , deltaTimeDouble_{static_cast<double>(nanoseconds) / NANOSECONDS_PER_SECOND}
@@ -45,6 +45,7 @@ public:
     {
         return deltaTimeFloat_;
     }
+
 private:
     int64 deltaTime_{0};           // Nanoseconds
     double deltaTimeDouble_{0.0};  // Seconds

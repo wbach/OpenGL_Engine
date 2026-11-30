@@ -1,9 +1,9 @@
 #include "SceneManager.h"
 
 #include <Logger/Log.h>
-#include <Time/Stopwatch.h>
 #include <Threading/IThreadSync.h>
 #include <Threading/ThreadSubscriber.h>
+#include <Time/Stopwatch.h>
 
 #include "GameEngine/Engine/Configuration.h"
 #include "GameEngine/Engine/EngineContext.h"
@@ -176,9 +176,10 @@ void SceneManager::StartUpdateThreadIfNeeded()
     if (not isRunning_)
     {
         LOG_DEBUG << "Starting scene update thread";
-        updateSceneThreadId_ = engineContext_.GetThreadSync().Subscribe(
-            [this](const Utils::Time::DeltaTime& deltaTime) { sceneWrapper_.UpdateScene(deltaTime); }, "UpdateScene", EngineConf.renderer.fpsLimt);
-        isRunning_ = true;
+        updateSceneThreadId_ = engineContext_.GetThreadSync().Subscribe([this](const Utils::Time::DeltaTime& deltaTime)
+                                                                        { sceneWrapper_.UpdateScene(deltaTime); },
+                                                                        "UpdateScene", EngineConf.renderer.fpsLimt);
+        isRunning_           = true;
     }
     else
     {

@@ -19,7 +19,6 @@
 
 #include "Math/Rotation.h"
 
-
 class ProjectManager
 {
 public:

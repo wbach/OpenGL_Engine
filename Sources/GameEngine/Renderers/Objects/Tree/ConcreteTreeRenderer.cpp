@@ -1,5 +1,7 @@
 #include "ConcreteTreeRenderer.h"
 
+#include <Types.h>
+
 #include <vector>
 
 #include "GameEngine/Components/Renderer/Trees/TreeRendererComponent.h"
@@ -9,7 +11,6 @@
 #include "GameEngine/Renderers/RendererContext.h"
 #include "GameEngine/Resources/ShaderBuffers/ShaderBuffersBindLocations.h"
 #include "Logger/Log.h"
-#include <Types.h>
 
 namespace GameEngine
 {

@@ -1,8 +1,8 @@
 #pragma once
-#include "Crouch.h"
 #include <Core/Fsm/Actions.h>
 
 #include "ArmedChangeStateBase.h"
+#include "Crouch.h"
 #include "RotatingMoveState.h"
 
 namespace GameEngine

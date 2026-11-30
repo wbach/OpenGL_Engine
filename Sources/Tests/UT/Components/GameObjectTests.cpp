@@ -1,3 +1,4 @@
+#include <Types.h>
 #include <gtest/gtest.h>
 
 #include <string>
@@ -10,9 +11,8 @@
 #include "Logger/Log.h"
 #include "Objects/GameObject.h"
 #include "Scene/Scene.hpp"
-#include "Tests/UT/EngineBasedTest.h"
 #include "Serialization/TreeNode.h"
-#include <Types.h>
+#include "Tests/UT/EngineBasedTest.h"
 #include "magic_enum/magic_enum.hpp"
 
 using namespace GameEngine;

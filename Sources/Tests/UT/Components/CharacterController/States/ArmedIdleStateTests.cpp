@@ -25,7 +25,7 @@ TEST_F(CharacterControllerTests, ArmedIdleStateTests_StartDialogEvent)
 {
     prepareState(*this);
     triggerAndExpect({sut_.animationClipsNames_.disarm.front()}, {ADVANCED_TIME_TRANSITION_TIME},
-                    StartDialogEvent{.role = StartDialogEvent::Role::Listener});
+                     StartDialogEvent{.role = StartDialogEvent::Role::Listener});
 
     Update(ADVANCED_TIME_CLIP_TIME);
     Update(ADVANCED_TIME_TRANSITION_TIME);
@@ -106,7 +106,7 @@ TEST_F(CharacterControllerTests, ArmedIdleStateTests_RotateTargetEvent)
 
     auto targetRotation = createRotaion(DEFAULT_TURN_SPEED, ADVANCED_TIME_TRANSITION_TIME);
     triggerAndExpect<RotateTargetEvent>(RotateTargetEvent{targetRotation.value_},
-                                       {sut_.animationClipsNames_.armed.posture.stand.rotate.right});
+                                        {sut_.animationClipsNames_.armed.posture.stand.rotate.right});
 }
 
 TEST_F(CharacterControllerTests, ArmedIdleStateTests_UpdateRunForwardEventAndCloseDrawArrowAndBackAsMultiTransitionMiexedToSingle)
@@ -117,7 +117,7 @@ TEST_F(CharacterControllerTests, ArmedIdleStateTests_UpdateRunForwardEventAndClo
     triggerAndExpect<MoveForwardEvent>({sut_.animationClipsNames_.armed.movement.run.forward}, {deltaTime});
     // Run anim not ready
     triggerAndExpect<DrawArrowEvent>({sut_.animationClipsNames_.armed.movement.walk.forward, sut_.animationClipsNames_.aim.draw},
-                                    {deltaTime});
+                                     {deltaTime});
     triggerAndExpect<AimStopEvent>({sut_.animationClipsNames_.armed.movement.run.forward}, {deltaTime, deltaTime});
     // Make run animation ready
     expectForwardVelocity(DEFAULT_RUN_SPEED);
@@ -128,7 +128,7 @@ TEST_F(CharacterControllerTests, ArmedIdleStateTests_CrouchChangeStateEvent)
 {
     prepareState(*this);
     triggerAndExpect<CrouchChangeStateEvent>({sut_.animationClipsNames_.armed.posture.crouched.idle},
-                                            {ADVANCED_TIME_TRANSITION_TIME});
+                                             {ADVANCED_TIME_TRANSITION_TIME});
 }
 
 TEST_F(CharacterControllerTests, ArmedIdleStateTests_MoveEvent)

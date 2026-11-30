@@ -280,3 +280,28 @@ message(STATUS "CMAKE_CURRENT_SOURCE_DIR: ${CMAKE_CURRENT_SOURCE_DIR}")
 message(STATUS "CMAKE_CURRENT_LIST_DIR:  ${CMAKE_CURRENT_LIST_DIR}")
 message(STATUS "PROJECT_BINARY_DIR:      ${PROJECT_BINARY_DIR}")
 
+find_program(CLANG_FORMAT_EXE NAMES "clang-format")
+
+if(CLANG_FORMAT_EXE)
+    # Normalizujemy ścieżkę do głównego katalogu repozytorium (usuwa '/../../')
+    set(PROJECT_ROOT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../..")
+    cmake_path(NORMAL_PATH PROJECT_ROOT_DIR)
+
+    file(GLOB_RECURSE ALL_SOURCE_FILES
+        CONFIGURE_DEPENDS
+        "${PROJECT_ROOT_DIR}/Sources/*.cpp"
+        "${PROJECT_ROOT_DIR}/Sources/*.hpp"
+        "${PROJECT_ROOT_DIR}/Sources/*.c"
+        "${PROJECT_ROOT_DIR}/Sources/*.h"
+    )
+
+    if(ALL_SOURCE_FILES)
+        add_custom_target(format
+            COMMAND ${CLANG_FORMAT_EXE} -i -style=file ${ALL_SOURCE_FILES}
+            WORKING_DIRECTORY "${PROJECT_ROOT_DIR}"
+            COMMENT "Formatowanie kodu w Sources za pomocą clang-format..."
+        )
+    else()
+        message(WARNING "Nie znaleziono plików w: ${PROJECT_ROOT_DIR}/Sources")
+    endif()
+endif()

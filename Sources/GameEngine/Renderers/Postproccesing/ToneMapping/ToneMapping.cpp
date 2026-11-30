@@ -1,10 +1,10 @@
 #include "ToneMapping.h"
 
 #include <GraphicsApi/IGraphicsApi.h>
+#include <Types.h>
 
 #include "GameEngine/Engine/Configuration.h"
 #include "GameEngine/Renderers/RendererContext.h"
-#include <Types.h>
 
 namespace GameEngine
 {

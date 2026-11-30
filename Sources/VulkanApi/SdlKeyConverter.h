@@ -1,7 +1,6 @@
 #pragma once
-#include <Input/KeyCodes.h>
-
 #include <Containers/BidirectionalUnorderedMap.h>
+#include <Input/KeyCodes.h>
 #include <Types.h>
 
 namespace GraphicsApi::Vulkan

@@ -1,8 +1,9 @@
 #pragma once
+#include <Types.h>
+
 #include <optional>
 
 #include "IProjection.h"
-#include <Types.h>
 
 namespace GameEngine
 {

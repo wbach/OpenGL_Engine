@@ -7,4 +7,4 @@ enum class ShaderQuaility
     SimpleForwardRendering,
     FullDefferedRendering
 };
-} // namespace GraphicsApi
+}  // namespace GraphicsApi

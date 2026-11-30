@@ -15,4 +15,4 @@ struct MeshRawData
     JointsVector joinIds_;
     std::vector<mat4> instancedMatrixes_;
 };
-} // namespace GraphicsApi
+}  // namespace GraphicsApi

@@ -1,9 +1,9 @@
 #include "GameObject.h"
 
-#include <Math/GLM/GLMUtils.h>
-#include <Logger/Log.h>
-#include <Serialization/TreeNode.h>
 #include <Containers/IdPool.h>
+#include <Logger/Log.h>
+#include <Math/GLM/GLMUtils.h>
+#include <Serialization/TreeNode.h>
 
 #include <algorithm>
 #include <functional>

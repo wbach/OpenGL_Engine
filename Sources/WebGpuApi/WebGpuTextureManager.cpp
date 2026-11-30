@@ -14,9 +14,9 @@ TextureInfo MakeTextureInfo(const Utils::Image* image = nullptr)
 
     if (image)
     {
-        info.size.x = image->width;
-        info.size.y = image->height;
-        info.size.z = 1;
+        info.size.x      = image->width;
+        info.size.y      = image->height;
+        info.size.z      = 1;
         info.textureType = TextureType::U8_RGBA;
     }
 
@@ -24,8 +24,8 @@ TextureInfo MakeTextureInfo(const Utils::Image* image = nullptr)
 }
 
 void CreateGpuTextureResource(WGPUDevice device, WGPUQueue queue, uint32 textureId, const Utils::Image& image,
-                             std::unordered_map<uint32, WebGpuTextureManager::TextureResource>& gpuTextures,
-                             const std::unordered_map<uint32, std::vector<uint8>>& rawData)
+                              std::unordered_map<uint32, WebGpuTextureManager::TextureResource>& gpuTextures,
+                              const std::unordered_map<uint32, std::vector<uint8>>& rawData)
 {
     const auto imageData = rawData.at(textureId);
     if (imageData.empty())
@@ -34,14 +34,14 @@ void CreateGpuTextureResource(WGPUDevice device, WGPUQueue queue, uint32 texture
     }
 
     WGPUTextureDescriptor descriptor{};
-    descriptor.dimension = WGPUTextureDimension_2D;
-    descriptor.size.width = static_cast<uint32_t>(image.width);
-    descriptor.size.height = static_cast<uint32_t>(image.height);
+    descriptor.dimension               = WGPUTextureDimension_2D;
+    descriptor.size.width              = static_cast<uint32_t>(image.width);
+    descriptor.size.height             = static_cast<uint32_t>(image.height);
     descriptor.size.depthOrArrayLayers = 1;
-    descriptor.sampleCount = 1;
-    descriptor.format = WGPUTextureFormat_RGBA8Unorm;
-    descriptor.mipLevelCount = 1;
-    descriptor.usage = WGPUTextureUsage_TextureBinding | WGPUTextureUsage_CopyDst;
+    descriptor.sampleCount             = 1;
+    descriptor.format                  = WGPUTextureFormat_RGBA8Unorm;
+    descriptor.mipLevelCount           = 1;
+    descriptor.usage                   = WGPUTextureUsage_TextureBinding | WGPUTextureUsage_CopyDst;
 
     WGPUTexture texture = wgpuDeviceCreateTexture(device, &descriptor);
     if (!texture)
@@ -50,44 +50,44 @@ void CreateGpuTextureResource(WGPUDevice device, WGPUQueue queue, uint32 texture
     }
 
     WGPUTextureViewDescriptor viewDescriptor{};
-    viewDescriptor.label = WGPUStringView{"WebGPU Texture View", WGPU_STRLEN};
-    viewDescriptor.format = WGPUTextureFormat_RGBA8Unorm;
-    viewDescriptor.dimension = WGPUTextureViewDimension_2D;
-    viewDescriptor.aspect = WGPUTextureAspect_All;
-    viewDescriptor.baseMipLevel = 0;
-    viewDescriptor.mipLevelCount = 1;
-    viewDescriptor.baseArrayLayer = 0;
+    viewDescriptor.label           = WGPUStringView{"WebGPU Texture View", WGPU_STRLEN};
+    viewDescriptor.format          = WGPUTextureFormat_RGBA8Unorm;
+    viewDescriptor.dimension       = WGPUTextureViewDimension_2D;
+    viewDescriptor.aspect          = WGPUTextureAspect_All;
+    viewDescriptor.baseMipLevel    = 0;
+    viewDescriptor.mipLevelCount   = 1;
+    viewDescriptor.baseArrayLayer  = 0;
     viewDescriptor.arrayLayerCount = 1;
-    auto view = wgpuTextureCreateView(texture, &viewDescriptor);
+    auto view                      = wgpuTextureCreateView(texture, &viewDescriptor);
 
     WGPUSamplerDescriptor samplerDescriptor{};
-    samplerDescriptor.label = WGPUStringView{"WebGPU Texture Sampler", WGPU_STRLEN};
-    samplerDescriptor.addressModeU = WGPUAddressMode_Repeat;
-    samplerDescriptor.addressModeV = WGPUAddressMode_Repeat;
-    samplerDescriptor.addressModeW = WGPUAddressMode_Repeat;
-    samplerDescriptor.magFilter = WGPUFilterMode_Linear;
-    samplerDescriptor.minFilter = WGPUFilterMode_Linear;
-    samplerDescriptor.mipmapFilter = WGPUMipmapFilterMode_Linear;
+    samplerDescriptor.label         = WGPUStringView{"WebGPU Texture Sampler", WGPU_STRLEN};
+    samplerDescriptor.addressModeU  = WGPUAddressMode_Repeat;
+    samplerDescriptor.addressModeV  = WGPUAddressMode_Repeat;
+    samplerDescriptor.addressModeW  = WGPUAddressMode_Repeat;
+    samplerDescriptor.magFilter     = WGPUFilterMode_Linear;
+    samplerDescriptor.minFilter     = WGPUFilterMode_Linear;
+    samplerDescriptor.mipmapFilter  = WGPUMipmapFilterMode_Linear;
     samplerDescriptor.maxAnisotropy = 1;
-    auto sampler = wgpuDeviceCreateSampler(device, &samplerDescriptor);
+    auto sampler                    = wgpuDeviceCreateSampler(device, &samplerDescriptor);
 
     if (view && sampler)
     {
         WGPUTexelCopyTextureInfo destination{};
-        destination.texture = texture;
+        destination.texture  = texture;
         destination.mipLevel = 0;
         destination.origin.x = 0;
         destination.origin.y = 0;
         destination.origin.z = 0;
-        destination.aspect = WGPUTextureAspect_All;
+        destination.aspect   = WGPUTextureAspect_All;
 
         WGPUTexelCopyBufferLayout layout{};
-        layout.bytesPerRow = static_cast<uint32_t>(image.width * 4);
+        layout.bytesPerRow  = static_cast<uint32_t>(image.width * 4);
         layout.rowsPerImage = static_cast<uint32_t>(image.height);
 
         WGPUExtent3D copySize{};
-        copySize.width = static_cast<uint32_t>(image.width);
-        copySize.height = static_cast<uint32_t>(image.height);
+        copySize.width              = static_cast<uint32_t>(image.width);
+        copySize.height             = static_cast<uint32_t>(image.height);
         copySize.depthOrArrayLayers = 1;
 
         wgpuQueueWriteTexture(queue, &destination, imageData.data(), imageData.size(), &layout, &copySize);
@@ -128,14 +128,14 @@ ID WebGpuTextureManager::CreateTexture(const Utils::Image& image, TextureFilter 
 {
     const uint32 textureId = nextTextureId_++;
 
-    TextureInfo info = MakeTextureInfo(&image);
-    info.id           = textureId;
+    TextureInfo info   = MakeTextureInfo(&image);
+    info.id            = textureId;
     info.textureFilter = filter;
     info.textureMipmap = mipmap;
 
-    textureInfo_[textureId] = info;
-    images_[textureId]      = image;
-    rawData_[textureId]     = ExtractByteData(image);
+    textureInfo_[textureId]              = info;
+    images_[textureId]                   = image;
+    rawData_[textureId]                  = ExtractByteData(image);
     activeTextureAssignments_[textureId] = 0;
 
     if (device_ && queue_ && !rawData_[textureId].empty())
@@ -150,13 +150,13 @@ ID WebGpuTextureManager::CreateTexture(const std::vector<Utils::Image>& images, 
 {
     const uint32 textureId = nextTextureId_++;
 
-    TextureInfo info = MakeTextureInfo(images.empty() ? nullptr : &images.front());
-    info.id           = textureId;
+    TextureInfo info   = MakeTextureInfo(images.empty() ? nullptr : &images.front());
+    info.id            = textureId;
     info.textureFilter = filter;
     info.textureMipmap = mipmap;
 
-    textureInfo_[textureId] = info;
-    imageArrays_[textureId] = images;
+    textureInfo_[textureId]              = info;
+    imageArrays_[textureId]              = images;
     activeTextureAssignments_[textureId] = 0;
 
     return textureId;
@@ -167,12 +167,12 @@ ID WebGpuTextureManager::CreateTextureStorage(TextureType type, TextureFilter fi
     const uint32 textureId = nextTextureId_++;
 
     TextureInfo info{};
-    info.id = textureId;
-    info.textureType = type;
+    info.id            = textureId;
+    info.textureType   = type;
     info.textureFilter = filter;
     info.textureMipmap = TextureMipmap::NONE;
 
-    textureInfo_[textureId] = info;
+    textureInfo_[textureId]              = info;
     activeTextureAssignments_[textureId] = 0;
 
     return textureId;
@@ -183,12 +183,12 @@ ID WebGpuTextureManager::CreateCubMapTexture(const CubemapImages& cubemapImages)
     const uint32 textureId = nextTextureId_++;
 
     TextureInfo info{};
-    info.id = textureId;
-    info.textureType = TextureType::U8_RGBA;
+    info.id                 = textureId;
+    info.textureType        = TextureType::U8_RGBA;
     textureInfo_[textureId] = info;
 
-    imageArrays_[textureId] = {cubemapImages[0], cubemapImages[1], cubemapImages[2], cubemapImages[3],
-                               cubemapImages[4], cubemapImages[5]};
+    imageArrays_[textureId]              = {cubemapImages[0], cubemapImages[1], cubemapImages[2],
+                                            cubemapImages[3], cubemapImages[4], cubemapImages[5]};
     activeTextureAssignments_[textureId] = 0;
 
     return textureId;
@@ -209,13 +209,13 @@ void WebGpuTextureManager::CopyTexture(IdType, IdType, uint32, uint32)
 
 void WebGpuTextureManager::UpdateTexture(uint32 id, const vec2ui& offset, const Utils::Image& image)
 {
-    images_[id] = image;
+    images_[id]  = image;
     rawData_[id] = ExtractByteData(image);
 
     auto infoIt = textureInfo_.find(id);
     if (infoIt != textureInfo_.end())
     {
-        infoIt->second.id = id;
+        infoIt->second.id     = id;
         infoIt->second.size.x = image.width;
         infoIt->second.size.y = image.height;
         infoIt->second.size.z = 1;
@@ -243,7 +243,7 @@ void WebGpuTextureManager::ClearTexture(uint32 id, const Color& color)
 void WebGpuTextureManager::ActiveTexture(uint32 unit, uint32 textureId)
 {
     activeTextureAssignments_[unit] = textureId;
-    activeTextureUnit_ = unit;
+    activeTextureUnit_              = unit;
 }
 
 void WebGpuTextureManager::ActiveTexture(uint32 unit)

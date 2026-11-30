@@ -55,7 +55,6 @@ void ApplyTheme(wxWindow &window, const WxTheme &theme)
     }
 }
 
-
 void SaveOsTheme(wxWindow &window)
 {
     if (auto txt = dynamic_cast<wxTextCtrl *>(&window))

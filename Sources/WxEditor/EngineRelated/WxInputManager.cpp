@@ -1,10 +1,10 @@
 #include "WxInputManager.h"
 
+#include <Containers/BidirectionalUnorderedMap.h>
 #include <Logger/Log.h>
+#include <Types.h>
 #include <wx/event.h>
 
-#include <Containers/BidirectionalUnorderedMap.h>
-#include <Types.h>
 #include "WxKeyEventType.h"
 
 namespace WxEditor

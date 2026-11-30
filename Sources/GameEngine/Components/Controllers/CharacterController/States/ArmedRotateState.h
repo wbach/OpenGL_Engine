@@ -1,7 +1,7 @@
 #pragma once
+#include "Armed.h"
 #include "CharacterControllerCommonDefs.h"
 #include "RotateStateBase.h"
-#include "Armed.h"
 #include "Stand.h"
 
 namespace GameEngine

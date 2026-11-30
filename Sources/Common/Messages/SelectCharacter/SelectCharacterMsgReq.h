@@ -1,6 +1,7 @@
 #pragma once
 #include <UtilsNetwork/IMessage.h>
 #include <UtilsNetwork/MessageTarget.h>
+
 #include "Common/Messages/MessageTypes.h"
 
 namespace common
@@ -19,4 +20,4 @@ struct SelectCharacterMsgReq : public Network::IMessage
         return "Selected character ID: " + std::to_string(id);
     }
 };
-}  // namespace Network
+}  // namespace common

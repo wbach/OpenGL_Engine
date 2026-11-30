@@ -1,6 +1,7 @@
 #pragma once
-#include "GameEngine/Resources/Models/AbstractLoader.h"
 #include <Types.h>
+
+#include "GameEngine/Resources/Models/AbstractLoader.h"
 
 namespace GameEngine
 {

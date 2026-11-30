@@ -16,4 +16,4 @@ GLuint IdPool::ToGL(uint32 id)
 
     return glIds_[id - 1];
 }
-} // namespace GameEngine
+}  // namespace OpenGLApi

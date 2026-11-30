@@ -9,7 +9,6 @@
 #include "PipelineConfig.h"
 #include "VulkanTypes.h"
 
-
 namespace GraphicsApi::Vulkan
 {
 struct VulkanProceduralDraw

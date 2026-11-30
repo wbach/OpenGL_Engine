@@ -28,7 +28,7 @@ TEST_F(CharacterControllerTests, IdleArmedChangeState_EquipEndStateEvent)
 {
     prepareState(*this);
     triggerAndExpect<EquipEndStateEvent>({sut_.animationClipsNames_.armed.posture.stand.idle},
-                                        {ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_TRANSITION_TIME});
+                                         {ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_TRANSITION_TIME});
 }
 TEST_F(CharacterControllerTests, IdleArmedChangeState_AttackEvent)
 {
@@ -46,7 +46,7 @@ TEST_F(CharacterControllerTests, IdleArmedChangeState_DisarmEndStateEvent)
 {
     prepareState(*this);
     triggerAndExpect<DisarmEndStateEvent>({sut_.animationClipsNames_.disarmed.posture.stand.idle},
-                                         {ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_TRANSITION_TIME});
+                                          {ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_TRANSITION_TIME});
 }
 TEST_F(CharacterControllerTests, IdleArmedChangeState_MoveForwardEvent)
 {

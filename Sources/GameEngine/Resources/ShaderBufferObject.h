@@ -7,13 +7,15 @@ template <typename T>
 class ShaderBufferObject : public BaseBufferObject
 {
 public:
-    ShaderBufferObject(GraphicsApi::IGraphicsApi& graphicsApi, uint32 bindLocation, GraphicsApi::DrawFlag drawFlag = GraphicsApi::DrawFlag::Static)
+    ShaderBufferObject(GraphicsApi::IGraphicsApi& graphicsApi, uint32 bindLocation,
+                       GraphicsApi::DrawFlag drawFlag = GraphicsApi::DrawFlag::Static)
         : BaseBufferObject(graphicsApi, bindLocation)
         , drawFlag_(drawFlag)
     {
     }
 
-    ShaderBufferObject(const T& data, GraphicsApi::IGraphicsApi& graphicsApi, uint32 bindLocation, GraphicsApi::DrawFlag drawFlag = GraphicsApi::DrawFlag::Static)
+    ShaderBufferObject(const T& data, GraphicsApi::IGraphicsApi& graphicsApi, uint32 bindLocation,
+                       GraphicsApi::DrawFlag drawFlag = GraphicsApi::DrawFlag::Static)
         : BaseBufferObject(graphicsApi, bindLocation)
         , data_(data)
         , drawFlag_(drawFlag)

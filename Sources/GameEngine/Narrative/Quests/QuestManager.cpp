@@ -1,6 +1,7 @@
 #include "QuestManager.h"
 
 #include <Serialization/Json/JsonReader.h>
+#include <Types.h>
 
 #include <optional>
 #include <string>
@@ -18,7 +19,6 @@
 #include "GameEngine/Scene/Navigation/NavigationManager.h"
 #include "GameEngine/Scene/Scene.hpp"
 #include "Logger/Log.h"
-#include <Types.h>
 #include "Utils/Utils.h"
 #include "magic_enum/magic_enum.hpp"
 

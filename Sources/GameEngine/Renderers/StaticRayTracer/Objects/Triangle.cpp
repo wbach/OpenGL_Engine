@@ -1,4 +1,5 @@
 #include "Triangle.h"
+
 #include "../Ray.h"
 
 namespace GameEngine
@@ -9,7 +10,8 @@ Triangle::Triangle(const common::Transform& transform, const Material& material,
     : Triangle(transform, material, v1, v2, v3, calculateStaticNormal(v1, v2, v3))
 {
 }
-Triangle::Triangle(const common::Transform& transform, const Material& material, const vec3& v1, const vec3& v2, const vec3& v3, const vec3& normal)
+Triangle::Triangle(const common::Transform& transform, const Material& material, const vec3& v1, const vec3& v2, const vec3& v3,
+                   const vec3& normal)
     : BaseObject(transform, material)
     , v_({v1, v2, v3})
     , useSmoothNormal_(false)
@@ -25,9 +27,8 @@ void Triangle::calculateIntersectionConstVariables()
 }
 std::optional<float> Triangle::intersect(const Ray& ray) const
 {
-    float t =
-        -(normal_.x * ray.getPosition().x + normal_.y * ray.getPosition().y + normal_.z * ray.getPosition().z + d_) /
-        (normal_.x * ray.getDirection().x + normal_.y * ray.getDirection().y + normal_.z * ray.getDirection().z);
+    float t = -(normal_.x * ray.getPosition().x + normal_.y * ray.getPosition().y + normal_.z * ray.getPosition().z + d_) /
+              (normal_.x * ray.getDirection().x + normal_.y * ray.getDirection().y + normal_.z * ray.getDirection().z);
 
     if (t < 0.001f)
     {

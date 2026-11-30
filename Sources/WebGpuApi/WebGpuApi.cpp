@@ -23,10 +23,10 @@ namespace GraphicsApi::WebGpu
 {
 struct WebGpuShaderBufferResource
 {
-    WGPUBuffer buffer = nullptr;
+    WGPUBuffer buffer   = nullptr;
     uint32 bindLocation = 0;
-    uint32 size = 0;
-    bool isStorage = false;
+    uint32 size         = 0;
+    bool isStorage      = false;
     std::vector<uint8_t> hostData;
 };
 
@@ -34,10 +34,10 @@ namespace
 {
 struct WebGpuDrawCall
 {
-    uint32 programId = 0;
-    uint32 meshId = 0;
+    uint32 programId             = 0;
+    uint32 meshId                = 0;
     uint32 proceduralVertexCount = 0;
-    bool isProcedural = false;
+    bool isProcedural            = false;
     std::unordered_map<uint32, uint32> boundShaderBuffers;
     std::unordered_map<uint32, uint32> activeTextureAssignments;
 };
@@ -76,9 +76,9 @@ WGPUBindGroup CreateBindGroupForState(const WebGpuShaderProgram& program, WGPUDe
 
             WGPUBindGroupEntry entry{};
             entry.binding = binding;
-            entry.buffer = shaderBufferIt->second.buffer;
-            entry.offset = 0;
-            entry.size = shaderBufferIt->second.size;
+            entry.buffer  = shaderBufferIt->second.buffer;
+            entry.offset  = 0;
+            entry.size    = shaderBufferIt->second.size;
             entries.push_back(entry);
             continue;
         }
@@ -98,7 +98,7 @@ WGPUBindGroup CreateBindGroupForState(const WebGpuShaderProgram& program, WGPUDe
             }
 
             WGPUBindGroupEntry textureEntry{};
-            textureEntry.binding = binding;
+            textureEntry.binding     = binding;
             textureEntry.textureView = *textureView;
             entries.push_back(textureEntry);
             continue;
@@ -131,14 +131,14 @@ WGPUBindGroup CreateBindGroupForState(const WebGpuShaderProgram& program, WGPUDe
     }
 
     WGPUBindGroupDescriptor descriptor{};
-    descriptor.layout = program.bindGroupLayout;
+    descriptor.layout     = program.bindGroupLayout;
     descriptor.entryCount = static_cast<uint32_t>(entries.size());
-    descriptor.entries = entries.data();
+    descriptor.entries    = entries.data();
     return wgpuDeviceCreateBindGroup(device, &descriptor);
 }
 
-void DrawQueuedMesh(const WebGpuShaderManager& shaderManager, const WebGpuMeshManager& meshManager,
-                    WGPUDevice device, WGPURenderPassEncoder renderPass, const WebGpuDrawCall& drawCall,
+void DrawQueuedMesh(const WebGpuShaderManager& shaderManager, const WebGpuMeshManager& meshManager, WGPUDevice device,
+                    WGPURenderPassEncoder renderPass, const WebGpuDrawCall& drawCall,
                     const std::unordered_map<uint32, WebGpuShaderBufferResource>& shaderBuffers,
                     const WebGpuTextureManager& textureManager)
 {
@@ -150,9 +150,8 @@ void DrawQueuedMesh(const WebGpuShaderManager& shaderManager, const WebGpuMeshMa
 
     wgpuRenderPassEncoderSetPipeline(renderPass, program->pipeline);
 
-    WGPUBindGroup bindGroup = CreateBindGroupForState(*program, device, shaderBuffers,
-                                                     drawCall.boundShaderBuffers, drawCall.activeTextureAssignments,
-                                                     textureManager);
+    WGPUBindGroup bindGroup = CreateBindGroupForState(*program, device, shaderBuffers, drawCall.boundShaderBuffers,
+                                                      drawCall.activeTextureAssignments, textureManager);
     if (bindGroup)
     {
         wgpuRenderPassEncoderSetBindGroup(renderPass, 0, bindGroup, 0, nullptr);
@@ -199,9 +198,9 @@ void DrawQueuedMesh(const WebGpuShaderManager& shaderManager, const WebGpuMeshMa
 }
 
 void RebuildBindGroupForCurrentProgram(WebGpuShaderManager& shaderManager, WGPUDevice device,
-                                      const std::unordered_map<uint32, WebGpuShaderBufferResource>& shaderBuffers,
-                                      std::unordered_map<uint32, uint32>& boundShaderBuffers,
-                                      const WebGpuTextureManager& textureManager)
+                                       const std::unordered_map<uint32, WebGpuShaderBufferResource>& shaderBuffers,
+                                       std::unordered_map<uint32, uint32>& boundShaderBuffers,
+                                       const WebGpuTextureManager& textureManager)
 {
     const auto currentProgramId = shaderManager.GetCurrentProgramId();
     if (currentProgramId == 0)
@@ -222,7 +221,7 @@ void RebuildBindGroupForCurrentProgram(WebGpuShaderManager& shaderManager, WGPUD
     }
 
     program->bindGroup = CreateBindGroupForState(*program, device, shaderBuffers, boundShaderBuffers,
-                                                textureManager.GetActiveTextureAssignments(), textureManager);
+                                                 textureManager.GetActiveTextureAssignments(), textureManager);
 }
 }  // namespace
 
@@ -236,7 +235,7 @@ struct WebGpuApi::Impl
     WebGpuShaderManager shaderManager;
     WebGpuFrameBufferManager frameBufferManager;
     std::vector<WebGpuDrawCall> queuedDrawCalls;
-    mat4 viewMatrix = mat4(1.f);
+    mat4 viewMatrix       = mat4(1.f);
     mat4 projectionMatrix = mat4(1.f);
 
     uint32 nextShaderBufferId = 1;
@@ -386,16 +385,16 @@ void WebGpuApi::PrepareFrame()
     }
 
     WGPURenderPassColorAttachment colorAttachment{};
-    colorAttachment.view = context.frameTextureView;
+    colorAttachment.view       = context.frameTextureView;
     colorAttachment.depthSlice = WGPU_DEPTH_SLICE_UNDEFINED;
-    colorAttachment.loadOp = WGPULoadOp_Clear;
-    colorAttachment.storeOp = WGPUStoreOp_Store;
+    colorAttachment.loadOp     = WGPULoadOp_Clear;
+    colorAttachment.storeOp    = WGPUStoreOp_Store;
     colorAttachment.clearValue = WGPUColor{bgColor.value.x, bgColor.value.y, bgColor.value.z, bgColor.value.w};
 
     WGPURenderPassDescriptor renderPassDescriptor{};
-    renderPassDescriptor.label = WGPUStringView{"WebGPU Frame Render Pass", WGPU_STRLEN};
+    renderPassDescriptor.label                = WGPUStringView{"WebGPU Frame Render Pass", WGPU_STRLEN};
     renderPassDescriptor.colorAttachmentCount = 1;
-    renderPassDescriptor.colorAttachments = &colorAttachment;
+    renderPassDescriptor.colorAttachments     = &colorAttachment;
 
     context.frameRenderPass = wgpuCommandEncoderBeginRenderPass(context.frameCommandEncoder, &renderPassDescriptor);
     if (!context.frameRenderPass)
@@ -534,9 +533,9 @@ ID WebGpuApi::CreateShaderBuffer(uint32 bindLocation, uint32 size, DrawFlag)
     }
 
     WGPUBufferDescriptor descriptor{};
-    descriptor.label = WGPUStringView{"WebGPU Uniform Buffer", WGPU_STRLEN};
-    descriptor.size = size;
-    descriptor.usage = WGPUBufferUsage_CopyDst | WGPUBufferUsage_Uniform;
+    descriptor.label            = WGPUStringView{"WebGPU Uniform Buffer", WGPU_STRLEN};
+    descriptor.size             = size;
+    descriptor.usage            = WGPUBufferUsage_CopyDst | WGPUBufferUsage_Uniform;
     descriptor.mappedAtCreation = WGPU_FALSE;
 
     WGPUBuffer buffer = wgpuDeviceCreateBuffer(impl_->context.device, &descriptor);
@@ -545,7 +544,7 @@ ID WebGpuApi::CreateShaderBuffer(uint32 bindLocation, uint32 size, DrawFlag)
         return std::nullopt;
     }
 
-    const auto id = impl_->nextShaderBufferId++;
+    const auto id            = impl_->nextShaderBufferId++;
     impl_->shaderBuffers[id] = WebGpuShaderBufferResource{buffer, bindLocation, size, false, std::vector<uint8_t>(size)};
     return id;
 }
@@ -557,9 +556,9 @@ ID WebGpuApi::CreateShaderStorageBuffer(uint32 bindLocation, uint32 size, DrawFl
     }
 
     WGPUBufferDescriptor descriptor{};
-    descriptor.label = WGPUStringView{"WebGPU Storage Buffer", WGPU_STRLEN};
-    descriptor.size = size;
-    descriptor.usage = WGPUBufferUsage_CopyDst | WGPUBufferUsage_Storage;
+    descriptor.label            = WGPUStringView{"WebGPU Storage Buffer", WGPU_STRLEN};
+    descriptor.size             = size;
+    descriptor.usage            = WGPUBufferUsage_CopyDst | WGPUBufferUsage_Storage;
     descriptor.mappedAtCreation = WGPU_FALSE;
 
     WGPUBuffer buffer = wgpuDeviceCreateBuffer(impl_->context.device, &descriptor);
@@ -568,7 +567,7 @@ ID WebGpuApi::CreateShaderStorageBuffer(uint32 bindLocation, uint32 size, DrawFl
         return std::nullopt;
     }
 
-    const auto id = impl_->nextShaderBufferId++;
+    const auto id            = impl_->nextShaderBufferId++;
     impl_->shaderBuffers[id] = WebGpuShaderBufferResource{buffer, bindLocation, size, true, std::vector<uint8_t>(size)};
     return id;
 }
@@ -637,25 +636,25 @@ uint32 WebGpuApi::BindShaderBuffer(uint32 id)
     }
 
     const auto bindLocation = it->second.bindLocation;
-    const auto previous = impl_->boundShaderBuffers.contains(bindLocation) ? impl_->boundShaderBuffers[bindLocation] : 0u;
+    const auto previous     = impl_->boundShaderBuffers.contains(bindLocation) ? impl_->boundShaderBuffers[bindLocation] : 0u;
     impl_->boundShaderBuffers[bindLocation] = id;
 
     RebuildBindGroupForCurrentProgram(impl_->shaderManager, impl_->context.device, impl_->shaderBuffers,
-                                     impl_->boundShaderBuffers, impl_->textureManager);
+                                      impl_->boundShaderBuffers, impl_->textureManager);
     return previous;
 }
 void WebGpuApi::UseShader(uint32 shaderId)
 {
     impl_->shaderManager.UseShader(shaderId);
     RebuildBindGroupForCurrentProgram(impl_->shaderManager, impl_->context.device, impl_->shaderBuffers,
-                                     impl_->boundShaderBuffers, impl_->textureManager);
+                                      impl_->boundShaderBuffers, impl_->textureManager);
 }
 ID WebGpuApi::CreateTexture(const Utils::Image& image, TextureFilter filter, TextureMipmap mipmap)
 {
     return impl_->textureManager.CreateTexture(image, filter, mipmap);
 }
 ID WebGpuApi::CreateTexture(const std::vector<Utils::Image>& images, GraphicsApi::TextureFilter filter,
-                           GraphicsApi::TextureMipmap mipmap)
+                            GraphicsApi::TextureMipmap mipmap)
 {
     return impl_->textureManager.CreateTexture(images, filter, mipmap);
 }
@@ -722,7 +721,7 @@ void WebGpuApi::DeleteObject(uint32 id)
 
     impl_->textureManager.DeleteTexture(id);
     RebuildBindGroupForCurrentProgram(impl_->shaderManager, impl_->context.device, impl_->shaderBuffers,
-                                     impl_->boundShaderBuffers, impl_->textureManager);
+                                      impl_->boundShaderBuffers, impl_->textureManager);
 }
 void WebGpuApi::DeleteObject(const std::vector<uint32>& ids)
 {
@@ -760,7 +759,7 @@ void WebGpuApi::DeleteShaderBuffer(uint32 id)
 
     impl_->shaderBuffers.erase(it);
     RebuildBindGroupForCurrentProgram(impl_->shaderManager, impl_->context.device, impl_->shaderBuffers,
-                                     impl_->boundShaderBuffers, impl_->textureManager);
+                                      impl_->boundShaderBuffers, impl_->textureManager);
 }
 void WebGpuApi::DeleteShaderBuffer(const std::vector<uint32>& ids)
 {
@@ -822,9 +821,9 @@ void WebGpuApi::RenderMesh(uint32 meshId)
     }
 
     WebGpuDrawCall drawCall{};
-    drawCall.programId = activeProgramId;
-    drawCall.meshId = meshId;
-    drawCall.boundShaderBuffers = impl_->boundShaderBuffers;
+    drawCall.programId                = activeProgramId;
+    drawCall.meshId                   = meshId;
+    drawCall.boundShaderBuffers       = impl_->boundShaderBuffers;
     drawCall.activeTextureAssignments = impl_->textureManager.GetActiveTextureAssignments();
     impl_->queuedDrawCalls.push_back(drawCall);
 }
@@ -842,10 +841,10 @@ void WebGpuApi::RenderProcedural(uint32 count)
     }
 
     WebGpuDrawCall drawCall{};
-    drawCall.programId = activeProgramId;
-    drawCall.proceduralVertexCount = count;
-    drawCall.isProcedural = true;
-    drawCall.boundShaderBuffers = impl_->boundShaderBuffers;
+    drawCall.programId                = activeProgramId;
+    drawCall.proceduralVertexCount    = count;
+    drawCall.isProcedural             = true;
+    drawCall.boundShaderBuffers       = impl_->boundShaderBuffers;
     drawCall.activeTextureAssignments = impl_->textureManager.GetActiveTextureAssignments();
     impl_->queuedDrawCalls.push_back(drawCall);
 }
@@ -872,29 +871,17 @@ void WebGpuApi::RenderQuad()
     {
         MeshRawData quadMeshData{};
         quadMeshData.positions_ = {
-            -1.0f, -1.0f, 0.0f,
-             1.0f, -1.0f, 0.0f,
-             1.0f,  1.0f, 0.0f,
-            -1.0f,  1.0f, 0.0f,
+            -1.0f, -1.0f, 0.0f, 1.0f, -1.0f, 0.0f, 1.0f, 1.0f, 0.0f, -1.0f, 1.0f, 0.0f,
         };
         quadMeshData.textCoords_ = {
-            0.0f, 0.0f,
-            1.0f, 0.0f,
-            1.0f, 1.0f,
-            0.0f, 1.0f,
+            0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f,
         };
         quadMeshData.indices_ = {0u, 1u, 2u, 0u, 2u, 3u};
         quadMeshData.normals_ = {
-            0.0f, 0.0f, 1.0f,
-            0.0f, 0.0f, 1.0f,
-            0.0f, 0.0f, 1.0f,
-            0.0f, 0.0f, 1.0f,
+            0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f,
         };
         quadMeshData.tangents_ = {
-            1.0f, 0.0f, 0.0f,
-            1.0f, 0.0f, 0.0f,
-            1.0f, 0.0f, 0.0f,
-            1.0f, 0.0f, 0.0f,
+            1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
         };
 
         impl_->meshManager.SetDevice(impl_->context.device, impl_->context.queue);

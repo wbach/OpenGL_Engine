@@ -10,7 +10,7 @@ namespace Utils
 {
 struct ImageDataPtrVisitor
 {
-    template<typename T>
+    template <typename T>
     const void* operator()(const std::vector<T>& input) const
     {
         return &input[0];
@@ -24,7 +24,7 @@ struct ImageDataPtrVisitor
 
 struct ImageDataIsEmptyVisitor
 {
-    template<typename T>
+    template <typename T>
     bool operator()(const std::vector<T>& input) const
     {
         return input.empty();
@@ -38,7 +38,7 @@ struct ImageDataIsEmptyVisitor
 
 struct ImageDataClearVisitor
 {
-    template<typename T>
+    template <typename T>
     void operator()(std::vector<T>& input) const
     {
         input.clear();
@@ -64,27 +64,38 @@ public:
     {
         if (startIndex + (channels - 1) < data.size())
         {
-            auto getValue = [&](uint8 channelIdx) -> T {
+            auto getValue = [&](uint8 channelIdx) -> T
+            {
                 if constexpr (std::is_same_v<T, uint8>)
                 {
                     switch (channelIdx)
                     {
-                        case 0: return color.r();
-                        case 1: return color.g();
-                        case 2: return color.b();
-                        case 3: return color.a();
-                        default: return 0;
+                        case 0:
+                            return color.r();
+                        case 1:
+                            return color.g();
+                        case 2:
+                            return color.b();
+                        case 3:
+                            return color.a();
+                        default:
+                            return 0;
                     }
                 }
                 else if constexpr (std::is_same_v<T, uint16>)
                 {
                     switch (channelIdx)
                     {
-                        case 0: return color.r16();
-                        case 1: return color.g16();
-                        case 2: return color.b16();
-                        case 3: return color.a16();
-                        default: return 0;
+                        case 0:
+                            return color.r16();
+                        case 1:
+                            return color.g16();
+                        case 2:
+                            return color.b16();
+                        case 3:
+                            return color.a16();
+                        default:
+                            return 0;
                     }
                 }
                 else

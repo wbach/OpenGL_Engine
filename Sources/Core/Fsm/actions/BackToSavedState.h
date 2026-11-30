@@ -1,6 +1,6 @@
 #pragma once
-#include <Logger/Log.h>
 #include <Core/Logger/TypeName.h>
+#include <Logger/Log.h>
 
 #include <variant>
 

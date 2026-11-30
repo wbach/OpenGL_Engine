@@ -8,7 +8,6 @@
 #include "Tests/Mocks/Resources/ResourcesManagerMock.h"
 #include "Tests/UT/Components/BaseComponent.h"
 
-
 namespace GameEngine
 {
 namespace MT

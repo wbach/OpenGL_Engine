@@ -1,3 +1,5 @@
+#include <Containers/IdPool.h>
+#include <Core/Image/Image.h>
 #include <GameEngine/Components/Camera/CameraComponent.h>
 #include <GameEngine/Components/Camera/ThridPersonCamera/ThridPersonCameraComponent.h>
 #include <GameEngine/Components/ComponentController.h>
@@ -17,8 +19,6 @@
 #include <Renderers/GUI/Manager.h>
 #include <Scene/TweenManager.h>
 #include <Types.h>
-#include <Containers/IdPool.h>
-#include <Core/Image/Image.h>
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 

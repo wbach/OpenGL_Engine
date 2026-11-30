@@ -1,9 +1,9 @@
 #include "FontManager.h"
 
+#include <Containers/Variant.h>
+#include <Image/ImageUtils.h>
 #include <Logger/Log.h>
 #include <SDL2/SDL_ttf.h>
-#include <Image/ImageUtils.h>
-#include <Containers/Variant.h>
 
 #include <filesystem>
 #include <magic_enum/magic_enum.hpp>

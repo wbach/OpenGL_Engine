@@ -12,13 +12,13 @@ class RestState;
 class SleepState;
 class SuspendedState;
 
-class EatState : public Utils::StateMachine::Will<
-                     Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,
-                     Utils::StateMachine::On<WorkStarted, Utils::StateMachine::TransitionTo<WorkState>>,
-                     Utils::StateMachine::On<SleepStarted, Utils::StateMachine::TransitionTo<SleepState>>,
-                     Utils::StateMachine::On<Suspend, Utils::StateMachine::TransitionTo<SuspendedState>>,
-                     Utils::StateMachine::On<Resume, Utils::StateMachine::TransitionTo<EatState>>,
-                     Utils::StateMachine::On<RestStarted, Utils::StateMachine::TransitionTo<RestState>>>
+class EatState
+    : public Utils::StateMachine::Will<Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,
+                                       Utils::StateMachine::On<WorkStarted, Utils::StateMachine::TransitionTo<WorkState>>,
+                                       Utils::StateMachine::On<SleepStarted, Utils::StateMachine::TransitionTo<SleepState>>,
+                                       Utils::StateMachine::On<Suspend, Utils::StateMachine::TransitionTo<SuspendedState>>,
+                                       Utils::StateMachine::On<Resume, Utils::StateMachine::TransitionTo<EatState>>,
+                                       Utils::StateMachine::On<RestStarted, Utils::StateMachine::TransitionTo<RestState>>>
 {
 public:
     void onEnter()

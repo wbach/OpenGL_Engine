@@ -1,7 +1,9 @@
 #include "GameEngine/Scene/Scene.hpp"
+
 #include <GameEngine/Renderers/GUI/Text/Text.h>
 #include <Math/GLM/GLMUtils.h>
 #include <gtest/gtest.h>
+
 #include "GameEngine/Resources/ResourceManager.h"
 #include "Tests/Mocks/Api/GraphicsApiMock.h"
 #include "Tests/Mocks/Api/WindowApiMock.hpp"
@@ -25,7 +27,7 @@ struct SceneTest : public Scene
 
     ~SceneTest()
     {
-        /* LOG TO FIX*/  LOG_ERROR << ("");
+        /* LOG TO FIX*/ LOG_ERROR << ("");
     }
 
     GraphicsApi::WindowApiMock windowApiMock_;
@@ -40,7 +42,7 @@ struct SceneShould : public ::testing::Test
 
     ~SceneShould()
     {
-        /* LOG TO FIX*/  LOG_ERROR << ("");
+        /* LOG TO FIX*/ LOG_ERROR << ("");
     }
 
     GraphicsApi::WindowApiMock windowApiMock_;

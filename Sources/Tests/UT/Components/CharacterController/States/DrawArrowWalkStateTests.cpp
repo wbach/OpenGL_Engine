@@ -29,7 +29,8 @@ TEST_F(CharacterControllerTests, DrawArrowWalk_RotateLeftEvent)
 {
     prepareState(*this);
     EXPECT_CALL(physicsApiMock_, SetRotation(rigidbodyid, Matcher<const Quaternion&>(_))).Times(AtLeast(1));
-    triggerAndExpect<RotateLeftEvent>({sut_.animationClipsNames_.aim.draw, sut_.animationClipsNames_.armed.movement.walk.forward});
+    triggerAndExpect<RotateLeftEvent>(
+        {sut_.animationClipsNames_.aim.draw, sut_.animationClipsNames_.armed.movement.walk.forward});
 }
 TEST_F(CharacterControllerTests, DrawArrowWalk_RotateRightEvent)
 {

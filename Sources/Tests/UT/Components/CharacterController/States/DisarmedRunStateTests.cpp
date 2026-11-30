@@ -20,7 +20,7 @@ TEST_F(CharacterControllerTests, DisarmedRunState_CrouchChangeStateEvent)
     prepareState(*this);
     expectForwardVelocity(DEFAULT_WALK_SPEED);
     triggerAndExpect<CrouchChangeStateEvent>({sut_.animationClipsNames_.disarmed.movement.crouch.forward},
-                                            {ADVANCED_TIME_TRANSITION_TIME, ADVANCED_TIME_CLIP_TIME / 2.f});
+                                             {ADVANCED_TIME_TRANSITION_TIME, ADVANCED_TIME_CLIP_TIME / 2.f});
 }
 
 TEST_F(CharacterControllerTests, DisarmedRunState_DrawArrowEvent)
@@ -45,7 +45,7 @@ TEST_F(CharacterControllerTests, DisarmedRunState_AimStopDuringDrawArrowEvent)
         {sut_.animationClipsNames_.armed.movement.run.forward, sut_.animationClipsNames_.equip.front()},
         {ADVANCED_TIME_TRANSITION_TIME, ADVANCED_TIME_CLIP_TIME / 2.f});
     triggerAndExpect<AimStopEvent>({sut_.animationClipsNames_.armed.movement.run.forward},
-                                  {ADVANCED_TIME_CLIP_TIME / 2.f, ADVANCED_TIME_TRANSITION_TIME});
+                                   {ADVANCED_TIME_CLIP_TIME / 2.f, ADVANCED_TIME_TRANSITION_TIME});
 
     // Extra check
     Update(ADVANCED_TIME_CLIP_TIME);
@@ -160,7 +160,7 @@ TEST_F(CharacterControllerTests, DisarmedRunState_RotateTargetEvent)
 
     auto targetRotation = createRotaion(DEFAULT_TURN_SPEED, ADVANCED_TIME_TRANSITION_TIME);
     triggerAndExpect<RotateTargetEvent>(RotateTargetEvent{targetRotation.value_},
-                                       {sut_.animationClipsNames_.disarmed.movement.run.forward});
+                                        {sut_.animationClipsNames_.disarmed.movement.run.forward});
 }
 
 TEST_F(CharacterControllerTests, DisarmedRunState_SprintStateChangeEvent)
@@ -337,7 +337,7 @@ TEST_F(CharacterControllerTests, DisarmedRunState_StartDialogEvent)
     expectNoMove();
     expectNoRotation();
     triggerAndExpect({sut_.animationClipsNames_.disarmed.dialog.listen}, {ADVANCED_TIME_TRANSITION_TIME},
-                    StartDialogEvent{.role = StartDialogEvent::Role::Listener});
+                     StartDialogEvent{.role = StartDialogEvent::Role::Listener});
     triggerAndExpect<EndDialogEvent>({sut_.animationClipsNames_.disarmed.posture.stand.idle}, {ADVANCED_TIME_TRANSITION_TIME});
 }
 

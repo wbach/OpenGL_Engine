@@ -1,8 +1,8 @@
 #pragma once
-#include "Crouch.h"
 #include "CharacterControllerCommonDefs.h"
-#include "IdleStateBase.h"
+#include "Crouch.h"
 #include "Disarmed.h"
+#include "IdleStateBase.h"
 namespace GameEngine
 {
 namespace Components

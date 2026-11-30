@@ -46,8 +46,8 @@ struct Theme
 
     struct EditText
     {
-       Text text;
-       Sprite background;
+        Text text;
+        Sprite background;
     };
 
     struct Window

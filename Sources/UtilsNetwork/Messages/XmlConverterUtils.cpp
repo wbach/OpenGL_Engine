@@ -10,4 +10,4 @@ IMessageData CreatePayload(TreeNode& root)
     std::copy(s.begin(), s.end(), std::back_inserter(v));
     return v;
 }
-}
+}  // namespace Network

@@ -1,9 +1,10 @@
 #include "DebugRenderer.h"
 
 #include <Common/Transform.h>
+#include <Containers/Variant.h>
 #include <Logger/Log.h>
 #include <Math/GLM/GLMUtils.h>
-#include <Containers/Variant.h>
+#include <Types.h>
 
 #include <algorithm>
 #include <numbers>
@@ -28,7 +29,6 @@
 #include "GameEngine/Scene/Navigation/GridNavigation.h"
 #include "GameEngine/Scene/Navigation/NavigationManager.h"
 #include "GameEngine/Scene/Scene.hpp"
-#include <Types.h>
 #include "Utils/Utils.h"
 #include "glm/geometric.hpp"
 

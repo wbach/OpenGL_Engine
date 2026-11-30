@@ -1,7 +1,8 @@
 #pragma once
-#include <Input/KeysSubscriptionsManager.h>
 #include <Core/Fsm/Actions.h>
 #include <Core/Fsm/actions/Update.h>
+#include <Input/KeysSubscriptionsManager.h>
+#include <Types.h>
 
 #include <optional>
 #include <string>
@@ -11,7 +12,6 @@
 #include "GameEngine/Audio/AudioId.h"
 #include "GameEngine/Audio/PlayParameters.h"
 #include "GameEngine/Objects/GameObject.h"
-#include <Types.h>
 
 namespace GameEngine
 {

@@ -188,7 +188,7 @@ void BuildComponentLogFrame::Build()
     // cmd = "cmd /c call " + vcvars + " && msbuild " + solutionFile.string() + " /t:Build /p:Configuration=Release
     // /p:Platform=x64";
 #else
-    cmd = "sh -c \"cmake .. -DCOMPONENTS_DIR=Data/Components -DENGINE_INCLUDE_DIR=" + engineIncludesDir.string() +
+    cmd           = "sh -c \"cmake .. -DCOMPONENTS_DIR=Data/Components -DENGINE_INCLUDE_DIR=" + engineIncludesDir.string() +
           " && cmake --build .\"";
 #endif
 

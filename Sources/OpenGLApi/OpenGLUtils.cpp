@@ -1,4 +1,5 @@
 #include "OpenGLUtils.h"
+
 #include "Logger/Log.h"
 
 namespace OpenGLApi
@@ -38,8 +39,7 @@ void VaoCreator::AddIndicesBuffer(const IndicesVector& indices)
     vao_.sizeInBytes += indices.size() * sizeof(IndicesDataType);
 }
 
-void VaoCreator::AddStaticAttributePatch(VertexBufferObjects type, uint32 coordinateSize,
-                                         const std::vector<float>& data)
+void VaoCreator::AddStaticAttributePatch(VertexBufferObjects type, uint32 coordinateSize, const std::vector<float>& data)
 {
     if (data.empty())
     {
@@ -102,7 +102,7 @@ void VaoCreator::AddStaticAttribute(VertexBufferObjects type, uint32 coordinateS
     int vsize     = data.size() / 3;
     if (type == VertexBufferObjects::POSITION and vsize > maxNumber)
     {
-       /* LOG TO FIX*/  LOG_ERROR << ("To many vertices in model.");
+        /* LOG TO FIX*/ LOG_ERROR << ("To many vertices in model.");
     }
 }
 
@@ -152,8 +152,7 @@ void VaoCreator::CreateVao()
 void VaoCreator::AllocateDynamicArray(uint32 attributeNumber, uint32 dataSize, uint32 dataLength, uint32 offset)
 {
     glEnableVertexAttribArray(attributeNumber);
-    glVertexAttribPointer(attributeNumber, dataSize, GL_FLOAT, GL_FALSE, dataLength,
-                          (const GLvoid*)(offset * sizeof(GLfloat)));
+    glVertexAttribPointer(attributeNumber, dataSize, GL_FLOAT, GL_FALSE, dataLength, (const GLvoid*)(offset * sizeof(GLfloat)));
     glVertexAttribDivisor(attributeNumber, 1);
 }
 
@@ -247,8 +246,7 @@ GLuint StoreDataInAttributesList(int attributeNumber, int coordinateSize, const 
 GLuint StoreDataInAttributesListInstanced(uint32 attributeNumber, uint32 dataSize, uint32 dataLength, uint32 offset)
 {
     glEnableVertexAttribArray(attributeNumber);
-    glVertexAttribPointer(attributeNumber, dataSize, GL_FLOAT, GL_FALSE, dataLength,
-                          (const GLvoid*)(offset * sizeof(GLfloat)));
+    glVertexAttribPointer(attributeNumber, dataSize, GL_FLOAT, GL_FALSE, dataLength, (const GLvoid*)(offset * sizeof(GLfloat)));
     glVertexAttribDivisor(attributeNumber, 1);
     glEnableVertexAttribArray(attributeNumber);
     return 0;
@@ -324,7 +322,7 @@ std::string GetGlError()
     auto code = glGetError();
     if (code != GL_NO_ERROR)
     {
-        result = "(" + std::to_string(code) + ") " +  (reinterpret_cast<const char*>(gluErrorString(code)));
+        result = "(" + std::to_string(code) + ") " + (reinterpret_cast<const char*>(gluErrorString(code)));
     }
 
     return result;

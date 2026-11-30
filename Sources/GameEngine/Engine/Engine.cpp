@@ -1,11 +1,11 @@
 #include "Engine.h"
 
+#include <Containers/Variant.h>
 #include <GraphicsApi/IGraphicsApi.h>
 #include <Input/InputManager.h>
 #include <Logger/Log.h>
 #include <Threading/IThreadSync.h>
 #include <Threading/ThreadSubscriber.h>
-#include <Containers/Variant.h>
 #include <signal.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
@@ -255,8 +255,7 @@ Engine::Engine(std::unique_ptr<Physics::IPhysicsApi> physicsApi, std::unique_ptr
         });
 
     quitApiSubId_ = engineContext_.GetGraphicsApi().GetWindowApi().SubscribeForEvent(
-        [&](const auto& event)
-        {
+        [&](const auto& event) {
             std::visit(visitor{[&](const GraphicsApi::QuitEvent&) { Quit(); }, [](const GraphicsApi::DropFileEvent&) {}}, event);
         });
 }
@@ -345,16 +344,16 @@ void Engine::ProcessEngineEvents()
 
     for (auto& event : events)
     {
-        std::visit(
-            visitor{[&](const SetGameStateFlag& e)
-                    {
-                        engineContext_.GetGameState().setFlag(e.flag, e.value);
-                        engineContext_.GetQuestManager().onSetFlag(e.flag, e.value);
-                    },
-                    [&](const SceneStartedEvent&) { engineContext_.GetQuestManager().onSceneStarted(); }, [&](const QuitEvent& e)
-                    { Quit(e); }, [&](const ChangeSceneEvent& e) { engineContext_.GetSceneManager().ProcessEvent(e); },
-                    [&](const ChangeSceneConfirmEvent& e) { engineContext_.GetSceneManager().ProcessEvent(e); }},
-            event);
+        std::visit(visitor{[&](const SetGameStateFlag& e)
+                           {
+                               engineContext_.GetGameState().setFlag(e.flag, e.value);
+                               engineContext_.GetQuestManager().onSetFlag(e.flag, e.value);
+                           },
+                           [&](const SceneStartedEvent&) { engineContext_.GetQuestManager().onSceneStarted(); },
+                           [&](const QuitEvent& e) { Quit(e); },
+                           [&](const ChangeSceneEvent& e) { engineContext_.GetSceneManager().ProcessEvent(e); },
+                           [&](const ChangeSceneConfirmEvent& e) { engineContext_.GetSceneManager().ProcessEvent(e); }},
+                   event);
     }
 }
 

@@ -16,4 +16,4 @@ struct SimpleQuad
     void Render(int att = 1);
     uint32 mode;
 };
-} // namespace GameEngine
+}  // namespace OpenGLApi

@@ -1,4 +1,9 @@
+#include <Containers/IdPool.h>
 #include <GameEngine/Components/Physics/Terrain/TerrainHeightGetter.h>
+#include <Input/KeyCodes.h>
+#include <Logger/Log.h>
+#include <Threading/IThreadSync.h>
+#include <Types.h>
 
 #include <functional>
 #include <limits>
@@ -10,12 +15,7 @@
 #include "DebugTools/Painter/CircleBrush.h"
 #include "DebugTools/Painter/HeightPainter.h"
 #include "DebugTools/Painter/Interpolation.h"
-#include <Threading/IThreadSync.h>
-#include <Containers/IdPool.h>
-#include <Input/KeyCodes.h>
-#include <Logger/Log.h>
 #include "Tests/UT/EngineBasedTest.h"
-#include <Types.h>
 #include "gmock/gmock.h"
 
 using namespace ::testing;

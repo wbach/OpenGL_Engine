@@ -1,5 +1,6 @@
 #pragma once
 #include <Input/InputManager.h>
+
 #include <array>
 
 class wxMouseEvent;
@@ -9,8 +10,8 @@ namespace WxEditor
 class WxInputManager : public Input::InputManager
 {
 public:
-    using KeyBuffer = std::array<bool, 1000>;
-    using WrapPointerFunc = std::function<void (int, int)>;
+    using KeyBuffer       = std::array<bool, 1000>;
+    using WrapPointerFunc = std::function<void(int, int)>;
 
     WxInputManager(const vec2i&, WrapPointerFunc);
     void OnMouseMove(wxMouseEvent&);

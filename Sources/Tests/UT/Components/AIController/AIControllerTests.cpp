@@ -1,3 +1,4 @@
+#include <Core/Time/DeltaTime.h>
 #include <GameEngine/Components/Controllers/AI/AIController.h>
 #include <GameEngine/Components/Controllers/AI/Professions/ScoutProfessionComponent.h>
 #include <GameEngine/Components/Controllers/AI/ReactionStateMachine/States/CombatState/CombatState.h>
@@ -8,7 +9,6 @@
 #include <GameEngine/Components/Physics/CapsuleShape.h>
 #include <GameEngine/Components/Physics/Rigidbody.h>
 #include <GameEngine/Time/DayNightCycle.h>
-#include <Core/Time/DeltaTime.h>
 
 #include <GameEngine/Components/Controllers/AI/AIControllerImpl.inl>
 
@@ -32,7 +32,8 @@ struct AIControllerTests : public EngineBasedTest
         PrintCurrentTime();
         for (int i = 0; i < steps; ++i)
         {
-            scene->FullUpdate(Utils::Time::DeltaTime(static_cast<int64>(deltaTime * Utils::Time::DeltaTime::NANOSECONDS_PER_SECOND)));
+            scene->FullUpdate(
+                Utils::Time::DeltaTime(static_cast<int64>(deltaTime * Utils::Time::DeltaTime::NANOSECONDS_PER_SECOND)));
         }
         PrintCurrentTime();
     }
@@ -64,7 +65,8 @@ struct AIControllerTests : public EngineBasedTest
 
         for (int i = 0; i < steps; ++i)
         {
-            scene->FullUpdate(Utils::Time::DeltaTime(static_cast<int64>(deltaTime * Utils::Time::DeltaTime::NANOSECONDS_PER_SECOND)));
+            scene->FullUpdate(
+                Utils::Time::DeltaTime(static_cast<int64>(deltaTime * Utils::Time::DeltaTime::NANOSECONDS_PER_SECOND)));
             PrintCurrentTime();
 
             if (routine_->GetCurrentBehaviorState() != expectedRoutineState)
@@ -168,7 +170,7 @@ TEST_F(AIControllerTests, Routine_SleepToWork)
     ASSERT_EQ(routine_->GetCurrentBehaviorState(), AIBehaviorState::Work);
 }
 
-TEST_F(AIControllerTests, DISABLED_FullDayCycle_AllFourStates) //WIP
+TEST_F(AIControllerTests, DISABLED_FullDayCycle_AllFourStates)  // WIP
 {
     routine_->ClearSteps();
     routine_->AddStep(RoutineStep{.startHour = 7, .startMinute = 0, .behaviorState = AIBehaviorState::Eat});

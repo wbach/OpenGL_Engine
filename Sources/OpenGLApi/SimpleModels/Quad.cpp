@@ -1,4 +1,5 @@
 #include "Quad.h"
+
 #include "OpenGLApi/OpenGLUtils.h"
 
 namespace OpenGLApi
@@ -43,4 +44,4 @@ void SimpleQuad::Render(int att)
 
     SimpleRenderVao(vao, indicesSize, att, mode);
 }
-}  // namespace GameEngine
+}  // namespace OpenGLApi

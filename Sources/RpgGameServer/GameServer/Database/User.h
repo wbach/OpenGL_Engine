@@ -3,12 +3,12 @@
 
 namespace GameServer
 {
-	namespace Database
-	{
-		struct User
-		{
-			uint32		id;
-			std::string name;
-		};
-	} // DataBase
-} // GameServer
+namespace Database
+{
+struct User
+{
+    uint32 id;
+    std::string name;
+};
+}  // namespace Database
+}  // namespace GameServer

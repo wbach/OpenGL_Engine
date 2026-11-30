@@ -1,4 +1,5 @@
 #include "Intersection.h"
+
 #include "Objects/IObject.h"
 #include "Ray.h"
 

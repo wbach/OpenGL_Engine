@@ -55,4 +55,4 @@ std::optional<float> ImageFilter::getSample(uint32 x, uint32 y) const
     return std::nullopt;
 }
 
-}  // namespace GraphicsApi
+}  // namespace Utils

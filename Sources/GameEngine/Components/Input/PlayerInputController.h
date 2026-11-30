@@ -11,7 +11,7 @@ class CharacterController;
 DECLARE_COMPONENT(PlayerInputController)
 {
 public:
-    PlayerInputController(ComponentContext&, GameObject&);
+    PlayerInputController(ComponentContext &, GameObject &);
 
     void Init();
     void CleanUp() override;

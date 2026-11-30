@@ -10,10 +10,10 @@ namespace Components
 class AIAmbientState;
 
 class AIMoveToState : public AIStateBase,
-                     public Utils::StateMachine::Will<
-                         Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,
-                         Utils::StateMachine::On<MoveToTargetEvent, Utils::StateMachine::Update>,
-                         Utils::StateMachine::On<TargetReachedEvent, Utils::StateMachine::TransitionTo<AIAmbientState>>>
+                      public Utils::StateMachine::Will<
+                          Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,
+                          Utils::StateMachine::On<MoveToTargetEvent, Utils::StateMachine::Update>,
+                          Utils::StateMachine::On<TargetReachedEvent, Utils::StateMachine::TransitionTo<AIAmbientState>>>
 {
 public:
     AIMoveToState(AIControllerContext&);

@@ -1,9 +1,9 @@
 #include "WebGpuShaderManager.h"
 
-#include <algorithm>
 #include <Logger/Log.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
+#include <algorithm>
 #include <magic_enum/magic_enum.hpp>
 
 namespace GraphicsApi::WebGpu
@@ -72,22 +72,21 @@ const std::unordered_map<GraphicsApi::ShaderProgramType, GraphicsApi::ShadersFil
      {{GraphicsApi::ShaderType::VERTEX_SHADER, "Default.vert.wgsl"},
       {GraphicsApi::ShaderType::FRAGMENT_SHADER, "Default.frag.wgsl"}}}};
 
-void AddOrMergeBindGroupEntry(std::vector<WGPUBindGroupLayoutEntry>& bindEntries, uint32_t binding,
-                              WGPUShaderStage visibility, const std::string& resourceText)
+void AddOrMergeBindGroupEntry(std::vector<WGPUBindGroupLayoutEntry>& bindEntries, uint32_t binding, WGPUShaderStage visibility,
+                              const std::string& resourceText)
 {
-    auto it = std::find_if(bindEntries.begin(), bindEntries.end(), [binding](const auto& entry) {
-        return entry.binding == binding;
-    });
+    auto it =
+        std::find_if(bindEntries.begin(), bindEntries.end(), [binding](const auto& entry) { return entry.binding == binding; });
 
     if (it == bindEntries.end())
     {
         WGPUBindGroupLayoutEntry entry{};
-        entry.binding = binding;
+        entry.binding    = binding;
         entry.visibility = visibility;
 
         if (resourceText.find("texture_") != std::string::npos)
         {
-            entry.texture.sampleType = WGPUTextureSampleType_Float;
+            entry.texture.sampleType    = WGPUTextureSampleType_Float;
             entry.texture.viewDimension = WGPUTextureViewDimension_2D;
         }
         else if (resourceText.find("sampler") != std::string::npos)
@@ -96,7 +95,7 @@ void AddOrMergeBindGroupEntry(std::vector<WGPUBindGroupLayoutEntry>& bindEntries
         }
         else
         {
-            entry.buffer.type = WGPUBufferBindingType_Uniform;
+            entry.buffer.type           = WGPUBufferBindingType_Uniform;
             entry.buffer.minBindingSize = 0;
         }
 
@@ -108,11 +107,12 @@ void AddOrMergeBindGroupEntry(std::vector<WGPUBindGroupLayoutEntry>& bindEntries
 }
 
 std::vector<WGPUBindGroupLayoutEntry> BuildBindGroupLayoutEntries(const std::string& vertexSource,
-                                                                const std::string& fragmentSource)
+                                                                  const std::string& fragmentSource)
 {
     std::vector<WGPUBindGroupLayoutEntry> bindEntries;
 
-    const auto collectBindings = [&](const std::string& source, WGPUShaderStage visibility) {
+    const auto collectBindings = [&](const std::string& source, WGPUShaderStage visibility)
+    {
         std::size_t searchStart = 0;
         while (true)
         {
@@ -129,7 +129,7 @@ std::vector<WGPUBindGroupLayoutEntry> BuildBindGroupLayoutEntries(const std::str
                 break;
             }
 
-            const auto bindingText = source.substr(startParen, endParen - startParen);
+            const auto bindingText  = source.substr(startParen, endParen - startParen);
             const auto bindingValue = std::stoul(bindingText);
 
             const auto declarationStart = endParen + 1;
@@ -495,7 +495,7 @@ bool WebGpuShaderManager::CreatePipelineForProgram(WebGpuShaderProgram& program)
     }
 
     WGPUPipelineLayoutDescriptor pipelineLayoutDesc{};
-    pipelineLayoutDesc.label                 = WGPUStringView{"WebGPU PipelineLayout", WGPU_STRLEN};
+    pipelineLayoutDesc.label                = WGPUStringView{"WebGPU PipelineLayout", WGPU_STRLEN};
     pipelineLayoutDesc.bindGroupLayoutCount = 1;
     pipelineLayoutDesc.bindGroupLayouts     = &program.bindGroupLayout;
     program.pipelineLayout                  = wgpuDeviceCreatePipelineLayout(device_, &pipelineLayoutDesc);

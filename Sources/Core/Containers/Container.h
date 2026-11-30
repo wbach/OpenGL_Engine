@@ -1,7 +1,8 @@
 #pragma once
+#include <Types.h>
+
 #include <algorithm>
 #include <functional>
-#include <Types.h>
 
 namespace Utils
 {

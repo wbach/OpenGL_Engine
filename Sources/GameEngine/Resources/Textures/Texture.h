@@ -1,4 +1,6 @@
 #pragma once
+#include <Types.h>
+
 #include <string>
 
 #include "../GpuObject.h"
@@ -7,7 +9,6 @@
 #include "GameEngine/Resources/TextureParameters.h"
 #include "GraphicsApi/IGraphicsApi.h"
 #include "TextureFlip.h"
-#include <Types.h>
 
 namespace GameEngine
 {

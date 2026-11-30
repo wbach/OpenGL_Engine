@@ -31,11 +31,11 @@ void WorkState::update(float)
     if (context.profession_)
     {
         context.profession_->ExecuteWork(workLocation);
-        //LOG_DEBUG << "[" << context.gameObject.GetName() << "] ExecuteWork " << workLocation;
+        // LOG_DEBUG << "[" << context.gameObject.GetName() << "] ExecuteWork " << workLocation;
     }
     else
     {
-       // LOG_DEBUG << "[" << context.gameObject.GetName() << "] no profession";
+        // LOG_DEBUG << "[" << context.gameObject.GetName() << "] no profession";
     }
 }
 }  // namespace Components

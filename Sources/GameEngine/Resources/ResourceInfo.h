@@ -1,5 +1,6 @@
 #pragma once
 #include <Types.h>
+
 #include <memory>
 
 namespace GameEngine
@@ -17,4 +18,4 @@ struct ResourceInfo
     ResourceGpuStatus resourceGpuStatus_{ResourceGpuStatus::NotLoaded};
     std::unique_ptr<T> resource_{nullptr};
 };
-} // namespace GameEngine
+}  // namespace GameEngine

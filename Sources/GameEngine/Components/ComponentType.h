@@ -1,7 +1,8 @@
 #pragma once
-#include <string>
 #include <EngineApi.h>
 #include <Utils/Utils.h>
+
+#include <string>
 
 namespace GameEngine
 {

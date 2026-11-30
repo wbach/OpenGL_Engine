@@ -1,13 +1,15 @@
 #include "Threading/ThreadSync.h"
+
 #include <algorithm>
-#include "Logger/Log.h"
+
 #include "Diagnostics/MeasurementHandler.h"
+#include "Logger/Log.h"
 
 namespace Utils
 {
 namespace Thread
 {
-ThreadSync::ThreadSync(MeasurementHandler & measurementHandler)
+ThreadSync::ThreadSync(MeasurementHandler& measurementHandler)
     : measurementHandler_(measurementHandler)
     , measurementValue_(measurementHandler_.AddNewMeasurment("Threads count"))
     , timeMultiplayer_{1.f}
@@ -26,7 +28,8 @@ ThreadSync::~ThreadSync()
 uint32 ThreadSync::Subscribe(FrameFunc func, const std::string& label, uint32 fpsLimit)
 {
     auto id = idPool_++;
-    subscribers.emplace(std::piecewise_construct, std::forward_as_tuple(id), std::forward_as_tuple(label, func, measurementHandler_, fpsLimit));
+    subscribers.emplace(std::piecewise_construct, std::forward_as_tuple(id),
+                        std::forward_as_tuple(label, func, measurementHandler_, fpsLimit));
     UpdateThreadsCountText();
     return id;
 }
@@ -50,7 +53,7 @@ void ThreadSync::Unsubscribe(uint32 id)
     }
     else
     {
-       LOG_ERROR << "Unsubscribe error, " << id;
+        LOG_ERROR << "Unsubscribe error, " << id;
     }
 }
 
@@ -93,8 +96,8 @@ void ThreadSync::RemoveWorker(Worker& worker)
 {
     Unsubscribe(worker.id_);
 
-    auto iter = std::find_if(workers_.begin(), workers_.end(),
-                             [id = worker.id_](const Worker& worker) { return worker.id_ == id; });
+    auto iter =
+        std::find_if(workers_.begin(), workers_.end(), [id = worker.id_](const Worker& worker) { return worker.id_ == id; });
 
     if (iter != workers_.end())
         workers_.erase(iter);

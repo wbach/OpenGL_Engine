@@ -1,4 +1,5 @@
 #include "GetCharactersDataHandler.h"
+
 #include "Common/Messages/GetCharacterData/GetCharacterDataMsgReq.h"
 #include "Common/Messages/GetCharacterData/GetCharacterDataMsgResp.h"
 #include "Common/Messages/GetCharacterData/GetCharactersDataMsgReq.h"

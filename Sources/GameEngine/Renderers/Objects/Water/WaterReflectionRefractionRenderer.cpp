@@ -1,8 +1,8 @@
 ﻿#include "WaterReflectionRefractionRenderer.h"
 
+#include <Core/Time/Stopwatch.h>
 #include <Logger/Log.h>
 #include <Math/GLM/GLMUtils.h>
-#include <Core/Time/Stopwatch.h>
 
 #include "GameEngine/Components/Renderer/Water/WaterRendererComponent.h"
 #include "GameEngine/Engine/Configuration.h"
@@ -425,8 +425,8 @@ void WaterReflectionRefractionRenderer::createReflectionTexture(WaterFbo& fbo, f
     PerFrameBuffer perFrameBuffer;
     perFrameBuffer.ProjectionViewMatrix = context_.graphicsApi_.PrepareMatrixToLoad(projectionViewMatrix);
     perFrameBuffer.cameraPosition       = cameraPosition;
-    //perFrameBuffer.clipPlane            = vec4(0.f, 1.f, 0.f, -(fbo.positionY));  // TO DO : amplitude
-    perFrameBuffer.projection           = camera.GetProjection().GetBufferParams();
+    // perFrameBuffer.clipPlane            = vec4(0.f, 1.f, 0.f, -(fbo.positionY));  // TO DO : amplitude
+    perFrameBuffer.projection = camera.GetProjection().GetBufferParams();
 
     context_.graphicsApi_.UpdateShaderBuffer(*reflectionPerFrameBuffer_, &perFrameBuffer);
     auto lastBindedShaderBuffer = context_.graphicsApi_.BindShaderBuffer(*reflectionPerFrameBuffer_);

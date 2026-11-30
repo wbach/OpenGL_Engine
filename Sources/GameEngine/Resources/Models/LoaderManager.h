@@ -2,11 +2,11 @@
 #include <memory>
 #include <vector>
 
-#include "Model.h"
 #include "AbstractLoader.h"
 #include "GameEngine/Resources/File.h"
 #include "IModelLoaderFactory.h"
 #include "LoadingParameters.h"
+#include "Model.h"
 
 namespace GameEngine
 {

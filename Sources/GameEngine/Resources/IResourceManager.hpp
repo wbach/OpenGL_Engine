@@ -2,8 +2,8 @@
 #include <memory>
 
 #include "GameEngine/Resources/Models/Material.h"
-#include "Models/Primitives.h"
 #include "Models/LoadingParameters.h"
+#include "Models/Primitives.h"
 
 namespace GraphicsApi
 {

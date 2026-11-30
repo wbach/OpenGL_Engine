@@ -1,4 +1,6 @@
 #pragma once
+#include <Types.h>
+
 #include <memory>
 #include <optional>
 
@@ -7,7 +9,6 @@
 #include "GameEngine/Scene/Scene.hpp"
 #include "PaintTextureBasedContext.h"
 #include "Painter.h"
-#include <Types.h>
 
 namespace Utils
 {
@@ -23,7 +24,7 @@ namespace Time
 {
 class DeltaTime;
 }
-}
+}  // namespace Utils
 
 namespace GameEngine
 {

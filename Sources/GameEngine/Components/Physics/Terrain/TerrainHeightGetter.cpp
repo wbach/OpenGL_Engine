@@ -4,12 +4,12 @@
 
 #include <algorithm>
 
-#include "Math/GLM/GLMUtils.h"
 #include "GameEngine/Components/Renderer/Terrain/TerrainConfiguration.h"
 #include "GameEngine/Components/Renderer/Terrain/TerrainRendererComponent.h"
 #include "GameEngine/Components/Renderer/Terrain/TerrainTexturesTypes.h"
 #include "GameEngine/Objects/GameObject.h"
 #include "GameEngine/Resources/Textures/HeightMap.h"
+#include "Math/GLM/GLMUtils.h"
 
 namespace GameEngine
 {

@@ -1,8 +1,8 @@
 #pragma once
 #include <memory>
 
-#include "GameEngine/Resources/ShaderBufferObject.h"
 #include "GameEngine/Resources/Models/ModelWrapper.h"
+#include "GameEngine/Resources/ShaderBufferObject.h"
 #include "GameEngine/Resources/ShaderBuffers/PerObjectUpdate.h"
 #include "TerrainComponentBase.h"
 

@@ -1,9 +1,10 @@
 #pragma once
+#include <Types.h>
+
 #include <optional>
 
 #include "GameEngine/Renderers/GUI/Element.h"
 #include "GameEngine/Resources/Textures/GeneralTexture.h"
-#include <Types.h>
 
 namespace GameEngine
 {

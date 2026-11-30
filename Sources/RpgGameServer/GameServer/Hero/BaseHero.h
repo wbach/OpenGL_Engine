@@ -1,8 +1,9 @@
 #pragma once
 #include <memory>
 #include <unordered_map>
-#include "Common/Controllers/IController.h"
+
 #include "CharacetrContext.h"
+#include "Common/Controllers/IController.h"
 
 namespace GameServer
 {
@@ -10,7 +11,7 @@ namespace Hero
 {
 class BaseHero
 {
-   public:
+public:
     BaseHero()
         : BaseHero("", "")
     {
@@ -25,7 +26,7 @@ class BaseHero
     {
     }
 
-   public:
+public:
     // virtual void UseAbility(int id) = 0;
     // virtual void UseBaseAttack() = 0;
 
@@ -43,10 +44,10 @@ class BaseHero
 
     void UpdateAllControllers(float dt);
 
-   public:
+public:
     CharacterContext context_;
 
-   protected:
+protected:
     uint8 class_;
     std::string modelName_;
     std::string name_;

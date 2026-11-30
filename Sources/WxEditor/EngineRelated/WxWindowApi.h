@@ -1,8 +1,9 @@
 #pragma once
+#include <Types.h>
+
 #include <GraphicsApi/WindowApi.hpp>
 #include <vector>
 
-#include <Types.h>
 #include "WxInputManager.h"
 
 class wxMouseEvent;
@@ -12,7 +13,7 @@ namespace WxEditor
 class WxWindowApi : public GraphicsApi::IWindowApi
 {
 public:
-    WxWindowApi(const vec2i&, WxInputManager::WrapPointerFunc);
+    WxWindowApi(const vec2i &, WxInputManager::WrapPointerFunc);
     ~WxWindowApi() override;
 
     void OnMouseMove(wxMouseEvent &);

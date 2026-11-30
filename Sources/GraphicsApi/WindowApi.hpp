@@ -1,14 +1,15 @@
 #pragma once
+#include <Types.h>
+
 #include <memory>
 #include <optional>
 #include <variant>
 #include <vector>
 
 #include "ApiMessages.h"
-#include "Surface.h"
-#include <Types.h>
-#include "WindowType.h"
 #include "DisplayMode.h"
+#include "Surface.h"
+#include "WindowType.h"
 
 namespace Input
 {
@@ -55,4 +56,3 @@ public:
     virtual void BeginFrame() = 0;
 };
 }  // namespace GraphicsApi
-

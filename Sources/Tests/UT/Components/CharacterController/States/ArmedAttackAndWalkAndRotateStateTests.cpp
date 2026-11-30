@@ -21,7 +21,7 @@ void prepareState(CharacterControllerTests& test)
     test.expectRotationLeft();
     test.triggerAndExpect<RotateLeftEvent>({test.sut_.animationClipsNames_.armed.movement.walk.forward});
     test.triggerAndExpect<AttackEvent>({test.sut_.animationClipsNames_.armed.attack.front().clipsSequence.front(),
-                                       test.sut_.animationClipsNames_.armed.movement.walk.forward});
+                                        test.sut_.animationClipsNames_.armed.movement.walk.forward});
 }
 }  // namespace
 

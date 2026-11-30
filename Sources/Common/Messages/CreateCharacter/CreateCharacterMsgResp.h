@@ -1,6 +1,7 @@
 #pragma once
 #include <UtilsNetwork/IMessage.h>
 #include <UtilsNetwork/MessageTarget.h>
+
 #include "Common/Messages/MessageStatus.h"
 #include "Common/Messages/MessageTypes.h"
 
@@ -17,7 +18,7 @@ public:
         : IMessage(MessageTypes::CreateCharacterResp, Network::MessageTarget::Dedicated)
     {
         memset(characterName_, 0, Network::arraySize);
-        //Network::CopyToArray(characterName_, name);
+        // Network::CopyToArray(characterName_, name);
     }
     virtual std::string ToString() const override
     {

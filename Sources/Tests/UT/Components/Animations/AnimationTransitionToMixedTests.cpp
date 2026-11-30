@@ -2,12 +2,12 @@
 
 #include "AnimationStateFixture.h"
 #include "GameEngine/Components/Animation/AnimationTransition.h"
+#include "GameEngine/Components/Animation/AnimationTransitionMixedToSingle.h"
 #include "GameEngine/Components/Animation/AnimationTransitionToMixed.h"
+#include "GameEngine/Components/Animation/CurrentGroupsPlayingInfo.h"
 #include "GameEngine/Components/Animation/EmptyState.h"
 #include "GameEngine/Components/Animation/PlayMixedAnimation.h"
-#include "GameEngine/Components/Animation/AnimationTransitionMixedToSingle.h"
 #include "GameEngine/Components/Animation/TransitionGroupsPlaying.h"
-#include "GameEngine/Components/Animation/CurrentGroupsPlayingInfo.h"
 
 namespace AnimationStateTests
 {
@@ -15,7 +15,7 @@ struct AnimationTransitionToMixedTests : public AnimationStateFixture
 {
     AnimationTransitionToMixedTests()
         : incomingClipInfo{createClip(incominClipName)}
-        , changeAnimationEvent{0.f, incomingClipInfo, upperJointGroupName,  [&]() { isMainTransitionEnd = true; }}
+        , changeAnimationEvent{0.f, incomingClipInfo, upperJointGroupName, [&]() { isMainTransitionEnd = true; }}
         , currentGroupsPlayingInfo{{animationClipInfo, CLIP_LENGTH / 2.f, {lowerJointGroupName}}}
     {
         machine.transitionTo<AnimationTransitionToMixed>(context, currentGroupsPlayingInfo, transitionGroupsPlaying,

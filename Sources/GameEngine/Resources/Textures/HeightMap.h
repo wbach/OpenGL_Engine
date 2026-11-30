@@ -1,8 +1,10 @@
 #pragma once
-#include <stdexcept>
 #include <Core/Image/Image.h>
-#include "Texture.h"
+
 #include <mutex>
+#include <stdexcept>
+
+#include "Texture.h"
 
 namespace GameEngine
 {
@@ -13,7 +15,7 @@ public:
 
     void GpuLoadingPass() override;
 
-    //GraphicsApi::Image& GetImage();
+    // GraphicsApi::Image& GetImage();
     void setImage(Utils::Image&&);
     void setImageData(Utils::ImageData&&);
     const Utils::Image& GetImage() const;

@@ -1,6 +1,7 @@
 #pragma once
 #include <Math/Rotation.h>
 #include <Types.h>
+
 #include <ostream>
 #include <vector>
 

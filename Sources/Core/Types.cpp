@@ -1,5 +1,4 @@
 #include <Types.h>
-
 #include <math.h>
 
 #include <random>

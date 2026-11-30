@@ -1,8 +1,9 @@
 #pragma once
+#include <Types.h>
+
 #include <string>
 
 #include "GameEngine/Resources/File.h"
-#include <Types.h>
 
 /*
 ==============================================================================

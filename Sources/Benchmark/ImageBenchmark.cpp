@@ -10,7 +10,7 @@ using namespace Utils;
 static Image GenerateImageFloat(uint32 width, uint32 height, uint8 channels)
 {
     Image img;
-    img.width = width;
+    img.width  = width;
     img.height = height;
     img.setChannels(channels);
 
@@ -28,7 +28,7 @@ static Image GenerateImageFloat(uint32 width, uint32 height, uint8 channels)
 static Image GenerateImageUint8(uint32 width, uint32 height, uint8 channels)
 {
     Image img;
-    img.width = width;
+    img.width  = width;
     img.height = height;
     img.setChannels(channels);
 
@@ -76,5 +76,5 @@ BENCHMARK(BM_FastCopyPixels)
     ->Arg(256)    // 256x256
     ->Arg(512)    // 512x512
     ->Arg(1024)   // 1024x1024
-    ->Arg(2048)  // 2048x2048
+    ->Arg(2048)   // 2048x2048
     ->Arg(4096);  // 2048x2048

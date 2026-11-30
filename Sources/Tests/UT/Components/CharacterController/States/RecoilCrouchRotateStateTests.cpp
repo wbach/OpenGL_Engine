@@ -291,4 +291,3 @@ TEST_F(CharacterControllerTests, RecoilCrouchRotate_EndDialogEvent)
     prepareState(*this);
     /* TODO: Implement test */
 }
-

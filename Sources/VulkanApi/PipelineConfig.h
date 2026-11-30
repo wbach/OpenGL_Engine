@@ -121,11 +121,11 @@ struct VertexLayout
 
 struct DescriptorBindingConfig
 {
-    uint32 set = 0;
-    uint32 binding = 0;
+    uint32 set                      = 0;
+    uint32 binding                  = 0;
     VkDescriptorType descriptorType = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER;
-    uint32 descriptorCount = 1;
-    VkShaderStageFlags stageFlags = VK_SHADER_STAGE_ALL_GRAPHICS;
+    uint32 descriptorCount          = 1;
+    VkShaderStageFlags stageFlags   = VK_SHADER_STAGE_ALL_GRAPHICS;
 };
 
 struct RasterizationConfig

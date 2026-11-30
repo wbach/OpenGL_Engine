@@ -2,6 +2,8 @@
 
 #include <Serialization/TreeNodeReadFunctions.h>
 #include <Serialization/TreeNodeWriteFunctions.h>
+#include <Serialization/XML/XMLUtils.h>
+#include <Serialization/XML/XmlReader.h>
 
 #include "GameEngine/Engine/Configuration.h"
 #include "GameEngine/Objects/GameObject.h"
@@ -11,8 +13,6 @@
 #include "Scene.hpp"
 #include "SceneDef.h"
 #include "Utils/Utils.h"
-#include <Serialization/XML/XMLUtils.h>
-#include <Serialization/XML/XmlReader.h>
 
 using namespace Utils;
 
@@ -242,7 +242,7 @@ void SceneReader::Read(const TreeNode& node, GameObject& gameObject)
         {
             if (gameObjectNode->name() == CSTR_GAMEOBJECT)
             {
-                //auto name  = ->getAttributeValue(CSTR_NAME);
+                // auto name  = ->getAttributeValue(CSTR_NAME);
                 auto child = createGameObject(*gameObjectNode);
                 Read(*gameObjectNode, *child);
                 gameObject.AddChild(std::move(child));

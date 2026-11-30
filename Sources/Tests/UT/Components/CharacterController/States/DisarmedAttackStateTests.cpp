@@ -6,7 +6,7 @@ void prepareState(CharacterControllerTests& test)
 {
     test.expectAnimsToBeSet({test.sut_.animationClipsNames_.disarmed.posture.stand.idle});
     test.triggerAndExpect<AttackEvent>({test.sut_.animationClipsNames_.disarmed.attack.front().clipsSequence.front()},
-                                      {ADVANCED_TIME_TRANSITION_TIME});
+                                       {ADVANCED_TIME_TRANSITION_TIME});
 }
 }  // namespace
 
@@ -15,7 +15,7 @@ TEST_F(CharacterControllerTests, DisarmedAttackState_CrouchChangeStateEvent)
     prepareState(*this);
 
     triggerAndExpect<CrouchChangeStateEvent>({sut_.animationClipsNames_.disarmed.attack.front().clipsSequence.front()},
-                                            {ADVANCED_TIME_TRANSITION_TIME});
+                                             {ADVANCED_TIME_TRANSITION_TIME});
     Update(ADVANCED_TIME_CLIP_TIME);
     Update(ADVANCED_TIME_TRANSITION_TIME);
     expectAnimsToBeSet({sut_.animationClipsNames_.disarmed.posture.crouched.idle});
@@ -152,7 +152,7 @@ TEST_F(CharacterControllerTests, DisarmedAttackState_MoveRightEvent_idle)
     auto& clip = sut_.animationClipsNames_.disarmed.attack.front().clipsSequence.front();
     ;
     triggerAndExpect<AttackEvent>({sut_.animationClipsNames_.disarmed.attack.front().clipsSequence.front()},
-                                 {ADVANCED_TIME_TRANSITION_TIME});
+                                  {ADVANCED_TIME_TRANSITION_TIME});
     triggerAndExpect<MoveRightEvent>({clip}, {ADVANCED_TIME_TRANSITION_TIME});
     expectNoMove();
     expectAnimsToBeSet({clip});

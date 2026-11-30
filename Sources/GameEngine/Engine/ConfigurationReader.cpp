@@ -21,8 +21,8 @@
 #include <Platform/Windows.hpp>
 #endif
 
-#include <Utils/Utils.h>
 #include <Serialization/XML/XmlReader.h>
+#include <Utils/Utils.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
 #include <filesystem>

@@ -1,8 +1,10 @@
 #pragma once
 #include <Common/Transform.h>
+
+#include <array>
+
 #include "BaseObject.h"
 #include "GameEngine/Resources/Models/Material.h"
-#include <array>
 
 namespace GameEngine
 {

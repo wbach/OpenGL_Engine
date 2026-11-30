@@ -30,9 +30,10 @@ void TerrainTessellationRendererComponent::RecalculateNormals()
 }
 void TerrainTessellationRendererComponent::LoadHeightMap(const File& file)
 {
-    heightMapParameters_.flipMode        = TextureFlip::NONE;
-    heightMapParameters_.loadType        = TextureLoadType::AddToGpuPass;
-    heightMapParameters_.sizeLimit = std::nullopt;;
+    heightMapParameters_.flipMode  = TextureFlip::NONE;
+    heightMapParameters_.loadType  = TextureLoadType::AddToGpuPass;
+    heightMapParameters_.sizeLimit = std::nullopt;
+    ;
     TerrainComponentBase::LoadHeightMap(file);
 
     auto normalMap = componentContext_.resourceManager_.GetTextureLoader().CreateNormalMap(*heightMap_, config_.GetScale());

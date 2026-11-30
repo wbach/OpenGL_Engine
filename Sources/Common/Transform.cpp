@@ -1,7 +1,7 @@
 #include "Transform.h"
 
-#include <Math/GLM/GLMUtils.h>
 #include <Logger/Log.h>
+#include <Math/GLM/GLMUtils.h>
 
 #include <Math/math.hpp>
 #include <algorithm>

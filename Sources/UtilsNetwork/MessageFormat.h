@@ -20,4 +20,4 @@ uint8 ConvertFormat(MessageFormat);
 namespace std
 {
 std::string to_string(Network::MessageFormat type);
-} // namespace std
+}  // namespace std

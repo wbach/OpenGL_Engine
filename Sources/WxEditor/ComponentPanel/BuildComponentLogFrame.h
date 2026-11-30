@@ -3,8 +3,8 @@
 #include <wx/textctrl.h>
 #include <wx/txtstrm.h>
 
-#include <functional>
 #include <filesystem>
+#include <functional>
 
 class ProjectPanel;
 

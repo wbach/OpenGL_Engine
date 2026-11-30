@@ -31,7 +31,6 @@ protected:
     vec3 positionOffset;
 
     Rigidbody* connectedRigidbody;
-
 };
 }  // namespace Components
 }  // namespace GameEngine

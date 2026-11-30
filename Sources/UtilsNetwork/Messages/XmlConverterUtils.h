@@ -1,6 +1,6 @@
 #pragma once
-#include "UtilsNetwork/IMessage.h"
 #include "Serialization/XML/XmlWriter.h"
+#include "UtilsNetwork/IMessage.h"
 
 namespace Network
 {

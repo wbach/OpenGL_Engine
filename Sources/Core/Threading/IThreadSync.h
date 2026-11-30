@@ -1,6 +1,6 @@
 #pragma once
-#include <Types.h>
 #include <Core/Time/DeltaTime.h>
+#include <Types.h>
 
 namespace Utils
 {

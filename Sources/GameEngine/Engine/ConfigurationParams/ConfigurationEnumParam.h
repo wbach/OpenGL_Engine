@@ -1,7 +1,7 @@
 #pragma once
+#include <Core/Containers/IdPool.h>
 #include <Logger/Log.h>
 #include <Types.h>
-#include <Core/Containers/IdPool.h>
 
 #include <Threading/Mutex.hpp>
 #include <algorithm>
@@ -60,7 +60,7 @@ public:
 
         if (auto maybeValue = magic_enum::enum_cast<T>(value))
         {
-            //set(*maybeValue);
+            // set(*maybeValue);
             value_ = *maybeValue;
         }
         else

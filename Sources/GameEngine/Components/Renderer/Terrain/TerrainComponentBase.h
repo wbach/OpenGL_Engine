@@ -7,8 +7,8 @@
 #include <vector>
 
 #include "GameEngine/Components/ComponentCore.h"
-#include "GameEngine/Resources/ShaderBufferObject.h"
 #include "GameEngine/Resources/File.h"
+#include "GameEngine/Resources/ShaderBufferObject.h"
 #include "GameEngine/Resources/ShaderBuffers/PerObjectUpdate.h"
 #include "GameEngine/Resources/TextureParameters.h"
 #include "PerTerrainTexturesBuffer.h"

@@ -1,5 +1,6 @@
 #include "AnimationViewerFrame.h"
 
+#include <Containers/Variant.h>
 #include <GameEngine/Animations/AnimationUtils.h>
 #include <GameEngine/Camera/ThridPersonCamera.h>
 #include <GameEngine/Components/Animation/Animator.h>
@@ -13,7 +14,6 @@
 #include <Input/KeyCodes.h>
 #include <Logger/Log.h>
 #include <Utils/Utils.h>
-#include <Containers/Variant.h>
 #include <wx/defs.h>
 #include <wx/dnd.h>
 #include <wx/filedlg.h>

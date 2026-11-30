@@ -1,4 +1,5 @@
 #include "User.h"
+
 #include "Database/IDatabaseWrapper.h"
 #include "Logger/Log.h"
 

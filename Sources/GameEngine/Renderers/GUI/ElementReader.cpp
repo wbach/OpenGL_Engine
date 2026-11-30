@@ -5,10 +5,10 @@
 // // clang-format on
 
 #include <Logger/Log.h>
-#include <Types.h>
-#include <Utils/Utils.h>
 #include <Serialization/Json/JsonReader.h>
 #include <Serialization/TreeNodeReadFunctions.h>
+#include <Types.h>
+#include <Utils/Utils.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
 #include <algorithm>
@@ -28,11 +28,11 @@
 #include "Layout/HorizontalLayout.h"
 #include "Layout/VerticalLayout.h"
 #include "Manager.h"
+#include "Serialization/TreeNode.h"
 #include "Sprite/Sprite.h"
 #include "Text/MultiLineText.h"
 #include "Text/Text.h"
 #include "Theme.h"
-#include "Serialization/TreeNode.h"
 #include "Window/Window.h"
 
 namespace GameEngine
@@ -216,7 +216,7 @@ void ElementReader::readGuiElementBasic(Element &element, const TreeNode &node)
         ::Read(*paramNode, position);
         element.setLocalPosition(position);
     }
-     if (auto paramNode = node.getChild(ZVALUE))
+    if (auto paramNode = node.getChild(ZVALUE))
     {
         float zValue(0);
         ::Read(*paramNode, zValue);

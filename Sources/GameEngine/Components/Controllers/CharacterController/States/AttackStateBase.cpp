@@ -1,15 +1,15 @@
 #include "AttackStateBase.h"
 
 #include <Logger/Log.h>
+#include <Types.h>
 
 #include "../FsmContext.h"
 #include "GameEngine/Components/Animation/Animator.h"
 #include "GameEngine/Components/Controllers/CharacterController/CharacterController.h"
 #include "GameEngine/Components/Controllers/CharacterController/PlayStateType.h"
 #include "GameEngine/Components/Gameplay/Attack/MeleeAttackComponent.h"
-#include <Types.h>
-#include "magic_enum/magic_enum.hpp"
 #include "GameEngine/Objects/GameObject.h"
+#include "magic_enum/magic_enum.hpp"
 
 namespace GameEngine
 {

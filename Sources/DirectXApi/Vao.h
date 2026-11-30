@@ -1,9 +1,9 @@
 #pragma once
+#include <Types.h>
+
 #include <vector>
 
-#include <Types.h>
 #include "Vertex.h"
-
 
 namespace GraphicsApi::Dx11
 {

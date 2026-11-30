@@ -13,6 +13,7 @@
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
+
 #include <algorithm>
 #include <vector>
 
@@ -340,14 +341,14 @@ void AddVertex(const std::vector<vec3>& vert)
 {
     for (size_t i = 0; i < vert.size(); i++)
     {
-       // Vertex* v = new Vertex(vert[i], i);
+        // Vertex* v = new Vertex(vert[i], i);
     }
 }
 void AddFaces(std::vector<tridata>& tri)
 {
     for (size_t i = 0; i < tri.size(); i++)
     {
-       // Triangle* t = new Triangle(vertices[tri[i].v[0]], vertices[tri[i].v[1]], vertices[tri[i].v[2]]);
+        // Triangle* t = new Triangle(vertices[tri[i].v[0]], vertices[tri[i].v[1]], vertices[tri[i].v[2]]);
     }
 }
 
@@ -370,8 +371,7 @@ Vertex* MinimumCostEdge()
     return mn;
 }
 
-void ProgressiveMesh(std::vector<vec3>& vert, std::vector<tridata>& tri, std::vector<int>& map,
-                     std::vector<int>& permutation)
+void ProgressiveMesh(std::vector<vec3>& vert, std::vector<tridata>& tri, std::vector<int>& map, std::vector<int>& permutation)
 {
     AddVertex(vert);  // put input data into our data structures
     AddFaces(tri);

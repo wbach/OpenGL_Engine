@@ -4,8 +4,8 @@
 #include <stack>
 
 #include "Command.h"
-#include "Logger/Log.h"
 #include "Containers/Singleton.h"
+#include "Logger/Log.h"
 #include "Serialization/TreeNode.h"
 
 class UndoManagerImpl

@@ -3,7 +3,6 @@
 
 #include "DirectXTools.h"
 
-
 namespace GraphicsApi::Dx11
 {
 struct Blob

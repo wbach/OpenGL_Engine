@@ -1,11 +1,11 @@
 #pragma once
 #include <Core/Fsm/Fsm.h>
 
-#include "States/WorkState.h"
 #include "States/EatState.h"
 #include "States/RestState.h"
 #include "States/SleepState.h"
 #include "States/SuspendedState.h"
+#include "States/WorkState.h"
 
 namespace GameEngine
 {

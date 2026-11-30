@@ -1,4 +1,5 @@
 #include "HeroFactory.hpp"
+
 #include "Classes/Knight.h"
 
 namespace GameServer

@@ -1,6 +1,7 @@
 #pragma once
-#include "IGpuObject.h"
 #include <Types.h>
+
+#include "IGpuObject.h"
 
 namespace GameEngine
 {

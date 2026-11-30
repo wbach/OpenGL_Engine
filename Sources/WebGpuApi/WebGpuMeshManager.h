@@ -1,9 +1,10 @@
 #pragma once
 
+#include <webgpu/webgpu.h>
+
 #include <optional>
 #include <set>
 #include <unordered_map>
-#include <webgpu/webgpu.h>
 
 #include "GraphicsApi/GraphicsApiDef.h"
 #include "GraphicsApi/MeshRawData.h"
@@ -16,11 +17,11 @@ struct WebGpuMeshResource
     MeshRawData meshData;
     RenderType renderType{RenderType::TRIANGLES};
     WGPUBuffer vertexBuffer = nullptr;
-    WGPUBuffer indexBuffer = nullptr;
-    uint32 vertexCount = 0;
-    uint32 indexCount = 0;
-    uint32 vertexStride = 19u;
-    bool hasIndices = false;
+    WGPUBuffer indexBuffer  = nullptr;
+    uint32 vertexCount      = 0;
+    uint32 indexCount       = 0;
+    uint32 vertexStride     = 19u;
+    bool hasIndices         = false;
 };
 
 class WebGpuMeshManager
@@ -44,7 +45,7 @@ private:
 private:
     uint32 nextMeshId_ = 1;
     WGPUDevice device_ = nullptr;
-    WGPUQueue queue_ = nullptr;
+    WGPUQueue queue_   = nullptr;
     std::unordered_map<uint32, WebGpuMeshResource> meshes_;
 };
 

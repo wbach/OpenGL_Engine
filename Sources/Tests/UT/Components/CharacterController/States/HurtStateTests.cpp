@@ -6,7 +6,7 @@ void prepareState(CharacterControllerTests& test)
 {
     test.expectAnimsToBeSet({test.sut_.animationClipsNames_.disarmed.posture.stand.idle});
     test.triggerAndExpect<HurtEvent>({test.sut_.animationClipsNames_.disarmed.posture.stand.hurt},
-                                    {ADVANCED_TIME_TRANSITION_TIME});
+                                     {ADVANCED_TIME_TRANSITION_TIME});
 }
 void prepareArmedState(CharacterControllerTests& test)
 {
@@ -37,7 +37,7 @@ TEST_F(CharacterControllerTests, HurteState_DeathEvent)
     // EXPECT_CALL(physicsApiMock_, RemoveRigidBody(_));
     //  Queue and wait
     triggerAndExpect<DeathEvent>({sut_.animationClipsNames_.disarmed.posture.stand.death},
-                                {ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_TRANSITION_TIME});
+                                 {ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_TRANSITION_TIME});
 }
 
 TEST_F(CharacterControllerTests, HurteState_MoveEvent)
@@ -264,7 +264,7 @@ TEST_F(CharacterControllerTests, HurteState_AnimationPlayEndEvent)
 {
     prepareState(*this);
     triggerAndExpect<AnimationPlayEndEvent>({sut_.animationClipsNames_.disarmed.posture.stand.idle},
-                                           {ADVANCED_TIME_TRANSITION_TIME});
+                                            {ADVANCED_TIME_TRANSITION_TIME});
 }
 
 TEST_F(CharacterControllerTests, HurteState_ChangeAnimEvent)

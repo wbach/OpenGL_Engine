@@ -54,6 +54,5 @@ struct SetGameStateFlag
     int value{0};
 };
 
-
 using EngineEvent = std::variant<QuitEvent, ChangeSceneEvent, ChangeSceneConfirmEvent, SceneStartedEvent, SetGameStateFlag>;
 }  // namespace GameEngine

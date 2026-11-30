@@ -60,4 +60,4 @@ private:
     std::unordered_map<IdType, std::function<void(const GraphicsApi::IWindowApi::Event&)>> eventsSubscribers_;
     uint32 startTime = 0;
 };
-}  // namespace VulkanApi
+}  // namespace GraphicsApi::Vulkan

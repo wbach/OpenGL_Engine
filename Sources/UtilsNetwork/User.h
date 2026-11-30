@@ -1,7 +1,8 @@
 #pragma once
 #include <SDL2/SDL_net.h>
-#include "SDLNetWrapper.h"
 #include <Types.h>
+
+#include "SDLNetWrapper.h"
 
 namespace UtilsNetwork
 {

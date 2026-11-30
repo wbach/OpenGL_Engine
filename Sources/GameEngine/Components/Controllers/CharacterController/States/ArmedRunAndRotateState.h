@@ -1,6 +1,6 @@
 #pragma once
-#include "RotatingMoveAndRotateStateBase.h"
 #include "Armed.h"
+#include "RotatingMoveAndRotateStateBase.h"
 #include "Stand.h"
 
 namespace GameEngine
@@ -43,8 +43,8 @@ class ArmedRunAndRotateState
 public:
     ArmedRunAndRotateState(FsmContext&);
 
-    using RotatingMoveAndRotateStateBase::onEnter;
     using RotatingMoveAndRotateStateBase::leaveCondition;
+    using RotatingMoveAndRotateStateBase::onEnter;
     using RotatingMoveAndRotateStateBase::update;
 };
 }  // namespace Components

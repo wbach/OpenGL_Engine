@@ -7,7 +7,8 @@
 #include "GameEngine/Components/Renderer/Terrain/TerrainRendererComponent.h"
 #include "WxEditor/WxHelpers/WxClientData.h"
 
-TerrainSelectionDialog::TerrainSelectionDialog(wxWindow* parent, const GameEngine::Components::ComponentController& componentController,
+TerrainSelectionDialog::TerrainSelectionDialog(wxWindow* parent,
+                                               const GameEngine::Components::ComponentController& componentController,
                                                const std::string& labelStr)
     : wxDialog(parent, wxID_ANY, "Select", wxDefaultPosition, wxSize(300, 200))
 {

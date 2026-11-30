@@ -1,7 +1,8 @@
 #include "ArrayTexture.h"
 
-#include <Logger/Log.h>
 #include <Image/ImageUtils.h>
+#include <Logger/Log.h>
+#include <Types.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
 #include <algorithm>
@@ -9,7 +10,6 @@
 
 #include "GameEngine/Resources/DataStorePolicy.h"
 #include "GameEngine/Resources/TextureParameters.h"
-#include <Types.h>
 
 namespace GameEngine
 {

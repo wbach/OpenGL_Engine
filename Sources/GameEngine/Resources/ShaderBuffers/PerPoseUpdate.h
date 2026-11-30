@@ -1,8 +1,8 @@
 #pragma once
+#include <Types.h>
+
 #include <array>
 #include <sstream>
-
-#include <Types.h>
 
 namespace GameEngine
 {

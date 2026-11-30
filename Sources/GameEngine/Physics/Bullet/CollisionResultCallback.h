@@ -15,8 +15,8 @@ struct CollisionResultCallback : public btCollisionWorld::ContactResultCallback
 {
 public:
     CollisionResultCallback(std::function<void(const CollisionContactInfo&)>);
-    btScalar addSingleResult(btManifoldPoint&, const btCollisionObjectWrapper*, int, int,
-                             const btCollisionObjectWrapper*, int, int) override;
+    btScalar addSingleResult(btManifoldPoint&, const btCollisionObjectWrapper*, int, int, const btCollisionObjectWrapper*, int,
+                             int) override;
 
 private:
     std::function<void(const CollisionContactInfo&)> callback;

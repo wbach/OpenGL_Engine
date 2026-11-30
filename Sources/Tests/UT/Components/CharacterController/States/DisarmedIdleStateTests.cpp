@@ -96,7 +96,7 @@ TEST_F(CharacterControllerTests, DisarmedIdleState_AttackEvent)
 {
     expectAnimsToBeSet({sut_.animationClipsNames_.disarmed.posture.stand.idle});
     triggerAndExpect<AttackEvent>({sut_.animationClipsNames_.disarmed.attack.front().clipsSequence.front()},
-                                 {ADVANCED_TIME_TRANSITION_TIME});
+                                  {ADVANCED_TIME_TRANSITION_TIME});
 }
 
 TEST_F(CharacterControllerTests, DisarmedIdleState_BlockTranistionAfterAttackEvent)
@@ -112,7 +112,7 @@ TEST_F(CharacterControllerTests, DisarmedIdleState_CrouchChangeStateEvent)
 {
     expectAnimsToBeSet({sut_.animationClipsNames_.disarmed.posture.stand.idle});
     triggerAndExpect<CrouchChangeStateEvent>({sut_.animationClipsNames_.disarmed.posture.crouched.idle},
-                                            {ADVANCED_TIME_TRANSITION_TIME});
+                                             {ADVANCED_TIME_TRANSITION_TIME});
 }
 
 TEST_F(CharacterControllerTests, DisarmedIdleState_JumpEvent)
@@ -206,7 +206,7 @@ TEST_F(CharacterControllerTests, DisarmedIdleState_RotateTargetEvent)
     EXPECT_CALL(physicsApiMock_, GetRotation(rigidbodyid)).WillRepeatedly(Return(Rotation().value_));
     auto targetRotation = createRotaion(DEFAULT_TURN_SPEED, ADVANCED_TIME_TRANSITION_TIME);
     triggerAndExpect<RotateTargetEvent>(RotateTargetEvent{targetRotation.value_},
-                                       {sut_.animationClipsNames_.disarmed.posture.stand.rotate.right});
+                                        {sut_.animationClipsNames_.disarmed.posture.stand.rotate.right});
 }
 
 TEST_F(CharacterControllerTests, DisarmedIdleState_EndRotationEvent)
@@ -334,7 +334,7 @@ TEST_F(CharacterControllerTests, DisarmedIdleState_StartDialogEvent)
 {
     expectAnimsToBeSet({sut_.animationClipsNames_.disarmed.posture.stand.idle});
     triggerAndExpect({sut_.animationClipsNames_.disarmed.dialog.listen}, {ADVANCED_TIME_TRANSITION_TIME},
-                    StartDialogEvent{.role = StartDialogEvent::Role::Listener});
+                     StartDialogEvent{.role = StartDialogEvent::Role::Listener});
 }
 
 TEST_F(CharacterControllerTests, DisarmedIdleState_EndDialogEvent)

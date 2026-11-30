@@ -1,12 +1,12 @@
 
 #include <GameEngine/Resources/GpuResourceLoader.h>
+#include <Types.h>
 #include <gtest/gtest.h>
 
 #include <thread>
 
 #include "Logger/Log.h"
 #include "Resources/GpuObject.h"
-#include <Types.h>
 
 using namespace GameEngine;
 
@@ -54,32 +54,36 @@ TEST(GpuResourceLoaderTest, ParallelAddRemoveAndRuntimeTasks)
     GpuResourceLoader loader;
     std::atomic<bool> stop{false};
 
-    std::thread gpuThread([&]() {
-        while (!stop)
+    std::thread gpuThread(
+        [&]()
         {
-            LOG_DEBUG << "RuntimeGpuTasks";
-            loader.RuntimeGpuTasks();
-            std::this_thread::sleep_for(std::chrono::microseconds(50));
-        }
-    });
+            while (!stop)
+            {
+                LOG_DEBUG << "RuntimeGpuTasks";
+                loader.RuntimeGpuTasks();
+                std::this_thread::sleep_for(std::chrono::microseconds(50));
+            }
+        });
 
-    std::thread logicThread([&]() {
-        for (int i = 0; i < 5000; ++i)
+    std::thread logicThread(
+        [&]()
         {
-            auto obj = std::make_unique<TestGpuObject>();
+            for (int i = 0; i < 5000; ++i)
+            {
+                auto obj = std::make_unique<TestGpuObject>();
 
-            loader.AddObjectToGpuLoadingPass(*obj);
+                loader.AddObjectToGpuLoadingPass(*obj);
 
-            if (i % 2 == 0)
-                loader.AddObjectToUpdateGpuPass(*obj);
+                if (i % 2 == 0)
+                    loader.AddObjectToUpdateGpuPass(*obj);
 
-            std::this_thread::sleep_for(std::chrono::microseconds(static_cast<int>(getRandomFloat() * 100)));
-            LOG_DEBUG << "AddObjectToRelease";
-            loader.AddObjectToRelease(std::move(obj));
-        }
+                std::this_thread::sleep_for(std::chrono::microseconds(static_cast<int>(getRandomFloat() * 100)));
+                LOG_DEBUG << "AddObjectToRelease";
+                loader.AddObjectToRelease(std::move(obj));
+            }
 
-        stop = true;
-    });
+            stop = true;
+        });
 
     logicThread.join();
     gpuThread.join();

@@ -7,8 +7,8 @@
 #include <vector>
 
 #include "ElementsDef.h"
-#include "GameEngine/Renderers/GUI/Spacing.h"
 #include "GameEngine/Renderers/GUI/Layer/Layer.h"
+#include "GameEngine/Renderers/GUI/Spacing.h"
 
 class TreeNode;
 

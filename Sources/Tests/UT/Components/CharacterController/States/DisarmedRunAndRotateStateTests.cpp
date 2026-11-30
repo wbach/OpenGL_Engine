@@ -46,7 +46,7 @@ TEST_F(CharacterControllerTests, DisarmedRunAndRotateState_AimStopDuringDrawArro
         {ADVANCED_TIME_TRANSITION_TIME, ADVANCED_TIME_TRANSITION_TIME});
     expectRotationLeft(ADVANCED_TIME_CLIP_TIME);
     triggerAndExpect<AimStopEvent>({sut_.animationClipsNames_.armed.movement.run.forward},
-                                  {ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_CLIP_TIME});
+                                   {ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_CLIP_TIME});
 
     // Extra check
     Update(ADVANCED_TIME_CLIP_TIME);
@@ -148,7 +148,7 @@ TEST_F(CharacterControllerTests, DisarmedRunAndRotateState_RotateTargetEvent)
 
     auto targetRotation = createRotaion(DEFAULT_TURN_SPEED, ADVANCED_TIME_TRANSITION_TIME);
     triggerAndExpect<RotateTargetEvent>(RotateTargetEvent{targetRotation.value_},
-                                       {sut_.animationClipsNames_.disarmed.movement.run.forward});
+                                        {sut_.animationClipsNames_.disarmed.movement.run.forward});
 }
 
 TEST_F(CharacterControllerTests, DisarmedRunAndRotateState_SprintStateChangeEvent)
@@ -308,7 +308,7 @@ TEST_F(CharacterControllerTests, DisarmedRunAndRotateState_StartDialogEvent)
     expectNoMove();
     expectNoRotation();
     triggerAndExpect({sut_.animationClipsNames_.disarmed.dialog.listen}, {ADVANCED_TIME_TRANSITION_TIME},
-                    StartDialogEvent{.role = StartDialogEvent::Role::Listener});
+                     StartDialogEvent{.role = StartDialogEvent::Role::Listener});
     triggerAndExpect<EndDialogEvent>({sut_.animationClipsNames_.disarmed.posture.stand.idle}, {ADVANCED_TIME_TRANSITION_TIME});
 }
 

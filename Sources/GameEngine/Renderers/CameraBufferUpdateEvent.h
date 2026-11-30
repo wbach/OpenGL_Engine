@@ -1,10 +1,10 @@
 #pragma once
+#include <Logger/Log.h>
 #include <Types.h>
 
 #include <functional>
 
 #include "GameEngine/Camera/ICamera.h"
-#include <Logger/Log.h>
 
 namespace GameEngine
 {

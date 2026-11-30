@@ -17,9 +17,9 @@
 #undef CreateFont
 #undef CreateWindow
 #undef ANYSIZE
-#include <Utils/Utils.h>
 #include <Containers/Container.h>
 #include <Containers/Variant.h>
+#include <Utils/Utils.h>
 
 #include "Buffer.h"
 #include "DirectXContext.h"
@@ -829,8 +829,7 @@ ID3D11ShaderResourceView *CreateTexture2DDesc(DirectXContext &context, const vec
     return rv;
 }
 
-ID DirectXApi::CreateTexture(const Utils::Image &image, TextureFilter filter,
-                                          TextureMipmap mipmap)
+ID DirectXApi::CreateTexture(const Utils::Image &image, TextureFilter filter, TextureMipmap mipmap)
 {
     TextureType type{TextureType::DEPTH_BUFFER_2D};
     auto channels = image.getChannelsCount();
@@ -847,18 +846,18 @@ ID DirectXApi::CreateTexture(const Utils::Image &image, TextureFilter filter,
                         LOG_ERROR << "Not implmented.";
                 }
             },
-            [&](const std::vector<uint16>& data)
+            [&](const std::vector<uint16> &data)
             {
                 switch (channels)
                 {
                     case 1:
-                        type         = GraphicsApi::TextureType::U16_RED;  // lub odpowiednik w Twoim enumie dla 16-bit
+                        type = GraphicsApi::TextureType::U16_RED;  // lub odpowiednik w Twoim enumie dla 16-bit
                         break;
                     case 2:
-                        type         = GraphicsApi::TextureType::U16_RG;
+                        type = GraphicsApi::TextureType::U16_RG;
                         break;
                     case 4:
-                        type         = GraphicsApi::TextureType::U16_RGBA;
+                        type = GraphicsApi::TextureType::U16_RGBA;
                         break;
                     default:
                         LOG_ERROR << "Not implemented channels for uint16 texture.";
@@ -903,8 +902,7 @@ ID DirectXApi::CreateTexture(const Utils::Image &image, TextureFilter filter,
     return impl_->AddTexture(resourceview, samplerId);
 }
 
-ID DirectXApi::CreateTexture(const std::vector<Utils::Image> &images, TextureFilter filter,
-                                          TextureMipmap mipmap)
+ID DirectXApi::CreateTexture(const std::vector<Utils::Image> &images, TextureFilter filter, TextureMipmap mipmap)
 {
     if (images.empty())
         return {};

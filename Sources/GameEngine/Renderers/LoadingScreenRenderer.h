@@ -1,13 +1,12 @@
 #pragma once
-#include "GraphicsApi/IGraphicsApi.h"
-#include "IRenderer.h"
 #include "Core/Time/TimeMeasurer.h"
 #include "GameEngine/Shaders/ShaderProgram.h"
+#include "GraphicsApi/IGraphicsApi.h"
+#include "IRenderer.h"
 
 namespace GameEngine
 {
 class Texture;
-
 
 class LoadingScreenRenderer : public IRenderer
 {

@@ -14,7 +14,7 @@ public:
     MOCK_METHOD1(AddObjectToUpdateGpuPass, void(GpuObject&));
 
     MOCK_METHOD(void, AddObjectToRelease, (std::unique_ptr<GpuObject>), (override));
-    MOCK_METHOD(void, AddObjectsToRelease, (std::vector<std::unique_ptr<GpuObject>>&&), (override));
+    MOCK_METHOD(void, AddObjectsToRelease, (std::vector<std::unique_ptr<GpuObject>> &&), (override));
 
     MOCK_METHOD(void, RuntimeGpuTasks, (), (override));
     MOCK_METHOD(size_t, CountObjectsInQueues, (), (const override));

@@ -1,6 +1,6 @@
 #pragma once
-#include <Logger/Log.h>
 #include <Core/Logger/TypeName.h>
+#include <Logger/Log.h>
 
 #include <variant>
 
@@ -20,10 +20,10 @@ public:
             return;
         }
 
-        #ifdef NOREALTIME_LOG_ENABLED
+#ifdef NOREALTIME_LOG_ENABLED
         LOG_DEBUG << "PrevState : " << typeName<State>();
         std::visit([](const auto& state) { LOG_DEBUG << "Entering : " << typeName(state); }, machine.previousState.back());
-        #endif
+#endif
 
         leave(prevState);
         leave(prevState, event);

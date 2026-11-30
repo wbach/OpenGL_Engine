@@ -86,7 +86,7 @@ void IdleArmedChangeState::onEnter(const EndRotationEvent &)
 {
     context_.animator.StopAnimation(context_.lowerBodyGroupName);
 }
-void IdleArmedChangeState::update(const StartDialogEvent& e)
+void IdleArmedChangeState::update(const StartDialogEvent &e)
 {
     ArmedChangeStateBase::disarmWeapon();
     pushEventToQueue(e);

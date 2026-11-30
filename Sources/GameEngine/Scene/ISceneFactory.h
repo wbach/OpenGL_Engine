@@ -1,11 +1,12 @@
 #pragma once
+#include <Types.h>
+
 #include <functional>
 #include <memory>
 #include <unordered_map>
-
-#include <Types.h>
-#include "GameEngine/Resources/File.h"
 #include <variant>
+
+#include "GameEngine/Resources/File.h"
 
 namespace GameEngine
 {
@@ -24,19 +25,19 @@ class ISceneFactory
 public:
     virtual ~ISceneFactory() = default;
 
-    virtual ScenePtr Create(const std::string&) = 0;
-    virtual ScenePtr Create(uint32) = 0;
+    virtual ScenePtr Create(const std::string&)          = 0;
+    virtual ScenePtr Create(uint32)                      = 0;
     virtual ScenePtr CreateSceneBasedOnFile(const File&) = 0;
 
-    virtual inline uint32 ScenesSize() = 0;
+    virtual inline uint32 ScenesSize()                 = 0;
     virtual const std::string& GetSceneName(uint32 id) = 0;
     virtual uint32 GetSceneId(const std::string& name) = 0;
-    virtual const IdMap& GetAvaiableScenes() const = 0;
+    virtual const IdMap& GetAvaiableScenes() const     = 0;
 
-    virtual bool IsExist(uint32 name) const = 0;
+    virtual bool IsExist(uint32 name) const             = 0;
     virtual bool IsExist(const std::string& name) const = 0;
 
     virtual void SetEngineContext(EngineContext&) = 0;
-    virtual void Clear() = 0;
+    virtual void Clear()                          = 0;
 };
-} // namespace GameEngine
+}  // namespace GameEngine

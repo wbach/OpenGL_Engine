@@ -3,10 +3,10 @@
 #include <Logger/Log.h>
 #include <Math/GLM/GLMUtils.h>
 #include <Serialization/TreeNodeReadFunctions.h>
-#include <Utils/Utils.h>
 #include <Serialization/XML/XMLUtils.h>
 #include <Serialization/XML/XmlReader.h>
 #include <Serialization/XML/XmlWriter.h>
+#include <Utils/Utils.h>
 
 #include "GameEngine/Animations/Skeleton.h"
 #include "GameEngine/Resources/File.h"

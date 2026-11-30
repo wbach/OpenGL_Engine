@@ -1,8 +1,9 @@
 #pragma once
+#include <Types.h>
+
 #include <functional>
 #include <memory>
 #include <vector>
-#include <Types.h>
 
 namespace GameServer
 {
@@ -19,13 +20,13 @@ enum class ActionStatus
 
 class IScenario
 {
-   public:
+public:
     virtual ~IScenario()
     {
     }
     virtual ActionStatus Perform() = 0;
 
-   private:
+private:
     std::vector<Action> actions_;
 };
 

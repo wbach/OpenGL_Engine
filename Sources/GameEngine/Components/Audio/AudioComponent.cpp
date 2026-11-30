@@ -1,9 +1,9 @@
 #include "AudioComponent.h"
 
 #include <Logger/Log.h>
-#include <Types.h>
 #include <Serialization/TreeNodeReadFunctions.h>
 #include <Serialization/TreeNodeWriteFunctions.h>
+#include <Types.h>
 
 #include <magic_enum/magic_enum.hpp>
 

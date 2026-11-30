@@ -28,6 +28,6 @@ void KeysSubscriptionsManager::UnsubscribeKeys()
 }
 void KeysSubscriptionsManager::Clear()
 {
-    subscriptions_.clear(); // after stash pop subscribtion can be invalid
+    subscriptions_.clear();  // after stash pop subscribtion can be invalid
 }
 }  // namespace Input

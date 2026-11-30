@@ -1,6 +1,7 @@
 #include "AnimationFileDropTarget.h"
 
 #include <Logger/Log.h>
+
 #include "AnimationViewerFrame.h"
 
 AnimationFileDropTarget::AnimationFileDropTarget(AnimationViewerFrame* panel)

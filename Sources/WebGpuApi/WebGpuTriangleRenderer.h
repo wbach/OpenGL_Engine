@@ -21,8 +21,8 @@ private:
     bool CreateTriangleVertexBuffer();
     bool CreateTriangleVertexBufferPipeline();
 
-    WGPUDevice device_ = nullptr;
-    WGPUQueue queue_   = nullptr;
+    WGPUDevice device_               = nullptr;
+    WGPUQueue queue_                 = nullptr;
     WGPUTextureFormat surfaceFormat_ = WGPUTextureFormat_Undefined;
 
     WGPUShaderModule triangleShaderModule = nullptr;

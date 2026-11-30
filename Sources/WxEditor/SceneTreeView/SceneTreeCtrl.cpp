@@ -1,7 +1,7 @@
 #include "SceneTreeCtrl.h"
 
-#include <Logger/Log.h>
 #include <Containers/Variant.h>
+#include <Logger/Log.h>
 #include <wx/menu.h>
 
 #include <GameEngine/Scene/Scene.hpp>

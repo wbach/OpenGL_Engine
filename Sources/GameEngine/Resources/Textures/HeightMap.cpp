@@ -1,7 +1,7 @@
 #include "HeightMap.h"
 
-#include <Logger/Log.h>
 #include <Containers/Variant.h>
+#include <Logger/Log.h>
 
 #include <algorithm>
 

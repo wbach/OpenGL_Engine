@@ -1,8 +1,8 @@
 #include "TreeSerialization.h"
 
+#include <Core/Image/ImageSerializer.h>
 #include <Logger/Log.h>
 #include <Math/GLM/GLMUtils.h>
-#include <Core/Image/ImageSerializer.h>
 #include <bitsery/adapter/stream.h>
 #include <bitsery/traits/vector.h>
 
@@ -10,7 +10,6 @@
 #include <memory>
 #include <vector>
 
-#include "Utils/FileSystem/FileSystemUtils.hpp"
 #include "GameEngine/Components/Renderer/Trees/Leaf.h"
 #include "GameEngine/Components/Renderer/Trees/TreeSerializationData.h"
 #include "GameEngine/Engine/Configuration.h"
@@ -22,6 +21,7 @@
 #include "GameEngine/Resources/Models/ModelWrapper.h"
 #include "GraphicsApi/TextureParamters.h"
 #include "Image/ImageUtils.h"
+#include "Utils/FileSystem/FileSystemUtils.hpp"
 
 namespace GameEngine
 {

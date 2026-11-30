@@ -1,6 +1,7 @@
 
-#include <GameEngine/Resources/Models/Model.h>
 #include <Core/Diagnostics/MeasurementHandler.h>
+#include <GameEngine/Resources/Models/Model.h>
+#include <Types.h>
 #include <gtest/gtest.h>
 #include <unistd.h>
 
@@ -23,7 +24,6 @@
 #include "Renderers/BaseRenderer.h"
 #include "Tests/Mocks/Resources/GpuResourceLoaderMock.h"
 #include "Tests/UT/EngineBasedTest.h"
-#include <Types.h>
 #include "gmock/gmock.h"
 
 using namespace testing;
@@ -100,7 +100,7 @@ struct EntityRendererShould : public EngineBasedTest
             .WillOnce(
                 [&](RendererContext& ctx)
                 {
-                    rendererContext             = &ctx;
+                    rendererContext                    = &ctx;
                     auto concreteEntityRendererWrapper = std::make_unique<RendererContainer>(ctx);
                     return concreteEntityRendererWrapper;
                 });
@@ -144,7 +144,7 @@ struct EntityRendererShould : public EngineBasedTest
         Mesh mesh(GraphicsApi::RenderType::TRIANGLES, *graphicsApi);
 
         Material m;
-        m.baseColor  = MATERIAL_DIFFUSE;
+        m.baseColor = MATERIAL_DIFFUSE;
         mesh.SetMaterial(m);
         model->AddMesh(std::move(mesh));
         LOG_DEBUG << "CreateModel end";
@@ -177,7 +177,8 @@ TEST_F(EntityRendererShould, RenderSingleObject)
     scene->Start();
     auto go = AddGameObject();
     go->SetWorldPosition(vec3(10));
-    scene->FullUpdate(Utils::Time::DeltaTime(static_cast<int64>(0.1f * Utils::Time::DeltaTime::NANOSECONDS_PER_SECOND)));  // Apply object addition etc
+    scene->FullUpdate(Utils::Time::DeltaTime(
+        static_cast<int64>(0.1f * Utils::Time::DeltaTime::NANOSECONDS_PER_SECOND)));  // Apply object addition etc
     EXPECT_CALL(*graphicsApi, CreateMesh(_, _)).WillRepeatedly(Return(GraphicsApi::ID(IdPool.getId())));
     LoadAllGpuTask();
 
@@ -272,7 +273,8 @@ TEST_F(EntityRendererShould, ParallelAddRemove)
                         scene->RemoveGameObject(*maybeGo->first);
                     }
                 }
-                scene->FullUpdate(Utils::Time::DeltaTime(static_cast<int64>(0.1f * Utils::Time::DeltaTime::NANOSECONDS_PER_SECOND)));
+                scene->FullUpdate(
+                    Utils::Time::DeltaTime(static_cast<int64>(0.1f * Utils::Time::DeltaTime::NANOSECONDS_PER_SECOND)));
                 std::this_thread::sleep_for(std::chrono::microseconds(static_cast<int>(getRandomFloat() * 1000)));
             }
             removeStop = true;

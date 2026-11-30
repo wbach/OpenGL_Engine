@@ -2,16 +2,16 @@
 #include <GraphicsApi/IGraphicsApi.h>
 #include <Types.h>
 
-#include "../ConfigurationParam.h"
 #include "../ConfigurationEnumParam.h"
+#include "../ConfigurationParam.h"
 #include "FloraParams/FloraParams.h"
 #include "LightshaftsParams/LightshaftsParams.h"
 #include "ParticlesParams/ParticlesParams.h"
 #include "ShadowsParams/ShadowsParams.h"
+#include "SsaoParams/SsaoParams.h"
 #include "TerrainParam/TerrainParam.h"
 #include "TexturesParams/TexturesParams.h"
 #include "WaterParams/WaterParams.h"
-#include "SsaoParams/SsaoParams.h"
 
 namespace GameEngine
 {

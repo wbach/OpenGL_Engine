@@ -1,5 +1,7 @@
 #include "ComponentController.h"
 
+#include <Types.h>
+
 #include <algorithm>
 #include <magic_enum/magic_enum.hpp>
 #include <mutex>
@@ -7,7 +9,6 @@
 #include <stdexcept>
 
 #include "Logger/Log.h"
-#include <Types.h>
 
 namespace GameEngine
 {

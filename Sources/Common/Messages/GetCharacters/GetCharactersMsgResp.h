@@ -1,9 +1,11 @@
 #pragma once
 #include <UtilsNetwork/IMessage.h>
 #include <UtilsNetwork/MessageTarget.h>
-#include "Common/Messages/MessageTypes.h"
-#include "CharacterInfo.h"
+
 #include <optional>
+
+#include "CharacterInfo.h"
+#include "Common/Messages/MessageTypes.h"
 
 namespace common
 {
@@ -35,4 +37,4 @@ struct GetCharactersMsgResp : public Network::IMessage
         return result + "\n}";
     }
 };
-}  // namespace Network
+}  // namespace common

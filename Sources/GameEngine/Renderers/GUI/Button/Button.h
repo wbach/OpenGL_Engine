@@ -1,19 +1,19 @@
 #pragma once
 #include <Core/Time/Stopwatch.h>
+#include <Types.h>
 
 #include <functional>
 
 #include "GameEngine/Renderers/GUI/Element.h"
-#include "GameEngine/Renderers/GUI/Theme.h"
 #include "GameEngine/Renderers/GUI/Sprite/Sprite.h"
 #include "GameEngine/Renderers/GUI/Text/Text.h"
-#include <Types.h>
+#include "GameEngine/Renderers/GUI/Theme.h"
 
 namespace GameEngine
 {
 namespace GUI
 {
-using OnClick = std::function<void()>;
+using OnClick       = std::function<void()>;
 using OnHoverChange = std::function<void(bool)>;
 
 class ENGINE_API Button : public Element

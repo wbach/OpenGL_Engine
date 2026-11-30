@@ -1,11 +1,12 @@
 
 #pragma once
+#include <Types.h>
+
 #include <list>
 #include <unordered_map>
 
 #include "GraphicsApi/IGraphicsApi.h"
 #include "IShaderProgram.h"
-#include <Types.h>
 #include "Utils/Utils.h"
 
 namespace GameEngine

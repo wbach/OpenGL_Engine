@@ -6,7 +6,7 @@ namespace common
 {
 class CharacterInfo
 {
-   public:
+public:
     CharacterInfo()
         : CharacterInfo("")
     {
@@ -23,7 +23,7 @@ class CharacterInfo
         , classId_(classId)
     {
         memset(name_, 0, Network::arraySize);
-        //Network::CopyToArray(name_, name);
+        // Network::CopyToArray(name_, name);
     }
 
     std::string GetName() const
@@ -31,12 +31,12 @@ class CharacterInfo
         return name_;
     }
 
-   public:
+public:
     uint8 id_;
     uint8 lvl_;
     uint8 classId_;
 
-   private:
+private:
     char name_[Network::arraySize];
 };
-}  // namespace Network
+}  // namespace common

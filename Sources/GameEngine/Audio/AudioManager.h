@@ -1,11 +1,11 @@
 #pragma once
 #include <EngineApi.h>
+#include <Types.h>
 
 #include <atomic>
 #include <memory>
 
 #include "IAudioManager.h"
-#include <Types.h>
 
 namespace GameEngine
 {

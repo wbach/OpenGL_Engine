@@ -1,8 +1,10 @@
 #pragma once
+#include <Types.h>
+
 #include <list>
 #include <unordered_map>
 #include <vector>
-#include <Types.h>
+
 #include "optional.hpp"
 
 namespace GameServer
@@ -18,7 +20,7 @@ typedef std::vector<uint32> Characters;
 
 class User
 {
-   public:
+public:
     User()
     {
     }
@@ -30,7 +32,7 @@ class User
     void SetCharacters(Characters characters);
     wb::optional<uint32> GetUsageCharacterId();
 
-   private:
+private:
     uint32 id_;
     std::string name_;
 

@@ -1,12 +1,13 @@
 #pragma once
-#include <Types.h>
-#include "User.h"
-
 #include <SDL2/SDL_net.h>
+#include <Types.h>
+
 #include <memory>
 #include <string>
 #include <unordered_map>
 #include <vector>
+
+#include "User.h"
 
 namespace Network
 {

@@ -1,57 +1,109 @@
 #pragma once
-#include <string>
-#include <sstream>
-#include <map>
-#include <unordered_map>
 #include <deque>
+#include <iostream>
+#include <list>
+#include <map>
 #include <set>
+#include <sstream>
+#include <string>
+#include <type_traits>
+#include <unordered_map>
 #include <unordered_set>
 #include <vector>
-#include <list>
-#include <type_traits>
-#include <iostream>
 
 // ------------------ Trait: czy typ można wypisać ------------------
 template <typename T, typename = void>
-struct is_streamable : std::false_type {};
+struct is_streamable : std::false_type
+{
+};
 
 template <typename T>
-struct is_streamable<T, decltype(void(std::declval<std::ostream&>() << std::declval<T>()))>
-    : std::true_type {};
+struct is_streamable<T, decltype(void(std::declval<std::ostream&>() << std::declval<T>()))> : std::true_type
+{
+};
 
 template <typename T>
 inline constexpr bool is_streamable_v = is_streamable<T>::value;
 
 // ------------------ Trait: map ------------------
-template <typename T> struct is_map : std::false_type {};
-template <typename K, typename V, typename... Args> struct is_map<std::map<K,V,Args...>> : std::true_type {};
-template <typename K, typename V, typename... Args> struct is_map<std::unordered_map<K,V,Args...>> : std::true_type {};
-template <typename T> inline constexpr bool is_map_v = is_map<T>::value;
+template <typename T>
+struct is_map : std::false_type
+{
+};
+template <typename K, typename V, typename... Args>
+struct is_map<std::map<K, V, Args...>> : std::true_type
+{
+};
+template <typename K, typename V, typename... Args>
+struct is_map<std::unordered_map<K, V, Args...>> : std::true_type
+{
+};
+template <typename T>
+inline constexpr bool is_map_v = is_map<T>::value;
 
 // ------------------ Trait: set ------------------
-template <typename T> struct is_set : std::false_type {};
-template <typename K, typename... Args> struct is_set<std::set<K,Args...>> : std::true_type {};
-template <typename K, typename... Args> struct is_set<std::unordered_set<K,Args...>> : std::true_type {};
-template <typename T> inline constexpr bool is_set_v = is_set<T>::value;
+template <typename T>
+struct is_set : std::false_type
+{
+};
+template <typename K, typename... Args>
+struct is_set<std::set<K, Args...>> : std::true_type
+{
+};
+template <typename K, typename... Args>
+struct is_set<std::unordered_set<K, Args...>> : std::true_type
+{
+};
+template <typename T>
+inline constexpr bool is_set_v = is_set<T>::value;
 
 // ------------------ Trait: vector/list ------------------
-template <typename T> struct is_sequence : std::false_type {};
-template <typename T, typename... Args> struct is_sequence<std::vector<T,Args...>> : std::true_type {};
-template <typename T, typename... Args> struct is_sequence<std::list<T,Args...>> : std::true_type {};
-template <typename T, typename... Args> struct is_sequence<std::deque<T,Args...>>  : std::true_type {};
-template <typename T> inline constexpr bool is_sequence_v = is_sequence<T>::value;
+template <typename T>
+struct is_sequence : std::false_type
+{
+};
+template <typename T, typename... Args>
+struct is_sequence<std::vector<T, Args...>> : std::true_type
+{
+};
+template <typename T, typename... Args>
+struct is_sequence<std::list<T, Args...>> : std::true_type
+{
+};
+template <typename T, typename... Args>
+struct is_sequence<std::deque<T, Args...>> : std::true_type
+{
+};
+template <typename T>
+inline constexpr bool is_sequence_v = is_sequence<T>::value;
 
 // ------------------ Tryb wypisywania ------------------
-enum class PrintMode { Full, KeysOnly, ValuesOnly };
+enum class PrintMode
+{
+    Full,
+    KeysOnly,
+    ValuesOnly
+};
 inline PrintMode g_printMode = PrintMode::Full;
 
-inline std::ostream& KEYS_ONLY(std::ostream& os)   { g_printMode = PrintMode::KeysOnly; return os; }
-inline std::ostream& VALUES_ONLY(std::ostream& os) { g_printMode = PrintMode::ValuesOnly; return os; }
-inline std::ostream& FULL(std::ostream& os)        { g_printMode = PrintMode::Full; return os; }
+inline std::ostream& KEYS_ONLY(std::ostream& os)
+{
+    g_printMode = PrintMode::KeysOnly;
+    return os;
+}
+inline std::ostream& VALUES_ONLY(std::ostream& os)
+{
+    g_printMode = PrintMode::ValuesOnly;
+    return os;
+}
+inline std::ostream& FULL(std::ostream& os)
+{
+    g_printMode = PrintMode::Full;
+    return os;
+}
 
 // ------------------ Uniwersalny operator<< dla kontenerów ------------------
-template <typename Container,
-          typename = std::enable_if_t<is_map_v<Container> || is_set_v<Container> || is_sequence_v<Container>>>
+template <typename Container, typename = std::enable_if_t<is_map_v<Container> || is_set_v<Container> || is_sequence_v<Container>>>
 inline std::ostream& operator<<(std::ostream& os, const Container& c)
 {
     if constexpr (is_map_v<Container>)
@@ -60,16 +112,26 @@ inline std::ostream& operator<<(std::ostream& os, const Container& c)
         bool first = true;
         for (const auto& [key, value] : c)
         {
-            if (!first) os << ", ";
-            if (g_printMode == PrintMode::KeysOnly) { os << key; }
-            else if (g_printMode == PrintMode::ValuesOnly) {
-                if constexpr (is_streamable_v<decltype(value)>) os << value;
-                else os << "<non-printable>";
-            }
-            else { // Full
+            if (!first)
+                os << ", ";
+            if (g_printMode == PrintMode::KeysOnly)
+            {
                 os << key;
-                if constexpr (is_streamable_v<decltype(value)>) os << ": " << value;
-                else os << ": <non-printable>";
+            }
+            else if (g_printMode == PrintMode::ValuesOnly)
+            {
+                if constexpr (is_streamable_v<decltype(value)>)
+                    os << value;
+                else
+                    os << "<non-printable>";
+            }
+            else
+            {  // Full
+                os << key;
+                if constexpr (is_streamable_v<decltype(value)>)
+                    os << ": " << value;
+                else
+                    os << ": <non-printable>";
             }
             first = false;
         }
@@ -81,9 +143,12 @@ inline std::ostream& operator<<(std::ostream& os, const Container& c)
         bool first = true;
         for (const auto& v : c)
         {
-            if (!first) os << ", ";
-            if constexpr (is_streamable_v<decltype(v)>) os << v;
-            else os << "<non-printable>";
+            if (!first)
+                os << ", ";
+            if constexpr (is_streamable_v<decltype(v)>)
+                os << v;
+            else
+                os << "<non-printable>";
             first = false;
         }
         os << "}";
@@ -94,14 +159,17 @@ inline std::ostream& operator<<(std::ostream& os, const Container& c)
         bool first = true;
         for (const auto& v : c)
         {
-            if (!first) os << ", ";
-            if constexpr (is_streamable_v<decltype(v)>) os << v;
-            else os << "<non-printable>";
+            if (!first)
+                os << ", ";
+            if constexpr (is_streamable_v<decltype(v)>)
+                os << v;
+            else
+                os << "<non-printable>";
             first = false;
         }
         os << "]";
     }
-    g_printMode = PrintMode::Full; // reset trybu
+    g_printMode = PrintMode::Full;  // reset trybu
     return os;
 }
 
@@ -133,7 +201,8 @@ std::string formatString(const std::string& fmt, T&& first, Args&&... rest)
 
     if constexpr (sizeof...(rest) > 0)
         result += formatString(remaining, std::forward<Args>(rest)...);
-    else {
+    else
+    {
         if (remaining.find("{}") != std::string::npos)
             throw std::runtime_error("not enough arguments");
         result += remaining;

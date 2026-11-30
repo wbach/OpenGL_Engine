@@ -1,4 +1,5 @@
 #include "MessageFormat.h"
+
 #include <Logger/Log.h>
 
 #define Return(x)  \
@@ -16,11 +17,11 @@ std::string to_string(Network::MessageFormat type)
     Return(Network::MessageFormat::Xml);
     Return(Network::MessageFormat::Unknown);
 
-     return "Unknown message type : " + std::to_string(static_cast<int>(type));
+    return "Unknown message type : " + std::to_string(static_cast<int>(type));
 }
 }  // namespace std
 
-#define ReturnType(x)                 \
+#define ReturnType(x)                   \
     if (value == static_cast<uint8>(x)) \
         return x;
 

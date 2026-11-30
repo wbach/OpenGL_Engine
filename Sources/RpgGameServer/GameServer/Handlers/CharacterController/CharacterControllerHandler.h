@@ -1,5 +1,6 @@
 #pragma once
 #include <Common/Messages/MessageTypes.h>
+
 #include "../../Context.h"
 #include "Common/MessageHandling/AbstractHandler.h"
 
@@ -9,13 +10,13 @@ namespace Handler
 {
 class CharacterControllerHandler : public common::AbstractHandler
 {
-   public:
+public:
     CharacterControllerHandler(Context& context);
 
-   protected:
+protected:
     virtual void ProcessMessage(Network::UserId userId, const Network::IMessage& message) override;
 
-   private:
+private:
     Context& context_;
 };
 }  // namespace Handler

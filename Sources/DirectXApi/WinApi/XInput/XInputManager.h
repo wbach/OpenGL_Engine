@@ -3,7 +3,6 @@
 #include <Types.h>
 #include <windows.h>
 
-
 namespace GraphicsApi::Dx11
 {
 class XInputManager : public Input::InputManager

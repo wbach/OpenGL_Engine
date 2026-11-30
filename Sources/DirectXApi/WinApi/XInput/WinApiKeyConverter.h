@@ -1,7 +1,8 @@
 #pragma once
 #include <Containers/BidirectionalUnorderedMap.h>
-#include "Input/KeyCodes.h"
 #include <Types.h>
+
+#include "Input/KeyCodes.h"
 
 namespace GraphicsApi::Dx11
 {

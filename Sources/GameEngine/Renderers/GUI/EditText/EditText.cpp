@@ -61,7 +61,6 @@ EditText::EditText(const EditText &other)
     }
 
     textInput_ = nullptr;
-
 }
 EditText::~EditText()
 {

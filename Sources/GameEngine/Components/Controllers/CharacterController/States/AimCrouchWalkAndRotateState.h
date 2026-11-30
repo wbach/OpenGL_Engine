@@ -1,7 +1,7 @@
 #pragma once
-#include "Crouch.h"
 #include "AimStateBase.h"
 #include "Armed.h"
+#include "Crouch.h"
 #include "MoveAndRotateStateBase.h"
 
 namespace GameEngine

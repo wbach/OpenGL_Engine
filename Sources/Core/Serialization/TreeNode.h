@@ -1,4 +1,6 @@
 #pragma once
+#include <Types.h>
+
 #include <algorithm>
 #include <filesystem>
 #include <magic_enum/magic_enum.hpp>
@@ -11,7 +13,6 @@
 
 #include "Containers/Property.h"
 #include "Math/Rotation.h"
-#include <Types.h>
 
 typedef std::unordered_map<std::string, std::string> Attributes;
 

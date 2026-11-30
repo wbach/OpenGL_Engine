@@ -16,42 +16,42 @@ public:
     void onEnter();
 
     template <typename PrevState, typename Event>
-        requires IsCrouchArmedChange<PrevState>
+    requires IsCrouchArmedChange<PrevState>
     void onEnter(PrevState&, const Event&)
     {
         setArmedChangeInCrouchRelatedClip();
     }
 
     template <typename PrevState, typename Event>
-        requires IsArmedChange<PrevState>
+    requires IsArmedChange<PrevState>
     void onEnter(PrevState&, const Event&)
     {
         setArmedChangeRelatedClip();
     }
 
     template <typename PrevState, typename Event>
-        requires IsCrouchDisarmed<PrevState>
+    requires IsCrouchDisarmed<PrevState>
     void onEnter(PrevState&, const Event&)
     {
         setCrouchDisarmedRelatedClip();
     }
 
     template <typename PrevState, typename Event>
-        requires IsCrouchArmed<PrevState>
+    requires IsCrouchArmed<PrevState>
     void onEnter(PrevState&, const Event&)
     {
         setCrouchArmedRelatedClip();
     }
 
     template <typename PrevState, typename Event>
-        requires IsDisarmed<PrevState>
+    requires IsDisarmed<PrevState>
     void onEnter(PrevState&, const Event&)
     {
         setDisarmedRelatedClip();
     }
 
     template <typename PrevState, typename Event>
-        requires IsArmed<PrevState>
+    requires IsArmed<PrevState>
     void onEnter(PrevState&, const Event&)
     {
         setArmedRelatedClip();

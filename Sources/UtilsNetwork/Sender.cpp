@@ -1,8 +1,11 @@
 #include "Sender.h"
-#include <algorithm>
+
 #include <Logger/Log.h>
-#include "ISDLNetWrapper.h"
+
+#include <algorithm>
+
 #include "IMessageConverter.h"
+#include "ISDLNetWrapper.h"
 
 namespace Network
 {
@@ -20,7 +23,9 @@ void Sender::SetMessageFormat(MessageFormat format)
 
 IMessageConverter* Sender::GetConverter(const IMessage& msg)
 {
-    auto converter = std::find_if(messageConverters_.begin(), messageConverters_.end(), [&](auto& converter) { return converter->IsValid(static_cast<uint8>(messageFormat_), msg.GetType()); });
+    auto converter =
+        std::find_if(messageConverters_.begin(), messageConverters_.end(),
+                     [&](auto& converter) { return converter->IsValid(static_cast<uint8>(messageFormat_), msg.GetType()); });
 
     return converter != messageConverters_.end() ? converter->get() : nullptr;
 }
@@ -30,7 +35,7 @@ SentStatus Sender::SendTcp(TCPsocket socket, const IMessage& msg)
 
     if (not converter)
     {
-        /* LOG TO FIX*/  LOG_ERROR << ("Converter for message not found.");
+        /* LOG TO FIX*/ LOG_ERROR << ("Converter for message not found.");
         return SentStatus::UNDEFINED_ERROR;
     }
 
@@ -50,19 +55,19 @@ bool Sender::sendMessageFormat(TCPsocket socket)
 {
     auto formatValue = Network::ConvertFormat(messageFormat_);
 
-    int length    = sizeof(uint8);
+    int length      = sizeof(uint8);
     auto sentStatus = sdlNetWrapper_.SendTcp(socket, &formatValue, length);
 
     if (not sentStatus)
         return false;
 
-    /* LOG TO FIX*/  LOG_ERROR << ("formatValue sent : " + std::to_string(formatValue));
+    /* LOG TO FIX*/ LOG_ERROR << ("formatValue sent : " + std::to_string(formatValue));
     return true;
 }
 
 bool Sender::sendMessageType(TCPsocket socket, const IMessage& msg)
 {
-    uint8 type  = msg.GetType();
+    uint8 type = msg.GetType();
     int length = sizeof(uint8);
 
     auto sentStatus = sdlNetWrapper_.SendTcp(socket, &type, length);
@@ -70,7 +75,7 @@ bool Sender::sendMessageType(TCPsocket socket, const IMessage& msg)
     if (not sentStatus)
         return false;
 
-    /* LOG TO FIX*/  LOG_ERROR << ("Msssage type sent : " + std::to_string(type));
+    /* LOG TO FIX*/ LOG_ERROR << ("Msssage type sent : " + std::to_string(type));
 
     return true;
 }
@@ -78,9 +83,9 @@ bool Sender::sendMessageType(TCPsocket socket, const IMessage& msg)
 bool Sender::sendMessage(TCPsocket socket, const IMessage& msg, IMessageConverter& converter)
 {
     auto convertedMsg = converter.Convert(msg);
-    uint32 length       = static_cast<int>(sizeof(uint8) * convertedMsg.size());
-    /* LOG TO FIX*/  LOG_ERROR << ("Message size : " + std::to_string(length));
-    /* LOG TO FIX*/  LOG_ERROR << (Convert(convertedMsg));
+    uint32 length     = static_cast<int>(sizeof(uint8) * convertedMsg.size());
+    /* LOG TO FIX*/ LOG_ERROR << ("Message size : " + std::to_string(length));
+    /* LOG TO FIX*/ LOG_ERROR << (Convert(convertedMsg));
 
     if (sdlNetWrapper_.SendTcp(socket, &length, sizeof(uint32)))
     {
@@ -94,7 +99,7 @@ SentStatus Sender::SendIMessage(TCPsocket socket, IMessage* msg)
     auto final_msg = castMessageAs<T>(msg);
     if (final_msg == nullptr)
     {
-        /* LOG TO FIX*/  LOG_ERROR << ("Something went wrong. Couldn't cast to : " + std::to_string(msg->GetType()));
+        /* LOG TO FIX*/ LOG_ERROR << ("Something went wrong. Couldn't cast to : " + std::to_string(msg->GetType()));
         return SentStatus::CAST_ERROR;
     }
 

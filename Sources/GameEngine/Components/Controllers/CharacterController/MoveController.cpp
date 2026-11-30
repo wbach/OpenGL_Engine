@@ -1,4 +1,5 @@
 #include "MoveController.h"
+
 #include <Logger/Log.h>
 
 namespace GameEngine

@@ -32,7 +32,7 @@ struct Pose
     CurrentFrames frames{nullptr, nullptr};
     std::unordered_map<Animation::JointId, PoseData> data;
 
-    void init(const Animation::Skeleton&);
+    void init(const Animation::Skeleton &);
 };
 
 typedef std::unordered_map<std::string, std::vector<std::string>> JointGroups;

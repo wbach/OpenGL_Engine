@@ -8,12 +8,12 @@
 
 #include "GameEngine/Components/ComponentContext.h"
 #include "GameEngine/Components/ComponentsReadFunctions.h"
-#include "GameEngine/Renderers/GUI/Layer/DefaultLayers.h"
 #include "GameEngine/Renderers/GUI/Button/Button.h"
 #include "GameEngine/Renderers/GUI/ElementReader.h"
 #include "GameEngine/Renderers/GUI/ElementWriter.h"
 #include "GameEngine/Renderers/GUI/IElementFactory.h"
 #include "GameEngine/Renderers/GUI/IGuiRenderer.h"
+#include "GameEngine/Renderers/GUI/Layer/DefaultLayers.h"
 #include "GameEngine/Renderers/GUI/Layout/HorizontalLayout.h"
 #include "GameEngine/Renderers/GUI/Layout/VerticalLayout.h"
 #include "GameEngine/Renderers/GUI/Manager.h"
@@ -57,21 +57,22 @@ void QuestViewerComponent::ReqisterFunctions()
                      [this]()
                      {
                          keySubManager = componentContext_.inputManager_.SubscribeOnKeyDown(Input::GameAction::QUEST_VIEW,
-                                                                            [this]()
-                                                                            {
-                                                                                if (not group)
-                                                                                    return;
+                                                                                            [this]()
+                                                                                            {
+                                                                                                if (not group)
+                                                                                                    return;
 
-                                                                                if (group->isActive())
-                                                                                {
-                                                                                    hide();
-                                                                                }
-                                                                                else
-                                                                                {
-                                                                                    show();
-                                                                                }
-                                                                            });
-                         keySubManager = componentContext_.inputManager_.SubscribeOnKeyDown(KeyCodes::ESCAPE, [this]() { hide(); });
+                                                                                                if (group->isActive())
+                                                                                                {
+                                                                                                    hide();
+                                                                                                }
+                                                                                                else
+                                                                                                {
+                                                                                                    show();
+                                                                                                }
+                                                                                            });
+                         keySubManager =
+                             componentContext_.inputManager_.SubscribeOnKeyDown(KeyCodes::ESCAPE, [this]() { hide(); });
                      });
 }
 void QuestViewerComponent::read(const TreeNode& input)

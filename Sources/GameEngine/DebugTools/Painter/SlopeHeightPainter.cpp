@@ -1,5 +1,6 @@
 #include "SlopeHeightPainter.h"
 
+#include <Core/Time/DeltaTime.h>
 #include <Input/InputManager.h>
 #include <Input/KeyCodes.h>
 #include <Logger/Log.h>
@@ -8,7 +9,6 @@
 #include "GameEngine/DebugTools/Painter/HeightPainter.h"
 #include "GameEngine/Resources/Textures/HeightMap.h"
 #include "IBrush.h"
-#include <Core/Time/DeltaTime.h>
 
 namespace GameEngine
 {
@@ -24,7 +24,8 @@ SlopeHeightPainter::~SlopeHeightPainter()
 {
     inputManager_.UnsubscribeOnKeyDown(KeyCodes::LMOUSE, keySubId);
 }
-void SlopeHeightPainter::Apply(Texture& texture, const vec2ui& paintedPoint, const Influance& influancePoint, Utils::Time::DeltaTime deltaTime)
+void SlopeHeightPainter::Apply(Texture& texture, const vec2ui& paintedPoint, const Influance& influancePoint,
+                               Utils::Time::DeltaTime deltaTime)
 {
     try
     {

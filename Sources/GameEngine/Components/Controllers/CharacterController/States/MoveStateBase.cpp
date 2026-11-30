@@ -1,7 +1,7 @@
 ﻿#include "MoveStateBase.h"
 
-#include <Math/GLM/GLMUtils.h>
 #include <Logger/Log.h>
+#include <Math/GLM/GLMUtils.h>
 #include <Types.h>
 
 #include "../FsmContext.h"

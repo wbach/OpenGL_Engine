@@ -4,8 +4,8 @@
 #include <memory>
 
 #include "../../ReactionAIEvents.h"
-#include "CombatStateMachine.h"
 #include "CombatStateContext.h"
+#include "CombatStateMachine.h"
 
 namespace GameEngine
 {

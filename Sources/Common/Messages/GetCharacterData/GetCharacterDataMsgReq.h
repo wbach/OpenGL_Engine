@@ -1,6 +1,7 @@
 #pragma once
 #include <UtilsNetwork/IMessage.h>
 #include <UtilsNetwork/MessageTarget.h>
+
 #include "Common/Messages/MessageTypes.h"
 
 namespace common

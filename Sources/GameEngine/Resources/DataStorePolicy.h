@@ -7,4 +7,4 @@ enum class DataStorePolicy
     Store,
     ToRelease
 };
-} // namespace GameEngine
+}  // namespace GameEngine

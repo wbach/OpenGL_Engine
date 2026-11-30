@@ -1,12 +1,11 @@
 #pragma once
-#include <Types.h>
 #include <Core/Containers/IdPool.h>
+#include <Types.h>
 
 #include <unordered_map>
 
 #include "GameEngine/Resources/File.h"
 #include "IFontManager.h"
-
 
 namespace GameEngine
 {

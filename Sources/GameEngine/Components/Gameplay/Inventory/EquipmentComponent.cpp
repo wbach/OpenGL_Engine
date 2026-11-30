@@ -2,6 +2,7 @@
 
 #include <Serialization/TreeNodeReadFunctions.h>
 #include <Serialization/TreeNodeWriteFunctions.h>
+#include <Types.h>
 
 #include <optional>
 
@@ -24,7 +25,6 @@
 #include "GameEngine/Scene/Scene.hpp"
 #include "Logger/Log.h"
 #include "Serialization/TreeNode.h"
-#include <Types.h>
 #include "magic_enum/magic_enum.hpp"
 
 namespace GameEngine

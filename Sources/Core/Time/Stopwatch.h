@@ -1,8 +1,8 @@
 #pragma once
+#include <Types.h>
+
 #include <chrono>
 #include <functional>
-
-#include <Types.h>
 
 namespace Utils
 {

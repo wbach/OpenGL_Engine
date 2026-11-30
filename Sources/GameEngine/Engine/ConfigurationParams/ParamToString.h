@@ -1,8 +1,9 @@
 #pragma once
-#include <Types.h>
-#include "RendererParams/WaterParams/WaterType.h"
 #include <GraphicsApi/RendererType.h>
 #include <Logger/Log.h>
+#include <Types.h>
+
+#include "RendererParams/WaterParams/WaterType.h"
 
 namespace GameEngine
 {

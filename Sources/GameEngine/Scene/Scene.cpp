@@ -1,10 +1,10 @@
 #include "Scene.hpp"
 
+#include <Containers/Variant.h>
+#include <Core/Time/Timer.h>
 #include <Input/InputManager.h>
 #include <Logger/Log.h>
 #include <Types.h>
-#include <Core/Time/Timer.h>
-#include <Containers/Variant.h>
 
 #include <algorithm>
 #include <memory>

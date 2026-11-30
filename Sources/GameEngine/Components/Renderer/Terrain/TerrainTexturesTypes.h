@@ -1,6 +1,7 @@
 #pragma once
-#include <string>
 #include <Types.h>
+
+#include <string>
 
 namespace GameEngine
 {

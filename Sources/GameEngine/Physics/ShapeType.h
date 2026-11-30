@@ -2,11 +2,11 @@
 
 namespace GameEngine
 {
-	enum class ShapeType
-	{
-		BOX,
-		SHPHERE,
-		HEIGHTMAP,
-		MESH
-	};
+enum class ShapeType
+{
+    BOX,
+    SHPHERE,
+    HEIGHTMAP,
+    MESH
+};
 }

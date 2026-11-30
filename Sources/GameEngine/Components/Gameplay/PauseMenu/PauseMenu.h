@@ -29,7 +29,6 @@ namespace Components
 class ComponentContext;
 class PlayerInputController;
 
-
 class PauseMenu
 {
 public:

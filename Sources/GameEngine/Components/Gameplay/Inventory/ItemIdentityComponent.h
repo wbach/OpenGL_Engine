@@ -1,8 +1,9 @@
 #pragma once
+#include <Types.h>
+
 #include <string>
 
 #include "GameEngine/Components/Component.h"
-#include <Types.h>
 
 namespace GameEngine
 {

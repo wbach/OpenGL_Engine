@@ -46,7 +46,7 @@ struct CharacterControllerTests : public BaseComponentTestSchould
 
     template <typename Event>
     void triggerAndExpect(const Event& event, const std::vector<std::string>& clipNames,
-                         const std::vector<float>& updateTimes = {ADVANCED_TIME_TRANSITION_TIME})
+                          const std::vector<float>& updateTimes = {ADVANCED_TIME_TRANSITION_TIME})
     {
         handleEvent(event);
         for (auto updateTime : updateTimes)
@@ -56,7 +56,7 @@ struct CharacterControllerTests : public BaseComponentTestSchould
 
     template <typename Event>
     void triggerAndExpect(const std::vector<std::string>& clipNames,
-                         const std::vector<float>& updateTimes = {ADVANCED_TIME_TRANSITION_TIME}, const Event& event = Event{})
+                          const std::vector<float>& updateTimes = {ADVANCED_TIME_TRANSITION_TIME}, const Event& event = Event{})
     {
         triggerAndExpect<Event>(event, clipNames, updateTimes);
     }

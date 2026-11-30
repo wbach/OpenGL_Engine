@@ -1,5 +1,6 @@
 #pragma once
 #include <Types.h>
+
 #include "IMessage.h"
 
 namespace Network

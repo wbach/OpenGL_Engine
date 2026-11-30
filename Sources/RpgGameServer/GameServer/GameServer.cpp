@@ -1,5 +1,9 @@
 #include "GameServer.h"
+
+#include <Common/Messages/BinaryMessageConverter.h>
+
 #include <functional>
+
 #include "Database/DatabaseWrapperMock.h"
 #include "Handlers/CharacterController/CharacterControllerHandler.h"
 #include "Handlers/Distribute/DistributeHandler.h"
@@ -8,13 +12,13 @@
 #include "Handlers/SelectCharacter/SelectCharacterHandler.h"
 #include "Logger/Log.h"
 #include "Time/TimeMeasurer.h"
-#include <Common/Messages/BinaryMessageConverter.h>
 
 namespace GameServer
 {
 GameServer::GameServer()
     : running_(true)
-    , context_(std::make_shared<Database::DatabaseWrapperMock>(), std::bind(&GameServer::Send, this, std::placeholders::_1, std::placeholders::_2))
+    , context_(std::make_shared<Database::DatabaseWrapperMock>(),
+               std::bind(&GameServer::Send, this, std::placeholders::_1, std::placeholders::_2))
 {
     gateway_.AddMessageConverter(std::make_unique<common::BinaryMessageConverter>());
 
@@ -36,7 +40,8 @@ GameServer::GameServer()
                              {"getCharacterDataHandler", getCharacterDataHandler}});
     // clang-format on
 
-    gateway_.SubscribeOnMessageArrived(Network::MessageTypes::Any, std::bind(&GameServer::OnMessageArrived, this, std::placeholders::_1, std::placeholders::_2));
+    gateway_.SubscribeOnMessageArrived(
+        Network::MessageTypes::Any, std::bind(&GameServer::OnMessageArrived, this, std::placeholders::_1, std::placeholders::_2));
 
     Update();
 }

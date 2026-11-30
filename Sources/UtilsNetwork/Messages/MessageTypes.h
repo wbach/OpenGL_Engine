@@ -5,11 +5,11 @@ namespace Network
 {
 enum MessageTypes
 {
-    Any = 251,
-    Ping = 252,
-    ConnectionMsg = 253,
+    Any            = 251,
+    Ping           = 252,
+    ConnectionMsg  = 253,
     Authentication = 254,
-    Text = 255
+    Text           = 255
 };
 std::string to_string(MessageTypes type);
 

@@ -28,6 +28,6 @@ namespace std
 {
 std::string to_string(const Rotation&);
 void from_string(const std::string&, Rotation&);
-}
+}  // namespace std
 
 std::ostream& operator<<(std::ostream&, const Rotation&);

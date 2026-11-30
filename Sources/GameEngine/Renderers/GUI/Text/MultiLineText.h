@@ -1,11 +1,12 @@
 #pragma once
+#include <Containers/Property.h>
+
 #include "FontParameters.h"
 #include "GameEngine/Renderers/GUI/Element.h"
 #include "GameEngine/Renderers/GUI/Layout/VerticalLayout.h"
 #include "GameEngine/Renderers/GUI/RenderAble.h"
 #include "GameEngine/Resources/Textures/Texture.h"
 #include "IFontManager.h"
-#include <Containers/Property.h>
 #include "RenderTextParameters.h"
 #include "Surface.h"
 #include "TextParameters.h"

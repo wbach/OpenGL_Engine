@@ -1,15 +1,16 @@
 #pragma once
 #include <GL/glew.h>
-#include <vector>
 #include <Types.h>
+
+#include <vector>
 
 namespace OpenGLApi
 {
 struct Vao
 {
     bool useIndicies = false;
-    uint32 vao  = 0;
-    uint32 size = 0;
+    uint32 vao       = 0;
+    uint32 size      = 0;
     VboMap vbos;
     VboMap attributes;
     int64 sizeInBytes{0};

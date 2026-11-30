@@ -1,7 +1,8 @@
 #pragma once
-#include "IObject.h"
-#include "GameEngine/Resources/Models/Material.h"
 #include <Containers/IdPool.h>
+
+#include "GameEngine/Resources/Models/Material.h"
+#include "IObject.h"
 
 namespace GameEngine
 {

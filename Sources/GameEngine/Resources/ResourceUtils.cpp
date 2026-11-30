@@ -1,19 +1,19 @@
 #include "ResourceUtils.h"
 
+#include <Containers/Variant.h>
 #include <FreeImage.h>
 #include <GameEngine/Engine/Configuration.h>
 #include <GraphicsApi/MeshRawData.h>
-#include <Logger/Log.h>
 #include <Image/ImageUtils.h>
-#include <Containers/Variant.h>
+#include <Logger/Log.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
 #include <filesystem>
 #include <optional>
 
-#include "Math/GLM/GLMUtils.h"
 #include "GameEngine/Components/Renderer/Terrain/TerrainHeightTools.h"
 #include "HeightMapHeader.h"
+#include "Math/GLM/GLMUtils.h"
 
 namespace GameEngine
 {

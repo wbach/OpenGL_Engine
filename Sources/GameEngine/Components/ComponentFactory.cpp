@@ -1,8 +1,8 @@
 #include "ComponentFactory.h"
 
 #include <Logger/Log.h>
-#include <Serialization/TreeNodeWriteFunctions.h>
 #include <Serialization/TreeNodeReadFunctions.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
 
 #include "ComponentsReadFunctions.h"
 #include "GameEngine/Components/ComponentContext.h"

@@ -266,7 +266,8 @@ void ExternalComponentsReader::reloadUnknownComponents()
         if (not unknowComponent)
             continue;
 
-        auto iter = std::find_if(externalLibs.begin(), externalLibs.end(), [&unknowComponent](const auto& externalLibPair)
+        auto iter = std::find_if(externalLibs.begin(), externalLibs.end(),
+                                 [&unknowComponent](const auto& externalLibPair)
                                  { return externalLibPair.second.type.name == unknowComponent->GetOrginalComponentName(); });
 
         if (iter != externalLibs.end())

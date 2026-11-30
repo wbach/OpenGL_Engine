@@ -1,8 +1,8 @@
 #pragma once
+#include <Types.h>
+
 #include <optional>
 #include <ostream>
-
-#include <Types.h>
 
 // ================= std::optional =================
 template <typename T>

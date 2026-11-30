@@ -1,7 +1,6 @@
 #include "ParseUtils.h"
 
-    float
-    Get::Float(const std::string& line)
+float Get::Float(const std::string& line)
 {
     return std::stof(line);
 }

@@ -1,9 +1,10 @@
 #pragma once
 
+#include <webgpu/webgpu.h>
+
 #include <optional>
 #include <unordered_map>
 #include <vector>
-#include <webgpu/webgpu.h>
 
 #include "GraphicsApi/IGraphicsApi.h"
 
@@ -45,17 +46,16 @@ public:
 public:
     struct TextureResource
     {
-        WGPUTexture texture = nullptr;
+        WGPUTexture texture  = nullptr;
         WGPUTextureView view = nullptr;
-        WGPUSampler sampler = nullptr;
+        WGPUSampler sampler  = nullptr;
     };
 
 private:
-
     mutable uint32 activeTextureUnit_ = 0;
     uint32 nextTextureId_             = 1;
     WGPUDevice device_                = nullptr;
-    WGPUQueue queue_                 = nullptr;
+    WGPUQueue queue_                  = nullptr;
 
     std::unordered_map<uint32, TextureInfo> textureInfo_;
     std::unordered_map<uint32, Utils::Image> images_;

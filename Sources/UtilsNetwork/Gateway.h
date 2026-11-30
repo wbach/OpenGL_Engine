@@ -1,4 +1,6 @@
 #pragma once
+#include <Types.h>
+
 #include <unordered_map>
 #include <vector>
 
@@ -10,7 +12,6 @@
 #include "Sender.h"
 #include "ServerCreator.h"
 #include "Time/TimeMeasurer.h"
-#include <Types.h>
 
 namespace Network
 {
@@ -23,8 +24,7 @@ public:
     Gateway(Utils::Time::CTimeMeasurer timeMeasurer);
     virtual ~Gateway();
     bool StartServer(uint32 maxClients, uint32 port);
-    bool ConnectToServer(const std::string& username, const std::string& password, const std::string& host,
-                         uint32 port);
+    bool ConnectToServer(const std::string& username, const std::string& password, const std::string& host, uint32 port);
     void SubscribeForNewUser(CreationFunc func);
     void SubscribeForDisconnectUser(DisconectFunc func);
     uint32 SubscribeOnMessageArrived(uint8 messageType, OnMessageArrived func);

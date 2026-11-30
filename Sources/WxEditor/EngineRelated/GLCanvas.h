@@ -14,12 +14,12 @@
 // clang-format on
 
 #include <GameEngine/Camera/ICamera.h>
-#include "../CameraEditor.h"
+#include <Types.h>
 
 #include <memory>
 #include <string>
 
-#include <Types.h>
+#include "../CameraEditor.h"
 #include "WxOpenGLApiWrapper.h"
 
 namespace WxEditor
@@ -39,8 +39,8 @@ class SceneTreeCtrl;
 class GLCanvas : public wxGLCanvas
 {
 public:
-    using OnStartupDone              = std::function<void()>;
-    using PrentWindow                = wxWindow*;
+    using OnStartupDone = std::function<void()>;
+    using PrentWindow   = wxWindow*;
     GLCanvas(PrentWindow, OnStartupDone, SceneTreeCtrl*, const std::string&);
     ~GLCanvas();
 

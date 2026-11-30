@@ -1,8 +1,9 @@
 #pragma once
-#include <Types.h>
 #include <Core/Time/Stopwatch.h>
+#include <Types.h>
 
 #include <memory>
+
 #include "GameEngine/Renderers/GUI/Layer/Layer.h"
 
 namespace Utils

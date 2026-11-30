@@ -1,6 +1,7 @@
 #pragma once
 #include <UtilsNetwork/IMessage.h>
 #include <UtilsNetwork/MessageTarget.h>
+
 #include "Common/Messages/MessageTypes.h"
 
 namespace common
@@ -17,4 +18,4 @@ struct GetCharactersMsgReq : public Network::IMessage
         return "GetCharactersMsgReq";
     }
 };
-}  // namespace Network
+}  // namespace common

@@ -1,4 +1,5 @@
 #include "SelectCharacterHandler.h"
+
 #include <Common/Messages/SelectCharacter/SelectCharacterMsgReq.h>
 #include <Common/Messages/SelectCharacter/SelectCharacterMsgResp.h>
 
@@ -29,7 +30,8 @@ void SelectCharacterHandler::ProcessMessage(Network::UserId userId, const Networ
 
     if (not hasChar)
     {
-        /* LOG TO FIX*/  LOG_ERROR << ("SelectCharacterHandler::ProcessMessage user " + std::to_string(userId) + " dont have character : " + std::to_string(characterId));
+        /* LOG TO FIX*/ LOG_ERROR << ("SelectCharacterHandler::ProcessMessage user " + std::to_string(userId) +
+                                      " dont have character : " + std::to_string(characterId));
         return;
     }
 

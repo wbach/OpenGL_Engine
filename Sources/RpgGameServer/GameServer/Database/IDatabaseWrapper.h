@@ -1,11 +1,13 @@
 #pragma once
+#include <Types.h>
+
 #include <memory>
 #include <unordered_map>
 #include <vector>
+
 #include "../../../Common/Hero/Stats.h"
 #include "../Hero/BaseHero.h"
 #include "DatabaseTransformInfo.h"
-#include <Types.h>
 #include "optional.hpp"
 
 namespace GameServer

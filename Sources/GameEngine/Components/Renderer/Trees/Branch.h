@@ -1,6 +1,6 @@
 #pragma once
-#include <Types.h>
 #include <Logger/StreamOperators.h>
+#include <Types.h>
 
 #include <iostream>
 #include <vector>

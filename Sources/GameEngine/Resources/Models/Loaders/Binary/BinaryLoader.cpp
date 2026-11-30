@@ -1,7 +1,7 @@
 #include "BinaryLoader.h"
 
-#include "GameEngine/Resources/TextureLoader.h"
 #include "BinaryImporter.h"
+#include "GameEngine/Resources/TextureLoader.h"
 #include "Logger/Log.h"
 
 namespace GameEngine

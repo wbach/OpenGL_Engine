@@ -1,4 +1,5 @@
 #include "GetCharactersHandler.h"
+
 #include <Common/Messages/GetCharacters/GetCharactersMsgReq.h>
 #include <Common/Messages/GetCharacters/GetCharactersMsgResp.h>
 
@@ -23,7 +24,8 @@ void GetCharactersHandler::ProcessMessage(Network::UserId userId, const Network:
 
         if (!c)
         {
-            /* LOG TO FIX*/  LOG_ERROR << ("GetCharactersHandler::ProcessMessage character not found " + std::to_string(characterId));
+            /* LOG TO FIX*/ LOG_ERROR << ("GetCharactersHandler::ProcessMessage character not found " +
+                                          std::to_string(characterId));
             continue;
         }
 
@@ -35,5 +37,5 @@ void GetCharactersHandler::ProcessMessage(Network::UserId userId, const Network:
 
     context_.sendMessage_(userId, *charactersMsgResp);
 }
-}  // Handler
-}  // GameServer
+}  // namespace Handler
+}  // namespace GameServer

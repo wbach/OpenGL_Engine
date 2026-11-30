@@ -151,11 +151,11 @@ TEST_F(CharacterControllerTests, RecoilCrouchWalk_ReloadArrowEventWhenRunLeftAnd
     expectVelocity(VECTOR_LEFT, vec3(DEFAULT_WALK_LEFT_RIGHT_SPEED, 0.f, 0.f));
     triggerAndExpect<MoveLeftEvent>({sut_.animationClipsNames_.aim.recoil, sut_.animationClipsNames_.armed.movement.crouch.left});
     expectNoMove();
-    triggerAndExpect<MoveRightEvent>({sut_.animationClipsNames_.aim.recoil, sut_.animationClipsNames_.armed.posture.crouched.idle},
-                                    {0});
+    triggerAndExpect<MoveRightEvent>(
+        {sut_.animationClipsNames_.aim.recoil, sut_.animationClipsNames_.armed.posture.crouched.idle}, {0});
     expectNoMove();
-    triggerAndExpect<ReloadArrowEvent>({sut_.animationClipsNames_.aim.draw, sut_.animationClipsNames_.armed.posture.crouched.idle},
-                                      {0});
+    triggerAndExpect<ReloadArrowEvent>(
+        {sut_.animationClipsNames_.aim.draw, sut_.animationClipsNames_.armed.posture.crouched.idle}, {0});
 }
 TEST_F(CharacterControllerTests, RecoilCrouchWalk_MoveEvent)
 {

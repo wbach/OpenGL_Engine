@@ -170,9 +170,9 @@ void CharacterControllerTests::initAnimations()
     clips.armed.dodge.left     = "ADL";
     clips.armed.dodge.right    = "ADR";
     clips.armed.attack         = {
-        AttackAnimation{.clipsSequence = {AnimSequence{.clipNames = {"A1"}}}, .stateType = PlayStateType::idle},
-        AttackAnimation{.clipsSequence = {AnimSequence{.clipNames = {"A2"}}}, .stateType = PlayStateType::idle},
-        AttackAnimation{.clipsSequence = {AnimSequence{.clipNames = {"A3"}}}, .stateType = PlayStateType::idle}};
+                AttackAnimation{.clipsSequence = {AnimSequence{.clipNames = {"A1"}}}, .stateType = PlayStateType::idle},
+                AttackAnimation{.clipsSequence = {AnimSequence{.clipNames = {"A2"}}}, .stateType = PlayStateType::idle},
+                AttackAnimation{.clipsSequence = {AnimSequence{.clipNames = {"A3"}}}, .stateType = PlayStateType::idle}};
 
     armedAttackClip1 = &clips.armed.attack[0];
     armedAttackClip2 = &clips.armed.attack[1];

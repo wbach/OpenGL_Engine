@@ -3,6 +3,7 @@
 #include <Logger/Log.h>
 
 #include <magic_enum/magic_enum.hpp>
+
 #include "WinApiKeyConverter.h"
 
 namespace GraphicsApi::Dx11

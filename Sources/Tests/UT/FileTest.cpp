@@ -22,9 +22,9 @@ TEST(FileTests, DataRelativeCreation)
 {
     std::string const dataBasePath = GetTestAbsoluteDataBasePath();
     EngineLocalConf.files.setDataPath(dataBasePath);
-    
+
     GameEngine::File file("Assets/a/Monk.md5mesh");
-    
+
     std::string const expected = (std::filesystem::path(dataBasePath) / "Assets/a/Monk.md5mesh").lexically_normal().string();
 
     EXPECT_EQ(file.GetAbsolutePath(), expected);
@@ -34,10 +34,10 @@ TEST(FileTests, AbsolutePathCreation)
 {
     std::string const dataBasePath = GetTestAbsoluteDataBasePath();
     EngineLocalConf.files.setDataPath(dataBasePath);
-    
+
     std::filesystem::path const absolutePath = std::filesystem::path(dataBasePath) / "Assets/a/Monk.md5mesh";
     GameEngine::File file(absolutePath.lexically_normal().string());
-    
+
     std::string const expected = std::filesystem::path("Assets/a/Monk.md5mesh").lexically_normal().string();
 
     EXPECT_EQ(file.GetDataRelativePath(), expected);

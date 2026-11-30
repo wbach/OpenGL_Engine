@@ -1,6 +1,7 @@
 #pragma once
 #include <UtilsNetwork/IMessage.h>
 #include <UtilsNetwork/MessageTarget.h>
+
 #include "Common/Messages/MessageTypes.h"
 
 namespace common
@@ -24,4 +25,4 @@ struct DisconnectCharacterMsg : public Network::IMessage
         return "Disconnect : " + std::to_string(id);
     }
 };
-}  // namespace Network
+}  // namespace common

@@ -1,12 +1,12 @@
 #include "XMLUtils.h"
+
 #include <string>
 
 #include "Logger/Log.h"
 #include "Utils/Utils.h"
+#include "XmlReader.h"
 #include "rapidxml.hpp"
 #include "rapidxml_print.hpp"
-
-#include "XmlReader.h"
 
 namespace Utils
 {
@@ -29,8 +29,7 @@ RapidNodeData GetRapidAttributeData(rapidxml::xml_attribute<char>* node)
     return {node->name(), node->value()};
 }
 
-void ForEachSubNode(rapidxml::xml_node<char>* parent,
-                    std::function<void(const RapidNodeData&, rapidxml::xml_node<char>*)> func)
+void ForEachSubNode(rapidxml::xml_node<char>* parent, std::function<void(const RapidNodeData&, rapidxml::xml_node<char>*)> func)
 {
     for (auto snode = parent->first_node(); snode; snode = snode->next_sibling())
     {
@@ -48,10 +47,10 @@ void AddVectorToNode(rapidxml::xml_document<char>& document, rapidxml::xml_node<
 {
     rapidxml::xml_node<char>* x =
         document.allocate_node(rapidxml::node_element, "x", document.allocate_string(std::to_string(vector.x).c_str()));
-    rapidxml::xml_node<char>* y = document.allocate_node(rapidxml::node_element, "y",
-                                                         document.allocate_string((std::to_string(vector.y).c_str())));
-    rapidxml::xml_node<char>* z = document.allocate_node(rapidxml::node_element, "z",
-                                                         document.allocate_string((std::to_string(vector.z).c_str())));
+    rapidxml::xml_node<char>* y =
+        document.allocate_node(rapidxml::node_element, "y", document.allocate_string((std::to_string(vector.y).c_str())));
+    rapidxml::xml_node<char>* z =
+        document.allocate_node(rapidxml::node_element, "z", document.allocate_string((std::to_string(vector.z).c_str())));
     node->append_node(x);
     node->append_node(y);
     node->append_node(z);
@@ -61,8 +60,8 @@ void AddVectorToNode(rapidxml::xml_document<char>& document, rapidxml::xml_node<
 {
     rapidxml::xml_node<char>* x =
         document.allocate_node(rapidxml::node_element, "x", document.allocate_string(std::to_string(vector.x).c_str()));
-    rapidxml::xml_node<char>* y = document.allocate_node(rapidxml::node_element, "y",
-                                                         document.allocate_string((std::to_string(vector.y).c_str())));
+    rapidxml::xml_node<char>* y =
+        document.allocate_node(rapidxml::node_element, "y", document.allocate_string((std::to_string(vector.y).c_str())));
     node->append_node(x);
     node->append_node(y);
 }
@@ -75,9 +74,8 @@ std::string MessageBuilder(std::multimap<std::string, std::string>& messeges)
 
     for (const auto& pair : messeges)
     {
-        rapidxml::xml_node<char>* subnode =
-            document.allocate_node(rapidxml::node_element, document.allocate_string(pair.first.c_str()),
-                                   document.allocate_string(pair.second.c_str()));
+        rapidxml::xml_node<char>* subnode = document.allocate_node(
+            rapidxml::node_element, document.allocate_string(pair.first.c_str()), document.allocate_string(pair.second.c_str()));
         node->append_node(subnode);
     }
 

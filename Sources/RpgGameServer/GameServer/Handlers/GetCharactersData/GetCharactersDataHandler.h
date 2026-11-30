@@ -1,7 +1,8 @@
 #pragma once
+#include <Common/Messages/MessageTypes.h>
+
 #include "../../Context.h"
 #include "Common/MessageHandling/AbstractHandler.h"
-#include <Common/Messages/MessageTypes.h>
 
 namespace GameServer
 {
@@ -11,8 +12,7 @@ class GetCharactersDataHandler : public common::AbstractHandler
 {
 public:
     GetCharactersDataHandler(Context& context)
-        : common::AbstractHandler(
-              {common::MessageTypes::GetCharactersDataReq, common::MessageTypes::GetCharacterDataReq})
+        : common::AbstractHandler({common::MessageTypes::GetCharactersDataReq, common::MessageTypes::GetCharacterDataReq})
         , context_(context)
     {
     }
@@ -25,5 +25,5 @@ protected:
 private:
     Context& context_;
 };
-}  // Handler
-}  // GameServer
+}  // namespace Handler
+}  // namespace GameServer

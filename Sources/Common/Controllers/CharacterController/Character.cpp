@@ -1,5 +1,7 @@
 #include "Character.h"
+
 #include <algorithm>
+
 #include "../../Transform.h"
 
 namespace common
@@ -148,8 +150,7 @@ void CharacterController::RotateState(std::list<CharacterActions::Type>::iterato
     RemoveStateIfTimeElapsed(state, time, rotateStateInfo.endTime);
 }
 
-void CharacterController::RemoveStateIfTimeElapsed(std::list<CharacterActions::Type>::iterator& state, float time,
-                                                   float endTime)
+void CharacterController::RemoveStateIfTimeElapsed(std::list<CharacterActions::Type>::iterator& state, float time, float endTime)
 {
     if (time > endTime)
         state = states.erase(state);

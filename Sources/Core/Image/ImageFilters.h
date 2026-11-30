@@ -1,5 +1,6 @@
 #pragma once
 #include <Types.h>
+
 #include <optional>
 #include <vector>
 
@@ -17,4 +18,4 @@ struct ImageFilter
 ImageFilter gaussian3x3Filter();
 ImageFilter gaussian5x5Filter();
 ImageFilter gaussian7x7Filter();
-}  // namespace GraphicsApi
+}  // namespace Utils

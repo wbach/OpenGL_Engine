@@ -1,8 +1,8 @@
 #include "WebGpuContext.h"
 
-#include <utility>
-
 #include <Logger/Log.h>
+
+#include <utility>
 
 namespace GraphicsApi::WebGpu
 {
@@ -104,20 +104,20 @@ bool WebGpuContext::ConfigureSurface()
     }
 
     WGPUSurfaceConfiguration config{};
-    config.device = device;
-    config.format = capabilities.formats[0];
-    config.usage  = WGPUTextureUsage_RenderAttachment;
-    config.width  = static_cast<uint32>(width);
-    config.height = static_cast<uint32>(height);
+    config.device      = device;
+    config.format      = capabilities.formats[0];
+    config.usage       = WGPUTextureUsage_RenderAttachment;
+    config.width       = static_cast<uint32>(width);
+    config.height      = static_cast<uint32>(height);
     config.presentMode = WGPUPresentMode_Fifo;
-    config.alphaMode    = WGPUCompositeAlphaMode_Auto;
+    config.alphaMode   = WGPUCompositeAlphaMode_Auto;
 
     wgpuSurfaceConfigure(surface, &config);
     wgpuSurfaceCapabilitiesFreeMembers(capabilities);
 
-    surfaceFormat = config.format;
-    surfaceWidth  = config.width;
-    surfaceHeight = config.height;
+    surfaceFormat     = config.format;
+    surfaceWidth      = config.width;
+    surfaceHeight     = config.height;
     surfaceConfigured = true;
 
     LOG_INFO << "WebGPU surface configured: " << surfaceWidth << "x" << surfaceHeight;
@@ -240,8 +240,8 @@ void WebGpuContext::FinishInitialization(bool success, const std::string& messag
     }
 }
 
-void WebGpuContext::OnAdapterRequested(WGPURequestAdapterStatus status, WGPUAdapter requestedAdapter,
-                                      WGPUStringView message, void* userdata1, void*)
+void WebGpuContext::OnAdapterRequested(WGPURequestAdapterStatus status, WGPUAdapter requestedAdapter, WGPUStringView message,
+                                       void* userdata1, void*)
 {
     auto* self = static_cast<WebGpuContext*>(userdata1);
     if (!self)
@@ -267,8 +267,8 @@ void WebGpuContext::OnAdapterRequested(WGPURequestAdapterStatus status, WGPUAdap
     wgpuAdapterRequestDevice(self->adapter, &deviceDescriptor, callbackInfo);
 }
 
-void WebGpuContext::OnDeviceRequested(WGPURequestDeviceStatus status, WGPUDevice requestedDevice,
-                                      WGPUStringView message, void* userdata1, void*)
+void WebGpuContext::OnDeviceRequested(WGPURequestDeviceStatus status, WGPUDevice requestedDevice, WGPUStringView message,
+                                      void* userdata1, void*)
 {
     auto* self = static_cast<WebGpuContext*>(userdata1);
     if (!self)

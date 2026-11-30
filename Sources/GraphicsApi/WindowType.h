@@ -8,4 +8,4 @@ enum class WindowType
     WINDOW_BORDERLESS,
     FULL_SCREEN
 };
-}  // GraphicsApi
+}  // namespace GraphicsApi

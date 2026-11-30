@@ -1,8 +1,8 @@
 #pragma once
+#include <Types.h>
 #include <gmock/gmock.h>
 
 #include "GameEngine/Camera/ICamera.h"
-#include <Types.h>
 
 namespace GameEngine
 {

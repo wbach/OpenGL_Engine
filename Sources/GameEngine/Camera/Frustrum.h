@@ -1,9 +1,10 @@
 #pragma once
-#include "Plane.h"
-#include "GameEngine/Resources/Models/BoundingBox.h"
 #include <array>
 #include <list>
 #include <vector>
+
+#include "GameEngine/Resources/Models/BoundingBox.h"
+#include "Plane.h"
 
 namespace GameEngine
 {

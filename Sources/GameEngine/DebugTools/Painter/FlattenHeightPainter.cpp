@@ -1,5 +1,6 @@
 #include "FlattenHeightPainter.h"
 
+#include <Core/Time/DeltaTime.h>
 #include <Input/InputManager.h>
 #include <Input/KeyCodes.h>
 #include <Logger/Log.h>
@@ -8,7 +9,6 @@
 #include "GameEngine/DebugTools/Painter/HeightPainter.h"
 #include "GameEngine/Resources/Textures/HeightMap.h"
 #include "IBrush.h"
-#include <Core/Time/DeltaTime.h>
 
 namespace GameEngine
 {

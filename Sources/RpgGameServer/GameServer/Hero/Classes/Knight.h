@@ -7,11 +7,11 @@ namespace Hero
 {
 class Knight : public BaseHero
 {
-   public:
+public:
     Knight();
     Knight(const std::string& name);
 
-   protected:
+protected:
 };
 }  // namespace Hero
 }  // namespace GameServer

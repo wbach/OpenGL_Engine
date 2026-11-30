@@ -1,11 +1,11 @@
 #include "LoadingScreenRenderer.h"
 
-#include "Math/GLM/GLMUtils.h"
 #include "GameEngine/Engine/Configuration.h"
 #include "GameEngine/Resources/ShaderBuffers/PerObjectUpdate.h"
 #include "GameEngine/Resources/ShaderBuffers/ShaderBuffersBindLocations.h"
 #include "GameEngine/Resources/Textures/Texture.h"
 #include "Logger/Log.h"
+#include "Math/GLM/GLMUtils.h"
 
 namespace GameEngine
 {

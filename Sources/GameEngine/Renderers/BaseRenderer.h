@@ -1,5 +1,6 @@
 #pragma once
 #include <Diagnostics/MeasurementHandler.h>
+#include <Types.h>
 #include <Utils/Utils.h>
 
 #include <memory>
@@ -12,7 +13,6 @@
 #include "IRenderer.h"
 #include "Postproccesing/PostprocessingRenderersManager.h"
 #include "RendererContext.h"
-#include <Types.h>
 
 namespace GameEngine
 {

@@ -1,10 +1,11 @@
 #pragma once
-#include <Types.h>
 #include <Containers/BidirectionalUnorderedMap.h>
+#include <Types.h>
 #include <wx/treectrl.h>
 
 #include <functional>
 #include <unordered_map>
+
 #include "DisableHelper.h"
 #include "Serialization/TreeNode.h"
 

@@ -51,9 +51,10 @@ void Sprite::SetTexture(const FileHandle& file)
         return;
 
     TextureParameters params;
-    params.sizeLimit = std::nullopt;;
-    params.flipMode        = TextureFlip::VERTICAL;
-    params.filter          = GraphicsApi::TextureFilter::LINEAR;
+    params.sizeLimit = std::nullopt;
+    ;
+    params.flipMode = TextureFlip::VERTICAL;
+    params.filter   = GraphicsApi::TextureFilter::LINEAR;
 
     texture_ = resourceManager_.GetTextureLoader().LoadTexture(file, params);
 }

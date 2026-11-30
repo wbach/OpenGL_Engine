@@ -1,6 +1,7 @@
 #include "ForsetGeneration.h"
 
 #include <GameEngine/Scene/SceneUtils.h>
+#include <Types.h>
 #include <Utils/PoissonDiskSample.h>
 
 #include <filesystem>
@@ -10,7 +11,6 @@
 #include "Logger/Log.h"
 #include "Resources/File.h"
 #include "TreeGeneration.h"
-#include <Types.h>
 #include "WxEditor/TreeGeneration/TreeGenerationParams.h"
 #include "WxEditor/WxHelpers/LoadingDialog.h"
 

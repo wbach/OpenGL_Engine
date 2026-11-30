@@ -1,9 +1,9 @@
 #pragma once
-#include "Crouch.h"
+#include "Armed.h"
 #include "CharacterControllerCommonDefs.h"
+#include "Crouch.h"
 #include "GameEngine/Components/Animation/Animator.h"
 #include "IdleStateBase.h"
-#include "Armed.h"
 namespace GameEngine
 {
 namespace Components

@@ -1,6 +1,7 @@
 #pragma once
 #include <UtilsNetwork/IMessage.h>
 #include <UtilsNetwork/MessageTarget.h>
+
 #include "Common/Messages/MessageStatus.h"
 #include "Common/Messages/MessageTypes.h"
 
@@ -23,4 +24,4 @@ struct SelectCharacterMsgResp : public Network::IMessage
                " status : " + (status_ == MessageStatus::Ok ? "Ok" : "Fail");
     }
 };
-}  // namespace Network
+}  // namespace common

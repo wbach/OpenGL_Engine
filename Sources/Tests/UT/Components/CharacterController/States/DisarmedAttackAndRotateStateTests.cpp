@@ -1,7 +1,8 @@
+#include <Types.h>
+
 #include "../CharacterControllerTests.h"
 #include "Components/Controllers/CharacterController/CharacterControllerEvents.h"
 #include "Components/Controllers/CharacterController/MoveSpeed.h"
-#include <Types.h>
 
 namespace
 {
@@ -116,7 +117,7 @@ TEST_F(CharacterControllerTests, DisarmedAttackAndRotateState_AttackEvent)
 {
     prepareState(*this);
     triggerAndExpect<AttackEvent>({sut_.animationClipsNames_.disarmed.attack.front().clipsSequence.front(),
-                                  sut_.animationClipsNames_.disarmed.posture.stand.rotate.left});
+                                   sut_.animationClipsNames_.disarmed.posture.stand.rotate.left});
 
     expectRotationLeft(ADVANCED_TIME_CLIP_TIME);
     Update(ADVANCED_TIME_CLIP_TIME);

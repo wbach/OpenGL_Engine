@@ -2,6 +2,7 @@
 
 #include <Input/InputManager.h>
 #include <Logger/Log.h>
+#include <Types.h>
 
 #include <chrono>
 #include <functional>
@@ -23,7 +24,6 @@
 #include "Image/Image.h"
 #include "TerrainPoint.h"
 #include "TerrainPointGetter.h"
-#include <Types.h>
 
 namespace GameEngine
 {

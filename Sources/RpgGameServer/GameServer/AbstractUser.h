@@ -5,7 +5,7 @@ namespace GameServer
 {
 class AbstractUser
 {
-   public:
+public:
     virtual void MessageArrived(common::TransformMsg msg)
     {
     }

@@ -9,8 +9,7 @@ namespace Components
 {
 AimWalkAndRotateState::AimWalkAndRotateState(FsmContext& context)
     : AimStateBase(context, context.upperBodyGroupName)
-    , MoveAndRotateStateBase{context, context.lowerBodyGroupName, context.walkSpeed,
-                             context.animClipNames.armed.movement.walk,
+    , MoveAndRotateStateBase{context, context.lowerBodyGroupName, context.walkSpeed, context.animClipNames.armed.movement.walk,
                              context.animClipNames.armed.posture.stand.rotate}
 {
 }

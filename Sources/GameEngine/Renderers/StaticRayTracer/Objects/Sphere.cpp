@@ -1,4 +1,5 @@
 #include "Sphere.h"
+
 #include "GameEngine/Renderers/StaticRayTracer/Ray.h"
 
 namespace GameEngine

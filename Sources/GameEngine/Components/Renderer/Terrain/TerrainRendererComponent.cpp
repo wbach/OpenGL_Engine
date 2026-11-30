@@ -1,9 +1,9 @@
 #include "TerrainRendererComponent.h"
 
+#include <Containers/Variant.h>
 #include <Logger/Log.h>
 #include <Serialization/TreeNodeReadFunctions.h>
 #include <Serialization/TreeNodeWriteFunctions.h>
-#include <Containers/Variant.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
 

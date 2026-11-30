@@ -1,4 +1,5 @@
 #pragma once
+#include <Core/Image/Image.h>
 #include <Image/ImageUtils.h>
 #include <Types.h>
 
@@ -6,11 +7,10 @@
 #include <vector>
 
 #include "File.h"
-#include "TextureParameters.h"
-#include "Textures/HeightMap.h"
-#include <Core/Image/Image.h>
-#include "Textures/GeneralTexture.h"
 #include "Models/BoundingBox.h"
+#include "TextureParameters.h"
+#include "Textures/GeneralTexture.h"
+#include "Textures/HeightMap.h"
 
 namespace GameEngine
 {
@@ -21,15 +21,14 @@ void CreateHeightMap(const File&, const File&, const vec3&);
 void SaveHeightMap(const HeightMap&, const File&);
 Utils::Image GenerateBlendMapImage(const vec3&, const HeightMap&, const vec2& = vec2(.5f, .1f));
 void GenerateBlendMap(const vec3&, const HeightMap&, const File&, const vec2&);
-std::unique_ptr<GeneralTexture> CreateNormalTexture(GraphicsApi::IGraphicsApi& graphicsApi, const vec3&,
-                                                   const HeightMap&);
+std::unique_ptr<GeneralTexture> CreateNormalTexture(GraphicsApi::IGraphicsApi& graphicsApi, const vec3&, const HeightMap&);
 void GenerateBlendMap(const vec3&, const HeightMap&, const File&, const vec2& = vec2(.5f, .1f));
 
-template<typename T>
+template <typename T>
 Utils::Image CreateZerosImage(const vec2ui& size, uint8 channels)
 {
     Utils::Image image;
-    image.width = size.x;
+    image.width  = size.x;
     image.height = size.y;
     image.setChannels(channels);
     image.allocateImage<T>();

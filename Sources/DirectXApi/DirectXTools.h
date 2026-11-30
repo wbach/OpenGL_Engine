@@ -1,5 +1,6 @@
 #pragma once
 #include <d3dcompiler.h>
+
 #include <string>
 
 namespace GraphicsApi::Dx11

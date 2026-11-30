@@ -1,5 +1,6 @@
 #pragma once
 #include <wx/process.h>
+
 #include <mutex>
 
 class BuildComponentLogFrame;

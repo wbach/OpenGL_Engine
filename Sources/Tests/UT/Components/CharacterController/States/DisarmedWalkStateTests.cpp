@@ -33,7 +33,7 @@ TEST_F(CharacterControllerTests, DisarmedWalkState_CrouchChangeStateEvent)
 {
     prepareState(*this);
     triggerAndExpect<CrouchChangeStateEvent>({sut_.animationClipsNames_.disarmed.movement.crouch.forward},
-                                            {ADVANCED_TIME_TRANSITION_TIME, ADVANCED_TIME_CLIP_TIME / 2.f});
+                                             {ADVANCED_TIME_TRANSITION_TIME, ADVANCED_TIME_CLIP_TIME / 2.f});
 }
 
 TEST_F(CharacterControllerTests, DisarmedWalkState_DrawArrowEvent)
@@ -54,7 +54,7 @@ TEST_F(CharacterControllerTests, DisarmedWalkState_AimStopDuringDrawArrowEvent)
         {sut_.animationClipsNames_.armed.movement.walk.forward, sut_.animationClipsNames_.equip.front()},
         {ADVANCED_TIME_TRANSITION_TIME, ADVANCED_TIME_CLIP_TIME / 2.f});
     triggerAndExpect<AimStopEvent>({sut_.animationClipsNames_.armed.movement.walk.forward},
-                                  {ADVANCED_TIME_CLIP_TIME / 2.f, ADVANCED_TIME_TRANSITION_TIME});
+                                   {ADVANCED_TIME_CLIP_TIME / 2.f, ADVANCED_TIME_TRANSITION_TIME});
 
     // Extra check
     Update(ADVANCED_TIME_CLIP_TIME);
@@ -115,7 +115,7 @@ TEST_F(CharacterControllerTests, DisarmedWalkState_EndBackwardMoveEvent)
     prepareState(*this);
     expectNoMove();
     triggerAndExpect<MoveBackwardEvent>({sut_.animationClipsNames_.disarmed.posture.stand.idle},
-                                       {DEFAULT_MOVING_CHANGE_DIR_SPEED});
+                                        {DEFAULT_MOVING_CHANGE_DIR_SPEED});
     expectRootboneRotation(VECTOR_FORWARD);
     expectForwardVelocity(DEFAULT_WALK_SPEED);
     triggerAndExpect<EndBackwardMoveEvent>({sut_.animationClipsNames_.disarmed.movement.walk.forward}, {0});
@@ -150,7 +150,7 @@ TEST_F(CharacterControllerTests, DisarmedWalkState_RotateTargetEvent)
 
     auto targetRotation = createRotaion(DEFAULT_TURN_SPEED, ADVANCED_TIME_TRANSITION_TIME);
     triggerAndExpect<RotateTargetEvent>(RotateTargetEvent{targetRotation.value_},
-                                       {sut_.animationClipsNames_.disarmed.movement.walk.forward});
+                                        {sut_.animationClipsNames_.disarmed.movement.walk.forward});
 }
 
 TEST_F(CharacterControllerTests, DisarmedWalkState_SprintStateChangeEvent)
@@ -313,7 +313,7 @@ TEST_F(CharacterControllerTests, DisarmedWalkState_StartDialogEvent)
     expectNoMove();
     expectNoRotation();
     triggerAndExpect({sut_.animationClipsNames_.disarmed.dialog.listen}, {ADVANCED_TIME_TRANSITION_TIME},
-                    StartDialogEvent{.role = StartDialogEvent::Role::Listener});
+                     StartDialogEvent{.role = StartDialogEvent::Role::Listener});
     triggerAndExpect<EndDialogEvent>({sut_.animationClipsNames_.disarmed.posture.stand.idle}, {ADVANCED_TIME_TRANSITION_TIME});
 }
 

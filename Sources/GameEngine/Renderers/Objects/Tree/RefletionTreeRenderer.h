@@ -1,6 +1,6 @@
 #pragma once
-#include "TreeRenderer.h"
 #include "GameEngine/Components/Renderer/Trees/Leaf.h"
+#include "TreeRenderer.h"
 
 namespace GameEngine
 {

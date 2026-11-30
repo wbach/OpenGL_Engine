@@ -21,7 +21,7 @@ using namespace ::testing;
 struct GuiManagerTests : public ::testing::Test
 {
     GuiManagerTests()
-    : sut(inputManager)
+        : sut(inputManager)
     {
     }
 

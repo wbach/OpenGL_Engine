@@ -9,8 +9,7 @@ namespace Components
 {
 AimCrouchWalkAndRotateState::AimCrouchWalkAndRotateState(FsmContext& context)
     : AimStateBase(context, context.upperBodyGroupName)
-    , MoveAndRotateStateBase{context, context.lowerBodyGroupName, context.walkSpeed,
-                             context.animClipNames.armed.movement.crouch,
+    , MoveAndRotateStateBase{context, context.lowerBodyGroupName, context.walkSpeed, context.animClipNames.armed.movement.crouch,
                              context.animClipNames.armed.posture.crouched.rotate}
 {
 }

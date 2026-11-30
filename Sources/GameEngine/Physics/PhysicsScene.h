@@ -2,8 +2,7 @@
 
 namespace GameEngine
 {
-	class PhysicsScene
-	{
-
-	};
-}
+class PhysicsScene
+{
+};
+}  // namespace GameEngine

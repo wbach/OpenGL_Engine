@@ -1,7 +1,7 @@
 #include "BaseState.h"
 
-#include "../FsmContext.h"
 #include "../CharacterController.h"
+#include "../FsmContext.h"
 
 namespace GameEngine::Components
 {

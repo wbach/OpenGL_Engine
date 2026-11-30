@@ -1,8 +1,8 @@
 #include "TreeMeshBuilder.h"
 
 #include <Logger/Log.h>
-#include <Types.h>
 #include <Math/GLM/GLMUtils.h>
+#include <Types.h>
 
 #include <cstddef>
 #include <glm/common.hpp>

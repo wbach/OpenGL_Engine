@@ -1,11 +1,12 @@
 #pragma once
+#include <Containers/Property.h>
+#include <Types.h>
+
 #include <filesystem>
 #include <magic_enum/magic_enum.hpp>
 
 #include "EngineApi.h"
-#include <Containers/Property.h>
 #include "Serialization/TreeNode.h"
-#include <Types.h>
 
 ENGINE_API void write(TreeNode&, float);
 ENGINE_API void write(TreeNode&, int);

@@ -1,8 +1,8 @@
 #include "Texture.h"
 
+#include <Containers/Variant.h>
 #include <Logger/Log.h>
 #include <Utils/Utils.h>
-#include <Containers/Variant.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
 #include <algorithm>

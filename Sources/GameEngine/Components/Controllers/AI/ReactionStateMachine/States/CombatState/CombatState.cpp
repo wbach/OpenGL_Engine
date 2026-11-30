@@ -71,12 +71,12 @@ void CombatState::onEnter(GameObject& target)
 {
     LOG_DEBUG << "onEnter";
     const auto currentPos = reactionStateContext.gameObject.GetWorldTransform().GetPosition();
-    LOG_DEBUG << "currentPos:  "<<  currentPos;
-    const auto targetPos  = target.GetWorldTransform().GetPosition();
-LOG_DEBUG << "targetPos:  "<<  targetPos;
+    LOG_DEBUG << "currentPos:  " << currentPos;
+    const auto targetPos = target.GetWorldTransform().GetPosition();
+    LOG_DEBUG << "targetPos:  " << targetPos;
     const auto distance = glm::distance(currentPos, targetPos);
 
-LOG_DEBUG << "distance:  "<<  distance;
+    LOG_DEBUG << "distance:  " << distance;
     if (distance <= reactionStateContext.controller.getMeleAttackRadius())
     {
         LOG_DEBUG << "InAttack range : " << target.GetName();

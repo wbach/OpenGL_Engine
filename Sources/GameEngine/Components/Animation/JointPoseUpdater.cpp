@@ -2,8 +2,8 @@
 
 #include <Logger/Log.h>
 #include <Math/GLM/GLMUtils.h>
-#include <Serialization/TreeNodeWriteFunctions.h>
 #include <Serialization/TreeNodeReadFunctions.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
 
 #include "GameEngine/Animations/Joint.h"
 #include "GameEngine/Objects/GameObject.h"

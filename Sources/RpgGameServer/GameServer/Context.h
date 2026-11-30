@@ -1,11 +1,13 @@
 #pragma once
 #include <UtilsNetwork/IMessage.h>
+#include <UtilsNetwork/NetworkTypes.h>
+
 #include <functional>
+
 #include "Database/IDatabaseWrapper.h"
 #include "Manager.h"
 #include "Threading/Mutex.hpp"
 #include "User.h"
-#include <UtilsNetwork/NetworkTypes.h>
 
 namespace GameServer
 {
@@ -13,7 +15,7 @@ typedef std::function<void(Network::UserId, const Network::IMessage&)> SendMessa
 
 class Context
 {
-   public:
+public:
     Context(Database::IDatabaseWrapperPtr databaseWrapperPtr, SendMessage sendMessage)
         : databaseWrapper_(databaseWrapperPtr)
         , sendMessage_(sendMessage)
@@ -29,12 +31,12 @@ class Context
         return users_[id];
     }
 
-   public:
+public:
     Database::IDatabaseWrapperPtr databaseWrapper_;
     SendMessage sendMessage_;
     Manager manager_;
 
-   private:
+private:
     std::mutex usersMutex;
     UsersMap users_;
 };

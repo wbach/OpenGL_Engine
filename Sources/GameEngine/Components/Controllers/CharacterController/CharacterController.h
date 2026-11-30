@@ -1,5 +1,6 @@
 #pragma once
 #include <Core/Time/Timer.h>
+#include <Types.h>
 
 #include <deque>
 #include <functional>
@@ -9,12 +10,11 @@
 
 #include "AnimationClipNames.h"
 #include "CharacterControllerEvents.h"
+#include "Containers/IdPool.h"
 #include "GameEngine/Components/Component.h"
 #include "GameEngine/Components/VectorOfCustomStructure.h"
 #include "GameEngine/Physics/PhysicsApiTypes.h"
-#include "Containers/IdPool.h"
 #include "MoveSpeed.h"
-#include <Types.h>
 
 namespace GameEngine
 {

@@ -5,6 +5,5 @@ namespace GameEngine
 {
 struct OpenGLLoaderMock : public GpuResourceLoader
 {
-
 };
-}
+}  // namespace GameEngine

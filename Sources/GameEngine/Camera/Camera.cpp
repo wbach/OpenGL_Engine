@@ -1,7 +1,7 @@
 ﻿#include "Camera.h"
 
-#include <Math/GLM/GLMUtils.h>
 #include <Logger/Log.h>
+#include <Math/GLM/GLMUtils.h>
 #include <Utils/Utils.h>
 
 #include <algorithm>

@@ -1,7 +1,7 @@
 #include "VulkanUtils.h"
 
-#include <Logger/Log.h>
 #include <Containers/Variant.h>
+#include <Logger/Log.h>
 
 namespace GraphicsApi::Vulkan
 {

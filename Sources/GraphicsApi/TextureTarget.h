@@ -12,4 +12,4 @@ enum class TextureTarget
     POSITION,
     HEIGHT_MAP
 };
-}  // GameEngine
+}  // namespace GraphicsApi

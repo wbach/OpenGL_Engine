@@ -1,6 +1,8 @@
 #pragma once
-#include <array>
 #include <Core/Image/Image.h>
+
+#include <array>
+
 #include "Texture.h"
 
 namespace GameEngine

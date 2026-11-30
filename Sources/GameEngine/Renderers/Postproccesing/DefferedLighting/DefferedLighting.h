@@ -1,7 +1,8 @@
 #pragma once
+#include <Types.h>
+
 #include "GameEngine/Renderers/Postproccesing/PostprocessingRenderer.h"
 #include "GameEngine/Shaders/ShaderProgram.h"
-#include <Types.h>
 
 namespace GameEngine
 {
@@ -21,7 +22,7 @@ class DefferedLighting : public PostprocessingRenderer
 private:
     struct LightPass
     {
-        AlignWrapper<vec4> effectsEnabledIndicators; // x - ssao, y - lightshafs
+        AlignWrapper<vec4> effectsEnabledIndicators;  // x - ssao, y - lightshafs
         AlignWrapper<vec4> skyColor;
         AlignWrapper<vec2> screenSize;
         AlignWrapper<float> viewDistance;

@@ -1,5 +1,6 @@
 #include <Types.h>
 #include <gtest/gtest.h>
+
 #include <vector>
 
 namespace
@@ -13,7 +14,6 @@ struct HeightMapCalculatorShould : public ::testing::Test
 
     void SetUp() override
     {
-
     }
 
     vec3 CalculateNormalMap(uint32 x, uint32 z)
@@ -45,19 +45,18 @@ struct HeightMapCalculatorShould : public ::testing::Test
 
     uint32 heightMapResolution_ = 256;
     std::vector<float> heights_;
-
 };
 
-//TEST_F(HeightMapCalculatorShould, a)
+// TEST_F(HeightMapCalculatorShould, a)
 //{
-//    for (uint32 y = 0; y < heightMapResolution_; ++y)
-//    {
-//        for (uint32 x = 0; x < heightMapResolution_; ++x)
-//        {
-//            auto& height = GetHeight(x, y);
-//            height = static_cast<float>(heightMapResolution_) - (static_cast<float>(x) * 0.25f);
-//        }
-//    }
+//     for (uint32 y = 0; y < heightMapResolution_; ++y)
+//     {
+//         for (uint32 x = 0; x < heightMapResolution_; ++x)
+//         {
+//             auto& height = GetHeight(x, y);
+//             height = static_cast<float>(heightMapResolution_) - (static_cast<float>(x) * 0.25f);
+//         }
+//     }
 
 //    auto normal = CalculateNormalMap(128, 128);
 //    std::cout << std::to_string(normal) << std::endl;

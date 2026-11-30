@@ -1,7 +1,7 @@
 #include "TexturePainter.h"
 
-#include <Logger/Log.h>
 #include <Image/ImageUtils.h>
+#include <Logger/Log.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
 #include <algorithm>
@@ -175,7 +175,8 @@ bool TexturePainter::PreparePaint(TerrainPoint& point)
     return currentPaintingContext != nullptr;
 }
 
-void TexturePainter::Apply(Texture&, const vec2ui& paintedPoint, const Influance& influancePoint, Utils::Time::DeltaTime deltaTime)
+void TexturePainter::Apply(Texture&, const vec2ui& paintedPoint, const Influance& influancePoint,
+                           Utils::Time::DeltaTime deltaTime)
 {
     if (not currentPaintingContext)
         return;
@@ -222,9 +223,10 @@ void TexturePainter::CreateBlendMapIfNeeded(Components::TerrainRendererComponent
         auto image       = CreateZerosImage<uint8>(vec2ui(8192, 8192), 4);
         auto textureName = "blendmap_" + Utils::CreateUniqueFilename();
         TextureParameters params;
-        params.filter          = GraphicsApi::TextureFilter::LINEAR;
-        params.sizeLimit = std::nullopt;;
-        auto blendmapTexture   = textureLoader.CreateTexture(textureName, params, std::move(image));
+        params.filter    = GraphicsApi::TextureFilter::LINEAR;
+        params.sizeLimit = std::nullopt;
+        ;
+        auto blendmapTexture = textureLoader.CreateTexture(textureName, params, std::move(image));
         File file{EngineLocalConf.files.getGeneratedDirPath() / (textureName + ".png")};
         blendmapTexture->SetFile(file);
         Utils::SaveImage(blendmapTexture->GetImage(), file.GetAbsolutePath().string());

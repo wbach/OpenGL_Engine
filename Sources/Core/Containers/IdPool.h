@@ -1,11 +1,12 @@
 #pragma once
 
+#include <Types.h>
+
 #include <mutex>
 #include <optional>
 #include <set>
 
 #include "EngineApi.h"
-#include <Types.h>
 
 namespace Utils
 {

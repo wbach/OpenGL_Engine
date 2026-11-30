@@ -49,14 +49,14 @@ public:
     bool entryCondition(ArmedAttackState&) const;
 
     template <typename PrevState>
-        requires IsArmed<PrevState>
+    requires IsArmed<PrevState>
     void onEnter(PrevState&, const StartDialogEvent& e)
     {
         update(e);
     }
 
     template <typename PrevState>
-        requires IsArmedChange<PrevState>
+    requires IsArmedChange<PrevState>
     void onEnter(PrevState& state, const StartDialogEvent& e)
     {
         update(e);

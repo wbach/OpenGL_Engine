@@ -1,4 +1,6 @@
 #pragma once
+#include <Types.h>
+
 #include <memory>
 #include <set>
 #include <unordered_map>
@@ -8,7 +10,6 @@
 #include "GameEngine/Resources/Models/BoundingBox.h"
 #include "GameEngine/Scene/SceneEvents.h"
 #include "INavigationProvider.h"
-#include <Types.h>
 
 namespace GameEngine
 {

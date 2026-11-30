@@ -1,6 +1,8 @@
 #pragma once
 #include <Types.h>
+
 #include <functional>
+
 #include "GameEngine/Objects/GameObject.h"
 
 namespace common

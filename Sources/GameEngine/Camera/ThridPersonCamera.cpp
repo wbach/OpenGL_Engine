@@ -1,9 +1,9 @@
 #include "ThridPersonCamera.h"
 
 #include <Common/Transform.h>
-#include <Math/GLM/GLMUtils.h>
 #include <Input/InputManager.h>
 #include <Logger/Log.h>
+#include <Math/GLM/GLMUtils.h>
 #include <Utils/Utils.h>
 
 namespace GameEngine

@@ -1,7 +1,8 @@
 #pragma once
+#include <Common/Messages/MessageTypes.h>
+
 #include "../../Context.h"
 #include "Common/MessageHandling/AbstractHandler.h"
-#include <Common/Messages/MessageTypes.h>
 
 namespace GameServer
 {
@@ -17,10 +18,10 @@ public:
     }
 
 protected:
-    virtual void ProcessMessage(Network::UserId userId, const Network::IMessage &message) override;
+    virtual void ProcessMessage(Network::UserId userId, const Network::IMessage& message) override;
 
 private:
     Context& context_;
 };
-}  // Handler
-}  // GameServer
+}  // namespace Handler
+}  // namespace GameServer

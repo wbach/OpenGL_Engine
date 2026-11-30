@@ -1,11 +1,11 @@
 #include "TerrainComponentBase.h"
 
 #include <GraphicsApi/IGraphicsApi.h>
+#include <Image/ImageUtils.h>
 #include <Logger/Log.h>
 #include <Math/Rotation.h>
-#include <Types.h>
-#include <Image/ImageUtils.h>
 #include <Serialization/Json/JsonReader.h>
+#include <Types.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
 #include <algorithm>

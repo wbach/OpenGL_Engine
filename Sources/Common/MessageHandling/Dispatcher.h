@@ -1,5 +1,6 @@
 #pragma once
 #include <unordered_map>
+
 #include "AbstractHandler.h"
 
 namespace common
@@ -13,7 +14,7 @@ public:
     void AddHandlers(Handlers handlers);
     void AddHandler(const std::string& label, AbstractHandler* handlerPtr);
     void RemoveHandler(const std::string& label);
-    void Dispatch(uint32 userId, const Network::IMessage &message);
+    void Dispatch(uint32 userId, const Network::IMessage& message);
     void Clear();
 
 private:

@@ -1,8 +1,8 @@
 #include "BachPhysicsAdapter.h"
 
+#include <Containers/Variant.h>
 #include <Logger/Log.h>
 #include <Types.h>
-#include <Containers/Variant.h>
 
 #include <iomanip>
 #include <optional>
@@ -13,7 +13,6 @@
 #include "GameEngine/Components/Physics/Terrain/TerrainHeightGetter.h"
 #include "GameEngine/Objects/GameObject.h"
 #include "GameEngine/Physics/IPhysicsApi.h"
-
 
 namespace GameEngine
 {

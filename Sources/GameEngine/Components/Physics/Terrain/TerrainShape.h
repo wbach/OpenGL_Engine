@@ -1,6 +1,6 @@
 #pragma once
-#include "GameEngine/Components/Physics/CollisionShape.h"
 #include "GameEngine/Components/Component.h"
+#include "GameEngine/Components/Physics/CollisionShape.h"
 #include "GameEngine/Resources/File.h"
 
 namespace GameEngine

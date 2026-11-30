@@ -1,8 +1,8 @@
 #include "BinaryExporter.h"
 
+#include <Core/Image/ImageSerializer.h>
 #include <GraphicsApi/MeshRawDataSerilizeHelpers.h>
 #include <Logger/Log.h>
-#include <Core/Image/ImageSerializer.h>
 
 #include <fstream>
 #include <optional>
@@ -37,29 +37,29 @@ MaterialSerilizeData convert(const Material& input)
 {
     MaterialSerilizeData material;
 
-    material.name               = input.name;
-    material.baseColor          = input.baseColor.value;
-    material.metallicFactor     = input.metallicFactor;
-    material.roughnessFactor    = input.roughnessFactor;
-    material.normalScale        = input.normalScale;
-    material.occlusionStrength  = input.occlusionStrength;
+    material.name              = input.name;
+    material.baseColor         = input.baseColor.value;
+    material.metallicFactor    = input.metallicFactor;
+    material.roughnessFactor   = input.roughnessFactor;
+    material.normalScale       = input.normalScale;
+    material.occlusionStrength = input.occlusionStrength;
 
-    material.indexOfRefraction  = input.indexOfRefraction;
-    material.transmission       = input.transmission;
-    material.opacityCutoff      = input.opacityCutoff;
+    material.indexOfRefraction = input.indexOfRefraction;
+    material.transmission      = input.transmission;
+    material.opacityCutoff     = input.opacityCutoff;
 
     material.subsurfaceColor    = input.subsurfaceColor;
     material.subsurfaceStrength = input.subsurfaceStrength;
     material.uvScale            = input.uvScale;
 
-    material.baseColorTexture        = convert(input.baseColorTexture);
-    material.normalTexture           = convert(input.normalTexture);
-    material.metallicTexture         = convert(input.metallicTexture);
-    material.roughnessTexture        = convert(input.roughnessTexture);
-    material.occlusionTexture        = convert(input.occlusionTexture);
-    material.emissionTexture         = convert(input.emissionTexture);
-    material.opacityTexture          = convert(input.opacityTexture);
-    material.displacementTexture     = convert(input.displacementTexture);
+    material.baseColorTexture    = convert(input.baseColorTexture);
+    material.normalTexture       = convert(input.normalTexture);
+    material.metallicTexture     = convert(input.metallicTexture);
+    material.roughnessTexture    = convert(input.roughnessTexture);
+    material.occlusionTexture    = convert(input.occlusionTexture);
+    material.emissionTexture     = convert(input.emissionTexture);
+    material.opacityTexture      = convert(input.opacityTexture);
+    material.displacementTexture = convert(input.displacementTexture);
 
     material.flags = input.flags;
     return material;

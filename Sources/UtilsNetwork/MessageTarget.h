@@ -8,4 +8,4 @@ enum MessageTarget
     Partial,
     All
 };
-} // namespace Network
+}  // namespace Network

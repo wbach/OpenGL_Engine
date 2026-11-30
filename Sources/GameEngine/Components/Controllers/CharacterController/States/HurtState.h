@@ -1,4 +1,6 @@
 #pragma once
+#include <Types.h>
+
 #include <optional>
 #include <typeindex>
 
@@ -7,7 +9,6 @@
 #include "GameEngine/Components/Controllers/CharacterController/States/BaseState.h"
 #include "IdleStateBase.h"
 #include "StateConcepts.h"
-#include <Types.h>
 namespace GameEngine
 {
 namespace Components

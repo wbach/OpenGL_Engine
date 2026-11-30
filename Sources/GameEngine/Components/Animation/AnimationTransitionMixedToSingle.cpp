@@ -2,14 +2,14 @@
 
 #include <Logger/Log.h>
 
+#include "AnimationClipInfo.h"
 #include "AnimationTransition.h"
 #include "AnimationTransitionToMixed.h"
+#include "Context.h"
+#include "CurrentGroupsPlayingInfo.h"
 #include "EmptyState.h"
 #include "PlayAnimation.h"
 #include "StateMachine.h"
-#include "Context.h"
-#include "AnimationClipInfo.h"
-#include "CurrentGroupsPlayingInfo.h"
 
 namespace GameEngine
 {

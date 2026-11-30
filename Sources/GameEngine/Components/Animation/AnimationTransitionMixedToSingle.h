@@ -17,8 +17,8 @@ public:
     void handle(const ChangeAnimationEvent&) override;
     void handle(const StopAnimationEvent&) override;
 
-     std::vector<std::string> getCurrentAnimation() const override;
-     bool isAnimationPlaying(const std::string&) const override;
+    std::vector<std::string> getCurrentAnimation() const override;
+    bool isAnimationPlaying(const std::string&) const override;
 
 private:
     void increaseAnimationTime(float);

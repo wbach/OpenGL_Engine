@@ -1,12 +1,14 @@
 ﻿#pragma once
+#include <GraphicsApi/MeshRawData.h>
+#include <Types.h>
+
+#include <optional>
 #include <vector>
-#include "Material.h"
+
 #include "GameEngine/Animations/AnimationClip.h"
 #include "GameEngine/Animations/Joint.h"
 #include "GameEngine/Resources/Models/BoundingBox.h"
-#include <Types.h>
-#include <GraphicsApi/MeshRawData.h>
-#include <optional>
+#include "Material.h"
 
 namespace GameEngine
 {
@@ -44,7 +46,7 @@ public:
     std::vector<vec3> normals;
     std::vector<VertexBuffer> vertexBuffer;
     std::unordered_map<uint32, std::vector<int>> vertexPlacesInVertexBuffer_;
-    std::optional< GraphicsApi::MeshRawData> meshRawData_{std::nullopt};
+    std::optional<GraphicsApi::MeshRawData> meshRawData_{std::nullopt};
     GraphicsApi::MeshRawData createMeshRawData();
     BoundingBox getBoundingBox() const;
 

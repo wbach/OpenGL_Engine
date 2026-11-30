@@ -1,6 +1,6 @@
 #pragma once
-#include <Types.h>
 #include <Core/Image/Image.h>
+#include <Types.h>
 
 #include <array>
 #include <filesystem>

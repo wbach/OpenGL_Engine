@@ -1,10 +1,11 @@
 #pragma once
-#include <unordered_map>
+#include <Types.h>
+
 #include <list>
+#include <unordered_map>
 
 #include "IThreadSync.h"
 #include "ThreadSubscriber.h"
-#include <Types.h>
 #include "Worker.h"
 
 namespace Utils

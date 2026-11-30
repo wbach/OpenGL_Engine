@@ -1,5 +1,6 @@
 #pragma once
 #include <vector>
+
 #include "GameEngine/Renderers/StaticRayTracer/Ray.h"
 #include "Triangle.h"
 

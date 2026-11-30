@@ -23,7 +23,7 @@ void prepareState(CharacterControllerTests& test)
     test.triggerAndExpect<WalkChangeStateEvent>({test.sut_.animationClipsNames_.armed.movement.walk.forward});
 
     test.triggerAndExpect<AttackEvent>({test.sut_.animationClipsNames_.armed.attack.front().clipsSequence.front(),
-                                       test.sut_.animationClipsNames_.armed.movement.walk.forward});
+                                        test.sut_.animationClipsNames_.armed.movement.walk.forward});
 }
 }  // namespace
 
@@ -32,7 +32,7 @@ TEST_F(CharacterControllerTests, ArmedAttackAndWalkState_CrouchChangeStateEvent)
     prepareState(*this);
     // queue DrawArrowEvent
     triggerAndExpect<CrouchChangeStateEvent>({sut_.animationClipsNames_.armed.attack.front().clipsSequence.front(),
-                                             sut_.animationClipsNames_.armed.movement.walk.forward});
+                                              sut_.animationClipsNames_.armed.movement.walk.forward});
 
     // wait until attack finish
     Update(ADVANCED_TIME_CLIP_TIME);
@@ -47,7 +47,7 @@ TEST_F(CharacterControllerTests, ArmedAttackAndWalkState_DrawArrowEvent)
     prepareState(*this);
     // queue DrawArrowEvent
     triggerAndExpect<DrawArrowEvent>({sut_.animationClipsNames_.armed.attack.front().clipsSequence.front(),
-                                     sut_.animationClipsNames_.armed.movement.walk.forward});
+                                      sut_.animationClipsNames_.armed.movement.walk.forward});
 
     // wait until attack finish
     Update(ADVANCED_TIME_CLIP_TIME);
@@ -219,7 +219,7 @@ TEST_F(CharacterControllerTests, ArmedAttackAndWalkState_AttackEventWhenWalkBack
     expectForwardVelocity(-DEFAULT_RUN_SPEED);
     expectAnimsToBeSet({sut_.animationClipsNames_.disarmed.posture.stand.idle});
     triggerAndExpect<WeaponStateEvent>({sut_.animationClipsNames_.armed.posture.stand.idle},
-                                      {ADVANCED_TIME_TRANSITION_TIME, ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_TRANSITION_TIME});
+                                       {ADVANCED_TIME_TRANSITION_TIME, ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_TRANSITION_TIME});
 
     triggerAndExpect<MoveBackwardEvent>({sut_.animationClipsNames_.armed.movement.run.forward});
     expectForwardVelocity(-DEFAULT_WALK_SPEED);

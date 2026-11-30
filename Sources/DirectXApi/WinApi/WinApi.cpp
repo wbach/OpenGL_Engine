@@ -1,8 +1,8 @@
 #include "WinApi.h"
 
-#include <d3d11.h>
-#include <Logger/Log.h>
 #include <Containers/IdPool.h>
+#include <Logger/Log.h>
+#include <d3d11.h>
 #include <windows.h>
 
 #include <mutex>

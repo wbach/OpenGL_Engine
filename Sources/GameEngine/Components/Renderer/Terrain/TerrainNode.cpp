@@ -1,10 +1,10 @@
 #include "TerrainNode.h"
+
 #include "TerrainConfiguration.h"
 
 namespace GameEngine
 {
-TerrainNode::TerrainNode(const TerrainConfiguration& terrainConfiguration, const vec2& location, int32 lod,
-                         const vec2& index)
+TerrainNode::TerrainNode(const TerrainConfiguration& terrainConfiguration, const vec2& location, int32 lod, const vec2& index)
     : terrainConfiguration_(terrainConfiguration)
     , perNodeBuffer_(index, location, lod,
                      vec3(terrainConfiguration.GetScaleXZ() / -2.f, 0, terrainConfiguration.GetScaleXZ() / -2.f),
@@ -49,8 +49,7 @@ bool TerrainNode::IsLeaf() const
 
 void TerrainNode::ComputeWorldPosition()
 {
-    vec2 loc =
-        (GetLocation() + halfGap_) * terrainConfiguration_.GetScaleXZ() - terrainConfiguration_.GetScaleXZ() / 2.f;
+    vec2 loc    = (GetLocation() + halfGap_) * terrainConfiguration_.GetScaleXZ() - terrainConfiguration_.GetScaleXZ() / 2.f;
     worldPos_.x = loc.x;
     worldPos_.z = loc.y;
 }

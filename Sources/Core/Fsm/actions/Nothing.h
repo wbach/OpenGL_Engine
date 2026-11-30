@@ -13,4 +13,3 @@ struct Nothing
 };
 }  // namespace StateMachine
 }  // namespace Utils
-

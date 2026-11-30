@@ -1,17 +1,18 @@
 #pragma once
 #include <Containers/IdPool.h>
+#include <Types.h>
+
 #include <functional>
 #include <memory>
+
 #include "GraphicsApi/WindowApi.hpp"
 #include "Threading/Mutex.hpp"
-#include <Types.h>
 
 namespace OpenGLApi
 {
 class SdlOpenGlApi : public GraphicsApi::IWindowApi
 {
 public:
-
     SdlOpenGlApi();
     ~SdlOpenGlApi() override;
     void Init() override;

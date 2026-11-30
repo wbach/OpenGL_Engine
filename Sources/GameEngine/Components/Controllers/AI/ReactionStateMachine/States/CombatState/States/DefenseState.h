@@ -12,8 +12,12 @@ public:
     {
     }
 
-    void onEnter(){}
-    void update(float){}
+    void onEnter()
+    {
+    }
+    void update(float)
+    {
+    }
 };
 }  // namespace Components
 }  // namespace GameEngine

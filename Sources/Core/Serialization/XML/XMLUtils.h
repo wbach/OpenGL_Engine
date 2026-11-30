@@ -1,8 +1,10 @@
 #pragma once
-#include <functional>
-#include "Math/Glm.h"
-#include <map>
 #include <Types.h>
+
+#include <functional>
+#include <map>
+
+#include "Math/Glm.h"
 
 namespace rapidxml
 {
@@ -24,8 +26,7 @@ struct RapidNodeData
 RapidNodeData GetRapidNodeData(rapidxml::xml_node<char>* node);
 RapidNodeData GetRapidAttributeData(rapidxml::xml_node<char>* node, const std::string& atttributeName);
 RapidNodeData GetRapidAttributeData(rapidxml::xml_attribute<char>* node);
-void ForEachSubNode(rapidxml::xml_node<char>* parent,
-                    std::function<void(const RapidNodeData&, rapidxml::xml_node<char>*)> func);
+void ForEachSubNode(rapidxml::xml_node<char>* parent, std::function<void(const RapidNodeData&, rapidxml::xml_node<char>*)> func);
 void ForEachAttribute(rapidxml::xml_attribute<char>* att,
                       std::function<void(const RapidNodeData&, rapidxml::xml_attribute<char>*)> func);
 void AddVectorToNode(rapidxml::xml_document<char>& document, rapidxml::xml_node<char>* node, const glm::vec3 vector);

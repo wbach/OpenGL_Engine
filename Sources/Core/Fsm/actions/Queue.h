@@ -12,7 +12,7 @@ struct Queue
         state.pushEventToQueue(event);
     }
 };
-template<typename EventToRemove>
+template <typename EventToRemove>
 struct RemoveFromQueue
 {
     template <typename Machine, typename State, typename Event>
@@ -23,4 +23,3 @@ struct RemoveFromQueue
 };
 }  // namespace StateMachine
 }  // namespace Utils
-

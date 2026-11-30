@@ -124,8 +124,8 @@ const Texture* WaterRendererComponent::GetNormalTexture() const
 WaterRendererComponent& WaterRendererComponent::LoadTextures(const File& dudv, const File& normal)
 {
     TextureParameters paramters;
-    paramters.mimap  = GraphicsApi::TextureMipmap::LINEAR;
-    paramters.filter = GraphicsApi::TextureFilter::LINEAR;
+    paramters.mimap     = GraphicsApi::TextureMipmap::LINEAR;
+    paramters.filter    = GraphicsApi::TextureFilter::LINEAR;
     paramters.sizeLimit = EngineConf.renderer.textures.maxSize;
 
     normalMap_ = componentContext_.resourceManager_.GetTextureLoader().LoadTexture(normal, paramters);

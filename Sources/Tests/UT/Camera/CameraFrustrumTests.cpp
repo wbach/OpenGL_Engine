@@ -1,8 +1,8 @@
 #include <GameEngine/Camera/Camera.h>
 #include <GameEngine/Camera/Frustrum.h>
 #include <GameEngine/Renderers/GUI/Text/Text.h>
-#include <Types.h>
 #include <Math/GLM/GLMUtils.h>
+#include <Types.h>
 #include <gtest/gtest.h>
 
 #include <GameEngine/Scene/Scene.hpp>

@@ -1,10 +1,11 @@
+#include "CameraEditor.h"
+
 #include <Input/InputManager.h>
 #include <Logger/Log.h>
 #include <Math/GLM/GLMUtils.h>
 
 #include <memory>
 
-#include "CameraEditor.h"
 #include "GameEngine/Display/DisplayManager.hpp"
 #include "GameEngine/Renderers/Projection/IProjection.h"
 #include "GameEngine/Renderers/Projection/OrthographicProjection.h"

@@ -1,7 +1,8 @@
+#include <Types.h>
+
 #include "../CharacterControllerTests.h"
 #include "Components/Controllers/CharacterController/CharacterControllerEvents.h"
 #include "Components/Controllers/CharacterController/MoveSpeed.h"
-#include <Types.h>
 
 namespace
 {
@@ -21,7 +22,7 @@ void prepareState(CharacterControllerTests& test)
     test.expectForwardVelocity(DEFAULT_WALK_SPEED);
     test.triggerAndExpect<WalkChangeStateEvent>({test.sut_.animationClipsNames_.disarmed.movement.walk.forward});
     test.triggerAndExpect<AttackEvent>({test.sut_.animationClipsNames_.disarmed.attack.front().clipsSequence.front(),
-                                       test.sut_.animationClipsNames_.disarmed.movement.walk.forward});
+                                        test.sut_.animationClipsNames_.disarmed.movement.walk.forward});
 }
 }  // namespace
 
@@ -30,7 +31,7 @@ TEST_F(CharacterControllerTests, DisarmedAttackAndWalkState_CrouchChangeStateEve
     prepareState(*this);
     // queue DrawArrowEvent
     triggerAndExpect<CrouchChangeStateEvent>({sut_.animationClipsNames_.disarmed.attack.front().clipsSequence.front(),
-                                             sut_.animationClipsNames_.disarmed.movement.walk.forward});
+                                              sut_.animationClipsNames_.disarmed.movement.walk.forward});
 
     // wait until attack finish
     Update(ADVANCED_TIME_CLIP_TIME);
@@ -44,7 +45,7 @@ TEST_F(CharacterControllerTests, DisarmedAttackAndWalkState_DrawArrowEvent)
     prepareState(*this);
     // queue DrawArrowEvent
     triggerAndExpect<DrawArrowEvent>({sut_.animationClipsNames_.disarmed.attack.front().clipsSequence.front(),
-                                     sut_.animationClipsNames_.disarmed.movement.walk.forward});
+                                      sut_.animationClipsNames_.disarmed.movement.walk.forward});
 
     // wait until attack finish
     Update(ADVANCED_TIME_CLIP_TIME);

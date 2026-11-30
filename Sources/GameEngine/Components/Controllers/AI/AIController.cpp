@@ -1,9 +1,9 @@
 #include "AIController.h"
 
+#include <Containers/Variant.h>
 #include <Logger/Log.h>
 #include <Serialization/TreeNodeReadFunctions.h>
 #include <Serialization/TreeNodeWriteFunctions.h>
-#include <Containers/Variant.h>
 
 #include <limits>
 #include <memory>
@@ -11,7 +11,6 @@
 #include "AIControllerContext.h"
 #include "AIControllerImpl.inl"
 #include "Containers/Blackboard.h"
-#include "Math/GLM/GLMUtils.h"
 #include "GameEngine/Components/ComponentsReadFunctions.h"
 #include "GameEngine/Components/Controllers/AI/ActionStateMachine/ActionAIEvents.h"
 #include "GameEngine/Components/Controllers/AI/IntentStateMachine/IntentStateEvents.h"
@@ -23,6 +22,7 @@
 #include "GameEngine/Scene/Navigation/NavigationManager.h"
 #include "GameEngine/Scene/Scene.hpp"
 #include "GameEngine/Time/DayNightCycle.h"
+#include "Math/GLM/GLMUtils.h"
 #include "ReactionStateMachine/ReactionStateMachine.h"
 #include "RoutineComponent.h"
 #include "Utils/Utils.h"

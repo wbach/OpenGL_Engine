@@ -1,13 +1,13 @@
 #include <GameEngine/Components/Renderer/Terrain/TerrainMeshUpdater.h>
 #include <GameEngine/Components/Renderer/Terrain/TerrainRendererComponent.h>
 #include <GameEngine/Engine/Configuration.h>
+#include <Types.h>
 
 #include <memory>
 
 #include "Components/Renderer/Terrain/TerrainMeshRendererComponent.h"
 #include "Logger/Log.h"
 #include "Tests/UT/EngineBasedTest.h"
-#include <Types.h>
 #include "gtest/gtest.h"
 
 using namespace GameEngine;

@@ -10,11 +10,12 @@ namespace Components
 class AttackState;
 class ChaseState;
 
-class CombatIdleState : public Utils::StateMachine::Will<
-                            Utils::StateMachine::On<TargetInMeleeRangeEvent, Utils::StateMachine::TransitionTo<AttackState>>,
-                            Utils::StateMachine::On<TargetInRangeAttackRangeEvent, Utils::StateMachine::TransitionTo<AttackState>>,
-                            Utils::StateMachine::On<TargetOutOfRange, Utils::StateMachine::TransitionTo<ChaseState>>,
-                            Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>>
+class CombatIdleState
+    : public Utils::StateMachine::Will<
+          Utils::StateMachine::On<TargetInMeleeRangeEvent, Utils::StateMachine::TransitionTo<AttackState>>,
+          Utils::StateMachine::On<TargetInRangeAttackRangeEvent, Utils::StateMachine::TransitionTo<AttackState>>,
+          Utils::StateMachine::On<TargetOutOfRange, Utils::StateMachine::TransitionTo<ChaseState>>,
+          Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>>
 {
 public:
     CombatIdleState()

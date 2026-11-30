@@ -52,11 +52,23 @@ struct AnimSequence
         return clipNames[index];
     }
 
-    auto begin() { return clipNames.begin(); }
-    auto end()   { return clipNames.end(); }
+    auto begin()
+    {
+        return clipNames.begin();
+    }
+    auto end()
+    {
+        return clipNames.end();
+    }
 
-    auto begin() const { return clipNames.begin(); }
-    auto end()   const { return clipNames.end(); }
+    auto begin() const
+    {
+        return clipNames.begin();
+    }
+    auto end() const
+    {
+        return clipNames.end();
+    }
 };
 
 namespace Components

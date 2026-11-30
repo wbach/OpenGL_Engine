@@ -12,6 +12,7 @@
 #include <GameEngine/Resources/Models/ModelWrapper.h>
 #include <GameEngine/Resources/ShaderBuffers/PerFrameBuffer.h>
 #include <GameEngine/Shaders/ShaderProgram.h>
+#include <Types.h>
 #include <Utils/FileSystem/TextureSet.h>
 #include <wx/filepicker.h>
 #include <wx/spinctrl.h>
@@ -39,7 +40,6 @@
 #include "Resources/Models/Model.h"
 #include "Scene/Scene.hpp"
 #include "TreeGenerationParams.h"
-#include <Types.h>
 #include "WxEditor/EngineRelated/GLCanvas.h"
 #include "WxEditor/ProjectManager.h"
 #include "WxEditor/WxHelpers/LoadingDialog.h"
@@ -833,9 +833,9 @@ std::pair<GameEngine::Material, GameEngine::Material> PrepareTreeMaterials(GameE
                                                                            const TreeGenerationParams& params)
 {
     GameEngine::TextureParameters tp;
-    tp.mimap     = GraphicsApi::TextureMipmap::LINEAR;
-    tp.filter    = GraphicsApi::TextureFilter::LINEAR;
-    //tp.sizeLimit = EngineConf.renderer.textures.maxSize;
+    tp.mimap  = GraphicsApi::TextureMipmap::LINEAR;
+    tp.filter = GraphicsApi::TextureFilter::LINEAR;
+    // tp.sizeLimit = EngineConf.renderer.textures.maxSize;
 
     auto trunkMaterial                = GameEngine::MaterialPresets::Trunk();
     trunkMaterial.baseColorTexture    = tl.LoadTexture(params.trunkMaterialBaseColorTexture, tp);

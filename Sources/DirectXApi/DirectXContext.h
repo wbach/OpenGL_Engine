@@ -4,7 +4,6 @@
 #include "DirectXTools.h"
 #include "ViewPort.h"
 
-
 namespace GraphicsApi::Dx11
 {
 struct DirectXContext

@@ -268,9 +268,10 @@ TEST_F(CharacterControllerTests, WalkAndRotateArmedChangeState_StartDialogEvent)
     prepareState(*this);
     expectNoMove();
 
-    triggerAndExpect({sut_.animationClipsNames_.disarmed.dialog.listen},
-                     {ADVANCED_TIME_TRANSITION_TIME, ADVANCED_TIME_TRANSITION_TIME,  ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_TRANSITION_TIME},
-                     StartDialogEvent{.role = StartDialogEvent::Role::Listener});
+    triggerAndExpect(
+        {sut_.animationClipsNames_.disarmed.dialog.listen},
+        {ADVANCED_TIME_TRANSITION_TIME, ADVANCED_TIME_TRANSITION_TIME, ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_TRANSITION_TIME},
+        StartDialogEvent{.role = StartDialogEvent::Role::Listener});
 }
 TEST_F(CharacterControllerTests, WalkAndRotateArmedChangeState_EndDialogEvent)
 {

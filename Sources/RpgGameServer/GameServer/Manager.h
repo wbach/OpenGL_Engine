@@ -8,7 +8,7 @@ typedef std::vector<Map> Maps;
 
 class Manager
 {
-   public:
+public:
     Manager(Database::IDatabaseWrapperPtr databaseWrapper)
         : databaseWrapper_(databaseWrapper)
     {
@@ -21,7 +21,7 @@ class Manager
     void UpdateAllControllers(float dt);
     const CharactersMap& GetAllCharactersInMap(uint32 mapId) const;
 
-   private:
+private:
     Maps maps_;
     Database::IDatabaseWrapperPtr databaseWrapper_;
     CharactersMap emptyCharactersMap_;

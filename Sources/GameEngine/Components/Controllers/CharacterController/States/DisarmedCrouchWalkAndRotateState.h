@@ -45,8 +45,8 @@ class DisarmedCrouchWalkAndRotateState
 public:
     DisarmedCrouchWalkAndRotateState(FsmContext&);
 
-    using RotatingMoveAndRotateStateBase::onEnter;
     using RotatingMoveAndRotateStateBase::leaveCondition;
+    using RotatingMoveAndRotateStateBase::onEnter;
     using RotatingMoveAndRotateStateBase::update;
 };
 }  // namespace Components

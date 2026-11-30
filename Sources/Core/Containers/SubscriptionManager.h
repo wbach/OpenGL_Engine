@@ -1,6 +1,7 @@
 #pragma once
-#include "Containers/IdPool.h"
 #include <Types.h>
+
+#include "Containers/IdPool.h"
 
 namespace Utils
 {

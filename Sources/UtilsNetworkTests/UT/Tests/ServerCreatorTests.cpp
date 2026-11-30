@@ -1,5 +1,6 @@
 #include <SDL2/SDL_net.h>
 #include <gtest/gtest.h>
+
 #include "../Mocks/SDLNetWrapperMock.h"
 #include "../UtilsNetwork/ServerCreator.h"
 

@@ -7,8 +7,8 @@
 #include <string>
 
 #include "ComponentType.h"
-#include "FunctionType.h"
 #include "Field.h"
+#include "FunctionType.h"
 
 class TreeNode;
 namespace GameEngine

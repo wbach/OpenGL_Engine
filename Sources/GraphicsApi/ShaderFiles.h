@@ -1,7 +1,8 @@
 #pragma once
-#include "ShaderTypes.h"
-#include "Containers/BidirectionalUnorderedMap.h"
 #include <string>
+
+#include "Containers/BidirectionalUnorderedMap.h"
+#include "ShaderTypes.h"
 
 namespace GraphicsApi
 {

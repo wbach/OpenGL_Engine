@@ -3,8 +3,8 @@
 #include <Input/InputManager.h>
 #include <Input/KeyCodeToCharConverter.h>
 #include <Logger/Log.h>
-#include <Types.h>
 #include <Threading/ThreadSync.h>
+#include <Types.h>
 
 #include <algorithm>
 #include <fstream>

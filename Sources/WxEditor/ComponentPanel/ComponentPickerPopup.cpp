@@ -2,8 +2,8 @@
 
 #include <GameEngine/Components/ComponentsReadFunctions.h>
 #include <GameEngine/Objects/GameObject.h>
-#include <Serialization/TreeNodeWriteFunctions.h>
 #include <Serialization/TreeNodeReadFunctions.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
 
 ComponentPickerPopup::ComponentPickerPopup(wxWindow* parent, GameEngine::Components::ComponentController& componentController,
                                            GameEngine::GameObject& gameObject, SelectCallback onSelect)

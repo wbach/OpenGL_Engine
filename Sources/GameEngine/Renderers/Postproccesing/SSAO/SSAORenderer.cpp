@@ -1,9 +1,10 @@
 #include "SSAORenderer.h"
 
+#include <Core/Image/Image.h>
 #include <GraphicsApi/IGraphicsApi.h>
 #include <GraphicsApi/TextureParamters.h>
 #include <Logger/Log.h>
-#include <Core/Image/Image.h>
+#include <Types.h>
 
 #include <glm/glm.hpp>
 #include <random>
@@ -13,7 +14,6 @@
 #include "GameEngine/Engine/Configuration.h"
 #include "GameEngine/Renderers/Projection/IProjection.h"
 #include "GameEngine/Renderers/RendererContext.h"
-#include <Types.h>
 
 namespace GameEngine
 {

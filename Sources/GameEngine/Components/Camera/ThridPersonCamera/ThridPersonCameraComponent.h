@@ -1,5 +1,6 @@
 #pragma once
 #include <Input/KeysSubscriptionsManager.h>
+#include <Types.h>
 
 #include <optional>
 
@@ -7,7 +8,6 @@
 #include "Fsm/ThridPersonCameraEvents.h"
 #include "Fsm/ThridPersonCameraFsm.h"
 #include "GameEngine/Components/Component.h"
-#include <Types.h>
 
 namespace GameEngine
 {

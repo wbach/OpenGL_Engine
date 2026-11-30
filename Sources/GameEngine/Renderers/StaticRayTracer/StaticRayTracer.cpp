@@ -189,7 +189,7 @@ vec3 RayTracerEngine::trace(const Ray& ray, float& energy, const IObject* parent
     const auto& material = intersection.getObject()->getMaterial();
     // energy -= material.absorption_;
     float effectiveReflectivity = glm::mix(0.04f, 1.0f, material.metallicFactor);
-    //energy -= (1.f - material.reflectivity);
+    // energy -= (1.f - material.reflectivity);
 
     auto isReflect = effectiveReflectivity > std::numeric_limits<float>::epsilon();
 
@@ -286,7 +286,7 @@ vec3 RayTracerEngine::procesLight(const Ray& ray, const Components::DirectionalL
         float roughness    = obj->getMaterial().roughnessFactor;
         float shineDamper  = powf(2.0f, (1.0f - roughness) * 10.0f);
 
-        specular           = specularColor * light.color.xyz() * powf(s, shineDamper);
+        specular = specularColor * light.color.xyz() * powf(s, shineDamper);
     }
 
     return ambient + diffuse + specular;

@@ -5,8 +5,8 @@ namespace GameEngine
 {
 struct Plane
 {
-    vec3 normal_; // a b c
-    float d_;  // The "distance" to the origin.
+    vec3 normal_;  // a b c
+    float d_;      // The "distance" to the origin.
 
     void Normalize()
     {

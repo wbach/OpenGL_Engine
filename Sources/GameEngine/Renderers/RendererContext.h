@@ -3,7 +3,6 @@
 #include <Types.h>
 
 #include "GameEngine/Time/GameTimeContext.h"
-
 #include "magic_enum/magic_enum.hpp"
 
 namespace Utils

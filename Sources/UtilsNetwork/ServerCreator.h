@@ -1,6 +1,7 @@
 #pragma once
-#include "NetworkCreator.h"
 #include <optional>
+
+#include "NetworkCreator.h"
 
 namespace Network
 {

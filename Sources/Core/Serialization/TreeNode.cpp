@@ -1,10 +1,11 @@
 #include "Serialization/TreeNode.h"
 
+#include <Types.h>
+
 #include <sstream>
 
 #include "Logger/Log.h"
 #include "Math/Rotation.h"
-#include <Types.h>
 #include "Utils/Utils.h"
 
 TreeNode::TreeNode()

@@ -885,7 +885,7 @@ void MainFrame::MenuRendererTakeSnapshot(wxCommandEvent&)
         std::filesystem::remove_all(path);
 
         auto& resourceManager = canvas->GetScene().GetResourceManager();
-        auto takeSnapshot    = [&, path]() { resourceManager.GetGraphicsApi().TakeSnapshot(path); };
+        auto takeSnapshot     = [&, path]() { resourceManager.GetGraphicsApi().TakeSnapshot(path); };
         resourceManager.GetGpuResourceLoader().AddFunctionToCall(takeSnapshot);
     }
     catch (...)

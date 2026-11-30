@@ -1,4 +1,5 @@
 #pragma once
+#include <Types.h>
 #include <bitsery/adapter/buffer.h>
 #include <bitsery/bitsery.h>
 #include <bitsery/ext/std_variant.h>
@@ -6,7 +7,6 @@
 
 #include "Image.h"
 #include "Logger/Log.h"
-#include <Types.h>
 
 namespace Utils
 {

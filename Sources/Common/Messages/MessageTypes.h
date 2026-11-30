@@ -22,4 +22,4 @@ enum MessageTypes
 std::string to_string(uint8 type);
 #define COMMON_MESSAGE_TYPE_RANGE_LOW MessageTypes::Any
 #define COMMON_MESSAGE_TYPE_RANGE_HIGH MessageTypes::GetCharactersDataReq
-}  // namespace Network
+}  // namespace common

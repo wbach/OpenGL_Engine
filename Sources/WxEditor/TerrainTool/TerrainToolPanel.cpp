@@ -1,5 +1,6 @@
 #include "TerrainToolPanel.h"
 
+#include <Containers/Variant.h>
 #include <GameEngine/Components/ComponentController.h>
 #include <GameEngine/Components/Renderer/Terrain/TerrainRendererComponent.h>
 #include <GameEngine/Components/Renderer/Terrain/TerrainTexturesTypes.h>
@@ -18,7 +19,6 @@
 #include <GameEngine/Resources/Textures/HeightMap.h>
 #include <Logger/Log.h>
 #include <Types.h>
-#include <Containers/Variant.h>
 #include <wx/busyinfo.h>
 #include <wx/collpane.h>
 #include <wx/colordlg.h>

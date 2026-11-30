@@ -1,6 +1,7 @@
 #pragma once
 
 #include <wx/wx.h>
+
 #include <optional>
 
 #include "WxEditor/EngineRelated/GLCanvas.h"

@@ -1,9 +1,10 @@
 #pragma once
+#include <Types.h>
+
 #include <functional>
 #include <string>
 
 #include "ISceneFactory.h"
-#include <Types.h>
 
 namespace GameEngine
 {

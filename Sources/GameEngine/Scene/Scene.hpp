@@ -1,7 +1,8 @@
 #pragma once
-#include <GraphicsApi/IGraphicsApi.h>
 #include <Containers/IdPool.h>
+#include <GraphicsApi/IGraphicsApi.h>
 #include <Time/TimerService.h>
+#include <Types.h>
 
 #include <atomic>
 #include <memory>
@@ -27,7 +28,6 @@
 #include "Navigation/NavigationManager.h"
 #include "SceneEvents.h"
 #include "TweenManager.h"
-#include <Types.h>
 #include "WindParams.h"
 
 namespace Input

@@ -1,7 +1,7 @@
 #include "ConcreteTerrainMeshRenderer.h"
 
-#include <Logger/Log.h>
 #include <Core/Diagnostics/MeasurementHandler.h>
+#include <Logger/Log.h>
 
 #include "GameEngine/Objects/GameObject.h"
 #include "GameEngine/Renderers/RendererContext.h"

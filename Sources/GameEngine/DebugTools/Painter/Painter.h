@@ -14,7 +14,7 @@ namespace Time
 {
 class DeltaTime;
 }
-}
+}  // namespace Utils
 
 namespace GameEngine
 {

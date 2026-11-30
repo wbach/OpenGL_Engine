@@ -1,14 +1,17 @@
 #include "Bone.h"
-#include <cfloat>
+
 #include <math.h>
+
+#include <cfloat>
+
 #include "Logger/Log.h"
 
 namespace GameEngine
 {
 VertexBoneData::VertexBoneData()
 {
-    //memset(ids, 0, sizeof(ids));
-    //memset(weights, 0, sizeof(weights));
+    // memset(ids, 0, sizeof(ids));
+    // memset(weights, 0, sizeof(weights));
 }
 
 void VertexBoneData::AddBoneData(uint32 bone_id, float weight)
@@ -22,6 +25,6 @@ void VertexBoneData::AddBoneData(uint32 bone_id, float weight)
             return;
         }
     }
-    /* LOG TO FIX*/  LOG_ERROR << ("To many bones per vertex. Current limit : " + std::to_string(NUM_BONES_PER_VEREX));
+    /* LOG TO FIX*/ LOG_ERROR << ("To many bones per vertex. Current limit : " + std::to_string(NUM_BONES_PER_VEREX));
 }
 }  // namespace GameEngine

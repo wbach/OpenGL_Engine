@@ -1,9 +1,9 @@
 #include "ShadowMapRenderer.hpp"
 
-#include <Math/GLM/GLMUtils.h>
+#include <Core/Time/Stopwatch.h>
 #include <GraphicsApi/ShaderProgramType.h>
 #include <Logger/Log.h>
-#include <Core/Time/Stopwatch.h>
+#include <Math/GLM/GLMUtils.h>
 
 #include <Math/math.hpp>
 

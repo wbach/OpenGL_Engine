@@ -1,7 +1,7 @@
 #pragma once
-#include "Crouch.h"
 #include "ArmedChangeStateBase.h"
 #include "CharacterControllerCommonDefs.h"
+#include "Crouch.h"
 #include "RotatingMoveAndRotateStateBase.h"
 
 namespace GameEngine
@@ -46,8 +46,8 @@ public:
 
     using ArmedChangeStateBase::onLeave;
     using ArmedChangeStateBase::update;
-    using RotatingMoveAndRotateStateBase::onEnter;
     using RotatingMoveAndRotateStateBase::leaveCondition;
+    using RotatingMoveAndRotateStateBase::onEnter;
     using RotatingMoveAndRotateStateBase::update;
 
     void onEnter();

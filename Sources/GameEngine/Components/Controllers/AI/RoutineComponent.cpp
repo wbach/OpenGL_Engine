@@ -120,8 +120,7 @@ RoutineAIEvent RoutineComponent::CreateEvent(const RoutineStep& step)
         case AIBehaviorState::Rest:
             return RestStarted{};
     }
-LOG_ERROR << "Invalid behaviorState: "
-          << static_cast<int>(step.behaviorState);
+    LOG_ERROR << "Invalid behaviorState: " << static_cast<int>(step.behaviorState);
     LOG_ERROR << "state: " << magic_enum::enum_name(step.behaviorState);
     throw std::runtime_error("Unknown routine behavior");
 }
@@ -197,20 +196,14 @@ int RoutineStep::GetMinutesFromStartOfDay() const
     return (startHour * 60) + startMinute;
 }
 
-std::optional<RoutineStep> RoutineComponent::UpdateAndGetCurrentStep(
-    const GameTime& gameTime)
+std::optional<RoutineStep> RoutineComponent::UpdateAndGetCurrentStep(const GameTime& gameTime)
 {
     if (schedule_.empty())
         return std::nullopt;
 
-    const int currentMinutes =
-        static_cast<int>(gameTime.GetMinutes()) % 1440;
+    const int currentMinutes = static_cast<int>(gameTime.GetMinutes()) % 1440;
 
-    auto it = std::ranges::upper_bound(
-        schedule_,
-        currentMinutes,
-        {},
-        &RoutineStep::GetMinutesFromStartOfDay);
+    auto it = std::ranges::upper_bound(schedule_, currentMinutes, {}, &RoutineStep::GetMinutesFromStartOfDay);
 
     if (it == schedule_.begin())
         it = schedule_.end();
@@ -266,7 +259,7 @@ void RoutineComponent::write(TreeNode& node) const
 
 void RoutineComponent::SortRoutineSteps()
 {
- std::sort(schedule_.begin(), schedule_.end(),
+    std::sort(schedule_.begin(), schedule_.end(),
               [](const RoutineStep& a, const RoutineStep& b)
               { return a.GetMinutesFromStartOfDay() < b.GetMinutesFromStartOfDay(); });
 }

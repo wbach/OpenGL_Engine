@@ -1,11 +1,12 @@
 #pragma once
+#include <Types.h>
+
 #include <algorithm>
 #include <filesystem>
 #include <optional>
 #include <vector>
 
 #include "Image.h"
-#include <Types.h>
 
 namespace Utils
 {

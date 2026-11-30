@@ -13,4 +13,4 @@ enum WxKeySpecialKodes
     WX_MOUSE_RIGHT,
     WX_MOUSE_MIDDLE
 };
-} // namespace WxEditor
+}  // namespace WxEditor

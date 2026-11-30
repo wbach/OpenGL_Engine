@@ -1,5 +1,6 @@
-#include <cmath>
 #include "Beizer.hpp"
+
+#include <cmath>
 
 namespace Utils
 {

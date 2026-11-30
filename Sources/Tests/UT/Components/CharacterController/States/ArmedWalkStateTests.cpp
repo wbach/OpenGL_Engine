@@ -124,7 +124,7 @@ TEST_F(CharacterControllerTests, ArmedWalk_RotateTargetEvent)
 
     auto targetRotation = createRotaion(DEFAULT_TURN_SPEED, ADVANCED_TIME_TRANSITION_TIME);
     triggerAndExpect<RotateTargetEvent>(RotateTargetEvent{targetRotation.value_},
-                                       {sut_.animationClipsNames_.armed.movement.walk.forward});
+                                        {sut_.animationClipsNames_.armed.movement.walk.forward});
 }
 
 TEST_F(CharacterControllerTests, ArmedWalk_SprintStateChangeEvent)
@@ -286,7 +286,7 @@ TEST_F(CharacterControllerTests, ArmedWalk_StartDialogEvent)
     expectNoRotation();
 
     triggerAndExpect({sut_.animationClipsNames_.disarm.front()}, {ADVANCED_TIME_TRANSITION_TIME},
-                    StartDialogEvent{.role = StartDialogEvent::Role::Listener});
+                     StartDialogEvent{.role = StartDialogEvent::Role::Listener});
 
     Update(ADVANCED_TIME_CLIP_TIME);
     Update(ADVANCED_TIME_TRANSITION_TIME);

@@ -1,4 +1,5 @@
 #include "ServerCreator.h"
+
 #include "Logger/Log.h"
 #include "NetworkUtils.h"
 
@@ -25,7 +26,7 @@ std::optional<ConectContext> ServerCreator::Create(uint32 maxClients, uint32 por
     if (not AddSocketTcp())
         return {};
 
-    /* LOG TO FIX*/  LOG_ERROR << ("Connection is open.");
+    /* LOG TO FIX*/ LOG_ERROR << ("Connection is open.");
     isCreated = true;
 
     return context_;

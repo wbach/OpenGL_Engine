@@ -14,7 +14,7 @@ DECLARE_COMPONENT(UnknownExternalComponent)
 {
 public:
     UnknownExternalComponent(ComponentContext&, GameObject&);
-    std::string GetOrginalComponentName() const ;
+    std::string GetOrginalComponentName() const;
 
 private:
     std::unique_ptr<TreeNode> orginalNode;

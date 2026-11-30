@@ -3,15 +3,16 @@
 #include <algorithm>
 #include <cctype>
 #include <fstream>
-#include <stdexcept>
 #include <mutex>
+#include <stdexcept>
 
 #if defined(_WIN32) || defined(_WIN64)
-#include <Windows.h>
 #include <DbgHelp.h>
+#include <Windows.h>
+
+#include <cstdlib>
 #include <sstream>
 #include <string>
-#include <cstdlib>
 
 #pragma comment(lib, "Dbghelp.lib")
 
@@ -23,8 +24,8 @@
 #include <execinfo.h>
 #endif
 
-#include "Utils/FileSystem/FileSystemUtils.hpp"
 #include "Logger/Log.h"
+#include "Utils/FileSystem/FileSystemUtils.hpp"
 
 namespace Utils
 {
@@ -342,7 +343,7 @@ std::string RemovePolishSigns(const std::string& input)
 std::string Demangle(const char* name)
 {
 #if defined(__GNUG__)
-    int status = 0;
+    int status          = 0;
     char* demangled_ptr = abi::__cxa_demangle(name, nullptr, nullptr, &status);
 
     if (status == 0 && demangled_ptr != nullptr)

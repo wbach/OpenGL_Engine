@@ -10,11 +10,11 @@
 #include <variant>
 #include <vector>
 
+#include "Containers/Variant.h"
 #include "DefaultFiles/darkGrayButton.h"
 #include "DefaultFiles/darkGrayButtonActive.h"
 #include "DefaultFiles/darkGrayButtonHover.h"
 #include "DefaultFiles/whiteClear.h"
-#include "Math/GLM/GLMUtils.h"
 #include "GameEngine/Engine/Configuration.h"
 #include "GameEngine/Resources/File.h"
 #include "GameEngine/Resources/MemoryFile.h"
@@ -24,11 +24,11 @@
 #include "HeightMapHeader.h"
 #include "IGpuResourceLoader.h"
 #include "Logger/Log.h"
+#include "Math/GLM/GLMUtils.h"
 #include "ResourceUtils.h"
 #include "Textures/CubeMapTexture.h"
 #include "Textures/GeneralTexture.h"
 #include "Textures/HeightMap.h"
-#include "Containers/Variant.h"
 #include "textureNotFound.h"
 
 namespace GameEngine

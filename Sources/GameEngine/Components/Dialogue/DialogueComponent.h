@@ -1,17 +1,17 @@
 #pragma once
 #include <GameEngine/Narrative/Dialogs/DialogueNode.h>
+#include <Types.h>
 
 #include <cstddef>
 #include <optional>
 #include <vector>
 
-#include "Math/GLM/GLMUtils.h"
 #include "GameEngine/Components/Component.h"
 #include "GameEngine/Components/ComponentContext.h"
 #include "GameEngine/Resources/File.h"
 #include "Logger/Log.h"
+#include "Math/GLM/GLMUtils.h"
 #include "Math/Rotation.h"
-#include <Types.h>
 
 namespace GameEngine
 {
@@ -56,7 +56,7 @@ public:
     const DialogueNode* getCurrent() const;
     const DialogueOption* selectOption(size_t);
     const DialogueNode* goToNode(int);
-    void setNodes(Nodes&&);
+    void setNodes(Nodes &&);
     void resetCurrent();
     const std::string& GetName() const;
     int getStartingNode() const;

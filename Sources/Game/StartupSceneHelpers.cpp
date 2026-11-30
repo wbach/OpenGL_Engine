@@ -19,7 +19,8 @@ std::filesystem::path ResolveCurrentPath(const char* argv0)
         if (executablePath.has_parent_path())
         {
             const auto executableDir = executablePath.parent_path();
-            if (std::filesystem::exists(executableDir / "scenes.json") || std::filesystem::exists(executableDir / "workSpaceConfig.xml"))
+            if (std::filesystem::exists(executableDir / "scenes.json") ||
+                std::filesystem::exists(executableDir / "workSpaceConfig.xml"))
             {
                 LOG_INFO << "Project path: " << executableDir;
                 return executableDir;

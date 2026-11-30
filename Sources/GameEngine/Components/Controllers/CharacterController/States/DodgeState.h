@@ -9,18 +9,23 @@ namespace GameEngine
 {
 namespace Components
 {
-class DodgeState : public BaseState,
-                   public Utils::StateMachine::Will<
-                       Utils::StateMachine::ByDefault<Utils::StateMachine::Queue>,
-                       Utils::StateMachine::On<DodgeDiveEvent, Utils::StateMachine::Nothing>,
-                       Utils::StateMachine::On<DodgeForwardEvent, Utils::StateMachine::Nothing>,
-                       Utils::StateMachine::On<DodgeBackwardEvent, Utils::StateMachine::Nothing>,
-                       Utils::StateMachine::On<DodgeLeftEvent, Utils::StateMachine::Nothing>,
-                       Utils::StateMachine::On<DodgeRightEvent, Utils::StateMachine::Nothing>,
-                       Utils::StateMachine::On<StartDialogEvent, Utils::StateMachine::Queue>,
-                       Utils::StateMachine::On<StartFallingEvent, Utils::StateMachine::TransitionTo<FallingState>>, // Suspicious / Copy-Paste Anomaly: DodgeState.h transitions to FallingState regardless of whether the prior state was armed or disarmed.
-                       Utils::StateMachine::On<DeathEvent, Utils::StateMachine::TransitionTo<DeathState>>,
-                       Utils::StateMachine::On<DodgeEndEvent, Utils::StateMachine::BackToPreviousState>>
+class DodgeState
+    : public BaseState,
+      public Utils::StateMachine::Will<
+          Utils::StateMachine::ByDefault<Utils::StateMachine::Queue>,
+          Utils::StateMachine::On<DodgeDiveEvent, Utils::StateMachine::Nothing>,
+          Utils::StateMachine::On<DodgeForwardEvent, Utils::StateMachine::Nothing>,
+          Utils::StateMachine::On<DodgeBackwardEvent, Utils::StateMachine::Nothing>,
+          Utils::StateMachine::On<DodgeLeftEvent, Utils::StateMachine::Nothing>,
+          Utils::StateMachine::On<DodgeRightEvent, Utils::StateMachine::Nothing>,
+          Utils::StateMachine::On<StartDialogEvent, Utils::StateMachine::Queue>,
+          Utils::StateMachine::On<StartFallingEvent,
+                                  Utils::StateMachine::TransitionTo<FallingState>>,  // Suspicious / Copy-Paste Anomaly:
+                                                                                     // DodgeState.h transitions to FallingState
+                                                                                     // regardless of whether the prior state was
+                                                                                     // armed or disarmed.
+          Utils::StateMachine::On<DeathEvent, Utils::StateMachine::TransitionTo<DeathState>>,
+          Utils::StateMachine::On<DodgeEndEvent, Utils::StateMachine::BackToPreviousState>>
 {
 public:
     DodgeState(FsmContext&);

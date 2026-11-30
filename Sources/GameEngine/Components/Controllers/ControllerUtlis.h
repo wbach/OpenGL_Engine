@@ -1,5 +1,6 @@
 #pragma once
 #include <Types.h>
+
 #include "GameEngine/Components/ComponentController.h"
 
 namespace GameEngine
@@ -7,8 +8,7 @@ namespace GameEngine
 namespace Components
 {
 template <class T>
-std::tuple<float, vec3, T*> getComponentsInRange(const ComponentController& componentController,
-                                                 const vec3& sourcePosition)
+std::tuple<float, vec3, T*> getComponentsInRange(const ComponentController& componentController, const vec3& sourcePosition)
 {
     auto components = componentController.GetAllComponentsOfType<T>();
 

@@ -3,13 +3,13 @@
 #include <Common/Transform.h>
 #include <Input/InputManager.h>
 #include <Logger/Log.h>
-#include <Utils/Utils.h>
 #include <Math/GLM/GLMUtils.h>
+#include <Utils/Utils.h>
 
 #include "GameEngine/Camera/ICamera.h"
 #include "GameEngine/Components/Physics/Rigidbody.h"
-#include "GameEngine/Objects/GameObject.h"
 #include "GameEngine/DebugTools/Common/MouseUtils.h"
+#include "GameEngine/Objects/GameObject.h"
 
 namespace GameEngine
 {
@@ -23,7 +23,7 @@ DragObject::DragObject(Input::InputManager& manager, GameObject& gameObject, con
     LOG_DEBUG << "Drag " << gameObject.GetName();
 
     startupTransform_ = gameObject.GetLocalTransform();
-    rigidbody_ = gameObject.GetComponent<Components::Rigidbody>();
+    rigidbody_        = gameObject.GetComponent<Components::Rigidbody>();
 
     mouseZcoord_ = CalculateMouseZCoord(gameObject_.GetWorldTransform().GetPosition());
     offset_      = gameObject_.GetWorldTransform().GetPosition() - GetMouseAsWorldPoint(input_.GetMousePosition(), mouseZcoord_);

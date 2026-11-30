@@ -1,5 +1,6 @@
 #pragma once
 #include <Types.h>
+
 #include <optional>
 #include <vector>
 
@@ -46,5 +47,5 @@ private:
 
 void createTerrainTransition(GameObject&, GameObject&, float);
 
-std::ostream& operator<<(std::ostream& os, const TerrainHeightGenerator::EntryParamters& );
+std::ostream& operator<<(std::ostream& os, const TerrainHeightGenerator::EntryParamters&);
 }  // namespace GameEngine

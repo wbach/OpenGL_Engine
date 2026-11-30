@@ -68,5 +68,5 @@ Material DefaultObject()
     return mat;
 }
 
-} // namespace MaterialPresets
-} // namespace GameEngine
+}  // namespace MaterialPresets
+}  // namespace GameEngine

@@ -19,8 +19,8 @@
 #include "GameEngine/Components/Component.h"
 #include "GameEngine/Components/ReadAnimationInfo.h"
 #include "MasterSkeletonData.h"
-#include "PlayDirection.h"
 #include "Math/Rotation.h"
+#include "PlayDirection.h"
 #include "SlaveSkeletonData.h"
 #include "StateMachine.h"
 

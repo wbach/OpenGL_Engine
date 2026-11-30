@@ -3,8 +3,8 @@
 enum GuiEditorControlIds
 {
     ID_RECENT_FIRST = 3000,
-    ID_RECENT_LAST = 3010,
-    ID_UNDO = 3011,
+    ID_RECENT_LAST  = 3010,
+    ID_UNDO         = 3011,
     ID_REDO,
     ID_REOPEN,
     ID_CLONE,

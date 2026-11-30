@@ -1,11 +1,12 @@
 #pragma once
+#include <Types.h>
+
 #include <atomic>
 #include <functional>
 
 #include "Diagnostics/MeasurementHandler.h"
 #include "Threading/Thread.hpp"
 #include "Time/TimeMeasurer.h"
-#include <Types.h>
 
 namespace Utils
 {

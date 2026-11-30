@@ -1,9 +1,10 @@
 #pragma once
+#include <Types.h>
+
 #include <optional>
 #include <vector>
 
 #include "GameEngine/Components/Renderer/Terrain/TerrainHeightTools.h"
-#include <Types.h>
 
 namespace GameEngine
 {

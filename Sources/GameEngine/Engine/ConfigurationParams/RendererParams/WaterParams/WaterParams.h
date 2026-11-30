@@ -1,7 +1,8 @@
 #pragma once
 #include <Types.h>
-#include "WaterType.h"
+
 #include "../../ConfigurationParam.h"
+#include "WaterType.h"
 
 namespace GameEngine
 {

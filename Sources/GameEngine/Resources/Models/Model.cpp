@@ -1,6 +1,7 @@
 #include "Model.h"
 
 #include <GraphicsApi/IGraphicsApi.h>
+#include <Types.h>
 
 #include <cstddef>
 #include <optional>
@@ -10,7 +11,6 @@
 #include "GraphicsApi/GraphicsApiDef.h"
 #include "Logger/Log.h"
 #include "Time/Timer.h"
-#include <Types.h>
 
 namespace GameEngine
 {
@@ -208,7 +208,7 @@ BoundingBox Model::transformBoundingBox(const glm::mat4& transform)
 
     for (const auto& mesh : meshes_)
     {
-        auto meshBox            = mesh.getBoundingBox();
+        auto meshBox       = mesh.getBoundingBox();
         auto fullTransform = transform * mesh.GetMeshTransform();
         result.expandToInclude(meshBox.transformed(fullTransform));
     }

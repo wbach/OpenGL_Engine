@@ -1,12 +1,12 @@
 #include "HeightPainter.h"
 
+#include <Core/Time/DeltaTime.h>
 #include <Logger/Log.h>
 
 #include "GameEngine/Components/Renderer/Terrain/TerrainRendererComponent.h"
 #include "GameEngine/Resources/Textures/HeightMap.h"
 #include "IBrush.h"
 #include "Influance.h"
-#include <Core/Time/DeltaTime.h>
 
 namespace GameEngine
 {
@@ -18,7 +18,8 @@ HeightPainter::~HeightPainter()
 {
     LOG_DEBUG << "";
 }
-void HeightPainter::Apply(Texture& texture, const vec2ui& paintedPoint, const Influance& influancePoint, Utils::Time::DeltaTime deltaTime)
+void HeightPainter::Apply(Texture& texture, const vec2ui& paintedPoint, const Influance& influancePoint,
+                          Utils::Time::DeltaTime deltaTime)
 {
     try
     {

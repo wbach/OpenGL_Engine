@@ -1,8 +1,8 @@
 #pragma once
 #include <functional>
+#include <memory>
 #include <optional>
 #include <unordered_map>
-#include <memory>
 
 #include "GameEngine/Components/ComponentType.h"
 

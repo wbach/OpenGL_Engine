@@ -5,7 +5,6 @@
 #include <functional>
 #include <memory>
 
-
 #undef CreateWindow
 namespace GraphicsApi::Dx11
 {

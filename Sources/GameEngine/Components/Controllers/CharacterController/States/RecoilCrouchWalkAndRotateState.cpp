@@ -3,7 +3,6 @@
 #include "../FsmContext.h"
 #include "Logger/Log.h"
 
-
 namespace GameEngine
 {
 namespace Components

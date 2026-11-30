@@ -7,11 +7,11 @@ namespace Scenario
 {
 class CharacterSelect : public IScenario
 {
-   public:
+public:
     CharacterSelect();
     virtual ActionStatus Perform() override;
 
-   private:
+private:
     std::vector<Action> actions_;
 };
 

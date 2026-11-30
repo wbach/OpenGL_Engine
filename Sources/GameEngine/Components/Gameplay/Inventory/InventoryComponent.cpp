@@ -4,6 +4,7 @@
 #include <Logger/Log.h>
 #include <Serialization/TreeNodeReadFunctions.h>
 #include <Serialization/TreeNodeWriteFunctions.h>
+#include <Types.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
 #include <optional>
@@ -17,13 +18,13 @@
 #include "GameEngine/Components/ComponentContext.h"
 #include "GameEngine/Components/ComponentsReadFunctions.h"
 #include "GameEngine/Components/Gameplay/CharacterStats/CharacterStatsComponent.h"
-#include "GameEngine/Renderers/GUI/Layer/DefaultLayers.h"
 #include "GameEngine/Objects/GameObject.h"
 #include "GameEngine/Renderers/GUI/Button/Button.h"
 #include "GameEngine/Renderers/GUI/ElementReader.h"
 #include "GameEngine/Renderers/GUI/ElementWriter.h"
 #include "GameEngine/Renderers/GUI/IElementFactory.h"
 #include "GameEngine/Renderers/GUI/IGuiRenderer.h"
+#include "GameEngine/Renderers/GUI/Layer/DefaultLayers.h"
 #include "GameEngine/Renderers/GUI/Layout/HorizontalLayout.h"
 #include "GameEngine/Renderers/GUI/Layout/VerticalLayout.h"
 #include "GameEngine/Renderers/GUI/Manager.h"
@@ -40,7 +41,6 @@
 #include "Serialization/Json/JsonReader.h"
 #include "Serialization/Json/JsonWriter.h"
 #include "Serialization/TreeNode.h"
-#include <Types.h>
 #include "magic_enum/magic_enum.hpp"
 
 namespace GameEngine

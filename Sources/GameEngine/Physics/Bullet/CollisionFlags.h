@@ -6,8 +6,8 @@ namespace Physics
 {
 enum class CollisionFlags
 {
-	NoContactResponse,
-	Callback
+    NoContactResponse,
+    Callback
 };
 }
-}
+}  // namespace GameEngine

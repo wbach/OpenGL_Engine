@@ -1,5 +1,5 @@
-#include <Logger/Log.h>
 #include <Containers/IdPool.h>
+#include <Logger/Log.h>
 #include <gtest/gtest.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
@@ -233,12 +233,11 @@ TEST(idPool, immediateRemainsDefaultPolicy)
     EXPECT_EQ(idPool.getId(), 0);
 }
 
-
 TEST(idPool, concurrentAllocationReturnsUniqueIds)
 {
-    constexpr size_t threadCount = 8;
+    constexpr size_t threadCount  = 8;
     constexpr size_t idsPerThread = 10000;
-    constexpr size_t totalIds = threadCount * idsPerThread;
+    constexpr size_t totalIds     = threadCount * idsPerThread;
 
     IdPool idPool;
 
@@ -247,15 +246,16 @@ TEST(idPool, concurrentAllocationReturnsUniqueIds)
 
     for (size_t i = 0; i < threadCount; ++i)
     {
-        threads.emplace_back([&, i]()
-        {
-            results[i].reserve(idsPerThread);
-
-            for (size_t j = 0; j < idsPerThread; ++j)
+        threads.emplace_back(
+            [&, i]()
             {
-                results[i].push_back(idPool.getId());
-            }
-        });
+                results[i].reserve(idsPerThread);
+
+                for (size_t j = 0; j < idsPerThread; ++j)
+                {
+                    results[i].push_back(idPool.getId());
+                }
+            });
     }
 
     for (auto& thread : threads)
@@ -275,14 +275,13 @@ TEST(idPool, concurrentAllocationReturnsUniqueIds)
     EXPECT_EQ(*uniqueIds.rbegin(), totalIds - 1);
 }
 
-
 TEST(idPool, concurrentReleaseAndReuseDoesNotDuplicateIds)
 {
-    constexpr size_t threadCount = 8;
+    constexpr size_t threadCount  = 8;
     constexpr size_t idsPerThread = 1000;
-    constexpr size_t totalIds = threadCount * idsPerThread;
+    constexpr size_t totalIds     = threadCount * idsPerThread;
 
-    constexpr auto maxId = std::numeric_limits<IdType>::max();
+    constexpr auto maxId   = std::numeric_limits<IdType>::max();
     constexpr auto startId = maxId - static_cast<IdType>(totalIds) + 1;
 
     IdPool idPool{startId, IdPool::IdReusePolicy::OnExhaustion};
@@ -301,13 +300,14 @@ TEST(idPool, concurrentReleaseAndReuseDoesNotDuplicateIds)
 
     for (size_t i = 0; i < threadCount; ++i)
     {
-        releaseThreads.emplace_back([&]()
-        {
-            for (const auto id : initialIds)
+        releaseThreads.emplace_back(
+            [&]()
             {
-                idPool.releaseId(id);
-            }
-        });
+                for (const auto id : initialIds)
+                {
+                    idPool.releaseId(id);
+                }
+            });
     }
 
     for (auto& thread : releaseThreads)
@@ -321,15 +321,16 @@ TEST(idPool, concurrentReleaseAndReuseDoesNotDuplicateIds)
 
     for (size_t i = 0; i < threadCount; ++i)
     {
-        allocationThreads.emplace_back([&, i]()
-        {
-            results[i].reserve(idsPerThread);
-
-            for (size_t j = 0; j < idsPerThread; ++j)
+        allocationThreads.emplace_back(
+            [&, i]()
             {
-                results[i].push_back(idPool.getId());
-            }
-        });
+                results[i].reserve(idsPerThread);
+
+                for (size_t j = 0; j < idsPerThread; ++j)
+                {
+                    results[i].push_back(idPool.getId());
+                }
+            });
     }
 
     for (auto& thread : allocationThreads)
@@ -350,4 +351,3 @@ TEST(idPool, concurrentReleaseAndReuseDoesNotDuplicateIds)
 
     EXPECT_THROW(idPool.getId(), std::runtime_error);
 }
-

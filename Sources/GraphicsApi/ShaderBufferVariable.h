@@ -1,6 +1,7 @@
 #pragma once
-#include "VariableType.h"
 #include <string>
+
+#include "VariableType.h"
 
 namespace GraphicsApi
 {

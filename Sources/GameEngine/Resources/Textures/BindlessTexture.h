@@ -12,7 +12,7 @@ class ENGINE_API BindlessTexture : public Texture
 {
 public:
     BindlessTexture(GraphicsApi::IGraphicsApi&, Utils::Image&&, const TextureParameters&,
-                   const std::optional<FileHandle>& = std::nullopt);
+                    const std::optional<FileHandle>& = std::nullopt);
     ~BindlessTexture();
     void GpuLoadingPass() override;
     void UpdateGpuPass() override;

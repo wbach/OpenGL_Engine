@@ -70,7 +70,7 @@ bool SDLNetWrapper::SendTcp(TCPsocket sock, const void* data, int len)
 }
 bool SDLNetWrapper::RecvTcp(TCPsocket sock, void* data, int maxlen)
 {
-    auto bytes =  SDLNet_TCP_Recv(sock, data, maxlen);
+    auto bytes = SDLNet_TCP_Recv(sock, data, maxlen);
     if (bytes > 0)
     {
         receviedBytes_ += static_cast<uint64>(bytes);
@@ -80,7 +80,7 @@ bool SDLNetWrapper::RecvTcp(TCPsocket sock, void* data, int maxlen)
 }
 int SDLNetWrapper::CheckSockets(SDLNet_SocketSet set, Uint32 timeout) const
 {
-     return SDLNet_CheckSockets(set, timeout);
+    return SDLNet_CheckSockets(set, timeout);
 }
 int SDLNetWrapper::SocketReady(SDLNet_GenericSocket sock) const
 {

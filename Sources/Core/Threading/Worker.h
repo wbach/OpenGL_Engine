@@ -1,9 +1,11 @@
 #pragma once
+#include <Core/Time/DeltaTime.h>
+#include <Types.h>
+
 #include <atomic>
 #include <functional>
+
 #include "Threading/Mutex.hpp"
-#include <Types.h>
-#include <Core/Time/DeltaTime.h>
 
 namespace Utils
 {

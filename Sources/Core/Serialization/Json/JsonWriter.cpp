@@ -86,7 +86,6 @@ void Json::Write(const std::filesystem::path& filename, const TreeNode& root)
         file << jsonStr;
         file.close();
         LOG_DEBUG << "Json saved: " << filename;
-
     }
     catch (...)
     {

@@ -26,7 +26,6 @@ public:
     // Pokazuje popup w wybranej pozycji (zachowuje stare wywo³anie Popup)
     void Popup(const wxPoint& pos);
 
-
 private:
     GameEngine::Components::ComponentController& componentController;
     GameEngine::GameObject& gameObject;

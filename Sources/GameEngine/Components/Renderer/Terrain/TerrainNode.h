@@ -1,9 +1,10 @@
 #pragma once
+#include <Types.h>
+
 #include <memory>
 #include <vector>
 
 #include "PerNodeBuffer.h"
-#include <Types.h>
 
 namespace GameEngine
 {

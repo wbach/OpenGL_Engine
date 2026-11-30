@@ -19,7 +19,7 @@ public:
     END_FIELDS()
     // clang-format on
 public:
-    SphereShape(ComponentContext& componentContext, GameObject& gameObject);
+    SphereShape(ComponentContext & componentContext, GameObject & gameObject);
     void ReqisterFunctions() override;
     void InitShape() override;
 

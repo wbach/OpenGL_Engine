@@ -1,8 +1,8 @@
 #include "StateMachine.h"
 
+#include <Containers/Variant.h>
 #include <Logger/Log.h>
 #include <Utils/Utils.h>
-#include <Containers/Variant.h>
 
 #include "Context.h"
 #include "EmptyState.h"

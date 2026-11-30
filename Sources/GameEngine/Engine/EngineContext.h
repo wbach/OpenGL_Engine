@@ -1,7 +1,7 @@
 #pragma once
-#include <Types.h>
 #include <Diagnostics/MeasurementHandler.h>
 #include <Time/TimerService.h>
+#include <Types.h>
 
 #include <Threading/Mutex.hpp>
 #include <memory>

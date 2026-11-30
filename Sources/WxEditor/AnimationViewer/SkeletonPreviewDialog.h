@@ -38,7 +38,7 @@ private:
     float scale_ = 300.0f;
     wxPoint viewOffset_;
     wxPoint lastMousePos_;
-    std::string notificationText = "";
+    std::string notificationText  = "";
     wxLongLong notificationExpiry = 0;
 
     std::string selectedName_                  = "";

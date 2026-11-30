@@ -1,7 +1,7 @@
 #pragma once
-#include <Types.h>
 #include <Core/Containers/IdPool.h>
 #include <Math/Rotation.h>
+#include <Types.h>
 
 #include <optional>
 

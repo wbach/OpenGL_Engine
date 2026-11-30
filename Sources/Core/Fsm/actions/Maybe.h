@@ -1,7 +1,7 @@
 #pragma once
 
-#include "OneOf.h"
 #include "Nothing.h"
+#include "OneOf.h"
 
 namespace Utils
 {
@@ -14,4 +14,3 @@ struct Maybe : public OneOf<Action..., Nothing>
 };
 }  // namespace StateMachine
 }  // namespace Utils
-

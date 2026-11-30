@@ -1,11 +1,11 @@
 #pragma once
+#include <Types.h>
 #include <d3d11.h>
 
 #include <vector>
 
 #include "Buffer.h"
 #include "DirectXContext.h"
-#include <Types.h>
 #include "Vao.h"
 #include "Vertex.h"
 

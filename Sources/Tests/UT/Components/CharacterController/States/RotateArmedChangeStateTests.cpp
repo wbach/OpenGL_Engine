@@ -33,14 +33,14 @@ TEST_F(CharacterControllerTests, RotateArmedChangeState_EquipEndStateEvent)
     prepareState(*this);
     expectRotationLeft(ADVANCED_TIME_CLIP_TIME);
     triggerAndExpect<EquipEndStateEvent>({sut_.animationClipsNames_.armed.posture.stand.rotate.left},
-                                        {ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_CLIP_TIME});
+                                         {ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_CLIP_TIME});
 }
 TEST_F(CharacterControllerTests, RotateArmedChangeState_DisarmEndStateEvent)
 {
     prepareState(*this);
     expectRotationLeft(ADVANCED_TIME_CLIP_TIME);
     triggerAndExpect<DisarmEndStateEvent>({sut_.animationClipsNames_.disarmed.posture.stand.rotate.left},
-                                         {ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_CLIP_TIME});
+                                          {ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_CLIP_TIME});
 }
 TEST_F(CharacterControllerTests, RotateArmedChangeState_MoveForwardEvent)
 {

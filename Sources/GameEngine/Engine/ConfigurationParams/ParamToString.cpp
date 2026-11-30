@@ -67,10 +67,10 @@ std::string paramToString(LoggingLvl lvl)
     return {"unknown"};
 }
 
-LoggingLvl paramFromString(const std::string & input)
+LoggingLvl paramFromString(const std::string& input)
 {
     auto str = Utils::toLower(input);
-    if (str=="none")
+    if (str == "none")
         return LoggingLvl::None;
     if (str == "error" or str == "error")
         return LoggingLvl::Error;

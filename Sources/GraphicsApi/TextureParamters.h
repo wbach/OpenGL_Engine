@@ -40,4 +40,4 @@ enum class TextureFormat
     JPG,
     PNG
 };
-}
+}  // namespace GraphicsApi

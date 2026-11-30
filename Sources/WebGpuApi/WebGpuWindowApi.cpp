@@ -18,8 +18,7 @@ void WebGpuWindowApi::Init()
 {
 }
 
-void WebGpuWindowApi::CreateGameWindow(const std::string& window_name, uint32 width, uint32 height,
-                                       GraphicsApi::WindowType)
+void WebGpuWindowApi::CreateGameWindow(const std::string& window_name, uint32 width, uint32 height, GraphicsApi::WindowType)
 {
     LOG_DEBUG << "Create Game Window " << window_name << " width: " << width << ", height:" << height;
     windowSize_ = vec2ui(width, height);

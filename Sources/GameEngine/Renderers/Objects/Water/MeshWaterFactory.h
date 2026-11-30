@@ -1,7 +1,7 @@
 #pragma once
-#include <memory>
-
 #include <Types.h>
+
+#include <memory>
 
 namespace GraphicsApi
 {

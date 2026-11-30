@@ -368,7 +368,7 @@ vec3 TreeGenerator::generatePineAttractor(const vec3& crownSize)
     vec3 pos;
     pos.x = cos(angle) * rx;
     pos.z = sin(angle) * rz;
-    pos.y = + crownYOffset + h * crownSize.y;
+    pos.y = +crownYOffset + h * crownSize.y;
     return pos;
 }
 }  // namespace GameEngine

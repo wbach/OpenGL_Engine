@@ -1,8 +1,8 @@
 #include "MultiLineText.h"
 
 #include <Logger/Log.h>
-#include <Types.h>
 #include <Math/GLM/GLMUtils.h>
+#include <Types.h>
 
 #include <magic_enum/magic_enum.hpp>
 

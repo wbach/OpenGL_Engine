@@ -1,6 +1,8 @@
 #include <benchmark/benchmark.h>
+
 #include <memory>
 #include <vector>
+
 #include "GameEngine/Resources/GpuResourceLoader.h"
 
 // --------------------------------------------
@@ -11,14 +13,27 @@ class FakeGpuObject : public GameEngine::GpuObject
 public:
     FakeGpuObject(int id)
         : id_(id)
-    {}
+    {
+    }
 
-    IdType GetGpuObjectId() const override { return id_; }
-    const GraphicsApi::ID& GetGraphicsObjectId() const override { return graphicsId_; }
+    IdType GetGpuObjectId() const override
+    {
+        return id_;
+    }
+    const GraphicsApi::ID& GetGraphicsObjectId() const override
+    {
+        return graphicsId_;
+    }
 
-    void GpuLoadingPass() override {}
-    void UpdateGpuPass() override {}
-    void ReleaseGpuPass() override {}
+    void GpuLoadingPass() override
+    {
+    }
+    void UpdateGpuPass() override
+    {
+    }
+    void ReleaseGpuPass() override
+    {
+    }
 
 private:
     IdType id_;
@@ -75,7 +90,6 @@ BENCHMARK(BM_RuntimeRelease)->Arg(256)->Arg(512)->Arg(1024)->Arg(2048);
 
 // --------------------------------------------
 
-
 // static void BM_AddObjectsToReleaseVector(benchmark::State& state)
 // {
 //     const int count = state.range(0);
@@ -99,9 +113,4 @@ BENCHMARK(BM_RuntimeRelease)->Arg(256)->Arg(512)->Arg(1024)->Arg(2048);
 //     }
 // }
 
-BENCHMARK(BM_AddObjectsToRelease)
-    ->Arg(256)
-    ->Arg(512)
-    ->Arg(1024)
-    ->Arg(2048)
-    ->Arg(4096);
+BENCHMARK(BM_AddObjectsToRelease)->Arg(256)->Arg(512)->Arg(1024)->Arg(2048)->Arg(4096);

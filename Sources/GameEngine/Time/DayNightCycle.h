@@ -1,6 +1,7 @@
 #pragma once
-#include "GameTime.h"
 #include <Types.h>
+
+#include "GameTime.h"
 
 namespace GameEngine
 {

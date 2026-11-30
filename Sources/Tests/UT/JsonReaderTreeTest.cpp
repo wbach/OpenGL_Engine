@@ -4,8 +4,12 @@
 class JsonReaderTreeTest : public ::testing::Test
 {
 protected:
-    void SetUp() override {}
-    void TearDown() override {}
+    void SetUp() override
+    {
+    }
+    void TearDown() override
+    {
+    }
 
     Utils::JsonReader reader_;
 };

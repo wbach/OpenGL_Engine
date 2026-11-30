@@ -18,7 +18,7 @@ namespace GUI
 {
 class Manager;
 class IElementFactory;
-}
+}  // namespace GUI
 
 class FactionManager;
 class IResourceManager;

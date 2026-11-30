@@ -1,10 +1,11 @@
 #pragma once
+#include <GraphicsApi/TextureParamters.h>
 #include <Types.h>
+
+#include <optional>
 
 #include "DataStorePolicy.h"
 #include "Textures/TextureFlip.h"
-#include <GraphicsApi/TextureParamters.h>
-#include <optional>
 
 namespace GameEngine
 {
@@ -14,7 +15,6 @@ enum class TextureLoadType
     Immediately,
     None
 };
-
 
 struct TextureParameters
 {

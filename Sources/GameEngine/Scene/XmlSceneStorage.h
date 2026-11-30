@@ -1,8 +1,10 @@
 #pragma once
-#include "ISceneStorage.h"
-#include <Serialization/TreeNodeWriteFunctions.h>
 #include <Serialization/TreeNodeReadFunctions.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
+
 #include <optional>
+
+#include "ISceneStorage.h"
 
 namespace GameEngine
 {

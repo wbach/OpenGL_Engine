@@ -1,18 +1,18 @@
 #pragma once
 #include <SDL2/SDL.h>
+#include <Types.h>
 #include <vulkan/vulkan.h>
 
 #include <optional>
 
 #include "DefaultFrameBuffer.h"
 #include "GraphicsApi/IGraphicsApi.h"
-#include <Types.h>
 #include "VulkanApi/VulkanContext.hpp"
-#include "VulkanContext.hpp"
-#include "VulkanShaderManager.h"
 #include "VulkanBufferManager.h"
-#include "VulkanTextureManager.h"
+#include "VulkanContext.hpp"
 #include "VulkanRenderer.h"
+#include "VulkanShaderManager.h"
+#include "VulkanTextureManager.h"
 namespace GraphicsApi::Vulkan
 {
 class SdlVulkanApi;

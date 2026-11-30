@@ -1,4 +1,5 @@
 #include "WindowParams.h"
+
 #include "GameEngine/Engine/ConfigurationParams/PramsConstants.h"
 
 namespace GameEngine

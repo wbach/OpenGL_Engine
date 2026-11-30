@@ -1,13 +1,11 @@
 #include "BulletAdapter.h"
-#include "ShapeFactory.h"
-#include "GameEngine/Physics/CollisionContactInfo.h"
 
 #include <Containers/IdPool.h>
-#include <Logger/Log.h>
 #include <Containers/SubscriptionManager.h>
+#include <Containers/Variant.h>
+#include <Logger/Log.h>
 #include <Types.h>
 #include <Utils/Utils.h>
-#include <Containers/Variant.h>
 #include <btBulletDynamicsCommon.h>
 
 #include <algorithm>
@@ -18,6 +16,7 @@
 #include <optional>
 #include <vector>
 
+#include "BulletMotionState.h"
 #include "CollisionResultCallback.h"
 #include "Container.h"
 #include "Converter.h"
@@ -25,13 +24,14 @@
 #include "GameEngine/Engine/Configuration.h"
 #include "GameEngine/Objects/GameObject.h"
 #include "GameEngine/Physics/Bullet/Rigidbody.h"
+#include "GameEngine/Physics/CollisionContactInfo.h"
 #include "GameEngine/Physics/IPhysicsApi.h"
 #include "GameEngine/Physics/PhysicsApiTypes.h"
 #include "GameEngine/Resources/Models/BoundingBox.h"
 #include "GameEngine/Resources/Textures/HeightMap.h"
 #include "LinearMath/btVector3.h"
 #include "Rigidbodies.h"
-#include "BulletMotionState.h"
+#include "ShapeFactory.h"
 
 namespace GameEngine
 {
@@ -635,7 +635,7 @@ void BulletAdapter::createWorld()
     btBroadPhase           = std::make_unique<btDbvtBroadphase>();
     btSolver               = std::make_unique<btSequentialImpulseConstraintSolver>();
     btDynamicWorld         = std::make_unique<btDiscreteDynamicsWorld>(btDispacher.get(), btBroadPhase.get(), btSolver.get(),
-                                                                       collisionConfiguration.get());
+                                                               collisionConfiguration.get());
     if (!btDynamicWorld)
     {
         LOG_ERROR << "Failed to create physics world!";
@@ -777,8 +777,7 @@ void BulletAdapter::checkCollisions()
                                            {
                                                const bool isIgnored =
                                                    std::any_of(ignoredList.begin(), ignoredList.end(),
-                                                               [&collisionInfo](auto ignoredRbId)
-                                                               {
+                                                               [&collisionInfo](auto ignoredRbId) {
                                                                    return ignoredRbId == collisionInfo.rigidbodyId1 or
                                                                           ignoredRbId == collisionInfo.rigidbodyId2;
                                                                });

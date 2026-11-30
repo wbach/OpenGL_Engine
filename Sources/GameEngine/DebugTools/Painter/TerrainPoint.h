@@ -19,8 +19,7 @@ struct TerrainPoint
 
 inline bool operator==(const TerrainPoint& a, const TerrainPoint& b)
 {
-    return (a.pointOnTerrain == b.pointOnTerrain) &&
-           (a.terrainSpacePoint == b.terrainSpacePoint) &&
+    return (a.pointOnTerrain == b.pointOnTerrain) && (a.terrainSpacePoint == b.terrainSpacePoint) &&
            (a.terrainComponent == b.terrainComponent);
 }
 

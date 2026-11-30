@@ -3,7 +3,7 @@
 class Params
 {
 public:
-    Params()  = default;
+    Params()          = default;
     virtual ~Params() = default;
 
     Params(const Params& other)

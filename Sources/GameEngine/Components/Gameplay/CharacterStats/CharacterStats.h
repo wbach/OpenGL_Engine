@@ -30,8 +30,6 @@ enum class Guild
     Necromancer
 };
 
-
-
 struct General
 {
     uint32_t faction{0};

@@ -1,8 +1,8 @@
 #pragma once
+#include <Types.h>
+
 #include <algorithm>
 #include <vector>
-
-#include <Types.h>
 
 namespace GameEngine
 {

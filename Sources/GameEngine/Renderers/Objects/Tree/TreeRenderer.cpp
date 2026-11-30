@@ -2,6 +2,7 @@
 
 #include <Common/Transform.h>
 #include <Core/Diagnostics/MeasurementHandler.h>
+#include <Types.h>
 
 #include <algorithm>
 
@@ -24,7 +25,6 @@
 #include "GraphicsApi/IFrameBuffer.h"
 #include "Image/Image.h"
 #include "Logger/Log.h"
-#include <Types.h>
 #include "glm/ext/matrix_clip_space.hpp"
 #include "glm/geometric.hpp"
 

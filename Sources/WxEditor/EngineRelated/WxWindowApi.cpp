@@ -5,7 +5,7 @@
 
 namespace WxEditor
 {
-WxWindowApi::WxWindowApi(const vec2i& renderSize, WxInputManager::WrapPointerFunc func)
+WxWindowApi::WxWindowApi(const vec2i &renderSize, WxInputManager::WrapPointerFunc func)
     : inputManager{std::make_unique<WxInputManager>(renderSize, func)}
     , windowSize(renderSize.x, renderSize.y)
 {
@@ -40,7 +40,7 @@ void WxWindowApi::CreateGameWindow(const std::string &, uint32, uint32, Graphics
     LOG_DEBUG << "CreateGameWindow not needed";
 }
 
-void WxWindowApi::SetWindowSize(const vec2ui & size)
+void WxWindowApi::SetWindowSize(const vec2ui &size)
 {
     LOG_DEBUG << "Set window size = " << size << " but not implmented";
 }

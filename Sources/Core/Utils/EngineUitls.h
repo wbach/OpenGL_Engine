@@ -1,7 +1,9 @@
 #pragma once
-#include "Math/Glm.h"
-#include <memory>
 #include <Types.h>
+
+#include <memory>
+
+#include "Math/Glm.h"
 
 namespace Utils
 {

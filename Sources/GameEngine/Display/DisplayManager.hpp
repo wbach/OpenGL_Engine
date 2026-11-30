@@ -1,12 +1,13 @@
 #pragma once
+#include <Types.h>
+#include <Utils/Utils.h>
+
 #include <memory>
 #include <string>
 
 #include "GameEngine/Time/GameTimeContext.h"
 #include "GraphicsApi/WindowType.h"
 #include "Time/TimeMeasurer.h"
-#include <Utils/Utils.h>
-#include <Types.h>
 
 namespace Input
 {

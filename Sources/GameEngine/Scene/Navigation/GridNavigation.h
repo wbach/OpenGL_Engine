@@ -1,5 +1,6 @@
 #pragma once
 #include <Logger/Log.h>
+#include <Types.h>
 
 #include <mutex>
 #include <set>
@@ -8,7 +9,6 @@
 
 #include "INavigationProvider.h"
 #include "NavNode.h"
-#include <Types.h>
 
 namespace GameEngine
 {
@@ -20,7 +20,8 @@ public:
     GridNavigation(const vec3&, int w, int h, float size);
 
     void BakeTerrain(const TerrainHeightGetter&, float maxClimbAngle) override;
-    std::vector<vec3> CalculatePath(const vec3& startPos, const vec3& targetPos, const std::vector<int>& excludeIndices = {} ) override;
+    std::vector<vec3> CalculatePath(const vec3& startPos, const vec3& targetPos,
+                                    const std::vector<int>& excludeIndices = {}) override;
     void AddObstacle(const BoundingBox& box) override;
     void AddObstacle(Model&, const mat4&, float = 0.f) override;
     std::vector<int> AddPhysicsObstacle(Physics::IPhysicsApi&, IdType, const BoundingBox& worldBB, float agentHeight) override;

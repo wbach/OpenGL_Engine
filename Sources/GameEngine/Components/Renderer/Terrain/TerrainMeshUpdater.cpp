@@ -1,7 +1,7 @@
 #include "TerrainMeshUpdater.h"
 
-#include <Logger/Log.h>
 #include <Containers/Variant.h>
+#include <Logger/Log.h>
 
 #include "GameEngine/Components/ComponentContext.h"
 #include "GameEngine/Components/Renderer/Terrain/TerrainHeightTools.h"
@@ -38,8 +38,9 @@ void TerrainMeshUpdater::create()
 
     if (heightMap_.GetFile())
     {
-        std::visit(visitor{[&](const File& file) { newModel->SetFile(file); }, [](auto&) { LOG_DEBUG << "File type not supported"; }},
-                   *heightMap_.GetFile());
+        std::visit(
+            visitor{[&](const File& file) { newModel->SetFile(file); }, [](auto&) { LOG_DEBUG << "File type not supported"; }},
+            *heightMap_.GetFile());
     }
 
     LOG_DEBUG << "Mesh count " << newModel->GetMeshes().size();

@@ -7,7 +7,6 @@
 #include "GameEngine/Components/Gameplay/CharacterStats/CharacterStatsComponent.h"
 #include "RoutineComponent.h"
 
-
 namespace GameEngine
 {
 namespace Components

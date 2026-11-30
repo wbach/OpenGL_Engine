@@ -25,7 +25,7 @@ struct BufferDataUpdaterSubscriber
 
 using BufferDataUpdaterSubcribers = std::unordered_map<uint32, BufferDataUpdaterSubscriber>;
 using BufferDataUpdaterEvents     = std::unordered_map<uint32, TransformDataEvent>;
-using CameraBufferUpdateEvents = std::vector<CameraBufferUpdateEvent>;
+using CameraBufferUpdateEvents    = std::vector<CameraBufferUpdateEvent>;
 
 class BufferDataUpdater
 {

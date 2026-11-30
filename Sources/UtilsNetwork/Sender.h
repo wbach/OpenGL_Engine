@@ -1,10 +1,12 @@
 #pragma once
+#include <SDL2/SDL_net.h>
+#include <Types.h>
+
 #include <memory>
 #include <vector>
+
 #include "Logger/Log.h"
 #include "MessageFormat.h"
-#include <Types.h>
-#include <SDL2/SDL_net.h>
 
 namespace Network
 {
@@ -24,7 +26,7 @@ class Sender
 {
 public:
     Sender(ISDLNetWrapper& sdlNetWrapper, std::vector<std::unique_ptr<IMessageConverter>>&);
-    SentStatus SendTcp(TCPsocket socket, const IMessage &msg);
+    SentStatus SendTcp(TCPsocket socket, const IMessage& msg);
     void SetMessageFormat(MessageFormat format);
 
 private:
