@@ -6,7 +6,7 @@
 
 #include "Logger/Log.h"
 #include "Resources/GpuObject.h"
-#include "Types.h"
+#include <Types.h>
 
 using namespace GameEngine;
 

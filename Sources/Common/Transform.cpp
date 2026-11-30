@@ -1,9 +1,9 @@
 #include "Transform.h"
 
-#include <GLM/GLMUtils.h>
+#include <Math/GLM/GLMUtils.h>
 #include <Logger/Log.h>
 
-#include <Utils/math.hpp>
+#include <Math/math.hpp>
 #include <algorithm>
 #include <limits>
 

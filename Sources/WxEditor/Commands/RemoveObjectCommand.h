@@ -11,7 +11,7 @@
 #include <unordered_map>
 
 #include "Command.h"
-#include "TreeNode.h"
+#include "Serialization/TreeNode.h"
 
 class RemoveObjectCommand : public Command
 {

@@ -7,7 +7,7 @@
 #include "Components/Renderer/Terrain/TerrainMeshRendererComponent.h"
 #include "Logger/Log.h"
 #include "Tests/UT/EngineBasedTest.h"
-#include "Types.h"
+#include <Types.h>
 #include "gtest/gtest.h"
 
 using namespace GameEngine;

@@ -10,8 +10,8 @@
 #include <GameEngine/Renderers/GUI/Text/Text.h>
 #include <GameEngine/Renderers/GUI/Window/Window.h>
 #include <Logger/Log.h>
-#include <Utils/Json/JsonWriter.h>
-#include <Utils/TreeNodeWriteFunctions.h>
+#include <Serialization/Json/JsonWriter.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
 #include <Utils/Utils.h>
 
 #include "ElementsDef.h"

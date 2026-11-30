@@ -1,7 +1,7 @@
 #include "XmlMessageConverter.h"
 
-#include <Utils/XML/XmlReader.h>
-#include <Utils/XML/XmlWriter.h>
+#include <Serialization/XML/XmlReader.h>
+#include <Serialization/XML/XmlWriter.h>
 #include <UtilsNetwork/MessageFormat.h>
 
 #include "MessageTypes.h"

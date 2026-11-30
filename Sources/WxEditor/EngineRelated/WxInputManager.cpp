@@ -3,8 +3,8 @@
 #include <Logger/Log.h>
 #include <wx/event.h>
 
-#include "BidirectionalUnorderedMap.h"
-#include "Types.h"
+#include <Containers/BidirectionalUnorderedMap.h>
+#include <Types.h>
 #include "WxKeyEventType.h"
 
 namespace WxEditor

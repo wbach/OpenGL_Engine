@@ -1,7 +1,7 @@
 #pragma once
 #include <Types.h>
-#include <Utils/IdPool.h>
-#include <Utils/Rotation.h>
+#include <Core/Containers/IdPool.h>
+#include <Math/Rotation.h>
 
 #include <optional>
 
@@ -12,7 +12,7 @@
 #include "GameEngine/Resources/ShaderBuffers/PerFrameBuffer.h"
 
 #if defined(_WIN32) || defined(_WIN64)
-#include <Utils/UndifineWindows.h>
+#include <Platform/UndifineWindows.h>
 #endif
 
 namespace GameEngine

@@ -1,10 +1,10 @@
 #include "Animator.h"
 
 #include <Common/Transform.h>
-#include <GLM/GLMUtils.h>
+#include <Math/GLM/GLMUtils.h>
 #include <Logger/Log.h>
-#include <Utils/TreeNodeReadFunctions.h>
-#include <Utils/TreeNodeWriteFunctions.h>
+#include <Serialization/TreeNodeReadFunctions.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
 
 #include <algorithm>
 #include <mutex>
@@ -31,7 +31,7 @@
 #include "GameEngine/Resources/ShaderBuffers/ShaderBuffersBindLocations.h"
 #include "PlayAnimation.h"
 #include "StopAnimationEvent.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

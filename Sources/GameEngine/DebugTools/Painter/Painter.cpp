@@ -1,6 +1,6 @@
 #include "Painter.h"
 #include <Logger/Log.h>
-#include <Utils/ThreadSync.h>
+#include <Threading/ThreadSync.h>
 
 namespace GameEngine
 {

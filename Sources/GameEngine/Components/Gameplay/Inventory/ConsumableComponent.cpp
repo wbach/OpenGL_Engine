@@ -1,7 +1,7 @@
 #include "ConsumableComponent.h"
 
-#include <Utils/TreeNodeReadFunctions.h>
-#include <Utils/TreeNodeWriteFunctions.h>
+#include <Serialization/TreeNodeReadFunctions.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
 
 #include "GameEngine/Components/ComponentsReadFunctions.h"
 

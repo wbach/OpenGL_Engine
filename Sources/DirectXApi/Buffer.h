@@ -2,7 +2,7 @@
 #include <d3d11.h>
 
 #include "DirectXTools.h"
-#include "Types.h"
+#include <Types.h>
 
 
 namespace GraphicsApi::Dx11

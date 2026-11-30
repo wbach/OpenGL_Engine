@@ -1,7 +1,7 @@
 #include "DefaultFrameBuffer.h"
 
 #include <Logger/Log.h>
-#include <Utils/Image/ImageUtils.h>
+#include <Image/ImageUtils.h>
 
 namespace OpenGLApi
 {

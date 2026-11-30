@@ -4,7 +4,7 @@
 #include "GameEngine/Animations/AnimationClip.h"
 #include "GameEngine/Animations/Joint.h"
 #include "GameEngine/Resources/Models/BoundingBox.h"
-#include "Types.h"
+#include <Types.h>
 #include <GraphicsApi/MeshRawData.h>
 #include <optional>
 

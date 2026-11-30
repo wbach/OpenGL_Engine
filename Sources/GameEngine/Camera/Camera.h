@@ -1,6 +1,6 @@
 #pragma once
-#include <Rotation.h>
-#include <Utils/IdPool.h>
+#include <Math/Rotation.h>
+#include <Core/Containers/IdPool.h>
 
 #include <functional>
 #include <memory>
@@ -8,7 +8,7 @@
 #include "GameEngine/Renderers/Projection/IProjection.h"
 #include "GameEngine/Resources/ShaderBuffers/PerFrameBuffer.h"
 #include "ICamera.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

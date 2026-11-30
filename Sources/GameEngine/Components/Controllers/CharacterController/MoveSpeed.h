@@ -1,5 +1,5 @@
 #pragma once
-#include <Utils/math.hpp>
+#include <Math/math.hpp>
 
 namespace GameEngine
 {

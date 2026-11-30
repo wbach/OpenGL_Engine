@@ -7,7 +7,7 @@
 #include <stdexcept>
 
 #include "Logger/Log.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

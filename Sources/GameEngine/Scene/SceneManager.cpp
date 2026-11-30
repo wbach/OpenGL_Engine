@@ -2,8 +2,8 @@
 
 #include <Logger/Log.h>
 #include <Time/Stopwatch.h>
-#include <Utils/IThreadSync.h>
-#include <Utils/ThreadSubscriber.h>
+#include <Threading/IThreadSync.h>
+#include <Threading/ThreadSubscriber.h>
 
 #include "GameEngine/Engine/Configuration.h"
 #include "GameEngine/Engine/EngineContext.h"

@@ -3,8 +3,8 @@
 #include <Input/InputManager.h>
 #include <Logger/Log.h>
 #include <Types.h>
-#include <Utils/Time/Timer.h>
-#include <Variant.h>
+#include <Core/Time/Timer.h>
+#include <Containers/Variant.h>
 
 #include <algorithm>
 #include <memory>

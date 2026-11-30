@@ -8,7 +8,7 @@
 
 #include "INavigationProvider.h"
 #include "NavNode.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

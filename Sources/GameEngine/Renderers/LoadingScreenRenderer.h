@@ -1,7 +1,7 @@
 #pragma once
 #include "GraphicsApi/IGraphicsApi.h"
 #include "IRenderer.h"
-#include "Utils/Time/TimeMeasurer.h"
+#include "Core/Time/TimeMeasurer.h"
 #include "GameEngine/Shaders/ShaderProgram.h"
 
 namespace GameEngine

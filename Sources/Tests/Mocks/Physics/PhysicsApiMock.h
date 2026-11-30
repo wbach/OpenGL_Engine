@@ -3,7 +3,7 @@
 
 #include "GameEngine/Physics/IPhysicsApi.h"
 #include "GameEngine/Resources/Textures/HeightMap.h"
-#include "Types.h"
+#include <Types.h>
 #include "gmock/gmock.h"
 
 namespace Utils

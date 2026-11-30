@@ -4,14 +4,14 @@
 #include <GameEngine/Engine/Configuration.h>
 #include <GraphicsApi/MeshRawData.h>
 #include <Logger/Log.h>
-#include <Utils/Image/ImageUtils.h>
-#include <Utils/Variant.h>
+#include <Image/ImageUtils.h>
+#include <Containers/Variant.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
 #include <filesystem>
 #include <optional>
 
-#include "GLM/GLMUtils.h"
+#include "Math/GLM/GLMUtils.h"
 #include "GameEngine/Components/Renderer/Terrain/TerrainHeightTools.h"
 #include "HeightMapHeader.h"
 

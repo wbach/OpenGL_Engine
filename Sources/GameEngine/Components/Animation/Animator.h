@@ -20,7 +20,7 @@
 #include "GameEngine/Components/ReadAnimationInfo.h"
 #include "MasterSkeletonData.h"
 #include "PlayDirection.h"
-#include "Rotation.h"
+#include "Math/Rotation.h"
 #include "SlaveSkeletonData.h"
 #include "StateMachine.h"
 

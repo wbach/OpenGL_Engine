@@ -1,10 +1,10 @@
 #include "ThridPersonCameraComponent.h"
 
 #include <Input/InputManager.h>
-#include <Utils/Fsm/Fsm.h>
-#include <Utils/TreeNodeReadFunctions.h>
-#include <Utils/TreeNodeWriteFunctions.h>
-#include <Utils/Variant.h>
+#include <Core/Fsm/Fsm.h>
+#include <Serialization/TreeNodeReadFunctions.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
+#include <Containers/Variant.h>
 
 #include "GameEngine/Camera/CustomCamera.h"
 #include "GameEngine/Components/Camera/CameraComponent.h"

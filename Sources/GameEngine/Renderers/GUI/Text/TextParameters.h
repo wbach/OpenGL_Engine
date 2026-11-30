@@ -1,6 +1,6 @@
 #pragma once
-#include <Params.h>
-#include <Property.h>
+#include <Containers/Params.h>
+#include <Containers/Property.h>
 #include <Types.h>
 
 namespace GameEngine

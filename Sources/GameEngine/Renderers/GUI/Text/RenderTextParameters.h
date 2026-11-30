@@ -1,6 +1,6 @@
 #pragma once
-#include <Params.h>
-#include <Property.h>
+#include <Containers/Params.h>
+#include <Containers/Property.h>
 
 #include "GameEngine/Renderers/GUI/HorizontalAlign.h"
 #include "RenderMode.h"

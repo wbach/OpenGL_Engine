@@ -1,4 +1,4 @@
-#include <Utils/Image/Image.h>
+#include <Core/Image/Image.h>
 #include <gtest/gtest.h>
 
 #include <memory>

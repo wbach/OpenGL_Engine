@@ -1,8 +1,8 @@
 #include "ItemVisualComponent.h"
 
-#include <Utils/TreeNodeReadFunctions.h>
-#include <Utils/TreeNodeWriteFunctions.h>
-#include <Utils/XML/XmlReader.h>
+#include <Serialization/TreeNodeReadFunctions.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
+#include <Serialization/XML/XmlReader.h>
 
 #include "GameEngine/Components/ComponentsReadFunctions.h"
 #include "GameEngine/Scene/SceneDef.h"

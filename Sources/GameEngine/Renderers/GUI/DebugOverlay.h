@@ -1,6 +1,6 @@
 #pragma once
 #include <Types.h>
-#include <Utils/Time/Stopwatch.h>
+#include <Core/Time/Stopwatch.h>
 
 #include <memory>
 #include "GameEngine/Renderers/GUI/Layer/Layer.h"

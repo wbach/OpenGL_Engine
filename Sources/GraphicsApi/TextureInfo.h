@@ -1,7 +1,7 @@
 #pragma once
 #include "BufferParamters.h"
 #include "TextureParamters.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GraphicsApi
 {

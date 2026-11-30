@@ -1,5 +1,5 @@
 #pragma once
-#include <Utils/Time/Timer.h>
+#include <Core/Time/Timer.h>
 #include <gtest/gtest.h>
 
 #include "Components/Controllers/CharacterController/AnimationClipNames.h"
@@ -10,7 +10,7 @@
 #include "GameEngine/Components/Physics/Rigidbody.h"
 #include "Logger/Log.h"
 #include "Tests/UT/Components/BaseComponent.h"
-#include "Utils.h"
+#include "Utils/Utils.h"
 
 using namespace GameEngine;
 using namespace GameEngine::Components;

@@ -1,11 +1,11 @@
 #pragma once
-#include <SingleTon.h>
-#include <TreeNode.h>
+#include <Containers/Singleton.h>
+#include <Serialization/TreeNode.h>
 
 #include <sstream>
 #include <variant>
 
-#include "Utils.h"
+#include "Utils/Utils.h"
 
 struct ComponentData
 {

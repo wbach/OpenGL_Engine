@@ -2,7 +2,7 @@
 #include <array>
 #include <sstream>
 
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

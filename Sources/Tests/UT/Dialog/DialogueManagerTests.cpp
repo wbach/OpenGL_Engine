@@ -17,8 +17,8 @@
 #include <Renderers/GUI/Manager.h>
 #include <Scene/TweenManager.h>
 #include <Types.h>
-#include <Utils/IdPool.h>
-#include <Utils/Image/Image.h>
+#include <Containers/IdPool.h>
+#include <Core/Image/Image.h>
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 

@@ -2,8 +2,8 @@
 
 #include <Input/InputManager.h>
 #include <Logger/Log.h>
-#include <Utils/TreeNodeReadFunctions.h>
-#include <Utils/TreeNodeWriteFunctions.h>
+#include <Serialization/TreeNodeReadFunctions.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
 #include <optional>
@@ -37,10 +37,10 @@
 #include "GameEngine/Scene/SceneWriter.h"
 #include "ItemIdentityComponent.h"
 #include "ItemVisualComponent.h"
-#include "Json/JsonReader.h"
-#include "Json/JsonWriter.h"
-#include "TreeNode.h"
-#include "Types.h"
+#include "Serialization/Json/JsonReader.h"
+#include "Serialization/Json/JsonWriter.h"
+#include "Serialization/TreeNode.h"
+#include <Types.h>
 #include "magic_enum/magic_enum.hpp"
 
 namespace GameEngine

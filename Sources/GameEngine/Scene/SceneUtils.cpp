@@ -1,8 +1,8 @@
 #include "SceneUtils.h"
 
-#include <Utils/Json/JsonWriter.h>
-#include <Utils/XML/XmlReader.h>
-#include <Utils/XML/XmlWriter.h>
+#include <Serialization/Json/JsonWriter.h>
+#include <Serialization/XML/XmlReader.h>
+#include <Serialization/XML/XmlWriter.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
 #include <filesystem>

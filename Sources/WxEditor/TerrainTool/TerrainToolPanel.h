@@ -4,7 +4,7 @@
 #include <GameEngine/Resources/File.h>
 #include <GameEngine/Scene/SceneEvents.h>
 #include <Types.h>
-#include <Utils/Image/Image.h>
+#include <Core/Image/Image.h>
 #include <wx/button.h>
 #include <wx/panel.h>
 #include <wx/sizer.h>

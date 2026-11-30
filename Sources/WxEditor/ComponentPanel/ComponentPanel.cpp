@@ -6,7 +6,7 @@
 #include <GameEngine/Objects/GameObject.h>
 #include <GameEngine/Resources/File.h>
 #include <Logger/Log.h>
-#include <Utils/XML/XmlReader.h>
+#include <Serialization/XML/XmlReader.h>
 #include <wx/artprov.h>
 #include <wx/dnd.h>
 #include <wx/propgrid/propgrid.h>
@@ -19,7 +19,7 @@
 
 #include "Components/IComponent.h"
 #include "ReloadComponentLibEvent.h"
-#include "TreeNode.h"
+#include "Serialization/TreeNode.h"
 #include "WxEditor/Clipboard.h"
 #include "WxEditor/ProjectManager.h"
 #include "WxEditor/WxHelpers/FileDropTarget.h"

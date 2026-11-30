@@ -1,8 +1,8 @@
 #include "DirectionalLightComponent.h"
 
 #include <Logger/Log.h>
-#include <Utils/TreeNodeReadFunctions.h>
-#include <Utils/TreeNodeWriteFunctions.h>
+#include <Serialization/TreeNodeReadFunctions.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
 
 #include "GameEngine/Components/ComponentCore.h"
 #include "GameEngine/Components/ComponentType.h"

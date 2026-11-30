@@ -1,6 +1,6 @@
 #pragma once
-#include <Utils/TreeNodeWriteFunctions.h>
-#include <Utils/TreeNodeReadFunctions.h>
+#include <Core/Serialization/TreeNodeWriteFunctions.h>
+#include <Serialization/TreeNodeReadFunctions.h>
 
 #include <string>
 #include <vector>

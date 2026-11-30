@@ -1,6 +1,6 @@
 #pragma once
 #include <string>
-#include <Utils/Image/Image.h>
+#include <Core/Image/Image.h>
 
 namespace GameEngine
 {

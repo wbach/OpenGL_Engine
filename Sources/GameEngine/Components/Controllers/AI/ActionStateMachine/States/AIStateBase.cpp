@@ -1,6 +1,6 @@
 #include "AIStateBase.h"
 
-#include <Utils/GLM/GLMUtils.h>
+#include <Math/GLM/GLMUtils.h>
 
 #include "GameEngine/Components/Controllers/AI/AIController.h"
 #include "GameEngine/Components/Controllers/AI/AIControllerContext.h"

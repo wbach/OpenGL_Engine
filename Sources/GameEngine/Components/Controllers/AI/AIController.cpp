@@ -1,17 +1,17 @@
 #include "AIController.h"
 
 #include <Logger/Log.h>
-#include <Utils/TreeNodeReadFunctions.h>
-#include <Utils/TreeNodeWriteFunctions.h>
-#include <Utils/Variant.h>
+#include <Serialization/TreeNodeReadFunctions.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
+#include <Containers/Variant.h>
 
 #include <limits>
 #include <memory>
 
 #include "AIControllerContext.h"
 #include "AIControllerImpl.inl"
-#include "Blackboard.h"
-#include "GLM/GLMUtils.h"
+#include "Containers/Blackboard.h"
+#include "Math/GLM/GLMUtils.h"
 #include "GameEngine/Components/ComponentsReadFunctions.h"
 #include "GameEngine/Components/Controllers/AI/ActionStateMachine/ActionAIEvents.h"
 #include "GameEngine/Components/Controllers/AI/IntentStateMachine/IntentStateEvents.h"
@@ -25,7 +25,7 @@
 #include "GameEngine/Time/DayNightCycle.h"
 #include "ReactionStateMachine/ReactionStateMachine.h"
 #include "RoutineComponent.h"
-#include "Utils.h"
+#include "Utils/Utils.h"
 #include "magic_enum/magic_enum.hpp"
 
 namespace GameEngine

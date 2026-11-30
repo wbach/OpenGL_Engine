@@ -18,11 +18,11 @@
 #endif
 
 #if defined(_MSC_VER)
-#include <Utils/Windows.hpp>
+#include <Platform/Windows.hpp>
 #endif
 
-#include <Utils.h>
-#include <Utils/XML/XmlReader.h>
+#include <Utils/Utils.h>
+#include <Serialization/XML/XmlReader.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
 #include <filesystem>

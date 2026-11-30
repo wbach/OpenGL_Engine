@@ -1,6 +1,6 @@
 
 #include <GameEngine/Resources/Models/Model.h>
-#include <Utils/MeasurementHandler.h>
+#include <Core/Diagnostics/MeasurementHandler.h>
 #include <gtest/gtest.h>
 #include <unistd.h>
 
@@ -23,7 +23,7 @@
 #include "Renderers/BaseRenderer.h"
 #include "Tests/Mocks/Resources/GpuResourceLoaderMock.h"
 #include "Tests/UT/EngineBasedTest.h"
-#include "Types.h"
+#include <Types.h>
 #include "gmock/gmock.h"
 
 using namespace testing;

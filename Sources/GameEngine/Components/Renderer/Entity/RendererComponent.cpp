@@ -17,8 +17,8 @@
 #include "GameEngine/Resources/ShaderBuffers/PerMeshObject.h"
 #include "GameEngine/Resources/ShaderBuffers/ShaderBuffersBindLocations.h"
 #include "Logger/Log.h"
-#include "TreeNode.h"
-#include "Utils.h"
+#include "Serialization/TreeNode.h"
+#include "Utils/Utils.h"
 #include "magic_enum/magic_enum.hpp"
 
 namespace GameEngine

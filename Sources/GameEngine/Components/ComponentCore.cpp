@@ -1,14 +1,14 @@
 #include "ComponentCore.h"
 
 #include <Logger/Log.h>
-#include <Utils/TreeNodeReadFunctions.h>
-#include <Utils/TreeNodeWriteFunctions.h>
+#include <Serialization/TreeNodeReadFunctions.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
 
 #include "GameEngine/Components/CommonReadDef.h"
 #include "GameEngine/Components/ComponentsReadFunctions.h"
 #include "GameEngine/Components/IComponent.h"
 #include "GameEngine/Objects/GameObject.h"
-#include "Utils.h"
+#include "Utils/Utils.h"
 
 namespace GameEngine
 {

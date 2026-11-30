@@ -6,7 +6,7 @@
 #include <GameEngine/Resources/Textures/HeightMap.h>
 #include <Logger/Log.h>
 #include <Tests/UT/Components/BaseComponent.h>
-#include <Utils/GLM/GLMUtils.h>
+#include <Math/GLM/GLMUtils.h>
 #include <gtest/gtest.h>
 
 #include "Tests/Mocks/Api/GraphicsApiMock.h"

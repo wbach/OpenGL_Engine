@@ -1,8 +1,8 @@
 #include "GrassRendererComponent.h"
 
 #include <Logger/Log.h>
-#include <Utils/TreeNodeReadFunctions.h>
-#include <Utils/TreeNodeWriteFunctions.h>
+#include <Serialization/TreeNodeReadFunctions.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
 #include <fstream>

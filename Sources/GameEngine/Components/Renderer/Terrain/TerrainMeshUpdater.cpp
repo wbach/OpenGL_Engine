@@ -1,7 +1,7 @@
 #include "TerrainMeshUpdater.h"
 
 #include <Logger/Log.h>
-#include <Variant.h>
+#include <Containers/Variant.h>
 
 #include "GameEngine/Components/ComponentContext.h"
 #include "GameEngine/Components/Renderer/Terrain/TerrainHeightTools.h"

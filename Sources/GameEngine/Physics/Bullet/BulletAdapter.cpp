@@ -2,12 +2,12 @@
 #include "ShapeFactory.h"
 #include "GameEngine/Physics/CollisionContactInfo.h"
 
-#include <IdPool.h>
+#include <Containers/IdPool.h>
 #include <Logger/Log.h>
-#include <SubscriptionManager.h>
+#include <Containers/SubscriptionManager.h>
 #include <Types.h>
-#include <Utils.h>
-#include <Utils/Variant.h>
+#include <Utils/Utils.h>
+#include <Containers/Variant.h>
 #include <btBulletDynamicsCommon.h>
 
 #include <algorithm>

@@ -6,7 +6,7 @@
 #include "GameEngine/Components/Component.h"
 #include "GameEngine/Components/ComponentCore.h"
 #include "GameEngine/Components/Gameplay/HealthComponent.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

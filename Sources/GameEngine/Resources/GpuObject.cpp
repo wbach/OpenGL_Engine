@@ -1,11 +1,11 @@
 #include "GpuObject.h"
 
 #include <Logger/Log.h>
-#include <Utils/IdPool.h>
+#include <Containers/IdPool.h>
 
 #include <mutex>
 
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

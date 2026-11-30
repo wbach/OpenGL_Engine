@@ -1,7 +1,7 @@
 #include "SceneWriter.h"
 
-#include <Utils.h>
-#include <Utils/GLM/GLMUtils.h>
+#include <Utils/Utils.h>
+#include <Math/GLM/GLMUtils.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
 
@@ -10,7 +10,7 @@
 #include "GameEngine/Resources/ResourceUtils.h"
 #include "GameEngine/Scene/Scene.hpp"
 #include "SceneDef.h"
-#include "Utils/Variant.h"
+#include "Containers/Variant.h"
 
 using namespace Utils;
 

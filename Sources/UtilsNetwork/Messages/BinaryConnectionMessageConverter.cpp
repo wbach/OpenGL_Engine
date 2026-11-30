@@ -5,8 +5,8 @@
 #include "UtilsNetwork/Messages/Connection/AuthenticationMessage.h"
 #include "UtilsNetwork/Messages/Connection/ConnectionMessage.h"
 #include "UtilsNetwork/Messages/TextMessage.h"
-#include "Utils/XML/XmlReader.h"
-#include "Utils/XML/XmlWriter.h"
+#include <Serialization/XML/XmlReader.h>
+#include "Serialization/XML/XmlWriter.h"
 #include "UtilsNetwork/IMessage.h"
 #include "UtilsNetwork/PayloadUtils.h"
 

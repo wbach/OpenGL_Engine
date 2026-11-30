@@ -12,9 +12,9 @@
 #include "GameEngine/Audio/PlayParameters.h"
 #include "GameEngine/Engine/Configuration.h"
 #include "GameEngine/Resources/File.h"
-#include "IdPool.h"
-#include "Types.h"
-#include "Utils.h"
+#include "Containers/IdPool.h"
+#include <Types.h>
+#include "Utils/Utils.h"
 
 namespace GameEngine
 {

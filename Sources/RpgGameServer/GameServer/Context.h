@@ -3,7 +3,7 @@
 #include <functional>
 #include "Database/IDatabaseWrapper.h"
 #include "Manager.h"
-#include "Mutex.hpp"
+#include "Threading/Mutex.hpp"
 #include "User.h"
 #include <UtilsNetwork/NetworkTypes.h>
 

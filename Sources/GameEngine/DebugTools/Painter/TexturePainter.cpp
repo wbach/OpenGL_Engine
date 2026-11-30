@@ -1,7 +1,7 @@
 #include "TexturePainter.h"
 
 #include <Logger/Log.h>
-#include <Utils/Image/ImageUtils.h>
+#include <Image/ImageUtils.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
 #include <algorithm>

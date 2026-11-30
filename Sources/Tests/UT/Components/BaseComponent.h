@@ -1,8 +1,8 @@
 #pragma once
 #include <Logger/Log.h>
-#include <Utils/MeasurementHandler.h>
-#include <Utils/ThreadSync.h>
-#include <Utils/Time/TimerService.h>
+#include <Core/Diagnostics/MeasurementHandler.h>
+#include <Threading/ThreadSync.h>
+#include <Time/TimerService.h>
 #include <gtest/gtest.h>
 
 #include <memory>

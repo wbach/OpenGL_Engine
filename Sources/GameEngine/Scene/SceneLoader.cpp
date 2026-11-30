@@ -2,9 +2,9 @@
 
 #include <Logger/Log.h>
 #include <Types.h>
-#include <Utils.h>
-#include <Utils/Time/Stopwatch.h>
-#include <Utils/Time/TimeMeasurer.h>
+#include <Utils/Utils.h>
+#include <Core/Time/Stopwatch.h>
+#include <Core/Time/TimeMeasurer.h>
 
 #include <atomic>
 #include <memory>

@@ -1,7 +1,7 @@
 #pragma once
-#include <Utils/math.hpp>
+#include <Math/math.hpp>
 
-#include "Types.h"
+#include <Types.h>
 
 namespace common
 {

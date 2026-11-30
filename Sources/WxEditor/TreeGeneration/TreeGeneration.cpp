@@ -39,7 +39,7 @@
 #include "Resources/Models/Model.h"
 #include "Scene/Scene.hpp"
 #include "TreeGenerationParams.h"
-#include "Types.h"
+#include <Types.h>
 #include "WxEditor/EngineRelated/GLCanvas.h"
 #include "WxEditor/ProjectManager.h"
 #include "WxEditor/WxHelpers/LoadingDialog.h"

@@ -2,7 +2,7 @@
 
 #include <GraphicsApi/MeshRawDataSerilizeHelpers.h>
 #include <Logger/Log.h>
-#include <Utils/Image/ImageSerializer.h>
+#include <Core/Image/ImageSerializer.h>
 
 #include <fstream>
 #include <optional>

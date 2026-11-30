@@ -5,8 +5,8 @@
 #include <Input/InputManager.h>
 #include <Logger/Log.h>
 #include <Types.h>
-#include <Utils/TreeNodeReadFunctions.h>
-#include <Utils/TreeNodeWriteFunctions.h>
+#include <Serialization/TreeNodeReadFunctions.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
 
 #include "GameEngine/Animations/AnimationClip.h"
 #include "GameEngine/Audio/IAudioManager.h"

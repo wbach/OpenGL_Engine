@@ -1,7 +1,7 @@
 #include "StaticRayTracer.h"
 
-#include <Mutex.hpp>
-#include <Thread.hpp>
+#include <Threading/Mutex.hpp>
+#include <Threading/Thread.hpp>
 #include <chrono>
 #include <iostream>
 

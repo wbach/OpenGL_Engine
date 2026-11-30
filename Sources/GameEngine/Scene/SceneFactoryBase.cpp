@@ -1,9 +1,9 @@
 #include "SceneFactoryBase.h"
 
 #include <Logger/Log.h>
-#include <Utils/Variant.h>
-#include <Utils/XML/XmlReader.h>
-#include <Utils/XML/XmlWriter.h>
+#include <Containers/Variant.h>
+#include <Serialization/XML/XmlReader.h>
+#include <Serialization/XML/XmlWriter.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
 #include <filesystem>

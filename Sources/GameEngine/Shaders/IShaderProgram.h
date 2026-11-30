@@ -1,6 +1,6 @@
 #pragma once
 #include "GraphicsApi/IGraphicsApi.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

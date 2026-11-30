@@ -1,10 +1,10 @@
 #include "ItemIdentityComponent.h"
 
-#include <Utils/TreeNodeReadFunctions.h>
-#include <Utils/TreeNodeWriteFunctions.h>
+#include <Serialization/TreeNodeReadFunctions.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
 
 #include "GameEngine/Components/ComponentsReadFunctions.h"
-#include "IdPool.h"
+#include "Containers/IdPool.h"
 #include "Logger/Log.h"
 
 namespace GameEngine

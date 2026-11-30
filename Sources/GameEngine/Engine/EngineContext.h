@@ -1,9 +1,9 @@
 #pragma once
 #include <Types.h>
-#include <Utils/MeasurementHandler.h>
-#include <Utils/Time/TimerService.h>
+#include <Diagnostics/MeasurementHandler.h>
+#include <Time/TimerService.h>
 
-#include <Mutex.hpp>
+#include <Threading/Mutex.hpp>
 #include <memory>
 #include <vector>
 
@@ -15,7 +15,6 @@
 #include "GameEngine/Renderers/RenderersManager.h"
 #include "GameEngine/Resources/GpuResourceLoader.h"
 #include "GameEngine/Scene/SceneManager.h"
-#include "MeasurementHandler.h"
 
 namespace Utils
 {

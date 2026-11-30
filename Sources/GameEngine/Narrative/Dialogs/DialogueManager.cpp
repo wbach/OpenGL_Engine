@@ -7,7 +7,7 @@
 #include <mutex>
 #include <utility>
 
-#include "GLM/GLMUtils.h"
+#include "Math/GLM/GLMUtils.h"
 #include "GameEngine/Audio/IAudioManager.h"
 #include "GameEngine/Components/Camera/CameraComponent.h"
 #include "GameEngine/Components/Camera/ThridPersonCamera/Fsm/ThridPersonCameraEvents.h"

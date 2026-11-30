@@ -3,8 +3,8 @@
 #include <Common/Transform.h>
 #include <Input/InputManager.h>
 #include <Logger/Log.h>
-#include <Utils.h>
-#include <Utils/GLM/GLMUtils.h>
+#include <Utils/Utils.h>
+#include <Math/GLM/GLMUtils.h>
 
 #include "GameEngine/Camera/ICamera.h"
 #include "GameEngine/Components/Physics/Rigidbody.h"

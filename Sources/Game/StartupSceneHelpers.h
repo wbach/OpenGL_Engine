@@ -1,7 +1,7 @@
 #pragma once
 
 #include <Logger/Log.h>
-#include <Utils/Json/JsonReader.h>
+#include <Core/Serialization/Json/JsonReader.h>
 
 #include <filesystem>
 #include <memory>
@@ -12,7 +12,7 @@
 #include "GameEngine/Resources/File.h"
 #include "GameEngine/Scene/SceneFactoryBase.h"
 #include "GameEngine/Scene/SceneUtils.h"
-#include "TreeNode.h"
+#include "Serialization/TreeNode.h"
 
 namespace Game::Startup
 {

@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-#include "GLM/GLMUtils.h"
+#include "Math/GLM/GLMUtils.h"
 #include "GameEngine/Components/Renderer/Terrain/TerrainConfiguration.h"
 #include "GameEngine/Components/Renderer/Terrain/TerrainRendererComponent.h"
 #include "GameEngine/Components/Renderer/Terrain/TerrainTexturesTypes.h"

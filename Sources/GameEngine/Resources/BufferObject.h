@@ -3,8 +3,8 @@
 
 #include "GpuObject.h"
 #include "GraphicsApi/IGraphicsApi.h"
-#include "Types.h"
-#include <Utils/IdPool.h>
+#include <Types.h>
+#include <Containers/IdPool.h>
 
 namespace GameEngine
 {

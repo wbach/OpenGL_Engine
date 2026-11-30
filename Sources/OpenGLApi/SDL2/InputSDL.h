@@ -1,8 +1,7 @@
 #pragma once
 #include "Input/InputManager.h"
-#include "Mutex.hpp"
-#include "Types.h"
-#include "optional.hpp"
+#include "Threading/Mutex.hpp"
+#include <Types.h>
 
 struct SDL_Window;
 

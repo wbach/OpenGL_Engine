@@ -2,7 +2,6 @@
 #include "NetworkCreator.h"
 #include "Reciever.h"
 #include "Sender.h"
-#include "optional.hpp"
 
 namespace Network
 {

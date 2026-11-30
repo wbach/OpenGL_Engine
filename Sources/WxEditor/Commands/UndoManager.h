@@ -5,8 +5,8 @@
 
 #include "Command.h"
 #include "Logger/Log.h"
-#include "SingleTon.h"
-#include "TreeNode.h"
+#include "Containers/Singleton.h"
+#include "Serialization/TreeNode.h"
 
 class UndoManagerImpl
 {

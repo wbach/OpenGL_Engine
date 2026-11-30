@@ -1,7 +1,7 @@
 #include "AttackState.h"
 
-#include <Utils.h>
-#include <Variant.h>
+#include <Utils/Utils.h>
+#include <Containers/Variant.h>
 
 #include "GameEngine/Components/Controllers/AI/AIController.h"
 #include "GameEngine/Components/Controllers/CharacterController/CharacterController.h"

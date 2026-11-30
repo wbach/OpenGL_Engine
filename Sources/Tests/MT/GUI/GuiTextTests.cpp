@@ -1,3 +1,4 @@
+#include <Math/GLM/GLMUtils.h>
 #include <gtest/gtest.h>
 
 #include "GameEngine/Renderers/GUI/Renderer.h"
@@ -6,7 +7,7 @@
 #include "Tests/Mocks/Api/GraphicsApiMock.h"
 #include "Tests/Mocks/Resources/ResourcesManagerMock.h"
 #include "Tests/UT/Components/BaseComponent.h"
-#include "Utils/GLM/GLMUtils.h"
+
 
 namespace GameEngine
 {

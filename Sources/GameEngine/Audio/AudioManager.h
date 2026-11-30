@@ -5,7 +5,7 @@
 #include <memory>
 
 #include "IAudioManager.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

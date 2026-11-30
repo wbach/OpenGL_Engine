@@ -1,7 +1,7 @@
 #include "SceneReader.h"
 
-#include <Utils/TreeNodeReadFunctions.h>
-#include <Utils/TreeNodeWriteFunctions.h>
+#include <Serialization/TreeNodeReadFunctions.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
 
 #include "GameEngine/Engine/Configuration.h"
 #include "GameEngine/Objects/GameObject.h"
@@ -10,9 +10,9 @@
 #include "Logger/Log.h"
 #include "Scene.hpp"
 #include "SceneDef.h"
-#include "Utils.h"
-#include "Utils/XML/XMLUtils.h"
-#include "Utils/XML/XmlReader.h"
+#include "Utils/Utils.h"
+#include <Serialization/XML/XMLUtils.h>
+#include <Serialization/XML/XmlReader.h>
 
 using namespace Utils;
 

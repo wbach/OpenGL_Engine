@@ -1,7 +1,7 @@
 #include "DebugOverlay.h"
 
 #include <Logger/Log.h>
-#include <Utils/MeasurementHandler.h>
+#include <Core/Diagnostics/MeasurementHandler.h>
 
 #include "GameEngine/Engine/Configuration.h"
 #include "IElementFactory.h"
@@ -9,7 +9,7 @@
 #include "Layout/VerticalLayout.h"
 #include "Manager.h"
 #include "Text/Text.h"
-#include "Types.h"
+#include <Types.h>
 #include "Window/Window.h"
 
 namespace GameEngine

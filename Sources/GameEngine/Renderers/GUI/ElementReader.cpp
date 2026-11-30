@@ -6,9 +6,9 @@
 
 #include <Logger/Log.h>
 #include <Types.h>
-#include <Utils.h>
-#include <Utils/Json/JsonReader.h>
-#include <Utils/TreeNodeReadFunctions.h>
+#include <Utils/Utils.h>
+#include <Serialization/Json/JsonReader.h>
+#include <Serialization/TreeNodeReadFunctions.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
 #include <algorithm>
@@ -32,7 +32,7 @@
 #include "Text/MultiLineText.h"
 #include "Text/Text.h"
 #include "Theme.h"
-#include "TreeNode.h"
+#include "Serialization/TreeNode.h"
 #include "Window/Window.h"
 
 namespace GameEngine

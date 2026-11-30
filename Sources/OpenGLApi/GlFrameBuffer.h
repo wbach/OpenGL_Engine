@@ -1,13 +1,12 @@
 #pragma once
+#include "IdPool.h"
 #include <GL/glew.h>
 #include <GraphicsApi/IFrameBuffer.h>
 #include <Types.h>
 
+#include <set>
 #include <variant>
 #include <vector>
-#include <set>
-
-#include "IdPool.h"
 
 namespace OpenGLApi
 {

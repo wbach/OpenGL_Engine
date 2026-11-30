@@ -1,7 +1,7 @@
 #pragma once
 #include "../../Input/KeyCodes.h"
-#include "BidirectionalUnorderedMap.h"
-#include "Types.h"
+#include <Containers/BidirectionalUnorderedMap.h>
+#include <Types.h>
 
 namespace OpenGLApi
 {

@@ -3,7 +3,7 @@
 #include <vector>
 #include "Logger/Log.h"
 #include "MessageFormat.h"
-#include "Types.h"
+#include <Types.h>
 #include <SDL2/SDL_net.h>
 
 namespace Network

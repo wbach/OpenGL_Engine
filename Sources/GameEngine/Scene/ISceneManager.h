@@ -3,7 +3,7 @@
 #include <string>
 
 #include "ISceneFactory.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

@@ -10,12 +10,12 @@
 #include "DebugTools/Painter/CircleBrush.h"
 #include "DebugTools/Painter/HeightPainter.h"
 #include "DebugTools/Painter/Interpolation.h"
-#include "IThreadSync.h"
-#include "IdPool.h"
-#include "Input/KeyCodes.h"
-#include "Logger/Log.h"
+#include <Threading/IThreadSync.h>
+#include <Containers/IdPool.h>
+#include <Input/KeyCodes.h>
+#include <Logger/Log.h>
 #include "Tests/UT/EngineBasedTest.h"
-#include "Types.h"
+#include <Types.h>
 #include "gmock/gmock.h"
 
 using namespace ::testing;

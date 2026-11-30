@@ -5,7 +5,7 @@
 #include <GameEngine/Scene/SceneFactoryBase.h>
 #include <GameEngine/Scene/SceneUtils.h>
 #include <Logger/Log.h>
-#include <Utils/Json/JsonReader.h>
+#include <Serialization/Json/JsonReader.h>
 #include <wx/defs.h>
 #include <wx/display.h>
 #include <wx/log.h>

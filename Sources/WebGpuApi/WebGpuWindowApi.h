@@ -1,6 +1,6 @@
 #pragma once
 #include "GraphicsApi/WindowApi.hpp"
-#include "Types.h"
+#include <Types.h>
 
 namespace GraphicsApi::WebGpu
 {

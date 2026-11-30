@@ -1,7 +1,7 @@
 #pragma once
 #include <GraphicsApi/MeshRawDataSerilizeHelpers.h>
 #include <Logger/Log.h>
-#include <Utils/Image/ImageSerializer.h>
+#include <Core/Image/ImageSerializer.h>
 #include <bitsery/adapter/stream.h>
 #include <bitsery/bitsery.h>
 #include <bitsery/ext/std_optional.h>

@@ -6,7 +6,7 @@
 #include "GraphicsApi/IFrameBuffer.h"
 #include "SkyPassRenderer/SkyPassRenderer.h"
 #include "GameEngine/Renderers/Postproccesing/SSAO/SSAORenderer.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

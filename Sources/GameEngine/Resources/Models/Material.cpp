@@ -1,8 +1,8 @@
 #include "Material.h"
 
 #include <Logger/Log.h>
-#include <Utils/Json/JsonReader.h>
-#include <Utils/Json/JsonWriter.h>
+#include <Serialization/Json/JsonReader.h>
+#include <Serialization/Json/JsonWriter.h>
 #include <Utils/Utils.h>
 
 #include "GameEngine/Engine/Configuration.h"
@@ -10,7 +10,7 @@
 #include "GameEngine/Resources/ITextureLoader.h"
 #include "GameEngine/Resources/TextureParameters.h"
 #include "GameEngine/Resources/Textures/GeneralTexture.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

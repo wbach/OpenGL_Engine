@@ -1,8 +1,7 @@
 #pragma once
 #include <SDL2/SDL_net.h>
 #include "SDLNetWrapper.h"
-#include "Types.h"
-#include "optional.hpp"
+#include <Types.h>
 
 namespace UtilsNetwork
 {
@@ -10,7 +9,7 @@ struct UserData
 {
     TCPsocket socket;
     uint32 id;
-    wb::optional<Timepoint> connectionFailsStart;
+    std::optional<Timepoint> connectionFailsStart;
 
     UserData()
         : socket(nullptr)

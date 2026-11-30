@@ -9,7 +9,7 @@
 #include "IMessage.h"
 #include "Logger/Log.h"
 #include "SDLNetWrapper.h"
-#include "Thread.hpp"
+#include "Threading/Thread.hpp"
 
 #include "Messages/BinaryConnectionMessageConverter.h"
 #include "Messages/XmlConnectionMessageConverter.h"

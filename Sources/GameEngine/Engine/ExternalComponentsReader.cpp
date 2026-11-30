@@ -19,7 +19,7 @@
 #endif
 
 #if defined(_WIN32) || defined(_WIN64)
-#include <Utils/Windows.hpp>
+#include <Platform/Windows.hpp>
 #endif
 
 #include <GameEngine/Scene/ISceneManager.h>

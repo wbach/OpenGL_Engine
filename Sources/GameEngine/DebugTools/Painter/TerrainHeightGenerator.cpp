@@ -2,7 +2,7 @@
 
 #include <Logger/Log.h>
 #include <Types.h>
-#include <Utils/Image/ImageFilters.h>
+#include <Core/Image/ImageFilters.h>
 #include <Utils/Utils.h>
 
 #include <algorithm>

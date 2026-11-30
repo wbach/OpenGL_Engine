@@ -1,7 +1,7 @@
 #pragma once
 #include <iomanip>
 
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

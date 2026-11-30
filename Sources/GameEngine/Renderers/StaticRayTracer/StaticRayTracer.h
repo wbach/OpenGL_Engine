@@ -1,7 +1,7 @@
 #pragma once
 #include <Types.h>
-#include <Utils/Image/Image.h>
-#include <Utils/Image/ImageUtils.h>
+#include <Core/Image/Image.h>
+#include <Image/ImageUtils.h>
 
 #include <memory>
 

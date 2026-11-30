@@ -5,7 +5,7 @@
 #include <Logger/Log.h>
 #include <gtest/gtest.h>
 #include "Tests/Mocks/Api/GraphicsApiMock.h"
-#include <Utils/GLM/GLMUtils.h>
+#include <Math/GLM/GLMUtils.h>
 
 using namespace ::testing;
 

@@ -5,7 +5,7 @@
 #include "GameEngine/Time/GameTimeContext.h"
 #include "GraphicsApi/WindowType.h"
 #include "Time/TimeMeasurer.h"
-#include "Utils.h"
+#include <Utils/Utils.h>
 #include <Types.h>
 
 namespace Input

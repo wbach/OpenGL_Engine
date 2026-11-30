@@ -2,10 +2,10 @@
 
 #include <GraphicsApi/IGraphicsApi.h>
 #include <Logger/Log.h>
-#include <Rotation.h>
+#include <Math/Rotation.h>
 #include <Types.h>
-#include <Utils/Image/ImageUtils.h>
-#include <Utils/Json/JsonReader.h>
+#include <Image/ImageUtils.h>
+#include <Serialization/Json/JsonReader.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
 #include <algorithm>

@@ -8,7 +8,7 @@
 #include "GameEngine/Resources/Models/BoundingBox.h"
 #include "GameEngine/Scene/SceneEvents.h"
 #include "INavigationProvider.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

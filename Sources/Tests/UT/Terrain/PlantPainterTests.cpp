@@ -1,4 +1,8 @@
 #include <GameEngine/Components/Physics/Terrain/TerrainHeightGetter.h>
+#include <Input/KeyCodes.h>
+#include <Logger/Log.h>
+#include <Threading/IThreadSync.h>
+#include <Types.h>
 #include <gtest/gtest.h>
 #include <math.h>
 
@@ -7,6 +11,7 @@
 #include <memory>
 #include <vector>
 
+#include "Containers/IdPool.h"
 #include "GameEngine/Components/Renderer/Grass/GrassRendererComponent.h"
 #include "GameEngine/Components/Renderer/Terrain/TerrainHeightTools.h"
 #include "GameEngine/Components/Renderer/Terrain/TerrainRendererComponent.h"
@@ -15,12 +20,7 @@
 #include "GameEngine/DebugTools/Painter/PlantPainter.h"
 #include "GameEngine/Objects/GameObject.h"
 #include "GameEngine/Resources/File.h"
-#include "IThreadSync.h"
-#include "IdPool.h"
-#include "Input/KeyCodes.h"
-#include "Logger/Log.h"
 #include "Tests/UT/EngineBasedTest.h"
-#include "Types.h"
 #include "gmock/gmock.h"
 
 using namespace ::testing;

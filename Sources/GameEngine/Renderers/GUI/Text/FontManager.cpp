@@ -2,8 +2,8 @@
 
 #include <Logger/Log.h>
 #include <SDL2/SDL_ttf.h>
-#include <Utils/Image/ImageUtils.h>
-#include <Variant.h>
+#include <Image/ImageUtils.h>
+#include <Containers/Variant.h>
 
 #include <filesystem>
 #include <magic_enum/magic_enum.hpp>

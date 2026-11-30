@@ -3,11 +3,11 @@
 #include "GameEngine/Renderers/GUI/RenderAble.h"
 #include "GameEngine/Resources/Textures/Texture.h"
 #include "IFontManager.h"
-#include "Property.h"
+#include <Containers/Property.h>
 #include "RenderTextParameters.h"
 #include "Surface.h"
 #include "TextParameters.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

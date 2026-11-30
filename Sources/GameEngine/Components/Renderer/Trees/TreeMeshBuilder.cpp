@@ -2,7 +2,7 @@
 
 #include <Logger/Log.h>
 #include <Types.h>
-#include <Utils/GLM/GLMUtils.h>
+#include <Math/GLM/GLMUtils.h>
 
 #include <cstddef>
 #include <glm/common.hpp>

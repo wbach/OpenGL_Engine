@@ -5,7 +5,7 @@
 
 #include "Buffer.h"
 #include "DirectXContext.h"
-#include "Types.h"
+#include <Types.h>
 #include "Vao.h"
 #include "Vertex.h"
 

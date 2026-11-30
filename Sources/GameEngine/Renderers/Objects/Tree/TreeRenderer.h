@@ -9,7 +9,7 @@
 #include "GameEngine/Resources/Models/ModelWrapper.h"
 #include "GameEngine/Shaders/ShaderProgram.h"
 #include "GraphicsApi/ShaderProgramType.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

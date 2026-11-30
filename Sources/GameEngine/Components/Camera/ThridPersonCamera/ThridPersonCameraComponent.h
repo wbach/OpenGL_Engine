@@ -7,7 +7,7 @@
 #include "Fsm/ThridPersonCameraEvents.h"
 #include "Fsm/ThridPersonCameraFsm.h"
 #include "GameEngine/Components/Component.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

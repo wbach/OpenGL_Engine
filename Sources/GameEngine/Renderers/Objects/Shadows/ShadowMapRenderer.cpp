@@ -1,11 +1,11 @@
 #include "ShadowMapRenderer.hpp"
 
-#include <GLM/GLMUtils.h>
+#include <Math/GLM/GLMUtils.h>
 #include <GraphicsApi/ShaderProgramType.h>
 #include <Logger/Log.h>
-#include <Utils/Time/Stopwatch.h>
+#include <Core/Time/Stopwatch.h>
 
-#include <math.hpp>
+#include <Math/math.hpp>
 
 #include "GameEngine/Components/Lights/DirectionalLightComponent.h"
 #include "GameEngine/Engine/Configuration.h"

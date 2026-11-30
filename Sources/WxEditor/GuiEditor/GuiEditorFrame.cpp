@@ -35,7 +35,7 @@
 #include "Renderers/GUI/IElementVisitor.h"
 #include "Renderers/GUI/Layer/Layer.h"
 #include "Resources/FileHandle.h"
-#include "TreeNode.h"
+#include "Serialization/TreeNode.h"
 #include "WxEditor/EngineRelated/GLCanvas.h"
 #include "WxEditor/EngineRelated/WxScenesDef.h"
 #include "WxEditor/ProjectManager.h"

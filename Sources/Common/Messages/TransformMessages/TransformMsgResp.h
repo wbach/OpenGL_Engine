@@ -1,5 +1,5 @@
 #pragma once
-#include <GLM/GLMUtils.h>
+#include <Math/GLM/GLMUtils.h>
 #include <UtilsNetwork/IMessage.h>
 #include <UtilsNetwork/MessageTarget.h>
 #include "Common/Messages/MessageTypes.h"

@@ -1,7 +1,7 @@
 #include "XmlSceneStorage.h"
 
-#include <Utils/Logger/Log.h>
-#include <Utils/XML/XmlWriter.h>
+#include <Core/Logger/Log.h>
+#include <Serialization/XML/XmlWriter.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
 

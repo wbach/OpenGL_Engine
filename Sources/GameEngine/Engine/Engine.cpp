@@ -3,9 +3,9 @@
 #include <GraphicsApi/IGraphicsApi.h>
 #include <Input/InputManager.h>
 #include <Logger/Log.h>
-#include <Utils/IThreadSync.h>
-#include <Utils/ThreadSubscriber.h>
-#include <Utils/Variant.h>
+#include <Threading/IThreadSync.h>
+#include <Threading/ThreadSubscriber.h>
+#include <Containers/Variant.h>
 #include <signal.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>

@@ -1,12 +1,12 @@
 #include "AnimationUtils.h"
 
 #include <Logger/Log.h>
-#include <Utils/GLM/GLMUtils.h>
-#include <Utils/TreeNodeReadFunctions.h>
+#include <Math/GLM/GLMUtils.h>
+#include <Serialization/TreeNodeReadFunctions.h>
 #include <Utils/Utils.h>
-#include <Utils/XML/XMLUtils.h>
-#include <Utils/XML/XmlReader.h>
-#include <Utils/XML/XmlWriter.h>
+#include <Serialization/XML/XMLUtils.h>
+#include <Serialization/XML/XmlReader.h>
+#include <Serialization/XML/XmlWriter.h>
 
 #include "GameEngine/Animations/Skeleton.h"
 #include "GameEngine/Resources/File.h"

@@ -1,7 +1,7 @@
 #include "PoseUpdater.h"
 
 #include <Logger/Log.h>
-#include <Utils/GLM/GLMUtils.h>
+#include <Math/GLM/GLMUtils.h>
 
 #include "GameEngine/Components/Animation/Animator.h"
 #include "GameEngine/Components/CommonReadDef.h"

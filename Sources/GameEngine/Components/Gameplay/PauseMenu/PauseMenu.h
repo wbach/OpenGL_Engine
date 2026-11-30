@@ -4,12 +4,12 @@
 #include <Input/KeysSubscriptionsManager.h>
 #include <Types.h>
 
-#include <Mutex.hpp>
+#include <Threading/Mutex.hpp>
 #include <functional>
 #include <memory>
 #include <vector>
 
-#include "Rotation.h"
+#include "Math/Rotation.h"
 
 namespace GameEngine
 {

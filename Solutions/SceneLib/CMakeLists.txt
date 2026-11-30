@@ -33,7 +33,7 @@ endif()
 
 include_directories(
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Utils/
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/UtilsNetwork/
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Tools/common/
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Tools/common/glm

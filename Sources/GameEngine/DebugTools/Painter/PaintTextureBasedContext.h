@@ -1,7 +1,7 @@
 #pragma once
 #include <Types.h>
 #include "GameEngine/Components/Renderer/Terrain/TerrainRendererComponent.h"
-#include <Utils/Image/Image.h>
+#include <Core/Image/Image.h>
 
 namespace GameEngine
 {

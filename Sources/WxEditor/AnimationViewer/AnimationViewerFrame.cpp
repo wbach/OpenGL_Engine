@@ -12,8 +12,8 @@
 #include <GameEngine/Scene/SceneReader.h>
 #include <Input/KeyCodes.h>
 #include <Logger/Log.h>
-#include <Utils.h>
-#include <Variant.h>
+#include <Utils/Utils.h>
+#include <Containers/Variant.h>
 #include <wx/defs.h>
 #include <wx/dnd.h>
 #include <wx/filedlg.h>

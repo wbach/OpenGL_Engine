@@ -2,7 +2,7 @@
 #include <Input/KeysSubscriptionsManager.h>
 #include <Types.h>
 
-#include <Mutex.hpp>
+#include <Threading/Mutex.hpp>
 #include <functional>
 #include <list>
 #include <string>

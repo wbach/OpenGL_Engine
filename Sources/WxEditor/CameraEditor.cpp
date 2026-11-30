@@ -1,6 +1,6 @@
 #include <Input/InputManager.h>
 #include <Logger/Log.h>
-#include <Utils/GLM/GLMUtils.h>
+#include <Math/GLM/GLMUtils.h>
 
 #include <memory>
 

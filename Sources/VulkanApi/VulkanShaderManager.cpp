@@ -9,7 +9,7 @@
 #include "GraphicsApi/ShaderProgramType.h"
 #include "ShaderTypes.h"
 #include "SimpleForwardShaderFiles.h"
-#include "Types.h"
+#include <Types.h>
 #include "VulkanApi/PipelineConfig.h"
 #include "VulkanShaderCompiler.h"
 #include "magic_enum/magic_enum.hpp"

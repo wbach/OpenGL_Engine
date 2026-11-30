@@ -2,7 +2,7 @@
 
 #include <Input/InputManager.h>
 
-#include <Utils/math.hpp>
+#include <Math/math.hpp>
 
 #include "GameEngine/Display/DisplayManager.hpp"
 

@@ -1,5 +1,5 @@
 #pragma once
-#include <Utils/Fsm/Fsm.h>
+#include <Core/Fsm/Fsm.h>
 
 #include "States/DeadState.h"
 #include "States/QuestState.h"

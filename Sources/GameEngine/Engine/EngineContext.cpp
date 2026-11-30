@@ -10,7 +10,7 @@
 #include "GameEngine/Physics/IPhysicsApi.h"
 #include "GameEngine/Renderers/RendererFactory.h"
 #include "GameEngine/Resources/ResourceManagerFactory.h"
-#include "ThreadSync.h"
+#include "Threading/ThreadSync.h"
 
 namespace GameEngine
 {

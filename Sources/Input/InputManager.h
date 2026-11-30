@@ -12,7 +12,7 @@
 #include <vector>
 
 #include "GameActions.h"
-#include "IdPool.h"
+#include "Containers/IdPool.h"
 #include "KeyCodes.h"
 
 namespace Input

@@ -5,8 +5,8 @@
 
 #include "GraphicsApi/IGraphicsApi.h"
 #include "IShaderProgram.h"
-#include "Types.h"
-#include "Utils.h"
+#include <Types.h>
+#include "Utils/Utils.h"
 
 namespace GameEngine
 {

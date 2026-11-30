@@ -5,7 +5,7 @@
 #include "GameEngine/Components/Component.h"
 #include "GameEngine/Resources/Models/Material.h"
 #include "GameEngine/Resources/ShaderStorageVectorBufferObject.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

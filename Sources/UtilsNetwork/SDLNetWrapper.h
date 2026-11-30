@@ -1,6 +1,6 @@
 #pragma once
 #include "ISDLNetWrapper.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace Network
 {

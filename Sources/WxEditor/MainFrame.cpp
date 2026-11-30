@@ -17,7 +17,7 @@
 #include <GameEngine/Scene/SceneReader.h>
 #include <GameEngine/Scene/SceneUtils.h>
 #include <Logger/Log.h>
-#include <Utils/XML/XMLUtils.h>
+#include <Serialization/XML/XMLUtils.h>
 #include <wx/artprov.h>
 #include <wx/defs.h>
 #include <wx/display.h>

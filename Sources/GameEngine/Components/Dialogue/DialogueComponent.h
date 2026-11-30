@@ -5,13 +5,13 @@
 #include <optional>
 #include <vector>
 
-#include "GLM/GLMUtils.h"
+#include "Math/GLM/GLMUtils.h"
 #include "GameEngine/Components/Component.h"
 #include "GameEngine/Components/ComponentContext.h"
 #include "GameEngine/Resources/File.h"
 #include "Logger/Log.h"
-#include "Rotation.h"
-#include "Types.h"
+#include "Math/Rotation.h"
+#include <Types.h>
 
 namespace GameEngine
 {

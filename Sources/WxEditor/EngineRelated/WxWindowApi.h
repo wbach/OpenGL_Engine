@@ -2,7 +2,7 @@
 #include <GraphicsApi/WindowApi.hpp>
 #include <vector>
 
-#include "Types.h"
+#include <Types.h>
 #include "WxInputManager.h"
 
 class wxMouseEvent;

@@ -1,4 +1,7 @@
 #pragma once
+#include <GraphicsApi/MeshRawData.h>
+
+#include <optional>
 #include <stack>
 #include <vector>
 
@@ -6,10 +9,6 @@
 #include "OpenGLMesh.h"
 #include "Shaders/ShaderManager.h"
 #include "SimpleModels/Quad.h"
-#include "optional.hpp"
-
-
-#include <GraphicsApi/MeshRawData.h>
 
 namespace OpenGLApi
 {
@@ -146,7 +145,8 @@ public:
 
 private:
     void TakeTextureSnapshot(uint32 id, const GraphicsApi::TextureInfo& textureInfo, const std::filesystem::path& path) const;
-    void TakeTextureArraySnapshot(uint32 id, const GraphicsApi::TextureInfo& textureInfo, const std::filesystem::path& path) const;
+    void TakeTextureArraySnapshot(uint32 id, const GraphicsApi::TextureInfo& textureInfo,
+                                  const std::filesystem::path& path) const;
     void TakeFrameBufferSnapshot(uint32 id, IFrameBuffer& framebuffer, const std::filesystem::path& path) const;
     GraphicsApi::TextureInfo* GetTextureInfo(uint32);
     std::vector<uint8> ExtractTextureData(GLenum target, GLenum format, GLenum dataType, size_t totalPixels) const;

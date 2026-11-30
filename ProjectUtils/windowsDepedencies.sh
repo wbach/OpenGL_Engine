@@ -7,7 +7,7 @@ additionalIncludesDir='
 '$sourcesDir'/;
 '$toolsDir'/Windows;
 '$sourcesDir'/GameEngine;
-'$sourcesDir'/Utils;
+'$sourcesDir'/Core;
 '$sourcesDir'/OpenGLApi;
 '$sourcesDir'/GraphicsApi;
 '$toolsDir'/common/;

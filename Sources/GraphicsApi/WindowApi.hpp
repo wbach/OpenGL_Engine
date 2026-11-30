@@ -6,7 +6,7 @@
 
 #include "ApiMessages.h"
 #include "Surface.h"
-#include "Types.h"
+#include <Types.h>
 #include "WindowType.h"
 #include "DisplayMode.h"
 

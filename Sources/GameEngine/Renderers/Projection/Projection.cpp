@@ -1,10 +1,10 @@
 #include "Projection.h"
 
-#include <GLM/GLMUtils.h>
+#include <Math/GLM/GLMUtils.h>
 #include <Logger/Log.h>
-#include <Utils.h>
+#include <Utils/Utils.h>
 
-#include <math.hpp>
+#include <Math/math.hpp>
 
 #include "GameEngine/Engine/Configuration.h"
 

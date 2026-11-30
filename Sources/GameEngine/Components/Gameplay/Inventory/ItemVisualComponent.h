@@ -4,7 +4,7 @@
 
 #include "GameEngine/Components/Component.h"
 #include "GameEngine/Resources/File.h"
-#include "TreeNode.h"
+#include "Serialization/TreeNode.h"
 
 namespace GameEngine
 {

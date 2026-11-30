@@ -1,7 +1,7 @@
 #include "CharacterController.h"
 
-#include <Utils/TreeNodeReadFunctions.h>
-#include <Utils/TreeNodeWriteFunctions.h>
+#include <Serialization/TreeNodeReadFunctions.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
 
 #include <vector>
 
@@ -27,7 +27,7 @@
 #include "Serializers/Variables.h"
 #include "Serializers/WriteFunctions.h"
 #include "States/AimCrouchRotateState.h"
-#include "Utils.h"
+#include "Utils/Utils.h"
 
 using namespace GameEngine::Components;
 using namespace GameEngine::Components::Character;

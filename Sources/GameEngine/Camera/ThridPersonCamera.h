@@ -1,6 +1,6 @@
 #pragma once
 #include "Camera.h"
-#include "Clock.hpp"
+#include "Time/Clock.hpp"
 
 namespace common
 {

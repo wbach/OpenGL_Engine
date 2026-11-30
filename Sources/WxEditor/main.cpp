@@ -5,7 +5,7 @@
 
 #include "App.h"
 #include "Logger/Log.h"
-#include "Utils.h"
+#include "Utils/Utils.h"
 #include "WxEditor/ProjectManager.h"
 
 #ifdef _WIN32

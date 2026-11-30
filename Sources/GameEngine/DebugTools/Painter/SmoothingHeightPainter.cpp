@@ -8,7 +8,7 @@
 #include "GameEngine/DebugTools/Painter/HeightPainter.h"
 #include "GameEngine/Resources/Textures/HeightMap.h"
 #include "IBrush.h"
-#include <Utils/Time/DeltaTime.h>
+#include <Core/Time/DeltaTime.h>
 
 namespace GameEngine
 {

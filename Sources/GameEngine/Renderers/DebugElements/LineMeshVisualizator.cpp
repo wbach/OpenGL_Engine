@@ -1,8 +1,8 @@
 #include "LineMeshVisualizator.h"
 
 #include <GraphicsApi/IGraphicsApi.h>
-#include <Utils/IThreadSync.h>
-#include <Utils/Worker.h>
+#include <Threading/IThreadSync.h>
+#include <Threading/Worker.h>
 
 #include "GameEngine/Engine/Configuration.h"
 #include "GameEngine/Engine/EngineContext.h"

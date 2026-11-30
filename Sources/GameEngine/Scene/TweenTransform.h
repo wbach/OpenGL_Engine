@@ -1,6 +1,6 @@
 #pragma once
-#include <Rotation.h>
-#include <StreamOperators.h>
+#include <Math/Rotation.h>
+#include <Logger/StreamOperators.h>
 #include <Types.h>
 
 namespace GameEngine

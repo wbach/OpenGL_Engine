@@ -8,7 +8,7 @@
 #include <GameEngine/Components/Physics/CapsuleShape.h>
 #include <GameEngine/Components/Physics/Rigidbody.h>
 #include <GameEngine/Time/DayNightCycle.h>
-#include <Utils/Time/DeltaTime.h>
+#include <Core/Time/DeltaTime.h>
 
 #include <GameEngine/Components/Controllers/AI/AIControllerImpl.inl>
 

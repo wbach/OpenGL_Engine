@@ -1,6 +1,6 @@
 #include "OrthographicProjection.h"
 
-#include <GLM/GLMUtils.h>
+#include <Math/GLM/GLMUtils.h>
 
 namespace GameEngine
 {

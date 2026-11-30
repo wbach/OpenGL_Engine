@@ -1,6 +1,6 @@
 #include "ChaseState.h"
 
-#include <Utils/GLM/GLMUtils.h>
+#include <Math/GLM/GLMUtils.h>
 
 #include "../CombatStateEvents.h"
 #include "GameEngine/Components/Controllers/AI/AIController.h"

@@ -6,7 +6,7 @@
 #include <iterator>
 
 #include "Messages/MessageTypes.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace Network
 {

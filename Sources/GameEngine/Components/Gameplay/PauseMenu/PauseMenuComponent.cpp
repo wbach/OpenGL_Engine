@@ -3,7 +3,7 @@
 #include <GameEngine/Components/ComponentType.h>
 #include <GameEngine/Components/ComponentsReadFunctions.h>
 #include <Logger/Log.h>
-#include <Utils/TreeNode.h>
+#include <Serialization/TreeNode.h>
 
 #include <GameEngine/Scene/Scene.hpp>
 #include <optional>

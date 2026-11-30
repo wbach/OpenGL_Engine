@@ -18,7 +18,7 @@
 #include <GameEngine/Resources/Textures/HeightMap.h>
 #include <Logger/Log.h>
 #include <Types.h>
-#include <Utils/Variant.h>
+#include <Containers/Variant.h>
 #include <wx/busyinfo.h>
 #include <wx/collpane.h>
 #include <wx/colordlg.h>

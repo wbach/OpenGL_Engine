@@ -1,6 +1,6 @@
 #include "ConfigurationWriter.h"
 
-#include <Utils.h>
+#include <Utils/Utils.h>
 
 #include "Configuration.h"
 #include "ConfigurationParams/ParamToString.h"
@@ -8,7 +8,7 @@
 #include "GameEngine/Engine/ConfigurationParams/DebugParams/LineMeshVisualizatorParams.h"
 #include "GameEngine/Engine/ConfigurationParams/RendererParams/LightshaftsParams/LightshaftsParams.h"
 #include "GameEngine/Engine/ConfigurationParams/RendererParams/SsaoParams/SsaoParams.h"
-#include "Utils/XML/XmlWriter.h"
+#include "Serialization/XML/XmlWriter.h"
 
 namespace std
 {

@@ -4,11 +4,11 @@
 #include <GameEngine/Engine/ConfigurationReader.h>
 #include <GameEngine/Engine/ConfigurationWriter.h>
 #include <GameEngine/Scene/SceneUtils.h>
-#include <Utils/Json/JsonReader.h>
-#include <Utils/Json/JsonWriter.h>
-#include <Utils/Rotation.h>
-#include <Utils/TreeNodeWriteFunctions.h>
-#include <Utils/TreeNodeReadFunctions.h>
+#include <Math/Rotation.h>
+#include <Serialization/Json/JsonReader.h>
+#include <Serialization/Json/JsonWriter.h>
+#include <Serialization/TreeNodeReadFunctions.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
 #include <wx/config.h>
 #include <wx/wx.h>
 
@@ -17,7 +17,8 @@
 #include <unordered_map>
 #include <vector>
 
-#include "Rotation.h"
+#include "Math/Rotation.h"
+
 
 class ProjectManager
 {

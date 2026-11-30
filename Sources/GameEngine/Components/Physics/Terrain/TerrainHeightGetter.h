@@ -3,7 +3,7 @@
 #include <vector>
 
 #include "GameEngine/Components/Renderer/Terrain/TerrainHeightTools.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

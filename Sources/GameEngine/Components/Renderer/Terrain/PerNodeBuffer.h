@@ -1,6 +1,6 @@
 #pragma once
 #include <Types.h>
-#include <Utils/GLM/GLMUtils.h>
+#include <Math/GLM/GLMUtils.h>
 
 namespace GameEngine
 {

@@ -1,7 +1,7 @@
 #include "../CharacterControllerTests.h"
 #include "Components/Controllers/CharacterController/CharacterControllerEvents.h"
 #include "Components/Controllers/CharacterController/MoveSpeed.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace
 {

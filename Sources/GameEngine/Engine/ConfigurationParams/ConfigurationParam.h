@@ -1,18 +1,18 @@
 #pragma once
 #include <Logger/Log.h>
 #include <Types.h>
-#include <Utils.h>
-#include <Utils/IdPool.h>
-#include <Utils/TreeNodeReadFunctions.h>
+#include <Utils/Utils.h>
+#include <Core/Containers/IdPool.h>
+#include <Serialization/TreeNodeReadFunctions.h>
 
-#include <Mutex.hpp>
+#include <Threading/Mutex.hpp>
 #include <algorithm>
 #include <functional>
 #include <memory>
 
 #include "IConfigurationParam.h"
 #include "ParamToString.h"
-#include "TreeNode.h"
+#include "Serialization/TreeNode.h"
 
 namespace GameEngine
 {

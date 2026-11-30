@@ -4,7 +4,7 @@
 #include <Input/KeyCodeToCharConverter.h>
 #include <Logger/Log.h>
 #include <Types.h>
-#include <Utils/ThreadSync.h>
+#include <Threading/ThreadSync.h>
 
 #include <algorithm>
 #include <fstream>
@@ -24,7 +24,7 @@
 #include "GameEngine/Scene/SceneEvents.h"
 #include "GameEngine/Scene/SceneReader.h"
 #include "GameEngine/Scene/SceneUtils.h"
-#include "Utils.h"
+#include "Utils/Utils.h"
 
 namespace GameEngine
 {

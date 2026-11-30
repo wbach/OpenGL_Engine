@@ -3,7 +3,7 @@
 
 #include "GameEngine/Renderers/GUI/Element.h"
 #include "GameEngine/Resources/Textures/GeneralTexture.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

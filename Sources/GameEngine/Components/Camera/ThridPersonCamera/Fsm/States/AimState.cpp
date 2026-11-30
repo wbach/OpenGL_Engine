@@ -1,6 +1,6 @@
 #include "AimState.h"
 
-#include <Utils/GLM/GLMUtils.h>
+#include <Math/GLM/GLMUtils.h>
 
 #include "GameEngine/Animations/Joint.h"
 #include "GameEngine/Components/Animation/Animator.h"

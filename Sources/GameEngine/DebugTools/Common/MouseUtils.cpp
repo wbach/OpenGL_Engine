@@ -1,7 +1,7 @@
 #include "MouseUtils.h"
 
-#include <GLM/GLMUtils.h>
-#include <Glm.h>
+#include <Math/GLM/GLMUtils.h>
+#include <Math/Glm.h>
 #include <Logger/Log.h>
 
 #include "GameEngine/Camera/ICamera.h"

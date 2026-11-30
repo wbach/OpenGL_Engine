@@ -1,6 +1,6 @@
 #pragma once
 #include <Types.h>
-#include <Utils/Image/Image.h>
+#include <Core/Image/Image.h>
 
 #include "Command.h"
 #include "GameEngine/Components/Renderer/Terrain/TerrainRendererComponent.h"

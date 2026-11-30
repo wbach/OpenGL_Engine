@@ -1,12 +1,12 @@
 #include "CameraComponent.h"
 
-#include <GLM/GLMUtils.h>
+#include <Math/GLM/GLMUtils.h>
 #include <Input/InputManager.h>
 #include <Logger/Log.h>
-#include <Utils/Fsm/Fsm.h>
-#include <Utils/TreeNodeReadFunctions.h>
-#include <Utils/TreeNodeWriteFunctions.h>
-#include <Utils/Variant.h>
+#include <Core/Fsm/Fsm.h>
+#include <Serialization/TreeNodeReadFunctions.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
+#include <Containers/Variant.h>
 
 #include <memory>
 
@@ -18,7 +18,7 @@
 #include "GameEngine/Renderers/Projection/OrthographicProjection.h"
 #include "GameEngine/Renderers/Projection/PerspectiveProjection.h"
 #include "GameEngine/Scene/Scene.hpp"
-#include "Utils.h"
+#include "Utils/Utils.h"
 #include "magic_enum/magic_enum.hpp"
 
 namespace GameEngine

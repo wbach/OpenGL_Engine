@@ -131,7 +131,7 @@ def CreateSerializationFile(filename, params):
 
     file = open(resultPath + filename[0] + "XmlSerializer.cpp","w")
     file.write("#include \"" + fileName[0] + "XmlSerializer.h\"\n")
-    file.write("#include <Utils.h>\n")
+    file.write("#include <Utils/Utils.h>\n")
     file.write("#include <Utils/TreeNode.h>\n")
     file.write("#include <UtilsNetwork/MessageFormat.h>\n")
     file.write("#include <UtilsNetwork/Messages/XmlConverterUtils.h>\n")

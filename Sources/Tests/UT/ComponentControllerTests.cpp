@@ -7,7 +7,7 @@
 
 #include "Components/ComponentType.h"
 #include "Logger/Log.h"
-#include "Types.h"
+#include <Types.h>
 
 using namespace GameEngine::Components;
 

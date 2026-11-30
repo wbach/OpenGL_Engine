@@ -1,6 +1,6 @@
 #include "LoadingScreenRenderer.h"
 
-#include "GLM/GLMUtils.h"
+#include "Math/GLM/GLMUtils.h"
 #include "GameEngine/Engine/Configuration.h"
 #include "GameEngine/Resources/ShaderBuffers/PerObjectUpdate.h"
 #include "GameEngine/Resources/ShaderBuffers/ShaderBuffersBindLocations.h"

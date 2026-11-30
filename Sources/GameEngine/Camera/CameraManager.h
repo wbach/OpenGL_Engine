@@ -1,11 +1,11 @@
 #pragma once
-#include <Utils/IdPool.h>
+#include <Core/Containers/IdPool.h>
 
 #include <memory>
 #include <set>
 #include <unordered_map>
 
-#include "Types.h"
+#include <Types.h>
 
 struct Rotation;
 

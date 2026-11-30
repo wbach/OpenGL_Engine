@@ -1,9 +1,9 @@
 #include "ShadowBox.h"
 
-#include <GLM/GLMUtils.h>
-#include <Glm.h>
+#include <Math/GLM/GLMUtils.h>
+#include <Math/Glm.h>
 #include <Logger/Log.h>
-#include <Utils.h>
+#include <Utils/Utils.h>
 
 #include <magic_enum/magic_enum.hpp>
 

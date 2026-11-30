@@ -4,8 +4,8 @@
 #include <optional>
 #include <variant>
 
-#include "Rotation.h"
-#include "Types.h"
+#include "Math/Rotation.h"
+#include <Types.h>
 
 namespace GameEngine
 {

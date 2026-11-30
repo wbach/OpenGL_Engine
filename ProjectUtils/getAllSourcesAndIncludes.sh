@@ -15,7 +15,7 @@ function createSrc()
 
 createSrc Common
 createSrc RpgGameServer
-createSrc Utils
+createSrc Core
 createSrc Input
 createSrc UtilsNetwork
 createSrc GraphicsApi

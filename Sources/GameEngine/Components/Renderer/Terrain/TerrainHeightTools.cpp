@@ -1,6 +1,6 @@
 #include "TerrainHeightTools.h"
 
-#include <GLM/GLMUtils.h>
+#include <Math/GLM/GLMUtils.h>
 #include <Logger/Log.h>
 
 #include "GameEngine/Components/Renderer/Terrain/TerrainConfiguration.h"

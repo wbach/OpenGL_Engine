@@ -7,7 +7,7 @@
 #include "GameEngine/Resources/TextureParameters.h"
 #include "GraphicsApi/IGraphicsApi.h"
 #include "TextureFlip.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

@@ -12,7 +12,7 @@
 
 #include "Animations/AnimationClip.h"
 #include "Animations/Skeleton.h"
-#include "IdPool.h"
+#include "Containers/IdPool.h"
 
 class GLCanvas;
 namespace GameEngine::Components

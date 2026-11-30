@@ -1,5 +1,5 @@
 #pragma once
-#include <Utils/Image/Image.h>
+#include <Core/Image/Image.h>
 
 #include "GameEngine/Components/Renderer/Terrain/TerrainRendererComponent.h"
 

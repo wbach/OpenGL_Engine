@@ -1,5 +1,7 @@
 #include "GlFrameBuffer.h"
 
+#include <Containers/Variant.h>
+#include <Image/ImageUtils.h>
 #include <Logger/Log.h>
 
 #include <algorithm>
@@ -10,8 +12,6 @@
 #include <variant>
 
 #include "OpenGLApi/OpenGLUtils.h"
-#include "Utils/Image/ImageUtils.h"
-#include "Variant.h"
 
 namespace OpenGLApi
 {

@@ -1,7 +1,7 @@
 #pragma once
 #include <GL/glew.h>
 #include <vector>
-#include "Types.h"
+#include <Types.h>
 
 namespace OpenGLApi
 {

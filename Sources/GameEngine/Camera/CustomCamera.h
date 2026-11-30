@@ -1,5 +1,5 @@
 #pragma once
-#include <Utils/Mutex.hpp>
+#include <Core/Threading/Mutex.hpp>
 #include <functional>
 
 #include "Camera.h"

@@ -8,7 +8,7 @@ DirectXApiId='{e2cc3475-9000-4c81-873f-fd93d925e34a}'
 VulkanApiId='{46ab2afe-0db0-4c1a-99d7-96f374b73076}'
 OpenGlApiId='{930099c9-a434-463e-b8f5-3cdabe4866ec}'
 InputId='{d9d08fe8-54bb-421a-a4a3-278046c6d26d}'
-utilsId='{1AB884C5-B769-46D2-BDD0-8CEF3AD7AEB2}'
+coreId='{1AB884C5-B769-46D2-BDD0-8CEF3AD7AEB2}'
 utilsNetworkId='{9D8201EF-3E5A-44CB-95DB-97D5935EF93B}'
 gameEngineId='{E17E8D53-C66F-494E-B495-00EE34A0B66D}'
 RpgGameServerId='{8F388312-4ADF-43B0-8ED8-609078431905}'
@@ -20,7 +20,7 @@ WxEditorId='{666240cc-cdf0-45de-bfcb-d198125748fe}'
 mkdir -p ../Solutions/VisualStudio
 
 echo "Generate VisualStudio solution"
-./prepareSolution.sh 'DirectXApi':$DirectXApiId:$GraphicsApiId:$utilsId 'GraphicsApi':$GraphicsApiId::$InputId 'Input':$InputId 'OpenGLApi':$OpenGlApiId:$GraphicsApiId:$utilsId 'VulkanApi':$VulkanApiId::$GraphicsApiId:$utilsId 'RpgGameServer:'$RpgGameServerId':'$utilsId:$utilsNetworkId:$CommonId 'UtilsNetwork':$utilsNetworkId:$utilsId 'Utils:'$utilsId 'GameEngine:'$gameEngineId':'$utilsId 'Game':$GameId':'$gameEngineId:$VulkanApiId:$DirectXApiId:$OpenGlApiId:$InputId:$utilsId:$utilsNetworkId:$CommonId:$GraphicsApiId 'WxEditor':$WxEditorId':'$gameEngineId:$DirectXApiId:$VulkanApiId:$OpenGlApiId:$InputId:$utilsId:$utilsNetworkId:$CommonId:$GraphicsApiId 'Tests:'$TestsId':'$gameEngineId 'Common':$CommonId:$utilsId > ../Solutions/VisualStudio/GameEngine.sln
+./prepareSolution.sh 'DirectXApi':$DirectXApiId:$GraphicsApiId:$coreId 'GraphicsApi':$GraphicsApiId::$InputId 'Input':$InputId 'OpenGLApi':$OpenGlApiId:$GraphicsApiId:$coreId 'VulkanApi':$VulkanApiId::$GraphicsApiId:$coreId 'RpgGameServer:'$RpgGameServerId':'$coreId:$utilsNetworkId:$CommonId 'UtilsNetwork':$utilsNetworkId:$coreId 'Core:'$coreId 'GameEngine:'$gameEngineId':'$coreId 'Game':$GameId':'$gameEngineId:$VulkanApiId:$DirectXApiId:$OpenGlApiId:$InputId:$coreId:$utilsNetworkId:$CommonId:$GraphicsApiId 'WxEditor':$WxEditorId':'$gameEngineId:$DirectXApiId:$VulkanApiId:$OpenGlApiId:$InputId:$coreId:$utilsNetworkId:$CommonId:$GraphicsApiId 'Tests:'$TestsId':'$gameEngineId 'Common':$CommonId:$coreId > ../Solutions/VisualStudio/GameEngine.sln
 
 echo "Generate VisualStudio VulkanApi project"
 ./prepareProject.sh VulkanApi $VulkanApiId StaticLibrary > ../Sources/VulkanApi/VulkanApi.vcxproj
@@ -41,22 +41,22 @@ echo "Generate VisualStudio GameEngine project"
 ./prepareProject.sh GameEngine $gameEngineId StaticLibrary > ../Sources/GameEngine/GameEngine.vcxproj
 
 echo "Generate VisualStudio Common project"
-./prepareProject.sh Common $CommonId StaticLibrary Utils > ../Sources/Common/Common.vcxproj
+./prepareProject.sh Common $CommonId StaticLibrary Core > ../Sources/Common/Common.vcxproj
 
 echo "Generate VisualStudio Game project"
-./prepareProject.sh Game $GameId Application GameEngine Input VulkanApi DirectXApi OpenGLApi GraphicsApi Utils UtilsNetwork Common > ../Sources/Game/Game.vcxproj
+./prepareProject.sh Game $GameId Application GameEngine Input VulkanApi DirectXApi OpenGLApi GraphicsApi Core UtilsNetwork Common > ../Sources/Game/Game.vcxproj
 
 echo "Generate VisualStudio WxEditor project"
-./prepareProject.sh WxEditor $WxEditorId Application GameEngine Input VulkanApi DirectXApi OpenGLApi GraphicsApi Utils UtilsNetwork Common > ../Sources/WxEditor/WxEditor.vcxproj
+./prepareProject.sh WxEditor $WxEditorId Application GameEngine Input VulkanApi DirectXApi OpenGLApi GraphicsApi Core UtilsNetwork Common > ../Sources/WxEditor/WxEditor.vcxproj
 
 echo "Generate VisualStudio RpgGameServer project"
-./prepareProject.sh RpgGameServer $RpgGameServerId Application Utils UtilsNetwork Common > ../Sources/RpgGameServer/RpgGameServer.vcxproj
+./prepareProject.sh RpgGameServer $RpgGameServerId Application Core UtilsNetwork Common > ../Sources/RpgGameServer/RpgGameServer.vcxproj
 
-echo "Generate VisualStudio Utils project"
-./prepareProject.sh Utils $utilsId StaticLibrary > ../Sources/Utils/Utils.vcxproj
+echo "Generate VisualStudio Core project"
+./prepareProject.sh Core $coreId StaticLibrary > ../Sources/Core/Core.vcxproj
 
 echo "Generate VisualStudio UtilsNetwork project"
-./prepareProject.sh UtilsNetwork $utilsNetworkId StaticLibrary Utils > ../Sources/UtilsNetwork/UtilsNetwork.vcxproj
+./prepareProject.sh UtilsNetwork $utilsNetworkId StaticLibrary Core > ../Sources/UtilsNetwork/UtilsNetwork.vcxproj
 
 # echo "Generate VisualStudio Tests project"
-# ./prepareProject.sh Tests $TestsId Application GameEngine Input DirectXApi OpenGLApi GraphicsApi Utils UtilsNetwork Common > ../Sources/Tests/Tests.vcxproj
+# ./prepareProject.sh Tests $TestsId Application GameEngine Input DirectXApi OpenGLApi GraphicsApi Core UtilsNetwork Common > ../Sources/Tests/Tests.vcxproj

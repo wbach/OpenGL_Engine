@@ -10,7 +10,7 @@
 #include "Logger/Log.h"
 #include "Resources/File.h"
 #include "TreeGeneration.h"
-#include "Types.h"
+#include <Types.h>
 #include "WxEditor/TreeGeneration/TreeGenerationParams.h"
 #include "WxEditor/WxHelpers/LoadingDialog.h"
 

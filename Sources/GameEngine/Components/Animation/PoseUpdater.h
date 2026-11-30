@@ -1,5 +1,5 @@
 #pragma once
-#include <Rotation.h>
+#include <Math/Rotation.h>
 
 #include "GameEngine/Components/Component.h"
 

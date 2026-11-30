@@ -189,7 +189,7 @@ endif()
 # --- Ścieżki globalne ---
 include_directories(
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Utils/
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/
     #${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/UtilsNetwork/
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Tools/common/
     ${CMAKE_CURRENT_SOURCE_DIR}/../../Tools/common/glm
@@ -239,7 +239,7 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/Sources/WindowsSources.cmake)
 include(${CMAKE_CURRENT_SOURCE_DIR}/Sources/Unix.cmake)
 
 # --- Wspólne biblioteki ---
-include(${CMAKE_CURRENT_SOURCE_DIR}/Utils.cmake)
+include(${CMAKE_CURRENT_SOURCE_DIR}/Core.cmake)
 include(${CMAKE_CURRENT_SOURCE_DIR}/Input.cmake)
 include(${CMAKE_CURRENT_SOURCE_DIR}/GraphicsApi.cmake)
 include(${CMAKE_CURRENT_SOURCE_DIR}/Common.cmake)

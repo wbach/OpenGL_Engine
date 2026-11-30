@@ -4,7 +4,7 @@
 
 #include "GameEngine/Resources/Textures/HeightMap.h"
 #include "HeightPainter.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

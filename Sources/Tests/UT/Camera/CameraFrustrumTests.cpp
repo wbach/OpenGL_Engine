@@ -2,11 +2,11 @@
 #include <GameEngine/Camera/Frustrum.h>
 #include <GameEngine/Renderers/GUI/Text/Text.h>
 #include <Types.h>
-#include <Utils/GLM/GLMUtils.h>
+#include <Math/GLM/GLMUtils.h>
 #include <gtest/gtest.h>
 
 #include <GameEngine/Scene/Scene.hpp>
-#include <Utils/math.hpp>
+#include <Math/math.hpp>
 #include <iomanip>  // dla std::setw i std::setprecision
 #include <memory>
 

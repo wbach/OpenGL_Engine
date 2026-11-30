@@ -8,7 +8,7 @@
 #include "File.h"
 #include "TextureParameters.h"
 #include "Textures/HeightMap.h"
-#include <Utils/Image/Image.h>
+#include <Core/Image/Image.h>
 #include "Textures/GeneralTexture.h"
 #include "Models/BoundingBox.h"
 

@@ -1,8 +1,8 @@
 ﻿#include "WaterReflectionRefractionRenderer.h"
 
 #include <Logger/Log.h>
-#include <Utils/GLM/GLMUtils.h>
-#include <Utils/Time/Stopwatch.h>
+#include <Math/GLM/GLMUtils.h>
+#include <Core/Time/Stopwatch.h>
 
 #include "GameEngine/Components/Renderer/Water/WaterRendererComponent.h"
 #include "GameEngine/Engine/Configuration.h"

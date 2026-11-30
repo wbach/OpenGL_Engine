@@ -11,8 +11,8 @@
 #include "Objects/GameObject.h"
 #include "Scene/Scene.hpp"
 #include "Tests/UT/EngineBasedTest.h"
-#include "TreeNode.h"
-#include "Types.h"
+#include "Serialization/TreeNode.h"
+#include <Types.h>
 #include "magic_enum/magic_enum.hpp"
 
 using namespace GameEngine;

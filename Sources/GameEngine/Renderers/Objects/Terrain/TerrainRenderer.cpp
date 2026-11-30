@@ -1,6 +1,6 @@
 #include "TerrainRenderer.h"
 
-#include <GLM/GLMUtils.h>
+#include <Math/GLM/GLMUtils.h>
 #include <Logger/Log.h>
 
 #include <algorithm>

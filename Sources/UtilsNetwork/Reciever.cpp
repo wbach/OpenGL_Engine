@@ -1,6 +1,6 @@
 #include "Reciever.h"
 #include "MessageFormat.h"
-#include <GLM/GLMUtils.h>
+#include <Math/GLM/GLMUtils.h>
 
 #define Case(x, y)                              \
     case x:                                     \

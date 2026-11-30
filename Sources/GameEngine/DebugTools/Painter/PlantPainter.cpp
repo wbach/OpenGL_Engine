@@ -23,7 +23,7 @@
 #include "Image/Image.h"
 #include "TerrainPoint.h"
 #include "TerrainPointGetter.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

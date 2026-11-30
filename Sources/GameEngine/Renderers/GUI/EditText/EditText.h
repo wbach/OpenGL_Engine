@@ -7,8 +7,8 @@
 
 #include "GameEngine/Renderers/GUI/Element.h"
 #include "GameEngine/Renderers/GUI/TextInput.h"
-#include "Types.h"
-#include "Utils/Time/TimeMeasurer.h"
+#include <Types.h>
+#include "Core/Time/TimeMeasurer.h"
 
 namespace GameEngine
 {

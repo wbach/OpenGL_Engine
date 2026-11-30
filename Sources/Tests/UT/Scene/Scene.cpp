@@ -1,6 +1,6 @@
 #include "GameEngine/Scene/Scene.hpp"
 #include <GameEngine/Renderers/GUI/Text/Text.h>
-#include <Utils/GLM/GLMUtils.h>
+#include <Math/GLM/GLMUtils.h>
 #include <gtest/gtest.h>
 #include "GameEngine/Resources/ResourceManager.h"
 #include "Tests/Mocks/Api/GraphicsApiMock.h"

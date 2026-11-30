@@ -5,7 +5,7 @@
 #include "ISDLNetWrapper.h"
 #include "Reciever.h"
 #include "Sender.h"
-#include "Types.h"
+#include <Types.h>
 #include "UserAccount.h"
 
 namespace Network

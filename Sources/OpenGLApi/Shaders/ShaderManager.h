@@ -10,7 +10,7 @@
 #include <optional>
 
 #include "OpenGLShaderProgram.h"
-#include "Types.h"
+#include <Types.h>
 #include <filesystem>
 
 namespace OpenGLApi

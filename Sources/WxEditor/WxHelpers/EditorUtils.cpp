@@ -1,8 +1,8 @@
 #include <GameEngine/Objects/Prefab.h>
 #include <GameEngine/Resources/File.h>
 #include <Logger/Log.h>
-#include <Utils/Json/JsonUtils.h>
-#include <Utils/XML/XMLUtils.h>
+#include <Serialization/Json/JsonUtils.h>
+#include <Serialization/XML/XMLUtils.h>
 #include <wx/filename.h>
 #include <wx/stdpaths.h>
 

@@ -1,7 +1,7 @@
 #include "ReadFunctions.h"
 
-#include <Utils/TreeNodeReadFunctions.h>
-#include <Utils/TreeNodeWriteFunctions.h>
+#include <Serialization/TreeNodeReadFunctions.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
 
 #include "../AnimationClipNames.h"
 #include "GameEngine/Components/CommonReadDef.h"

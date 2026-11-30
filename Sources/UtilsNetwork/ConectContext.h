@@ -1,5 +1,5 @@
 #pragma once
-#include "Types.h"
+#include <Types.h>
 #include "User.h"
 
 #include <SDL2/SDL_net.h>

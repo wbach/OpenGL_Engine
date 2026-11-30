@@ -1,10 +1,10 @@
 #pragma once
-#include <Utils/IdPool.h>
+#include <Containers/IdPool.h>
 #include <functional>
 #include <memory>
 #include "GraphicsApi/WindowApi.hpp"
-#include "Mutex.hpp"
-#include "Types.h"
+#include "Threading/Mutex.hpp"
+#include <Types.h>
 
 namespace OpenGLApi
 {

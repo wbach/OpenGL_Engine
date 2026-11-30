@@ -1,7 +1,7 @@
 #pragma once
 #include <Input/KeysSubscriptionsManager.h>
-#include <Utils/Fsm/Actions.h>
-#include <Utils/Fsm/actions/Update.h>
+#include <Core/Fsm/Actions.h>
+#include <Core/Fsm/actions/Update.h>
 
 #include <cstddef>
 

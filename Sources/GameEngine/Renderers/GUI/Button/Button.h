@@ -1,5 +1,5 @@
 #pragma once
-#include <Utils/Time/Stopwatch.h>
+#include <Core/Time/Stopwatch.h>
 
 #include <functional>
 
@@ -7,7 +7,7 @@
 #include "GameEngine/Renderers/GUI/Theme.h"
 #include "GameEngine/Renderers/GUI/Sprite/Sprite.h"
 #include "GameEngine/Renderers/GUI/Text/Text.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

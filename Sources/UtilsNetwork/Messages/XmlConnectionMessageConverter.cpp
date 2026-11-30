@@ -5,8 +5,8 @@
 #include <algorithm>
 
 #include "MessageTypes.h"
-#include "Utils/XML/XmlReader.h"
-#include "Utils/XML/XmlWriter.h"
+#include <Serialization/XML/XmlReader.h>
+#include "Serialization/XML/XmlWriter.h"
 #include "UtilsNetwork/IMessage.h"
 #include "UtilsNetwork/MessageFormat.h"
 #include "UtilsNetwork/Messages/Connection/AuthenticationMessage.h"

@@ -1,11 +1,11 @@
 #pragma once
-#include <Rotation.h>
+#include <Math/Rotation.h>
 
-#include <Mutex.hpp>
+#include <Threading/Mutex.hpp>
 #include <functional>
 #include <utility>
 
-#include "Types.h"
+#include <Types.h>
 
 namespace common
 {

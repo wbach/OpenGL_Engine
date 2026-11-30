@@ -9,11 +9,11 @@ if(BUILD_UTILS_NETWORK_TESTS)
     # Flagi kompilacji
     target_compile_options(UtilsNetworkTestsExe PRIVATE ${ENGINE_COMPILE_FLAGS})
 
-    # Include directories (dla nagłówków UtilsNetwork i Utils)
+    # Include directories (dla nagłówków UtilsNetwork i Core)
     target_include_directories(UtilsNetworkTestsExe
         PRIVATE
             ${CMAKE_CURRENT_SOURCE_DIR}/Sources/UtilsNetwork
-            ${CMAKE_CURRENT_SOURCE_DIR}/Sources/Utils
+            ${CMAKE_CURRENT_SOURCE_DIR}/Sources/Core
     )
 
     # Linkowanie z bibliotekami testowymi i modułami

@@ -1,7 +1,7 @@
 #include "Tween.h"
 
 #include <Logger/Log.h>
-#include <Rotation.h>
+#include <Math/Rotation.h>
 
 #include <optional>
 

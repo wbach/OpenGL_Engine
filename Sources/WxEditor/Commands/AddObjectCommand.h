@@ -10,7 +10,7 @@
 #include <GameEngine/Scene/Scene.hpp>
 
 #include "Command.h"
-#include "TreeNode.h"
+#include "Serialization/TreeNode.h"
 
 class AddObjectCommand : public Command
 {

@@ -1,8 +1,8 @@
 #pragma once
 #include <GameEngine/Components/Renderer/Trees/TreeMeshBuilder.h>
 #include <Types.h>
-#include <Utils/TreeNodeWriteFunctions.h>
-#include <Utils/TreeNodeReadFunctions.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
+#include <Serialization/TreeNodeReadFunctions.h>
 
 #include <filesystem>
 

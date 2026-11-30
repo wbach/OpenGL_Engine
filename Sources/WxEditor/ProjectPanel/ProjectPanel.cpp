@@ -2,6 +2,7 @@
 
 #include <GameEngine/Resources/File.h>
 #include <Logger/Log.h>
+#include <Serialization/XML/XmlReader.h>
 #include <wx/clipbrd.h>
 #include <wx/dnd.h>
 #include <wx/renderer.h>
@@ -16,9 +17,9 @@
 #include "Scene/SceneDef.h"
 #include "WxEditor/WxHelpers/EditorUitls.h"
 #include "WxEditor/WxHelpers/ThumbnailCache.h"
-#include "XML/XmlReader.h"
 #include "material_icon.h"
 #include "model_icon.h"
+
 // #include "model3d_icon.h"
 
 namespace
@@ -452,7 +453,8 @@ void ProjectPanel::contextMenuTriggerAction(wxMouseEvent& event, wxWindow* targe
     menu.Enable(ID_PASTE, canPaste);
 
     // --- Handlery dla menu ---
-    menu.Bind(wxEVT_COMMAND_MENU_SELECTED, [=](wxCommandEvent&) { wxLaunchDefaultApplication(fileName.GetFullPath()); }, ID_OPEN);
+    menu.Bind(
+        wxEVT_COMMAND_MENU_SELECTED, [=](wxCommandEvent&) { wxLaunchDefaultApplication(fileName.GetFullPath()); }, ID_OPEN);
 
     menu.Bind(
         wxEVT_COMMAND_MENU_SELECTED,
@@ -733,7 +735,8 @@ void ProjectPanel::contextMenuTriggerAction(wxMouseEvent& event, wxWindow* targe
         },
         ID_NEW_MATERIAL);
 
-    menu.Bind(wxEVT_COMMAND_MENU_SELECTED, [=](wxCommandEvent&) { RefreshAll(currentFolderPath); }, ID_REFRESH_FOLDER);
+    menu.Bind(
+        wxEVT_COMMAND_MENU_SELECTED, [=](wxCommandEvent&) { RefreshAll(currentFolderPath); }, ID_REFRESH_FOLDER);
 
     menu.Bind(
         wxEVT_COMMAND_MENU_SELECTED,
@@ -815,7 +818,8 @@ void ProjectPanel::contextMenuTriggerAction(wxMouseEvent& event, wxWindow* targe
         },
         ID_REMOVE);
 
-    target->Bind(wxEVT_COMMAND_MENU_SELECTED, [=](wxCommandEvent& evt) { ShowProperties(fileName); }, ID_PROPERTIES);
+    target->Bind(
+        wxEVT_COMMAND_MENU_SELECTED, [=](wxCommandEvent& evt) { ShowProperties(fileName); }, ID_PROPERTIES);
 
     // Popup (wazne: uzyj lokalnych wspolrzednych -> na globalne)
     target->PopupMenu(&menu, event.GetPosition());

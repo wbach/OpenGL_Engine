@@ -1,5 +1,5 @@
 #pragma once
-#include <Utils/Time/DeltaTime.h>
+#include <Core/Time/DeltaTime.h>
 
 namespace GameEngine
 {

@@ -3,7 +3,7 @@
 #include <Logger/Log.h>
 #include <Types.h>
 
-#include "GLM/GLMUtils.h"
+#include "Math/GLM/GLMUtils.h"
 #include "GameEngine/Components/Lights/DirectionalLightComponent.h"
 #include "GameEngine/Objects/GameObject.h"
 #include "GameEngine/Time/GameTime.h"

@@ -19,7 +19,7 @@
 #include <memory>
 #include <string>
 
-#include "Types.h"
+#include <Types.h>
 #include "WxOpenGLApiWrapper.h"
 
 namespace WxEditor

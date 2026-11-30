@@ -3,7 +3,7 @@
 
 #include <GameEngine/Engine/Configuration.h>
 #include <Logger/Log.h>
-#include <Utils.h>
+#include <Utils/Utils.h>
 #include <wx/version.h>
 
 #include "AnimationViewer/AnimationViewerFrame.h"

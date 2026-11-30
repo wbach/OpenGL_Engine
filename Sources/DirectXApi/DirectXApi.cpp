@@ -17,9 +17,9 @@
 #undef CreateFont
 #undef CreateWindow
 #undef ANYSIZE
-#include <Utils.h>
-#include <Utils/Container.h>
-#include <Utils/Variant.h>
+#include <Utils/Utils.h>
+#include <Containers/Container.h>
+#include <Containers/Variant.h>
 
 #include "Buffer.h"
 #include "DirectXContext.h"
@@ -845,6 +845,23 @@ ID DirectXApi::CreateTexture(const Utils::Image &image, TextureFilter filter,
                         break;
                     default:
                         LOG_ERROR << "Not implmented.";
+                }
+            },
+            [&](const std::vector<uint16>& data)
+            {
+                switch (channels)
+                {
+                    case 1:
+                        type         = GraphicsApi::TextureType::U16_RED;  // lub odpowiednik w Twoim enumie dla 16-bit
+                        break;
+                    case 2:
+                        type         = GraphicsApi::TextureType::U16_RG;
+                        break;
+                    case 4:
+                        type         = GraphicsApi::TextureType::U16_RGBA;
+                        break;
+                    default:
+                        LOG_ERROR << "Not implemented channels for uint16 texture.";
                 }
             },
             [&](const std::vector<float> &data)

@@ -1,8 +1,8 @@
 #include "CharacterStatsComponent.h"
 
 #include <Input/InputManager.h>
-#include <Utils/TreeNodeReadFunctions.h>
-#include <Utils/TreeNodeWriteFunctions.h>
+#include <Serialization/TreeNodeReadFunctions.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
 
 #include <string>
 #include <utility>
@@ -23,7 +23,7 @@
 #include "GameEngine/Renderers/GUI/Window/Window.h"
 #include "GameEngine/Scene/Scene.hpp"
 #include "Logger/Log.h"
-#include "Utils.h"
+#include "Utils/Utils.h"
 #include "magic_enum/magic_enum.hpp"
 
 namespace GameEngine

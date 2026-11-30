@@ -4,7 +4,7 @@
 #include "../FsmContext.h"
 #include "CharacterControllerCommonDefs.h"
 #include "GameEngine/Components/Physics/Rigidbody.h"
-#include "Types.h"
+#include <Types.h>
 namespace GameEngine
 {
 namespace Components

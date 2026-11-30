@@ -1,22 +1,22 @@
 #include "DialogueComponent.h"
 
-#include <Utils/TreeNodeReadFunctions.h>
-#include <Utils/TreeNodeWriteFunctions.h>
+#include <Serialization/TreeNodeReadFunctions.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
 
 #include <algorithm>
 #include <optional>
 
 #include "Common/Transform.h"
-#include "GLM/GLMUtils.h"
+#include "Math/GLM/GLMUtils.h"
 #include "GameEngine/Components/ComponentsReadFunctions.h"
 #include "GameEngine/Components/Controllers/CharacterController/CharacterController.h"
 #include "GameEngine/Components/Controllers/CharacterController/CharacterControllerEvents.h"
 #include "GameEngine/Narrative/Dialogs/DialogueOption.h"
 #include "GameEngine/Narrative/GameState.h"
 #include "GameEngine/Scene/Scene.hpp"
-#include "Json/JsonReader.h"
+#include "Serialization/Json/JsonReader.h"
 #include "Logger/Log.h"
-#include "TreeNode.h"
+#include "Serialization/TreeNode.h"
 namespace GameEngine
 {
 namespace

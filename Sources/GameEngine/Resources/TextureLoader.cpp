@@ -1,7 +1,7 @@
 #include "TextureLoader.h"
 
 #include <FreeImage.h>
-#include <Utils.h>
+#include <Utils/Utils.h>
 
 #include <Utils/FileSystem/FileSystemUtils.hpp>
 #include <algorithm>
@@ -14,7 +14,7 @@
 #include "DefaultFiles/darkGrayButtonActive.h"
 #include "DefaultFiles/darkGrayButtonHover.h"
 #include "DefaultFiles/whiteClear.h"
-#include "GLM/GLMUtils.h"
+#include "Math/GLM/GLMUtils.h"
 #include "GameEngine/Engine/Configuration.h"
 #include "GameEngine/Resources/File.h"
 #include "GameEngine/Resources/MemoryFile.h"
@@ -28,7 +28,7 @@
 #include "Textures/CubeMapTexture.h"
 #include "Textures/GeneralTexture.h"
 #include "Textures/HeightMap.h"
-#include "Variant.h"
+#include "Containers/Variant.h"
 #include "textureNotFound.h"
 
 namespace GameEngine

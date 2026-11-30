@@ -1,6 +1,6 @@
 #pragma once
 #include <stdexcept>
-#include <Utils/Image/Image.h>
+#include <Core/Image/Image.h>
 #include "Texture.h"
 #include <mutex>
 

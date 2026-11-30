@@ -3,7 +3,7 @@
 #include <GraphicsApi/IGraphicsApi.h>
 #include <GraphicsApi/TextureParamters.h>
 #include <Logger/Log.h>
-#include <Utils/Image/Image.h>
+#include <Core/Image/Image.h>
 
 #include <glm/glm.hpp>
 #include <random>
@@ -13,7 +13,7 @@
 #include "GameEngine/Engine/Configuration.h"
 #include "GameEngine/Renderers/Projection/IProjection.h"
 #include "GameEngine/Renderers/RendererContext.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

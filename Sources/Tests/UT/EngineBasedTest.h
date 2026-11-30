@@ -1,8 +1,8 @@
 #pragma once
 #include <Logger/Log.h>
-#include <Utils/MeasurementHandler.h>
-#include <Utils/ThreadSync.h>
-#include <Utils/Time/TimerService.h>
+#include <Core/Diagnostics/MeasurementHandler.h>
+#include <Threading/ThreadSync.h>
+#include <Time/TimerService.h>
 #include <gtest/gtest.h>
 
 #include <memory>
@@ -13,7 +13,7 @@
 #include "GameEngine/Engine/EngineContext.h"
 #include "GameEngine/Renderers/RenderersManager.h"
 #include "GameEngine/Scene/Scene.hpp"
-#include "IdPool.h"
+#include <Containers/IdPool.h>
 #include "Tests/Mocks/Api/GraphicsApiMock.h"
 #include "Tests/Mocks/Api/InputManagerMock.h"
 #include "Tests/Mocks/Api/WindowApiMock.hpp"

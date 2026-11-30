@@ -1,6 +1,6 @@
 #pragma once
 #include <Input/KeysSubscriptionsManager.h>
-#include <TreeNode.h>
+#include <Serialization/TreeNode.h>
 
 #include "GameEngine/Components/Component.h"
 #include "GameEngine/Components/Gameplay/Inventory/CombatStatsComponent.h"
@@ -10,7 +10,7 @@
 #include "GameEngine/Objects/Prefab.h"
 #include "GameEngine/Renderers/GUI/Text/MultiLineText.h"
 #include "GameEngine/Resources/File.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

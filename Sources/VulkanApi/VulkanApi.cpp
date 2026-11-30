@@ -2,7 +2,7 @@
 
 #include <Logger/Log.h>
 #include <SDL2/SDL_vulkan.h>
-#include <Variant.h>
+#include <Containers/Variant.h>
 
 #include <cstring>
 #include <iostream>
@@ -10,7 +10,7 @@
 #include <vector>
 
 #include "PipelineConfig.h"
-#include "Types.h"
+#include <Types.h>
 #include "VulkanApi/SdlVulkanApi.h"
 #include "VulkanApi/VulkanContext.hpp"
 #include "VulkanApi/VulkanProgram.h"

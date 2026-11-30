@@ -1,5 +1,5 @@
 #pragma once
-#include <Utils/Time/ITimerService.h>
+#include <Core/Time/ITimerService.h>
 
 #include "ComponentController.h"
 #include "GameEngine/Time/GameTimeContext.h"

@@ -1,16 +1,17 @@
 #include "AssimpLoader.h"
 
-#include <GLM/GLMUtils.h>
+#include <Image/Image.h>
 #include <Logger/Log.h>
-#include <Utils/TreeNodeReadFunctions.h>
-#include <XML/XMLUtils.h>
-#include <XML/XmlReader.h>
+#include <Math/GLM/GLMUtils.h>
+#include <Serialization/TreeNodeReadFunctions.h>
+#include <Serialization/XML/XMLUtils.h>
+#include <Serialization/XML/XmlReader.h>
+
+#include <magic_enum/magic_enum.hpp>
 
 #include "GameEngine/Engine/Configuration.h"
 #include "GameEngine/Resources/Models/MeshData.h"
 #include "GameEngine/Resources/Textures/GeneralTexture.h"
-#include "Image/Image.h"
-#include "magic_enum/magic_enum.hpp"
 
 #ifdef __GNUC__
 #pragma GCC diagnostic push

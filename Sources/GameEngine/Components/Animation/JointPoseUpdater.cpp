@@ -1,9 +1,9 @@
 #include "JointPoseUpdater.h"
 
 #include <Logger/Log.h>
-#include <Utils/GLM/GLMUtils.h>
-#include <Utils/TreeNodeWriteFunctions.h>
-#include <Utils/TreeNodeReadFunctions.h>
+#include <Math/GLM/GLMUtils.h>
+#include <Serialization/TreeNodeWriteFunctions.h>
+#include <Serialization/TreeNodeReadFunctions.h>
 
 #include "GameEngine/Animations/Joint.h"
 #include "GameEngine/Objects/GameObject.h"

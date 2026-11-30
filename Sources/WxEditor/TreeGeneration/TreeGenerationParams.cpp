@@ -2,8 +2,8 @@
 
 #include <Logger/Log.h>
 #include <Utils/FileSystem/TextureSet.h>
-#include <Utils/Json/JsonReader.h>
-#include <Utils/Json/JsonWriter.h>
+#include <Serialization/Json/JsonReader.h>
+#include <Serialization/Json/JsonWriter.h>
 
 namespace
 {

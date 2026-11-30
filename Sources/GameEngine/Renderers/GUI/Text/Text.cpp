@@ -1,13 +1,13 @@
 #include "Text.h"
 
 #include <Logger/Log.h>
-#include <Utils/GLM/GLMUtils.h>
+#include <Math/GLM/GLMUtils.h>
 
 #include "GameEngine/Engine/Configuration.h"
 #include "GameEngine/Resources/GpuResourceLoader.h"
 #include "GameEngine/Resources/IResourceManager.hpp"
 #include "GameEngine/Resources/ITextureLoader.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

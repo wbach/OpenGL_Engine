@@ -1,6 +1,6 @@
 #pragma once
 #include <vector>
-#include "Types.h"
+#include <Types.h>
 #include <GL/glew.h>
 #include <GraphicsApi/RenderType.h>
 

@@ -1,6 +1,6 @@
 #pragma once
 #include <Common/Transform.h>
-#include <Rotation.h>
+#include <Math/Rotation.h>
 #include <Types.h>
 
 #include <functional>

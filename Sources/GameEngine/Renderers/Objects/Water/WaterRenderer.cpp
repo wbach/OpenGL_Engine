@@ -1,7 +1,7 @@
 #include "WaterRenderer.h"
 
 #include <Logger/Log.h>
-#include <Utils/GLM/GLMUtils.h>
+#include <Math/GLM/GLMUtils.h>
 
 #include <mutex>
 
@@ -10,7 +10,7 @@
 #include "GameEngine/Renderers/Objects/Water/MeshWaterFactory.h"
 #include "GameEngine/Renderers/Projection/IProjection.h"
 #include "GameEngine/Resources/ShaderBuffers/ShaderBuffersBindLocations.h"
-#include "Types.h"
+#include <Types.h>
 
 namespace GameEngine
 {

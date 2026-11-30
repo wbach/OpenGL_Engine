@@ -1,6 +1,6 @@
 #include <Logger/Log.h>
-#include <Utils/Json/JsonReader.h>
-#include <Utils/Json/JsonWriter.h>
+#include <Serialization/Json/JsonReader.h>
+#include <Serialization/Json/JsonWriter.h>
 #include <gtest/gtest.h>
 
 class JsonWriterReaderTest : public ::testing::Test

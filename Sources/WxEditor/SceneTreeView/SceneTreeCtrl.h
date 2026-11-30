@@ -1,12 +1,12 @@
 #pragma once
 #include <Types.h>
-#include <Utils/BidirectionalUnorderedMap.h>
+#include <Containers/BidirectionalUnorderedMap.h>
 #include <wx/treectrl.h>
 
 #include <functional>
 #include <unordered_map>
 #include "DisableHelper.h"
-#include "TreeNode.h"
+#include "Serialization/TreeNode.h"
 
 namespace GameEngine
 {

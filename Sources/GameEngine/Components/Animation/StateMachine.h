@@ -1,5 +1,5 @@
 #pragma once
-#include <Utils/Logger/TypeName.h>
+#include <Core/Logger/TypeName.h>
 
 #include <memory>
 #include <variant>

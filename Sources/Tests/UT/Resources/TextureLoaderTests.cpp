@@ -1,7 +1,7 @@
 #include <GameEngine/Resources/GpuResourceLoader.h>
 #include <GameEngine/Resources/TextureLoader.h>
 #include <GameEngine/Resources/Textures/Texture.h>
-#include <Utils/Time/Stopwatch.h>
+#include <Core/Time/Stopwatch.h>
 #include <gtest/gtest.h>
 
 #include <filesystem>

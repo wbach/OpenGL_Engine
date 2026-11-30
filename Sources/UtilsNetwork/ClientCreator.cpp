@@ -3,7 +3,7 @@
 #include "Logger/Log.h"
 #include "Messages/Connection/AuthenticationMessage.h"
 #include "Messages/Connection/ConnectionMessage.h"
-#include "Utils.h"
+#include "Utils/Utils.h"
 
 namespace Network
 {

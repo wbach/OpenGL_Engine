@@ -2,7 +2,7 @@
 
 #include "GameEngine/Components/CommonReadDef.h"
 #include "GameEngine/Components/ComponentsReadFunctions.h"
-#include "TreeNode.h"
+#include "Serialization/TreeNode.h"
 
 namespace GameEngine
 {

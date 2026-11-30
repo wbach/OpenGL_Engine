@@ -1,9 +1,9 @@
 #pragma once
 #include <Logger/Log.h>
 #include <Types.h>
-#include <Utils/IdPool.h>
+#include <Core/Containers/IdPool.h>
 
-#include <Mutex.hpp>
+#include <Threading/Mutex.hpp>
 #include <algorithm>
 #include <functional>
 #include <memory>
