@@ -179,7 +179,7 @@ TEST_F(AIControllerTests, Routine_SleepToWork)
     ASSERT_EQ(routine_->GetCurrentBehaviorState(), AIBehaviorState::Work);
 }
 
-TEST_F(AIControllerTests, DISABLED_FullDayCycle_AllFourStates)  // WIP
+TEST_F(AIControllerTests, FullDayCycle_AllFourStates)
 {
     routine_->ClearSteps();
     routine_->AddStep(RoutineStep{.startHour = 7, .startMinute = 0, .behaviorState = AIBehaviorState::Eat});
@@ -190,6 +190,12 @@ TEST_F(AIControllerTests, DISABLED_FullDayCycle_AllFourStates)  // WIP
     routine_->AddStep(RoutineStep{.startHour = 21, .startMinute = 0, .behaviorState = AIBehaviorState::Sleep});
 
     SetHour(Core::Time::MakeTime(6, 0, 0));
+    SimulateTimeStepsToTime(Core::Time::MakeTime(6, 59, 59), AIBehaviorState::Sleep);
+    SimulateTimeStepsToTime(Core::Time::MakeTime(7, 14, 59), AIBehaviorState::Eat);
+    SimulateTimeStepsToTime(Core::Time::MakeTime(11, 59, 59), AIBehaviorState::Work);
+    SimulateTimeStepsToTime(Core::Time::MakeTime(12, 14, 59), AIBehaviorState::Eat);
+    SimulateTimeStepsToTime(Core::Time::MakeTime(14, 59, 59), AIBehaviorState::Work);
+    SimulateTimeStepsToTime(Core::Time::MakeTime(20, 59, 59), AIBehaviorState::Rest);
     SimulateTimeStepsToTime(Core::Time::MakeTime(6, 59, 59), AIBehaviorState::Sleep);
 }
 
