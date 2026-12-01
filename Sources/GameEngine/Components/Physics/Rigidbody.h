@@ -18,6 +18,8 @@ public:
     float mass{1.f};
     bool isStaticObject{true};
     bool isNoConctactResponse{false};
+    float linearDamping{0.5f};
+    float angularDamping{0.5f};
     vec3 velocity{0.f, 0.f, 0.f};
     vec3 angularFactor{1.f, 1.f, 1.f};
     std::string collisionShapeName;
@@ -29,6 +31,8 @@ public:
         FIELD_ENUM(collisionGroup)
         FIELD_STRING(collisionShapeName)
         FIELD_FLOAT(mass)
+        FIELD_FLOAT(linearDamping)
+        FIELD_FLOAT(angularDamping)
         FIELD_BOOL(isStaticObject)
         FIELD_BOOL(isNoConctactResponse)
         FIELD_VECTOR3F(velocity)
@@ -70,6 +74,10 @@ public:
 
     float GetMass() const;
     bool IsStatic() const;
+    float getLinearDamping() const;
+    float getAngularDamping() const;
+    void setLinearDamping(float);
+    void setAngularDamping(float);
     const std::string& GetCollisionShapeType() const;
     vec3 GetVelocity() const;
     vec3 GetAngularFactor() const;
@@ -80,6 +88,8 @@ public:
 
     void Activate() override;
     void Deactivate() override;
+
+    float CalculateStoppingDistance() const;
 
 private:
     void Init();

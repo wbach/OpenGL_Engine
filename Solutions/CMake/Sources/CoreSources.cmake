@@ -14,7 +14,6 @@ ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Serialization/XML/SerializedMetho
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Serialization/XML/XmlReader.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Serialization/XML/XMLUtils.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Serialization/XML/XmlWriter.cpp
-${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Types.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Containers/IdPool.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Diagnostics/MeasurementHandler.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Logger/Log.cpp
@@ -28,6 +27,7 @@ ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Time/Stopwatch.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Time/TimeMeasurer.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Time/Timer.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Time/TimerService.cpp
+${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Types.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Utils/EngineUitls.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Utils/FileSystem/FileSystemUtils.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Utils/FileSystem/TextureSet.cpp

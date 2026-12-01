@@ -39,12 +39,19 @@ ScoutProfessionComponent::~ScoutProfessionComponent()
 {
 }
 
-void ScoutProfessionComponent::ExecuteWork(const vec3& targetPosition)
+void ScoutProfessionComponent::ExecuteWork(const vec3& workLocation)
 {
     if (not controller)
+    {
+        LOG_WARN << thisObject_.GetName() << ". ScoutProfessionComponent: controller is null!";
         return;
+    }
 
     const auto& currentPosition = thisObject_.GetWorldTransform().GetPosition();
+    LOG_DEBUG << thisObject_.GetName() << ". ScoutProfessionComponent: ExecuteWork called. currentPosition: " << currentPosition
+              << ", workLocation: " << workLocation << ", currentPatrolTarget_: " << currentPatrolTarget_
+              << ", hasActiveTarget_: " << hasActiveTarget_ << ", currentTargetTimer_: " << currentTargetTimer_
+              << ", maxPatrolTime: " << maxPatrolTime;
 
     if (useSpawnPositionAsOrgin and not spawnPosition)
     {
@@ -58,7 +65,7 @@ void ScoutProfessionComponent::ExecuteWork(const vec3& targetPosition)
 
     const bool isStuckOrTimedOut = (currentTargetTimer_ >= maxPatrolTime);
 
-    if (!hasActiveTarget_ or HasReachedTarget(currentPosition, currentPatrolTarget_) or isStuckOrTimedOut)
+    if (not hasActiveTarget_ or HasReachedTarget(currentPosition, currentPatrolTarget_) or isStuckOrTimedOut)
     {
         if (isStuckOrTimedOut)
         {
@@ -71,7 +78,7 @@ void ScoutProfessionComponent::ExecuteWork(const vec3& targetPosition)
 
         currentTargetTimer_ = 0.0f;
 
-        GenerateNewPatrolTarget(spawnPosition.value_or(targetPosition));
+        GenerateNewPatrolTarget(spawnPosition.value_or(workLocation));
         controller->pushEventToQueue(MoveToTargetEvent{.targetPosition = currentPatrolTarget_, .moveType = AIMoveType::WALK});
         LOG_DEBUG << thisObject_.GetName() << " currentPatrolTarget_ : " << currentPatrolTarget_;
     }
@@ -118,9 +125,19 @@ void ScoutProfessionComponent::GenerateNewPatrolTarget(const vec3& origin)
 
 void ScoutProfessionComponent::runPerceptionCheck()
 {
-    if (const auto target = getClosestTarget(detectionRadius))
+    LOG_DEBUG << thisObject_.GetName()
+              << ". ScoutProfessionComponent: Running perception check. detectionRadius: " << detectionRadius;
+
+    if (auto target = getClosestTarget(detectionRadius))
     {
-        controller->pushEventToQueue(TargetSpotted{});
+        LOG_DEBUG << thisObject_.GetName()
+                  << ". ScoutProfessionComponent: Target detected: " << target->getParentGameObject().GetName()
+                  << " at position: " << target->getParentGameObject().GetWorldTransform().GetPosition() << " | distance: "
+                  << glm::distance(target->getParentGameObject().GetWorldTransform().GetPosition(),
+                                   thisObject_.GetWorldTransform().GetPosition())
+                  << " | detectionRadius: " << detectionRadius << " | targetingMode: " << magic_enum::enum_name(targetingMode)
+                  << " sending TargetSpotted event to controller.";
+        controller->pushEventToQueue(TargetSpotted{.target = &target->GetParentGameObject()});
     }
 }
 
@@ -154,43 +171,79 @@ CharacterStatsComponent* ScoutProfessionComponent::getClosestTarget(float radius
     CharacterStatsComponent* result{nullptr};
     auto all = componentContext_.componentController_.GetAllActiveComponentsOfType<CharacterStatsComponent>();
 
+    LOG_DEBUG << thisObject_.GetName() << ". ScoutProfessionComponent: getClosestTarget. radius: " << radius
+              << ", all.size(): " << all.size();
+
     auto minDistance{radius};
     for (auto& characterStatsComponent : all)
     {
         const auto& targetObject = characterStatsComponent->GetParentGameObject();
         if (targetObject.GetId() == thisObject_.GetId())
         {
+            LOG_DEBUG << thisObject_.GetName() << ". ScoutProfessionComponent: Skipping self in perception check.";
             continue;
         }
 
-        auto targetStats = targetObject.GetComponent<CharacterStatsComponent>();
-        if (not targetStats)
-            continue;
-
-        if (not isHostile(*targetStats))
+        if (not isHostile(*characterStatsComponent))
         {
+            LOG_DEBUG << thisObject_.GetName()
+                      << ". ScoutProfessionComponent: Skipping non-hostile target: " << targetObject.GetName();
             continue;
         }
 
         auto distance =
             glm::distance(targetObject.GetWorldTransform().GetPosition(), thisObject_.GetWorldTransform().GetPosition());
+
         if (distance < minDistance)
         {
             minDistance = distance;
             result      = characterStatsComponent;
+        }
+        else
+        {
+            LOG_DEBUG << thisObject_.GetName() << ". ScoutProfessionComponent: Target " << targetObject.GetName()
+                      << " is out of range. distance: " << distance << ", minDistance: " << minDistance;
         }
     }
     return result;
 }
 bool ScoutProfessionComponent::isHostile(const CharacterStatsComponent& targetStats) const
 {
+    LOG_DEBUG << thisObject_.GetName()
+              << ". ScoutProfessionComponent: isHostile check. Target: " << targetStats.getParentGameObject().GetName()
+              << ", Target faction: " << targetStats.faction << " (" << targetStats.general.faction
+              << "), Self faction: " << characterStats->faction << " (" << characterStats->general.faction << ")"
+              << " targetingMode: " << magic_enum::enum_name(targetingMode);
+
     if (not characterStats)
     {
         return false;
     }
 
+    if (targetingMode == AITargetingMode::None)
+    {
+        return false;
+    }
+    else if (targetingMode == AITargetingMode::AttackEverythingExceptSameRace)
+    {
+        return characterStats->general.faction != targetStats.general.faction;
+    }
+    // else if (targetingMode == AITargetingMode::AttackOnlyHumans)
+    // {
+    //     return targetStats.general.faction == "Human";
+    // }
+    // else if (targetingMode == AITargetingMode::HumanStandard)
+    // {
+    //     return characterStats->general.faction == "Human" and targetStats.general.faction != "Human";
+    // }
+    // else if (targetingMode == AITargetingMode::GuildStrict)
+    // {
+
+    // }
+
     const auto attitude =
         componentContext_.factionManager.getAttitude(characterStats->general.faction, targetStats.general.faction);
+
     return attitude == Attitude::Hostile;
 }
 }  // namespace Components

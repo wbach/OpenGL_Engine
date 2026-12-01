@@ -54,6 +54,11 @@ public:
     MaybeId subscribeForRigidbodyRemove(const RigidbodyId&, std::function<void()>) override;
     void unsubscribeForRigidbodyRemove(IdType) override;
     std::vector<IdType> getObjectsInBox(const vec3&, const vec3&) const override;
+    void setLinearDamping(const Physics::RigidbodyId&, float) override;
+    void setAngularDamping(const Physics::RigidbodyId&, float) override;
+    float getLinearDamping(const Physics::RigidbodyId&) const override;
+    float getAngularDamping(const Physics::RigidbodyId&) const override;
+    float CalculateStoppingDistance(const RigidbodyId&) const override;
 
 private:
     struct Pimpl;

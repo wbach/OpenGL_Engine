@@ -876,6 +876,129 @@ void BulletAdapter::unsubscribeForRigidbodyRemove(IdType id)
 {
     impl_->rigidbodiesRemoveSubs.unsubscribe(id);
 }
+float BulletAdapter::getLinearDamping(const RigidbodyId& rigidBodyId) const
+{
+    if (not rigidBodyId)
+        return 0.f;
+
+    if (auto rigidbody = impl_->rigidbodies.get(rigidBodyId))
+    {
+        if (!rigidbody->btRigidbody_)
+        {
+            LOG_ERROR << "Invalid rigidbody in getLinearDamping rigidBodyId: " << *rigidBodyId;
+            return 0.f;
+        }
+        return rigidbody->btRigidbody_->getLinearDamping();
+    }
+    else
+    {
+        LOG_ERROR << "Rigidbody not found in getLinearDamping rigidBodyId: " << *rigidBodyId;
+    }
+
+    return 0.f;
+}
+float BulletAdapter::getAngularDamping(const RigidbodyId& rigidBodyId) const
+{
+    if (not rigidBodyId)
+        return 0.f;
+
+    if (auto rigidbody = impl_->rigidbodies.get(rigidBodyId))
+    {
+        if (!rigidbody->btRigidbody_)
+        {
+            LOG_ERROR << "Invalid rigidbody in getAngularDamping rigidBodyId: " << *rigidBodyId;
+            return 0.f;
+        }
+        return rigidbody->btRigidbody_->getAngularDamping();
+    }
+    else
+    {
+        LOG_ERROR << "Rigidbody not found in getAngularDamping rigidBodyId: " << *rigidBodyId;
+    }
+
+    return 0.f;
+}
+void BulletAdapter::setLinearDamping(const RigidbodyId& rigidBodyId, float damping)
+{
+    if (not rigidBodyId)
+        return;
+
+    if (auto rigidbody = impl_->rigidbodies.get(rigidBodyId))
+    {
+        if (!rigidbody->btRigidbody_)
+        {
+            LOG_ERROR << "Invalid rigidbody in setLinearDamping rigidBodyId: " << *rigidBodyId;
+            return;
+        }
+        rigidbody->btRigidbody_->setDamping(damping, rigidbody->btRigidbody_->getAngularDamping());
+    }
+    else
+    {
+        LOG_ERROR << "Rigidbody not found in setLinearDamping rigidBodyId: " << *rigidBodyId;
+    }
+}
+void BulletAdapter::setAngularDamping(const RigidbodyId& rigidBodyId, float damping)
+{
+    if (not rigidBodyId)
+        return;
+
+    if (auto rigidbody = impl_->rigidbodies.get(rigidBodyId))
+    {
+        if (!rigidbody->btRigidbody_)
+        {
+            LOG_ERROR << "Invalid rigidbody in setAngularDamping rigidBodyId: " << *rigidBodyId;
+            return;
+        }
+        rigidbody->btRigidbody_->setDamping(rigidbody->btRigidbody_->getLinearDamping(), damping);
+    }
+    else
+    {
+        LOG_ERROR << "Rigidbody not found in setAngularDamping rigidBodyId: " << *rigidBodyId;
+    }
+}
+
+float BulletAdapter::CalculateStoppingDistance(const RigidbodyId& rigidBodyId) const
+{
+    if (not rigidBodyId)
+    {
+        return 0.f;
+    }
+
+    if (auto rigidbody = impl_->rigidbodies.get(rigidBodyId))
+    {
+        if (!rigidbody->btRigidbody_)
+        {
+            LOG_ERROR << "Invalid rigidbody in CalculateStoppingDistance rigidBodyId: " << *rigidBodyId;
+            return 0.f;
+        }
+
+        const auto damping = rigidbody->btRigidbody_->getLinearDamping();
+
+        if (damping <= 0.0f)
+            return std::numeric_limits<float>::infinity();
+
+        if (damping >= 1.0f)
+            return 0.0f;
+
+        auto velocity = rigidbody->btRigidbody_->getLinearVelocity();
+        velocity.setY(0.0f);  // Ignore vertical velocity for stopping distance calculation
+
+        const auto speed = velocity.length();
+
+        if (speed <= 0.0001f)
+            return 0.0f;
+
+        const auto k = -std::log(1.0f - damping);
+
+        return speed / k;
+    }
+    else
+    {
+        LOG_ERROR << "Rigidbody not found in CalculateStoppingDistance rigidBodyId: " << *rigidBodyId;
+    }
+
+    return 0.f;
+}
 }  // namespace Bullet
 }  // namespace Physics
 }  // namespace GameEngine

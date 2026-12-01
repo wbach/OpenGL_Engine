@@ -174,7 +174,6 @@ void Scene::PostInit()
 
 void Scene::FullUpdate(const Core::Time::Delta& deltaTime)
 {
-    auto dt = Core::Time::Sec(deltaTime);
     if (inputManager_)
     {
         inputManager_->ProcessKeysEvents();

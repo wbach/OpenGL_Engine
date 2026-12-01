@@ -40,6 +40,7 @@ ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Fsm/Fsm.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Logger/Log.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Logger/LoggingLvl.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Logger/LogHelpers.h
+${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Logger/StreamOperators.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Logger/TypeName.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Math/GLM/GLMUtils.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Math/Glm.h
@@ -49,7 +50,6 @@ ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Threading/IThreadSync.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Threading/ThreadSubscriber.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Threading/ThreadSync.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Threading/Worker.h
-${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Time/DeltaTime.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Time/ITimerService.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Time/Stopwatch.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Time/Time.h
@@ -61,7 +61,6 @@ ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Utils/EngineUitls.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Utils/FileSystem/TextureSet.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Utils/md5.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Utils/PoissonDiskSample.h
-${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Utils/StreamOperators.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Utils/Utils.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Serialization/XML/ParseMethods.hpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Serialization/XML/SerializedMethods.hpp

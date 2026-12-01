@@ -89,14 +89,19 @@ void CharacterStatsComponent::Reload()
 }
 void CharacterStatsComponent::ReqisterFunctions()
 {
+    RegisterFunction(FunctionType::OnStart, [this]() { OnStart(); });
+}
+void CharacterStatsComponent::OnStart()
+{
+    if (not faction.empty())
+    {
+        general.faction = Utils::HashString(faction);
+    }
 }
 void CharacterStatsComponent::read(const TreeNode& input)
 {
     // General
     ::Read(input.getChild(CSTR_GENERAL_FACTION), faction);
-    if (not faction.empty())
-        general.faction = Utils::HashString(faction);
-
     ::Read(input.getChild(CSTR_GENERAL_GUILD), general.guild);
     ::Read(input.getChild(CSTR_GENERAL_LEVEL), general.level);
     ::Read(input.getChild(CSTR_GENERAL_EXP), general.exp);

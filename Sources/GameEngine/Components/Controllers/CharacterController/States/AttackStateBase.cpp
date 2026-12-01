@@ -121,7 +121,13 @@ void AttackStateBase::onLeave(const EndAttackEvent&)
 }
 bool AttackStateBase::entryCondition() const
 {
-    return not attackClipNames.empty();
+    auto result = not attackClipNames.empty();
+
+    if (not result)
+    {
+        LOG_DEBUG << "No attack clips available.";
+    }
+    return result;
 }
 const std::optional<std::pair<std::string_view, PlayStateType>> AttackStateBase::getCurrentAnimation() const
 {

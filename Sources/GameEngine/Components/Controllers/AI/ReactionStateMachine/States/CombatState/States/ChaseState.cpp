@@ -1,11 +1,17 @@
+
 #include "ChaseState.h"
 
 #include <Math/GLM/GLMUtils.h>
+
+#include <algorithm>
+#include <cmath>
+#include <limits>
 
 #include "../CombatStateEvents.h"
 #include "GameEngine/Components/Controllers/AI/AIController.h"
 #include "GameEngine/Components/Controllers/CharacterController/CharacterController.h"
 #include "GameEngine/Components/Controllers/CharacterController/CharacterControllerEvents.h"
+#include "GameEngine/Components/Physics/Rigidbody.h"
 #include "GameEngine/Objects/GameObject.h"
 #include "GameEngine/Scene/Navigation/NavigationManager.h"
 
@@ -13,21 +19,28 @@ namespace GameEngine
 {
 namespace Components
 {
+
 ChaseState::ChaseState(CombatStateContext& combatStateContext)
     : combatStateContext{combatStateContext}
 {
 }
+
 void ChaseState::onEnter()
 {
 }
+
 void ChaseState::onEnter(const TargetOutOfRange& event)
 {
+    LOG_DEBUG << "ChaseState: TargetOutOfRange event received. Target: " << (event.target ? event.target->GetName() : "null");
+
     target = event.target;
 }
+
 void ChaseState::update(float deltaTime)
 {
     if (not target)
     {
+        LOG_WARN << "ChaseState: Target is null. Sending TargetLost event to controller.";
         combatStateContext.controller.pushEventToQueue(TargetLost{});
         return;
     }
@@ -35,16 +48,33 @@ void ChaseState::update(float deltaTime)
     const auto currentPos = combatStateContext.gameObject.GetWorldTransform().GetPosition();
     const auto targetPos  = target->GetWorldTransform().GetPosition();
 
-    const auto distance = glm::distance(currentPos, targetPos);
+    const auto distance         = glm::distance(currentPos, targetPos);
+    const auto attackRange      = combatStateContext.controller.getMeleAttackRadius() * 0.75f;
+    const auto stoppingDistance = GetStoppingDistance();
 
-    if (distance <= combatStateContext.controller.getMeleAttackRadius())
+    const auto stoppingRange             = attackRange + stoppingDistance;
+
+    LOG_DEBUG << "ChaseState: Current position: " << currentPos << ", Target position: " << targetPos
+              << ", Distance: " << distance << ", Attack range: " << attackRange << ", Stopping distance: " << stoppingDistance
+              << ", Stopping range: " << stoppingRange;
+
+    if (distance <= stoppingRange)
     {
-        LOG_DEBUG << "InAttack range";
+        LOG_DEBUG << combatStateContext.gameObject.GetName() << ": Reached stopping range of target: " << target->GetName()
+                  << ", Sending TargetInMeleeRangeEvent to controller.";
+
         combatStateContext.controller.pushEventToQueue(TargetInMeleeRangeEvent{.target = target});
+
+        if (isMoving)
+        {
+            combatStateContext.characterController.pushEventToQueue(EndForwardMoveEvent{});
+            isMoving = false;
+        }
+
         return;
     }
-    auto& currentPath = combatStateContext.currentPath;
 
+    auto& currentPath = combatStateContext.currentPath;
     pathUpdateTimer_ -= deltaTime;
 
     if (not combatStateContext.navigationManager.Raycast(currentPos, targetPos))
@@ -84,8 +114,11 @@ void ChaseState::update(float deltaTime)
         }
     }
 }
+
 void ChaseState::moveTo(const vec3& targetPos)
 {
+    LOG_DEBUG << "ChaseState: Moving to target position: " << targetPos;
+
     combatStateContext.characterController.pushEventToQueue(MoveForwardEvent{});
     isMoving = true;
 
@@ -100,5 +133,18 @@ void ChaseState::moveTo(const vec3& targetPos)
         combatStateContext.characterController.pushEventToQueue(RotateTargetEvent{targetRotation});
     }
 }
+
+float ChaseState::GetStoppingDistance() const
+{
+    auto rigidBody = combatStateContext.gameObject.GetComponent<Rigidbody>();
+
+    if (not rigidBody)
+    {
+        LOG_WARN << "ChaseState: Rigidbody component not found on game object: " << combatStateContext.gameObject.GetName();
+        return 0.f;
+    }
+    return rigidBody->CalculateStoppingDistance();
+}
+
 }  // namespace Components
 }  // namespace GameEngine

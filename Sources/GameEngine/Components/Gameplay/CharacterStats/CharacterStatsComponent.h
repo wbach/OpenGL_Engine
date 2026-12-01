@@ -90,6 +90,8 @@ public:
     void ReqisterFunctions() override;
     void Reload() override;
 
+    void OnStart();
+
 public:
     void read(const TreeNode&) override;
     void write(TreeNode&) const override;

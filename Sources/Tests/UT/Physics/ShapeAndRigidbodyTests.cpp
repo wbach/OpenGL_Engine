@@ -55,24 +55,24 @@ TEST_F(ShapeAndRigidbodyTests, ReloadBoxShape)
 {
     Physics::ShapeId shapeId         = idPool.getId();
     Physics::RigidbodyId rigidbodyId = idPool.getId();
-    EXPECT_CALL(*physicsApi, CreateBoxColider(_, _, _)).WillRepeatedly(Return(shapeId));
-    EXPECT_CALL(*physicsApi, CreateRigidbody(_, _, _, _, _, _)).WillRepeatedly(Return(rigidbodyId));
+    EXPECT_CALL(*GetPhysicsApiMock(), CreateBoxColider(_, _, _)).WillRepeatedly(Return(shapeId));
+    EXPECT_CALL(*GetPhysicsApiMock(), CreateRigidbody(_, _, _, _, _, _)).WillRepeatedly(Return(rigidbodyId));
 
     auto container = CreateAndAddGameObjectWithShape<BoxShape>();
 
-    EXPECT_CALL(*physicsApi, RemoveShape(shapeId));
-    EXPECT_CALL(*physicsApi, RemoveRigidBody(rigidbodyId));
+    EXPECT_CALL(*GetPhysicsApiMock(), RemoveShape(shapeId));
+    EXPECT_CALL(*GetPhysicsApiMock(), RemoveRigidBody(rigidbodyId));
 
     Physics::ShapeId shapeIdAfterReload         = idPool.getId();
     Physics::RigidbodyId rigidbodyIdAfterReload = idPool.getId();
-    EXPECT_CALL(*physicsApi, CreateBoxColider(_, _, _)).WillRepeatedly(Return(shapeIdAfterReload));
-    EXPECT_CALL(*physicsApi, CreateRigidbody(_, _, _, _, _, _)).WillRepeatedly(Return(rigidbodyIdAfterReload));
+    EXPECT_CALL(*GetPhysicsApiMock(), CreateBoxColider(_, _, _)).WillRepeatedly(Return(shapeIdAfterReload));
+    EXPECT_CALL(*GetPhysicsApiMock(), CreateRigidbody(_, _, _, _, _, _)).WillRepeatedly(Return(rigidbodyIdAfterReload));
 
     LOG_DEBUG << "Reload shape";
     container.shape.Reload();
 
-    EXPECT_CALL(*physicsApi, RemoveShape(shapeIdAfterReload));
-    EXPECT_CALL(*physicsApi, RemoveRigidBody(rigidbodyIdAfterReload));
+    EXPECT_CALL(*GetPhysicsApiMock(), RemoveShape(shapeIdAfterReload));
+    EXPECT_CALL(*GetPhysicsApiMock(), RemoveRigidBody(rigidbodyIdAfterReload));
 
     LOG_DEBUG << "End test";
 }
@@ -81,13 +81,13 @@ TEST_F(ShapeAndRigidbodyTests, RemoveShapeIfRigidbodyStillExist)
 {
     Physics::ShapeId shapeId         = idPool.getId();
     Physics::RigidbodyId rigidbodyId = idPool.getId();
-    EXPECT_CALL(*physicsApi, CreateBoxColider(_, _, _)).WillRepeatedly(Return(shapeId));
-    EXPECT_CALL(*physicsApi, CreateRigidbody(_, _, _, _, _, _)).WillRepeatedly(Return(rigidbodyId));
+    EXPECT_CALL(*GetPhysicsApiMock(), CreateBoxColider(_, _, _)).WillRepeatedly(Return(shapeId));
+    EXPECT_CALL(*GetPhysicsApiMock(), CreateRigidbody(_, _, _, _, _, _)).WillRepeatedly(Return(rigidbodyId));
 
     auto container = CreateAndAddGameObjectWithShape<BoxShape>();
 
-    EXPECT_CALL(*physicsApi, RemoveShape(shapeId));
-    EXPECT_CALL(*physicsApi, RemoveRigidBody(rigidbodyId));
+    EXPECT_CALL(*GetPhysicsApiMock(), RemoveShape(shapeId));
+    EXPECT_CALL(*GetPhysicsApiMock(), RemoveRigidBody(rigidbodyId));
 
     container.shape.CleanUp();
     container.gameObject.RemoveComponent<BoxShape>();
@@ -102,13 +102,13 @@ TEST_F(ShapeAndRigidbodyTests, RemoveRigidbodyIfShapeStillExist)
 {
     Physics::ShapeId shapeId         = idPool.getId();
     Physics::RigidbodyId rigidbodyId = idPool.getId();
-    EXPECT_CALL(*physicsApi, CreateBoxColider(_, _, _)).WillRepeatedly(Return(shapeId));
-    EXPECT_CALL(*physicsApi, CreateRigidbody(_, _, _, _, _, _)).WillRepeatedly(Return(rigidbodyId));
+    EXPECT_CALL(*GetPhysicsApiMock(), CreateBoxColider(_, _, _)).WillRepeatedly(Return(shapeId));
+    EXPECT_CALL(*GetPhysicsApiMock(), CreateRigidbody(_, _, _, _, _, _)).WillRepeatedly(Return(rigidbodyId));
 
     auto container = CreateAndAddGameObjectWithShape<BoxShape>();
 
-    EXPECT_CALL(*physicsApi, RemoveShape(shapeId));
-    EXPECT_CALL(*physicsApi, RemoveRigidBody(rigidbodyId));
+    EXPECT_CALL(*GetPhysicsApiMock(), RemoveShape(shapeId));
+    EXPECT_CALL(*GetPhysicsApiMock(), RemoveRigidBody(rigidbodyId));
 
     container.rigidBody.CleanUp();
     container.gameObject.RemoveComponent<Rigidbody>();
@@ -122,11 +122,11 @@ TEST_F(ShapeAndRigidbodyTests, RemoveRigidbodyIfShapeStillExist)
 TEST_F(ShapeAndRigidbodyTests, StabilityTestAddRemoveManyObjects)
 {
     scene->Start();
-    EXPECT_CALL(*physicsApi, CreateBoxColider(_, _, _)).WillRepeatedly(Return(idPool.getId()));
-    EXPECT_CALL(*physicsApi, CreateRigidbody(_, _, _, _, _, _)).WillRepeatedly(Return(idPool.getId()));
-    EXPECT_CALL(*physicsApi, RemoveShape(_)).Times(AtLeast(1));
-    EXPECT_CALL(*physicsApi, RemoveRigidBody(_)).Times(AtLeast(1));
-    EXPECT_CALL(*physicsApi, SetAngularFactor(_, Matcher<const vec3&>(_))).Times(AtLeast(1));
+    EXPECT_CALL(*GetPhysicsApiMock(), CreateBoxColider(_, _, _)).WillRepeatedly(Return(idPool.getId()));
+    EXPECT_CALL(*GetPhysicsApiMock(), CreateRigidbody(_, _, _, _, _, _)).WillRepeatedly(Return(idPool.getId()));
+    EXPECT_CALL(*GetPhysicsApiMock(), RemoveShape(_)).Times(AtLeast(1));
+    EXPECT_CALL(*GetPhysicsApiMock(), RemoveRigidBody(_)).Times(AtLeast(1));
+    EXPECT_CALL(*GetPhysicsApiMock(), SetAngularFactor(_, Matcher<const vec3&>(_))).Times(AtLeast(1));
 
     std::atomic_bool isrunning{true};
     std::thread removalThread(

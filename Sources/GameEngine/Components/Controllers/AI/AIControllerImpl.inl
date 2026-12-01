@@ -14,7 +14,7 @@ namespace Components
 {
 struct AIController::Impl
 {
-    std::unique_ptr<ActionStateMachine> stateMachine_;
+    std::unique_ptr<ActionStateMachine> actionStateMachine_;
     std::unique_ptr<IntentStateMachine> intentStateMachine_;
     std::unique_ptr<AIControllerContext> controllerContext_;
     std::unique_ptr<IntentContext> intentContext_;
@@ -23,7 +23,8 @@ struct AIController::Impl
 
     void CleanUp()
     {
-        stateMachine_.reset();
+        actionStateMachine_.reset();
+        intentStateMachine_.reset();
     }
 };
 }  // namespace Components

@@ -75,7 +75,8 @@ std::vector<vec3> GridNavigation::CalculatePath(const vec3& startPos, const vec3
 
     if (startIdx == -1 or targetIdx == -1)
     {
-        LOG_WARN << "Get index failure";
+        LOG_WARN << "Get index failure for startPos: " << startPos.x << "," << startPos.z << " or targetPos: " << targetPos.x
+                 << "," << targetPos.z;
         return {};
     }
 

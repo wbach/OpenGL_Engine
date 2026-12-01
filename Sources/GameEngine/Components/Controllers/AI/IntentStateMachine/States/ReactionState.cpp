@@ -15,8 +15,9 @@ ReactionState::ReactionState(IntentContext& intentContext)
                                                      .characterController = intentContext.characterController,
                                                      .currentPath         = intentContext.currentPath}}
 {
-    reactionStateMachine_ = std::make_unique<ReactionStateMachine>(
-        PassiveState{}, SuspiciousState{}, CombatState{*reactionStateContext_}, SurrenderedState{}, PanicState{}, RetreatState{});
+    reactionStateMachine_ = std::make_unique<ReactionStateMachine>(PassiveState{*reactionStateContext_}, SuspiciousState{},
+                                                                   CombatState{*reactionStateContext_}, SurrenderedState{},
+                                                                   PanicState{*reactionStateContext_}, RetreatState{});
 }
 ReactionState::~ReactionState()
 {
@@ -28,8 +29,11 @@ void ReactionState::onEnter(const ReactionAIEvent& reactionEvent)
 {
     handleEvent(reactionEvent);
 }
-void ReactionState::update(float)
+void ReactionState::update(float dt)
 {
+    LOG_DEBUG << "ReactionState::update";
+    if (reactionStateMachine_)
+        std::visit([&](auto statePtr) { statePtr->update(dt); }, reactionStateMachine_->currentState);
 }
 void ReactionState::onLeave()
 {

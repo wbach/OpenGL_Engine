@@ -2,7 +2,6 @@
 
 #include <charconv>
 
-
 float Get::Float(const std::string& line)
 {
     return std::stof(line);

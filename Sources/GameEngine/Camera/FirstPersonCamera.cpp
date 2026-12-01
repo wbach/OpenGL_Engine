@@ -36,7 +36,8 @@ void FirstPersonCamera::Update()
         if (glm::length(moveVector) > std::numeric_limits<float>::epsilon())
         {
             moveVector = moveVector * glm::normalize(GetRotation().value_);
-            moveVector = moveVector * defaultCamSpeed * Core::Time::Sec(displayManager_.GetTime().deltaTimeNoModified);  // for freecam
+            moveVector =
+                moveVector * defaultCamSpeed * Core::Time::Sec(displayManager_.GetTime().deltaTimeNoModified);  // for freecam
             IncreasePosition(moveVector);
         }
     }

@@ -75,6 +75,11 @@ public:
     std::vector<IdType> getObjectsInBox(const vec3&, const vec3&) const override;
     MaybeId subscribeForRigidbodyRemove(const RigidbodyId&, std::function<void()>) override;
     void unsubscribeForRigidbodyRemove(IdType) override;
+    float getLinearDamping(const RigidbodyId&) const override;
+    float getAngularDamping(const RigidbodyId&) const override;
+    void setLinearDamping(const RigidbodyId&, float) override;
+    void setAngularDamping(const RigidbodyId&, float) override;
+    float CalculateStoppingDistance(const RigidbodyId&) const override;
 
 private:
     void createWorld();

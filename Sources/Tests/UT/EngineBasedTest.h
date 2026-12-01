@@ -18,6 +18,7 @@
 #include "Tests/Mocks/Api/InputManagerMock.h"
 #include "Tests/Mocks/Api/WindowApiMock.hpp"
 #include "Tests/Mocks/MockThreadSync.h"
+#include "Tests/Mocks/Physics/FakePhysicsApi.h"
 #include "Tests/Mocks/Physics/PhysicsApiMock.h"
 #include "Tests/Mocks/Renderers/RendererFactoryMock.h"
 #include "Tests/Mocks/Resources/ModelLoaderFactoryMock.h"
@@ -29,7 +30,7 @@ using namespace GameEngine::Components;
 class EngineBasedTest : public ::testing::Test
 {
 public:
-    EngineBasedTest();
+    EngineBasedTest(bool useFakePhysics = false);
     virtual ~EngineBasedTest();
 
     void SetUp() override;
@@ -46,9 +47,19 @@ public:
     GraphicsApiMock* graphicsApi;
     GraphicsApi::WindowApiMock windowApiMock;
     RendererFactoryMock* rendererFactory;
-    PhysicsApiMock* physicsApi;
+
     LoaderMock* modelLoaderMock;
     TextureLoaderMock* textureLoader;
     Scene* scene;
     ICamera* camera;
+    bool useFakePhysics = false;
+
+    void Update(Core::Time::Delta);
+
+    PhysicsApiMock* GetPhysicsApiMock() const;
+    FakePhysicsApi* GetFakePhysicsApi() const;
+
+private:
+    PhysicsApiMock* physicsApi{nullptr};
+    FakePhysicsApi* fakePhysicsApi{nullptr};
 };

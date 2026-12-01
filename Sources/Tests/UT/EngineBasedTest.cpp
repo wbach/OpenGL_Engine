@@ -18,7 +18,9 @@
 
 using namespace testing;
 
-EngineBasedTest::EngineBasedTest()
+EngineBasedTest::EngineBasedTest(bool useFakePhysics)
+    : useFakePhysics(useFakePhysics)
+
 {
 }
 
@@ -26,17 +28,31 @@ void EngineBasedTest::SetUp()
 {
     displayModes = {{.w = 640, .h = 480, .refreshRate = 60, .displayIndex = 0}};
     LOG_DEBUG << "EngineBasedTest::Setup";
+
+    std::unique_ptr<GameEngine::Physics::IPhysicsApi> physicsApiMock;
+    if (useFakePhysics)
+    {
+        auto ptr       = std::make_unique<GameEngine::FakePhysicsApi>();
+        fakePhysicsApi = ptr.get();
+        physicsApiMock = std::move(ptr);
+    }
+    else
+    {
+        auto papi      = std::make_unique<PhysicsApiMock>();
+        physicsApi     = papi.get();
+        physicsApiMock = std::move(papi);
+    }
+
     auto graphicsApiMock            = std::make_unique<GraphicsApiMock>();
-    auto physicsApiMock             = std::make_unique<PhysicsApiMock>();
     auto sceneFactoryMock           = std::make_unique<SceneFactoryMock>();
     auto resourceManagerFactoryMock = std::make_unique<ResourceManagerFactoryMock>();
     auto rendererFactoryMock        = std::make_unique<RendererFactoryMock>();
     auto threadSyncMock             = std::make_unique<Utils::Thread::MockThreadSync>();
 
-    threadSync                         = threadSyncMock.get();
-    graphicsApi                        = graphicsApiMock.get();
-    rendererFactory                    = rendererFactoryMock.get();
-    physicsApi                         = physicsApiMock.get();
+    threadSync      = threadSyncMock.get();
+    graphicsApi     = graphicsApiMock.get();
+    rendererFactory = rendererFactoryMock.get();
+
     auto sceneFactoryMockPtr           = sceneFactoryMock.get();
     auto resourceManagerFactoryMockPtr = resourceManagerFactoryMock.get();
 
@@ -126,4 +142,41 @@ void EngineBasedTest::TearDown()
 
     engineContext.reset();
     scene = nullptr;
+}
+void EngineBasedTest::Update(Core::Time::Delta deltaTime)
+{
+    if (scene)
+        scene->FullUpdate(deltaTime);
+    if (fakePhysicsApi)
+        fakePhysicsApi->Simulate(deltaTime);
+}
+GameEngine::PhysicsApiMock* EngineBasedTest::GetPhysicsApiMock() const
+{
+    if (not physicsApi)
+    {
+        if (fakePhysicsApi)
+        {
+            LOG_WARN << "Test is using FakePhysicsApi instead of PhysicsApiMock.";
+        }
+        else
+        {
+            LOG_WARN << "PhysicsApiMock is not initialized.";
+        }
+    }
+    return physicsApi;
+}
+GameEngine::FakePhysicsApi* EngineBasedTest::GetFakePhysicsApi() const
+{
+    if (not fakePhysicsApi)
+    {
+        if (physicsApi)
+        {
+            LOG_WARN << "Test is using PhysicsApiMock instead of FakePhysicsApi.";
+        }
+        else
+        {
+            LOG_WARN << "FakePhysicsApi is not initialized.";
+        }
+    }
+    return fakePhysicsApi;
 }

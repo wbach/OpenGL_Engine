@@ -11,6 +11,7 @@ class PassiveState;
 class CombatState;
 class PanicState;
 class SuspiciousState;
+struct ReactionStateContext;
 
 class PassiveState
     : public Utils::StateMachine::Will<
@@ -23,12 +24,14 @@ class PassiveState
           Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>>
 {
 public:
-    void onEnter()
-    {
-    }
-    void update(float)
-    {
-    }
+    PassiveState(ReactionStateContext&);
+
+    void onEnter();
+    void onEnter(const ThreatCleared&);
+    void update(float);
+
+private:
+    ReactionStateContext& reactionStateContext;
 };
 }  // namespace Components
 }  // namespace GameEngine

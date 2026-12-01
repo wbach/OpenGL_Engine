@@ -19,8 +19,6 @@ public:
     FactionManager();
 
     Attitude getAttitude(uint32_t, uint32_t) const;
-
-private:
     void setupRelation(std::string_view, std::string_view, Attitude);
 
 private:

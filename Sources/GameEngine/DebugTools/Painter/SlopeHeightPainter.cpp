@@ -1,9 +1,9 @@
 #include "SlopeHeightPainter.h"
 
-#include <Time/Time.h>
 #include <Input/InputManager.h>
 #include <Input/KeyCodes.h>
 #include <Logger/Log.h>
+#include <Time/Time.h>
 
 #include "GameEngine/Components/Renderer/Terrain/TerrainRendererComponent.h"
 #include "GameEngine/DebugTools/Painter/HeightPainter.h"

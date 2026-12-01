@@ -21,49 +21,23 @@ void AttackState::onEnter()
     characterControllerEventSubId = combatStateContext.characterController.subscribeForEvent(
         [this](const auto& event)
         {
-            std::visit(visitor{[&](const EndAttackEvent& endAttackEvent) { process(endAttackEvent); },
+            std::visit(visitor{[&](const EndAttackEvent& endAttackEvent) { sendAttackEventToController(); },
                                [&](const auto& e) { LOG_DEBUG << Utils::GetTypeName(e); }},
                        event);
         });
-
-    combatStateContext.characterController.pushEventToQueue(AttackEvent{});
 }
 void AttackState::onEnter(const TargetInMeleeRangeEvent& event)
 {
     target = event.target;
+    sendAttackEventToController();
 }
 void AttackState::onEnter(const TargetInRangeAttackRangeEvent& event)
 {
     target = event.target;
+    sendAttackEventToController();
 }
 void AttackState::update(float)
 {
-}
-void AttackState::process(const EndAttackEvent&)
-{
-    if (not target)
-        return;
-
-    const auto& currentPos = combatStateContext.gameObject.GetWorldTransform().GetPosition();
-    const auto& targetPos  = target->GetWorldTransform().GetPosition();
-    const auto distance    = glm::distance(currentPos, targetPos);
-
-    if (distance <= combatStateContext.controller.getMeleAttackRadius())
-    {
-        LOG_DEBUG << "mele attack";
-        combatStateContext.characterController.pushEventToQueue(AttackEvent{});
-        return;
-    }
-
-    auto maybeRangeAttackRadius = combatStateContext.controller.getRangeAttackRadius();
-    if (maybeRangeAttackRadius and distance <= maybeRangeAttackRadius.value())
-    {
-        LOG_DEBUG << "Range attack";
-        combatStateContext.characterController.pushEventToQueue(AttackEvent{});
-        return;
-    }
-
-    combatStateContext.controller.pushEventToQueue(TargetOutOfRange{});
 }
 void AttackState::onLeave()
 {
@@ -71,5 +45,54 @@ void AttackState::onLeave()
     target = nullptr;
 }
 
+void AttackState::sendAttackEventToController()
+{
+    if (not target)
+    {
+        LOG_WARN << "Target is empty!";
+        combatStateContext.controller.pushEventToQueue(TargetLostEvent{});
+        return;
+    }
+
+    const auto& currentPos = combatStateContext.gameObject.GetWorldTransform().GetPosition();
+    const auto& targetPos  = target->GetWorldTransform().GetPosition();
+    const auto distance    = glm::distance(currentPos, targetPos);
+
+    auto failureCallback = [this]()
+    {
+        LOG_DEBUG << "Attack failed.";
+        combatStateContext.controller.pushEventToQueue(PanicEvent{});
+    };
+
+    LOG_DEBUG << "AttackState: Current position: " << currentPos << ", Target position: " << targetPos
+              << ", Distance: " << distance << ", Melee attack radius: " << combatStateContext.controller.getMeleAttackRadius()
+              << ", Range attack radius: "
+              << (combatStateContext.controller.getRangeAttackRadius() ? std::to_string(combatStateContext.controller.getRangeAttackRadius().value()) : "N/A")
+              << ", Target: " << target->GetName();
+
+    if (distance <= combatStateContext.controller.getMeleAttackRadius())
+    {
+        LOG_DEBUG << "mele attack";
+        combatStateContext.characterController.pushEventToQueue(AttackEvent{
+            .target          = target,
+            .failureCallback = std::move(
+                failureCallback)});  // TO DO: MeleAttackEvent{.target = target}); When implemented in CharacterController
+        return;
+    }
+
+    auto maybeRangeAttackRadius = combatStateContext.controller.getRangeAttackRadius();
+    if (maybeRangeAttackRadius and distance <= maybeRangeAttackRadius.value())
+    {
+        LOG_DEBUG << "Range attack";
+        combatStateContext.characterController.pushEventToQueue(AttackEvent{
+            .target          = target,
+            .failureCallback = std::move(
+                failureCallback)});  // TO DO: RangeAttackEvent{.target = target}); When implemented in CharacterController
+        return;
+    }
+
+    LOG_DEBUG << "Target is out of range.";
+    combatStateContext.controller.pushEventToQueue(TargetOutOfRange{.target = target});
+}
 }  // namespace Components
 }  // namespace GameEngine

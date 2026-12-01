@@ -24,6 +24,8 @@ namespace Components
 namespace
 {
 constexpr char CSTR_MASS[]{"mass"};
+constexpr char CSTR_LINEAR_DAMPING[]{"linearDamping"};
+constexpr char CSTR_ANGULAR_DAMPING[]{"angularDamping"};
 constexpr char CSTR_IS_STATIC[]{"isStatic"};
 constexpr char CSTR_VELOCITY[]{"velocity"};
 constexpr char CSTR_ANGULAR_FACTOR[]{"angularFactor"};
@@ -155,6 +157,9 @@ void Rigidbody::CreateRigidbody()
     {
         f();
     }
+
+    componentContext_.physicsApi_.setLinearDamping(*rigidBodyId_, linearDamping);
+    componentContext_.physicsApi_.setAngularDamping(*rigidBodyId_, angularDamping);
 
     LOG_DEBUG << "[" << thisObject_.GetName() << "] Rigidbody created. Id : " << rigidBodyId_ << " isStatic = " << isStaticObject;
 }
@@ -447,6 +452,8 @@ void Rigidbody::read(const TreeNode& node)
     ::Read(node.getChild(CSTR_NO_CONCTACT_RESPONSE), isNoConctactResponse);
     ::Read(node.getChild(CSTR_COLLISION_SHAPE), collisionShapeName);
     ::Read(node.getChild(CSTR_VELOCITY), velocity);
+    ::Read(node.getChild(CSTR_LINEAR_DAMPING), linearDamping);
+    ::Read(node.getChild(CSTR_ANGULAR_DAMPING), angularDamping);
 
     vec3 angularFactor(1.f);
     const auto& angularFactorNode = node.getChild(CSTR_ANGULAR_FACTOR);
@@ -472,6 +479,8 @@ void Rigidbody::write(TreeNode& node) const
     ::write(node.addChild(CSTR_COLLISION_SHAPE), collisionShapeName);
     ::write(node.addChild(CSTR_ANGULAR_FACTOR), angularFactor);
     ::write(node.addChild(CSTR_VELOCITY), velocity);
+    ::write(node.addChild(CSTR_LINEAR_DAMPING), linearDamping);
+    ::write(node.addChild(CSTR_ANGULAR_DAMPING), angularDamping);
 }
 void Rigidbody::Activate()
 {
@@ -480,6 +489,43 @@ void Rigidbody::Activate()
 void Rigidbody::Deactivate()
 {
     RemoveRigidbody();
+}
+float Rigidbody::getLinearDamping() const
+{
+    if (not rigidBodyId_)
+        return linearDamping;
+
+    return componentContext_.physicsApi_.getLinearDamping(*rigidBodyId_);
+}
+float Rigidbody::getAngularDamping() const
+{
+    if (not rigidBodyId_)
+        return angularDamping;
+
+    return componentContext_.physicsApi_.getAngularDamping(*rigidBodyId_);
+}
+void Rigidbody::setLinearDamping(float damping)
+{
+    linearDamping = damping;
+    if (rigidBodyId_)
+    {
+        componentContext_.physicsApi_.setLinearDamping(*rigidBodyId_, damping);
+    }
+}
+void Rigidbody::setAngularDamping(float damping)
+{
+    angularDamping = damping;
+    if (rigidBodyId_)
+    {
+        componentContext_.physicsApi_.setAngularDamping(*rigidBodyId_, damping);
+    }
+}
+float Rigidbody::CalculateStoppingDistance() const
+{
+    if (not rigidBodyId_)
+        return 0.f;
+
+    return componentContext_.physicsApi_.CalculateStoppingDistance(*rigidBodyId_);
 }
 }  // namespace Components
 }  // namespace GameEngine

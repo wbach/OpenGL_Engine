@@ -221,6 +221,7 @@ void MoveStateBase::moveRigidbody()
 {
     if (not context_.moveController.isMoving())
     {
+        LOG_DEBUG << "MoveStateBase::moveRigidbody: Not moving, setting velocity to zero.";
         return;
     }
 
@@ -230,12 +231,14 @@ void MoveStateBase::moveRigidbody()
 
     if (moveSpeed < 0.00001f)
     {
+        LOG_DEBUG << "MoveStateBase::moveRigidbody: Move speed is too low, setting velocity to zero.";
         return;
     }
 
     auto& rigidbody     = context_.rigidbody;
     auto targetVelocity = rigidbody.GetRotation() * moveDirection * moveSpeed;
     targetVelocity.y    = rigidbody.GetVelocity().y;
+    LOG_DEBUG << "MoveStateBase::moveRigidbody: Setting target velocity: " << targetVelocity;
     rigidbody.SetVelocity(targetVelocity);
 }
 

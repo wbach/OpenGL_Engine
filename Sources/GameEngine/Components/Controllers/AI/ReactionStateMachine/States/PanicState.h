@@ -10,6 +10,7 @@ namespace Components
 class PassiveState;
 class CombatState;
 class RetreatState;
+struct ReactionStateContext;
 
 class PanicState
     : public Utils::StateMachine::Will<Utils::StateMachine::On<ThreatCleared, Utils::StateMachine::TransitionTo<PassiveState>>,
@@ -17,12 +18,13 @@ class PanicState
                                        Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>>
 {
 public:
-    void onEnter()
-    {
-    }
-    void update(float)
-    {
-    }
+    PanicState(ReactionStateContext&);
+    void onEnter();
+    void update(float);
+
+private:
+    ReactionStateContext& reactionStateContext;
+    std::optional<vec3> targetPosition;
 };
 }  // namespace Components
 }  // namespace GameEngine

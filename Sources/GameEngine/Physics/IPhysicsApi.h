@@ -65,7 +65,7 @@ class IPhysicsApi
 {
 public:
     virtual ~IPhysicsApi()                                                                          = default;
-    virtual void Simulate(const Core::Time::Delta&)                                            = 0;
+    virtual void Simulate(const Core::Time::Delta&)                                                 = 0;
     virtual const GraphicsApi::LineMesh& DebugDraw(const vec3&)                                     = 0;
     virtual void EnableSimulation()                                                                 = 0;
     virtual void DisableSimulation()                                                                = 0;
@@ -106,6 +106,11 @@ public:
     virtual void celarCollisionCallback(const CollisionSubId&)                                      = 0;
     virtual std::optional<BoundingBox> getBoundingBox(const RigidbodyId&) const                     = 0;
     virtual std::vector<IdType> getObjectsInBox(const vec3&, const vec3&) const                     = 0;
+    virtual float getLinearDamping(const RigidbodyId&) const                                        = 0;
+    virtual float getAngularDamping(const RigidbodyId&) const                                       = 0;
+    virtual void setLinearDamping(const RigidbodyId&, float)                                        = 0;
+    virtual void setAngularDamping(const RigidbodyId&, float)                                       = 0;
+    virtual float CalculateStoppingDistance(const RigidbodyId&) const                               = 0;
 };
 
 using IPhysicsApiPtr = std::shared_ptr<IPhysicsApi>;

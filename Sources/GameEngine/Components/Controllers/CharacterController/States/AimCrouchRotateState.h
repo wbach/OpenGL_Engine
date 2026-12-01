@@ -28,6 +28,8 @@ class AimCrouchRotateState
           Utils::StateMachine::On<MoveRightEvent, Utils::StateMachine::TransitionTo<AimCrouchWalkAndRotateState>>,
           Utils::StateMachine::On<WeaponStateEvent, Utils::StateMachine::TransitionTo<CrouchRotateArmedChangeState>>,
           Utils::StateMachine::On<AttackEvent, Utils::StateMachine::TransitionTo<RecoilCrouchRotateState>>,
+          Utils::StateMachine::On<MeleeAttackEvent, Utils::StateMachine::TransitionTo<RecoilCrouchRotateState>>,
+          Utils::StateMachine::On<RangeAttackEvent, Utils::StateMachine::TransitionTo<RecoilCrouchRotateState>>,
           Utils::StateMachine::On<EndRotationEvent, Utils::StateMachine::TransitionTo<AimCrouchState>>,
           Utils::StateMachine::On<CrouchChangeStateEvent, Utils::StateMachine::TransitionTo<AimRotateState>>,
           Utils::StateMachine::On<StartFallingEvent, Utils::StateMachine::TransitionTo<FallingState>>,

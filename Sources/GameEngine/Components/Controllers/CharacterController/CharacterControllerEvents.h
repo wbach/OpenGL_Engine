@@ -7,6 +7,7 @@
 
 namespace GameEngine
 {
+class GameObject;
 struct MoveEvent
 {
 };
@@ -86,6 +87,16 @@ struct DodgeEndEvent
 };
 struct AttackEvent
 {
+    GameObject* target{nullptr};
+    std::function<void()> failureCallback{nullptr};
+};
+struct MeleeAttackEvent
+{
+    GameObject* target{nullptr};
+};
+struct RangeAttackEvent
+{
+    GameObject* target{nullptr};
 };
 struct EndAttackEvent
 {
@@ -155,8 +166,9 @@ using CharacterControllerEvent =
     std::variant<MoveEvent, MoveForwardEvent, MoveBackwardEvent, MoveLeftEvent, MoveRightEvent, WalkChangeStateEvent,
                  SprintStateChangeEvent, EndForwardMoveEvent, EndBackwardMoveEvent, RotateLeftEvent, RotateRightEvent,
                  RotateTargetEvent, EndRotationEvent, JumpEvent, JumpConfirmEvent, GroundDetectionEvent, AttackEvent,
-                 EndAttackEvent, DeathEvent, WeaponStateEvent, EquipEndStateEvent, DisarmEndStateEvent, DrawArrowEvent,
-                 ReloadArrowEvent, AimStartEvent, AimStopEvent, EndMoveLeftEvent, EndMoveRightEvent, CrouchChangeStateEvent,
-                 ChangeAnimEvent, StartFallingEvent, DodgeDiveEvent, DodgeForwardEvent, DodgeBackwardEvent, DodgeLeftEvent,
-                 DodgeRightEvent, DodgeEndEvent, StartDialogEvent, EndDialogEvent, AnimationPlayEndEvent, HurtEvent>;
+                 MeleeAttackEvent, RangeAttackEvent, EndAttackEvent, DeathEvent, WeaponStateEvent, EquipEndStateEvent,
+                 DisarmEndStateEvent, DrawArrowEvent, ReloadArrowEvent, AimStartEvent, AimStopEvent, EndMoveLeftEvent,
+                 EndMoveRightEvent, CrouchChangeStateEvent, ChangeAnimEvent, StartFallingEvent, DodgeDiveEvent, DodgeForwardEvent,
+                 DodgeBackwardEvent, DodgeLeftEvent, DodgeRightEvent, DodgeEndEvent, StartDialogEvent, EndDialogEvent,
+                 AnimationPlayEndEvent, HurtEvent>;
 }  // namespace GameEngine

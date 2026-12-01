@@ -169,7 +169,8 @@ void RoutineComponent::Update()
         std::visit([&](auto e) { stateMachine_->handle(e); }, event);
     }
 
-    std::visit([&](auto statePtr) { statePtr->update(Core::Time::Sec(componentContext_.time_.deltaTime)); }, stateMachine_->currentState);
+    std::visit([&](auto statePtr) { statePtr->update(Core::Time::Sec(componentContext_.time_.deltaTime)); },
+               stateMachine_->currentState);
 }
 
 void RoutineComponent::RegisterProfession(ProfessionComponent& component)
@@ -221,7 +222,7 @@ void RoutineComponent::HandleEvent(const RoutineAIEvent& event)
     {
         auto passEventToMachine = [&](const auto& e)
         {
-            LOG_DEBUG << Utils::GetTypeName(e);
+            LOG_DEBUG << Utils::GetTypeName(e) << " current state : " << stateMachine_->getCurrentStateName();
             stateMachine_->handle(e);
         };
         std::visit(passEventToMachine, event);

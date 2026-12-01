@@ -1337,9 +1337,9 @@ void MainFrame::CreateToolBarForEngine()
 
 void MainFrame::UpdateTimeOnToolbar()
 {
-    const auto hms = canvas->GetScene().GetDayNightCycle().GetHourMinuteSecond();
-    const int hour   = static_cast<int>(hms.hours().count());
-    const int minute = static_cast<int>(hms.minutes().count());
+    const auto hms         = canvas->GetScene().GetDayNightCycle().GetHourMinuteSecond();
+    const int hour         = static_cast<int>(hms.hours().count());
+    const int minute       = static_cast<int>(hms.minutes().count());
     const int totalMinutes = hour * 60 + minute;
     LOG_DEBUG << "hour: " << hour << " minute: " << minute;
 

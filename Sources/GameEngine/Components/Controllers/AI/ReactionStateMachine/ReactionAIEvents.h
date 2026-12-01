@@ -44,6 +44,10 @@ struct PathBlocked
 {
 };
 
+struct PanicEvent
+{
+};
+
 struct ThreatCleared
 {
 };
@@ -54,7 +58,7 @@ struct ScheduleUpdated
 };
 
 using ReactionAIEvent = std::variant<DamageTaken, TargetSpotted, NoiseHeard, TargetLost, LowHealthReached, MoraleBroken,
-                                     PathBlocked, ThreatCleared, ScheduleUpdated>;
+                                     PathBlocked, ThreatCleared, ScheduleUpdated, PanicEvent>;
 
 }  // namespace Components
 }  // namespace GameEngine

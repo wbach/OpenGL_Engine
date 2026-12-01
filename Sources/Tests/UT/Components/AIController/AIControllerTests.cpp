@@ -1,3 +1,4 @@
+#include <GameEngine/Components/Animation/Animator.h>
 #include <GameEngine/Components/Controllers/AI/AIController.h>
 #include <GameEngine/Components/Controllers/AI/Professions/ScoutProfessionComponent.h>
 #include <GameEngine/Components/Controllers/AI/ReactionStateMachine/States/CombatState/CombatState.h>
@@ -7,10 +8,12 @@
 #include <GameEngine/Components/Gameplay/HealthComponent.h>
 #include <GameEngine/Components/Physics/CapsuleShape.h>
 #include <GameEngine/Components/Physics/Rigidbody.h>
+#include <GameEngine/Components/Renderer/Terrain/TerrainRendererComponent.h>
 #include <GameEngine/Time/DayNightCycle.h>
 #include <Time/Time.h>
 
 #include <GameEngine/Components/Controllers/AI/AIControllerImpl.inl>
+#include <GameEngine/Components/Renderer/Entity/RendererComponent.hpp>
 
 #include "Tests/UT/EngineBasedTest.h"
 
@@ -27,12 +30,16 @@ const Core::Time::HourMinuteSecond WORK_START{Core::Time::MakeTime(6, 0, 0)};
 
 struct AIControllerTests : public EngineBasedTest
 {
+    AIControllerTests()
+        : EngineBasedTest(true)
+    {
+    }
     void SimulateTimeSteps(int steps)
     {
         PrintCurrentTime();
         for (int i = 0; i < steps; ++i)
         {
-            scene->FullUpdate(deltaTime);
+            Update(deltaTime);
         }
         PrintCurrentTime();
     }
@@ -64,7 +71,7 @@ struct AIControllerTests : public EngineBasedTest
 
         for (int i = 0; i < steps; ++i)
         {
-            scene->FullUpdate(deltaTime);
+            Update(deltaTime);
             PrintCurrentTime();
 
             if (routine_->GetCurrentBehaviorState() != expectedRoutineState)
@@ -119,14 +126,20 @@ struct AIControllerTests : public EngineBasedTest
     {
         auto gameObject = scene->CreateGameObject("SUT");
 
-        gameObject->AddComponent<CharacterController>();
-        gameObject->AddComponent<Rigidbody>();
         gameObject->AddComponent<CapsuleShape>();
+        gameObject->AddComponent<RendererComponent>();
 
-        stats_      = &gameObject->AddComponent<CharacterStatsComponent>();
-        routine_    = &gameObject->AddComponent<RoutineComponent>();
-        profession_ = &gameObject->AddComponent<ScoutProfessionComponent>();
-        sut_        = &gameObject->AddComponent<AIController>();
+        auto& rigidbody = gameObject->AddComponent<Rigidbody>();
+        rigidbody.setLinearDamping(10.f);
+
+        characterController = &gameObject->AddComponent<CharacterController>();
+        animator_           = &gameObject->AddComponent<Animator>();
+        stats_              = &gameObject->AddComponent<CharacterStatsComponent>();
+        routine_            = &gameObject->AddComponent<RoutineComponent>();
+        profession_         = &gameObject->AddComponent<ScoutProfessionComponent>();
+        sut_                = &gameObject->AddComponent<AIController>();
+
+        stats_->faction = "OldCamp";
 
         scene->AddGameObject(std::move(gameObject));
         scene->ProcessEvents();
@@ -139,8 +152,6 @@ struct AIControllerTests : public EngineBasedTest
                                       .behaviorState = AIBehaviorState::Work});
         routine_->InitializeStateMachine();
 
-        auto& dnc = scene->GetDayNightCycle();
-        dnc.SetDayLengthInSeconds(SECONDS_PER_DAY);
         scene->Start();
 
         const auto& impl = sut_->getImpl();
@@ -150,19 +161,81 @@ struct AIControllerTests : public EngineBasedTest
         EXPECT_TRUE(reactionState->isCurrentStateOfType<PassiveState>());
     }
 
+    void PrepareScene()
+    {
+        auto& dnc = scene->GetDayNightCycle();
+        dnc.SetDayLengthInSeconds(SECONDS_PER_DAY);
+        PrepareTerrainObject();
+    }
+
     void SetUp() override
     {
         EngineBasedTest::SetUp();
+
+        PrepareScene();
         PrepareSut();
+        Update(Core::Time::Delta::zero());
         PrintCurrentTime();
         LOG_DEBUG << "Test case started.";
     }
 
+    void PrepareFullCycle()
+    {
+        routine_->ClearSteps();
+        routine_->AddStep(RoutineStep{.startHour = 7, .startMinute = 0, .behaviorState = AIBehaviorState::Eat});
+        routine_->AddStep(RoutineStep{.startHour = 7, .startMinute = 15, .behaviorState = AIBehaviorState::Work});
+        routine_->AddStep(RoutineStep{.startHour = 12, .startMinute = 0, .behaviorState = AIBehaviorState::Eat});
+        routine_->AddStep(RoutineStep{.startHour = 12, .startMinute = 15, .behaviorState = AIBehaviorState::Work});
+        routine_->AddStep(RoutineStep{.startHour = 15, .startMinute = 0, .behaviorState = AIBehaviorState::Rest});
+        routine_->AddStep(RoutineStep{.startHour = 21, .startMinute = 0, .behaviorState = AIBehaviorState::Sleep});
+    }
+
+    GameObject* CreateEnemyGameObject()
+    {
+        auto gameObject    = scene->CreateGameObject("Enemy");
+        auto gameObjectPtr = gameObject.get();
+        gameObject->AddComponent<CharacterController>();
+        gameObject->AddComponent<Rigidbody>();
+        gameObject->AddComponent<CapsuleShape>();
+        gameObject->AddComponent<HealthComponent>();
+        gameObject->AddComponent<Animator>();
+        gameObject->AddComponent<RendererComponent>();
+        gameObject->AddComponent<CharacterStatsComponent>().faction = "NewCamp";
+        scene->AddGameObject(std::move(gameObject));
+        scene->ProcessEvents();
+        return gameObjectPtr;
+    }
+
+    void PrepareTerrainObject()
+    {
+        if (scene->GetGameObject("Terrain"))
+        {
+            LOG_DEBUG << "Terrain object already exists in the scene.";
+            return;
+        }
+
+        auto terrainObject     = scene->CreateGameObject("Terrain");
+        auto& terrainComponent = terrainObject->AddComponent<TerrainRendererComponent>();
+        Utils::Image heightMapImage(2048, 2048, 1);
+        heightMapImage.allocateImage<float>();
+        float tiledSize = 10.f;
+        heightMap_      = std::make_unique<HeightMap>(*graphicsApi, TextureParameters{}, File{}, std::move(heightMapImage));
+        terrainComponent.setTexture(*heightMap_, tiledSize, TerrainTextureType::heightmap);
+
+        terrainObject->SetLayer(static_cast<uint32_t>(Layer::Terrain));
+        terrainObject->SetWorldScale(vec3(1000));
+        scene->AddGameObject(std::move(terrainObject));
+        scene->ProcessEvents();
+    }
+
+    Animator* animator_{nullptr};
     AIController* sut_{nullptr};
+    CharacterController* characterController{nullptr};
     CharacterStatsComponent* stats_{nullptr};
     RoutineComponent* routine_{nullptr};
     ReactionState* reactionState{nullptr};
     ScoutProfessionComponent* profession_{nullptr};
+    std::unique_ptr<HeightMap> heightMap_{nullptr};
     Core::Time::Delta deltaTime{Core::Time::Ms(1000)};
 };
 
@@ -181,13 +254,7 @@ TEST_F(AIControllerTests, Routine_SleepToWork)
 
 TEST_F(AIControllerTests, FullDayCycle_AllFourStates)
 {
-    routine_->ClearSteps();
-    routine_->AddStep(RoutineStep{.startHour = 7, .startMinute = 0, .behaviorState = AIBehaviorState::Eat});
-    routine_->AddStep(RoutineStep{.startHour = 7, .startMinute = 15, .behaviorState = AIBehaviorState::Work});
-    routine_->AddStep(RoutineStep{.startHour = 12, .startMinute = 0, .behaviorState = AIBehaviorState::Eat});
-    routine_->AddStep(RoutineStep{.startHour = 12, .startMinute = 15, .behaviorState = AIBehaviorState::Work});
-    routine_->AddStep(RoutineStep{.startHour = 15, .startMinute = 0, .behaviorState = AIBehaviorState::Rest});
-    routine_->AddStep(RoutineStep{.startHour = 21, .startMinute = 0, .behaviorState = AIBehaviorState::Sleep});
+    PrepareFullCycle();
 
     SetHour(Core::Time::MakeTime(6, 0, 0));
     SimulateTimeStepsToTime(Core::Time::MakeTime(6, 59, 59), AIBehaviorState::Sleep);
@@ -229,12 +296,7 @@ TEST_F(AIControllerTests, InterruptRoutineByDamageTakenEventAndBackWhenTargetLos
     ASSERT_EQ(routine_->GetCurrentBehaviorState(), AIBehaviorState::Rest);
     EXPECT_TRUE(routine_->IsRoutineStateOfType<RestState>());
 
-    auto gameObject    = scene->CreateGameObject("Enemy");
-    auto gameObjectPtr = gameObject.get();
-    scene->AddGameObject(std::move(gameObject));
-    scene->ProcessEvents();
-
-    sut_->pushEventToQueue(DamageTaken{.target = gameObjectPtr});
+    sut_->pushEventToQueue(DamageTaken{.target = CreateEnemyGameObject()});
     SimulateTimeSteps(1);
 
     EXPECT_TRUE(routine_->IsRoutineStateOfType<SuspendedState>());
@@ -244,5 +306,87 @@ TEST_F(AIControllerTests, InterruptRoutineByDamageTakenEventAndBackWhenTargetLos
     SimulateTimeSteps(1);
 
     EXPECT_TRUE(routine_->IsRoutineStateOfType<RestState>());
+    EXPECT_TRUE(reactionState->isCurrentStateOfType<PassiveState>());
+}
+
+TEST_F(AIControllerTests, InterruptRoutineByTargetSpotedEventAndPanicWhenCannotAttack)
+{
+    // If animations are empty then should be panic
+    characterController->animationClipsNames_.disarmed.attack.clear();
+    characterController->animationClipsNames_.armed.attack.clear();
+
+    PrepareFullCycle();
+
+    SetHour(Core::Time::MakeTime(8, 13, 59));
+    SimulateTimeSteps(1);
+
+    sut_->GetParentGameObject().SetWorldPosition(vec3(0));
+
+    profession_->detectionRadius = 10.0f;
+    profession_->targetingMode   = ScoutProfessionComponent::AITargetingMode::AttackEverythingExceptSameRace;
+    deltaTime                    = Core::Time::Delta{Core::Time::Ms(33)};
+
+    EXPECT_TRUE(routine_->IsRoutineStateOfType<WorkState>());
+    auto enemy = CreateEnemyGameObject();
+    enemy->SetWorldPosition(vec3(5, 0, 0));
+    SimulateTimeSteps(2);
+
+    EXPECT_TRUE(routine_->IsRoutineStateOfType<SuspendedState>());
+    EXPECT_TRUE(reactionState->isCurrentStateOfType<CombatState>());
+
+    const int maxSteps = 10000;
+    for (int i = 0; i < maxSteps; ++i)
+    {
+        Update(deltaTime);
+
+        if (reactionState->isCurrentStateOfType<PanicState>())
+        {
+            break;
+        }
+    }
+
+    enemy->SetWorldPosition(vec3(100, 0, 0));
+
+    for (int i = 0; i < maxSteps; ++i)
+    {
+        Update(Core::Time::Ms(100));
+
+        if (reactionState->isCurrentStateOfType<PassiveState>())
+        {
+            break;
+        }
+    }
+
+    Update(deltaTime);
+    EXPECT_TRUE(routine_->IsRoutineStateOfType<WorkState>());
+}
+
+TEST_F(AIControllerTests, InterruptRoutineByTargetSpotedEventAndBackWhenTargetLost)
+{
+    PrepareFullCycle();
+
+    SetHour(Core::Time::MakeTime(8, 13, 59));
+    SimulateTimeSteps(1);
+
+    sut_->GetParentGameObject().SetWorldPosition(vec3(0));
+
+    profession_->detectionRadius = 10.0f;
+    profession_->targetingMode   = ScoutProfessionComponent::AITargetingMode::AttackEverythingExceptSameRace;
+    deltaTime                    = Core::Time::Delta{Core::Time::Ms(33)};
+
+    EXPECT_TRUE(routine_->IsRoutineStateOfType<WorkState>());
+    auto enemy = CreateEnemyGameObject();
+    enemy->SetWorldPosition(vec3(5, 0, 0));
+    SimulateTimeSteps(2);
+
+    EXPECT_TRUE(routine_->IsRoutineStateOfType<SuspendedState>());
+    EXPECT_TRUE(reactionState->isCurrentStateOfType<CombatState>());
+
+    SimulateTimeSteps(100);
+
+    enemy->SetWorldPosition(vec3(100, 0, 0));
+    SimulateTimeSteps(1);
+
+    EXPECT_TRUE(routine_->IsRoutineStateOfType<WorkState>());
     EXPECT_TRUE(reactionState->isCurrentStateOfType<PassiveState>());
 }

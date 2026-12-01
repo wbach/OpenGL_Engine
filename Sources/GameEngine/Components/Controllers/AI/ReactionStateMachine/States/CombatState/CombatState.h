@@ -20,6 +20,7 @@ class CombatState
     : public Utils::StateMachine::Will<Utils::StateMachine::On<LowHealthReached, Utils::StateMachine::TransitionTo<RetreatState>>,
                                        Utils::StateMachine::On<MoraleBroken, Utils::StateMachine::TransitionTo<PanicState>>,
                                        Utils::StateMachine::On<PathBlocked, Utils::StateMachine::TransitionTo<PanicState>>,
+                                       Utils::StateMachine::On<PanicEvent, Utils::StateMachine::TransitionTo<PanicState>>,
                                        Utils::StateMachine::On<ThreatCleared, Utils::StateMachine::TransitionTo<PassiveState>>,
                                        Utils::StateMachine::On<TargetLost, Utils::StateMachine::TransitionTo<PassiveState>>,
                                        Utils::StateMachine::On<CombatStateEvent, Utils::StateMachine::Update>,

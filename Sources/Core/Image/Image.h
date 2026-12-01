@@ -24,6 +24,10 @@ class ENGINE_API Image
 {
 public:
     Image() = default;
+    Image(uint32 width, uint32 height, uint8 channels = 4);
+    Image(uint32 width, uint32 height, uint8 channels, const void* rawData);
+    Image(uint32 width, uint32 height, uint8 channels, const ImageData& data);
+    Image(uint32 width, uint32 height, uint8 channels, ImageData&& data);
     Image(Image&&) noexcept;
 
     ~Image();

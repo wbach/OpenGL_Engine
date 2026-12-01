@@ -49,7 +49,7 @@ void NavigationManager::Update(const SceneNotifEvent& event)
                            if (not e.gameObject)
                                return;
 
-                           if (not e.gameObject->IsLayer(Layer::NoNavMesh))
+                           if (e.gameObject->IsLayer(Layer::NoNavMesh))
                                return;
 
                            auto hasTerrainComponent = e.gameObject->HasComponent<Components::TerrainRendererComponent>();

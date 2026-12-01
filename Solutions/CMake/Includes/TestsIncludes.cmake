@@ -7,6 +7,7 @@ ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Tests/Mocks/Camera/CameraMock.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Tests/Mocks/Gui/FontManagerMock.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Tests/Mocks/Gui/GuiElementFactoryMock.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Tests/Mocks/MockThreadSync.h
+${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Tests/Mocks/Physics/FakePhysicsApi.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Tests/Mocks/Physics/PhysicsApiMock.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Tests/Mocks/Renderers/RendererFactoryMock.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Tests/Mocks/Resources/GpuResourceLoaderMock.h

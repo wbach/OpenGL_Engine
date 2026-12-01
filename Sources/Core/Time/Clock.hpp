@@ -30,4 +30,4 @@ private:
     Delta timeInterval;
     Timepoint time, currentTime, prevTime;
 };
-}  // namespace Utils
+}  // namespace Core::Time

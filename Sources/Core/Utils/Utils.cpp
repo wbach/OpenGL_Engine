@@ -1,15 +1,21 @@
-#include "Utils/Utils.h"
+#include "Utils.h"
 
 #include <algorithm>
 #include <cctype>
 #include <fstream>
 #include <mutex>
 #include <stdexcept>
-
+// clang-format off
 #if defined(_WIN32) || defined(_WIN64)
-#include <DbgHelp.h>
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
 #include <Windows.h>
-
+#include <DbgHelp.h>
+// clang-format on
 #include <cstdlib>
 #include <sstream>
 #include <string>

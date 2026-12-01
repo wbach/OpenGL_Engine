@@ -473,26 +473,38 @@ void CharacterController::Update()
 {
     if (not impl->stateMachine_)
     {
-        LOG_WARN << "State machine is not ready!";
+        LOG_WARN << thisObject_.GetName() << " State machine is not ready!";
         return;
     }
 
     processEvent();
 
-    if (impl->stateMachine_ and rigidbody_ and rigidbody_->IsReady())
+    if (rigidbody_ and rigidbody_->IsReady())
     {
+        LOG_DEBUG << thisObject_.GetName() << " CharacterController::Update: Updating state machine";
         std::visit([&](auto statePtr) { statePtr->update(Core::Time::Sec(componentContext_.time_.deltaTime)); },
                    impl->stateMachine_->currentState);
+    }
+    else
+    {
+        LOG_WARN << thisObject_.GetName() << " Rigidbody is not ready! "
+                 << " rigidbody_ : " << (rigidbody_ ? "ready" : "not ready")
+                 << " rigidbody_->IsReady() : " << (rigidbody_ and rigidbody_->IsReady() ? "ready" : "not ready");
     }
 }
 void CharacterController::handleEvent(const CharacterControllerEvent& event)
 {
     if (not impl->stateMachine_)
     {
-        LOG_WARN << "State machine is not ready!";
+        LOG_WARN << thisObject_.GetName() << " State machine is not ready!";
         return;
     }
-    auto passEventToMachine = [&](const auto& e) { impl->stateMachine_->handle(e); };
+    auto passEventToMachine = [&](const auto& e)
+    {
+        LOG_DEBUG << thisObject_.GetName() << " Handling event: " << Utils::GetTypeName(e)
+                  << " in state: " << impl->stateMachine_->getCurrentStateName();
+        impl->stateMachine_->handle(e);
+    };
     std::visit(passEventToMachine, event);
     notifyEvent(event);
 }

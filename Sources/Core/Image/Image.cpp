@@ -8,6 +8,9 @@
 
 namespace Utils
 {
+namespace
+{
+
 struct ImageDataPtrVisitor
 {
     template <typename T>
@@ -181,10 +184,35 @@ private:
     uint32 startIndex;
     uint8 channels;
 };
+}  // namespace
 
-bool Image::setPixel(const vec2ui& position, const Color& color)
+Image::Image(uint32 width, uint32 height, uint8 channels)
+    : width{width}
+    , height{height}
+    , channels_{channels}
 {
-    return std::visit(ImageDataSetVisitor(position, color, width, channels_), data_);
+}
+Image::Image(uint32 width, uint32 height, uint8 channels, const void* rawData)
+    : width{width}
+    , height{height}
+    , channels_{channels}
+{
+    if (rawData)
+        copyImage<uint8>(rawData);
+}
+Image::Image(uint32 width, uint32 height, uint8 channels, const ImageData& data)
+    : width{width}
+    , height{height}
+    , channels_{channels}
+    , data_{data}
+{
+}
+Image::Image(uint32 width, uint32 height, uint8 channels, ImageData&& data)
+    : width{width}
+    , height{height}
+    , channels_{channels}
+    , data_{std::move(data)}
+{
 }
 
 Image::Image(Image&& other) noexcept
@@ -245,6 +273,11 @@ Image& Image::operator=(Image&& other) noexcept
 
 Image::~Image()
 {
+}
+
+bool Image::setPixel(const vec2ui& position, const Color& color)
+{
+    return std::visit(ImageDataSetVisitor(position, color, width, channels_), data_);
 }
 
 vec2ui Image::size() const

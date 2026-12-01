@@ -2,6 +2,7 @@
 #include <Core/Fsm/Actions.h>
 
 #include "../CombatStateContext.h"
+#include "../CombatStateEvents.h"
 
 namespace GameEngine
 {
@@ -10,8 +11,13 @@ class GameObject;
 namespace Components
 {
 struct TargetOutOfRange;
+class AttackState;
 
-class ChaseState : public Utils::StateMachine::Will<Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>>
+class ChaseState : public Utils::StateMachine::Will<
+                       Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,
+                       Utils::StateMachine::On<TargetOutOfRange, Utils::StateMachine::Update>,
+                       Utils::StateMachine::On<TargetInMeleeRangeEvent, Utils::StateMachine::TransitionTo<AttackState>>,
+                       Utils::StateMachine::On<TargetInRangeAttackRangeEvent, Utils::StateMachine::TransitionTo<AttackState>>>
 {
 public:
     ChaseState(CombatStateContext&);
@@ -22,6 +28,7 @@ public:
 
 private:
     void moveTo(const vec3&);
+    float GetStoppingDistance() const;
 
 private:
     CombatStateContext& combatStateContext;

@@ -74,8 +74,9 @@ void AIController::Init()
                                 .anchorRotation_     = thisObject_.GetWorldTransform().GetRotation().value_});
 
     LOG_DEBUG << "Create fsm";
-    auto& context       = *impl->controllerContext_;
-    impl->stateMachine_ = std::make_unique<ActionStateMachine>(AIAmbientState{}, AIReturnState{context}, AIMoveToState{context});
+    auto& context = *impl->controllerContext_;
+    impl->actionStateMachine_ =
+        std::make_unique<ActionStateMachine>(AIAmbientState{}, AIReturnState{context}, AIMoveToState{context});
 
     impl->intentContext_.reset(new IntentContext{.routineComponent    = thisObject_.GetComponent<RoutineComponent>(),
                                                  .gameObject          = thisObject_,
@@ -101,15 +102,20 @@ void AIController::Update()
     if (not IsActive())
         return;
 
-    if (not impl->stateMachine_)
-        return;
-
     processEvent();
 
-    if (impl->stateMachine_)
+    if (impl->actionStateMachine_)
     {
+        LOG_DEBUG << "AIController::Update: Updating ActionStateMachine";
         std::visit([&](auto statePtr) { statePtr->update(Core::Time::Sec(componentContext_.time_.deltaTime)); },
-                   impl->stateMachine_->currentState);
+                   impl->actionStateMachine_->currentState);
+    }
+
+    if (impl->intentStateMachine_)
+    {
+        LOG_DEBUG << "AIController::Update: Updating IntentStateMachine";
+        std::visit([&](auto statePtr) { statePtr->update(Core::Time::Sec(componentContext_.time_.deltaTime)); },
+                   impl->intentStateMachine_->currentState);
     }
 }
 void AIController::processEvent()
@@ -156,7 +162,7 @@ void AIController::handleEvent(const AIEvent& aiEvent)
                            auto passEventToMachine = [&](const auto& e)
                            {
                                LOG_DEBUG << Utils::GetTypeName(e);
-                               impl->stateMachine_->handle(e);
+                               impl->actionStateMachine_->handle(e);
                            };
                            std::visit(passEventToMachine, event);
                        }},

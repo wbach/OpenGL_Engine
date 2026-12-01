@@ -58,4 +58,4 @@ std::string Stopwatch::FormatElapsed() const
 
     return ss.str();
 }
-}  // namespace Utils
+}  // namespace Core::Time

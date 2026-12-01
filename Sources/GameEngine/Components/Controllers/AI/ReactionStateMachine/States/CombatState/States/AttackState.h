@@ -9,8 +9,12 @@ namespace GameEngine
 namespace Components
 {
 struct EndAttackEvent;
-
-class AttackState : public Utils::StateMachine::Will<Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>>
+class ChaseState;
+class AttackState
+    : public Utils::StateMachine::Will<Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,
+                                       Utils::StateMachine::On<TargetOutOfRange, Utils::StateMachine::TransitionTo<ChaseState>>,
+                                       Utils::StateMachine::On<TargetInMeleeRangeEvent, Utils::StateMachine::Update>,
+                                       Utils::StateMachine::On<TargetInRangeAttackRangeEvent, Utils::StateMachine::Update>>
 {
 public:
     AttackState(CombatStateContext&);
@@ -24,7 +28,7 @@ public:
     void onLeave();
 
 private:
-    void process(const EndAttackEvent&);
+    void sendAttackEventToController();
 
 private:
     CombatStateContext& combatStateContext;

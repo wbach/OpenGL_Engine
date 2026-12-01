@@ -299,5 +299,23 @@ std::vector<IdType> BachPhysicsAdapter::getObjectsInBox(const vec3&, const vec3&
 {
     return {};
 }
+void BachPhysicsAdapter::setLinearDamping(const Physics::RigidbodyId&, float)
+{
+}
+void BachPhysicsAdapter::setAngularDamping(const Physics::RigidbodyId&, float)
+{
+}
+float BachPhysicsAdapter::getLinearDamping(const Physics::RigidbodyId&) const
+{
+    return 0.f;
+}
+float BachPhysicsAdapter::getAngularDamping(const Physics::RigidbodyId&) const
+{
+    return 0.f;
+}
+float BachPhysicsAdapter::CalculateStoppingDistance(const RigidbodyId&) const
+{
+    return 0.f;
+}
 }  // namespace Physics
 }  // namespace GameEngine

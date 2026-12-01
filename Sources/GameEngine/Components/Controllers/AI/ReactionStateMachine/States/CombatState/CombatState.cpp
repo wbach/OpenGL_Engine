@@ -44,6 +44,8 @@ void CombatState::onEnter(const DamageTaken& event)
 }
 void CombatState::onEnter(const TargetSpotted& event)
 {
+    LOG_DEBUG << "TargetSpotted! " << (event.target ? event.target->GetName() : "null");
+
     if (not event.target)
     {
         reactionStateContext.controller.pushEventToQueue(TargetLostEvent{});
@@ -52,15 +54,20 @@ void CombatState::onEnter(const TargetSpotted& event)
 
     onEnter(*event.target);
 }
-void CombatState::update(float)
+void CombatState::update(float dt)
 {
+    LOG_DEBUG << "CombatState::update";
+    if (combatStateMachine)
+        std::visit([&](auto statePtr) { statePtr->update(dt); }, combatStateMachine->currentState);
 }
 void CombatState::onLeave(const TargetLost&)
 {
+    LOG_DEBUG << "TargetLost";
     reactionStateContext.controller.pushEventToQueue(ThreatEnded{});
 }
 void CombatState::onLeave(const ThreatCleared&)
 {
+    LOG_DEBUG << "TargetLost";
     reactionStateContext.controller.pushEventToQueue(ThreatEnded{});
 }
 void CombatState::onLeave()
@@ -80,7 +87,7 @@ void CombatState::onEnter(GameObject& target)
     if (distance <= reactionStateContext.controller.getMeleAttackRadius())
     {
         LOG_DEBUG << "InAttack range : " << target.GetName();
-        combatStateMachine->handle(TargetInMeleeRangeEvent{});
+        combatStateMachine->handle(TargetInMeleeRangeEvent{.target = &target});
         return;
     }
 
@@ -88,12 +95,12 @@ void CombatState::onEnter(GameObject& target)
     if (maybeRangeAttackRadius and distance <= maybeRangeAttackRadius.value())
     {
         LOG_DEBUG << "InAttack range : " << target.GetName();
-        combatStateMachine->handle(TargetInRangeAttackRangeEvent{});
+        combatStateMachine->handle(TargetInRangeAttackRangeEvent{.target = &target});
         return;
     }
 
     LOG_DEBUG << "TargetOutOfRange : " << target.GetName();
-    combatStateMachine->handle(TargetOutOfRange{});
+    combatStateMachine->handle(TargetOutOfRange{.target = &target});
 }
 void CombatState::update(const CombatStateEvent& combatStateEvent)
 {

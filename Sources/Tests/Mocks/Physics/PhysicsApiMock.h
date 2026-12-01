@@ -51,5 +51,10 @@ struct PhysicsApiMock : public Physics::IPhysicsApi
     MOCK_METHOD(std::vector<IdType>, getObjectsInBox, (const vec3&, const vec3&), (const, override));
     MOCK_METHOD(MaybeId, subscribeForRigidbodyRemove, (const Physics::RigidbodyId&, std::function<void()>), (override));
     MOCK_METHOD(void, unsubscribeForRigidbodyRemove, (IdType), (override));
+    MOCK_METHOD(float, getLinearDamping, (const Physics::RigidbodyId&), (const, override));
+    MOCK_METHOD(float, getAngularDamping, (const Physics::RigidbodyId&), (const, override));
+    MOCK_METHOD(void, setLinearDamping, (const Physics::RigidbodyId&, float), (override));
+    MOCK_METHOD(void, setAngularDamping, (const Physics::RigidbodyId&, float), (override));
+    MOCK_METHOD(float, CalculateStoppingDistance, (const Physics::RigidbodyId&), (const, override));
 };
 }  // namespace GameEngine

@@ -21,32 +21,9 @@ public:
     using DeltaTime = float;
     using Update    = std::function<void(Element&, DeltaTime, Duration)>;
 
-    Animation(std::unique_ptr<Element> elemet, Duration duration, Update update)
-        : updateFunc{update}
-        , duration{duration}
-        , elapsedTime{0.f}
-        , element{std::move(elemet)}
-    {
-    }
-
-    Status update(Core::Time::Delta dt)
-    {
-        auto deltaTime = Core::Time::Sec(dt);
-        elapsedTime += deltaTime;
-
-        if (element and updateFunc and elapsedTime < duration)
-        {
-            updateFunc(*element, deltaTime, elapsedTime);
-            return Status::inProgress;
-        }
-
-        return Status::done;
-    }
-
-    void reset()
-    {
-        elapsedTime = 0.f;
-    }
+    Animation(std::unique_ptr<Element> elemet, Duration duration, Update update);
+    Status update(Core::Time::Delta dt);
+    void reset();
 
 private:
     Update updateFunc;
