@@ -170,7 +170,7 @@ public:
     void Reload() override;
 
     void Awake();
-    void Init();
+    void OnStart();
     void PostStart();
     void Update();
 
@@ -212,6 +212,8 @@ public:
 private:
     void processEvent();
     void notifyEvent(const CharacterControllerEvent&);
+    void onStartCleanup();
+    void onPostStartCleanup();
 
 private:
     EventQueue eventQueue;
@@ -225,10 +227,15 @@ private:
 
     Physics::CollisionSubId groundEnterSubId;
     Physics::CollisionSubId groundExitSubId;
-    bool isInit{false};
 
     Utils::IdPool eventSubscribersIdPool;
     std::unordered_map<IdType, EventSubCallback> eventSubscribers;
+
+    std::string upperBodyGroupNameInAnimator;
+    std::string lowerBodyGroupNameInAnimator;
+
+    bool onStartCalled{false};
+    bool onPostStartCalled{false};
 
 private:
     struct Impl;

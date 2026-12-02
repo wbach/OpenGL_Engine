@@ -1,3 +1,4 @@
+#include <Containers/Variant.h>
 #include <GameEngine/Components/Animation/Animator.h>
 #include <GameEngine/Components/Controllers/AI/AIController.h>
 #include <GameEngine/Components/Controllers/AI/Professions/ScoutProfessionComponent.h>
@@ -124,7 +125,7 @@ struct AIControllerTests : public EngineBasedTest
 
     void PrepareSut()
     {
-        auto gameObject = scene->CreateGameObject("SUT");
+        auto gameObject = scene->CreateGameObject("SutGameObject");
 
         gameObject->AddComponent<CapsuleShape>();
         gameObject->AddComponent<RendererComponent>();
@@ -159,6 +160,36 @@ struct AIControllerTests : public EngineBasedTest
 
         EXPECT_TRUE(routine_->IsRoutineStateOfType<WorkState>());
         EXPECT_TRUE(reactionState->isCurrentStateOfType<PassiveState>());
+    }
+
+    void PrepareAnimation()
+    {
+        std::string attackAnimationName = "DisarmedAttackAnimationClip";
+        std::string idleAnimationName   = "DisarmedIdleAnimationClip";
+        std::string runAnimationName    = "DisarmedRunAnimationClip";
+
+        Animation::AnimationClip clip(attackAnimationName);
+        const int DUMMY_FRAMES             = 4;
+        const float DUMMY_FRAME_TIME_DELTA = 0.25f;
+        for (int i = 0; i <= DUMMY_FRAMES; ++i)
+        {
+            clip.AddFrame(Animation::KeyFrame{{DUMMY_FRAME_TIME_DELTA * (float)i}, {{0, Animation::JointTransform{}}}});
+        }
+
+        animator_->AddAnimationClip(attackAnimationName, clip, AnimationClipInfo::PlayType::once, false);
+
+        clip.SetName(idleAnimationName);
+        animator_->AddAnimationClip(idleAnimationName, clip, AnimationClipInfo::PlayType::once, false);
+
+        clip.SetName(runAnimationName);
+        animator_->AddAnimationClip(runAnimationName, clip, AnimationClipInfo::PlayType::once, false);
+
+        characterController->animationClipsNames_.disarmed.posture.stand.idle   = idleAnimationName;
+        characterController->animationClipsNames_.disarmed.movement.run.forward = runAnimationName;
+        characterController->animationClipsNames_.disarmed.attack.push_back(
+            AttackAnimation{.clipsSequence = {{attackAnimationName}}, .stateType = PlayStateType::idle});
+
+        characterController->Reload();
     }
 
     void PrepareScene()
@@ -364,6 +395,7 @@ TEST_F(AIControllerTests, InterruptRoutineByTargetSpotedEventAndPanicWhenCannotA
 TEST_F(AIControllerTests, InterruptRoutineByTargetSpotedEventAndBackWhenTargetLost)
 {
     PrepareFullCycle();
+    PrepareAnimation();
 
     SetHour(Core::Time::MakeTime(8, 13, 59));
     SimulateTimeSteps(1);
@@ -373,19 +405,38 @@ TEST_F(AIControllerTests, InterruptRoutineByTargetSpotedEventAndBackWhenTargetLo
     profession_->detectionRadius = 10.0f;
     profession_->targetingMode   = ScoutProfessionComponent::AITargetingMode::AttackEverythingExceptSameRace;
     deltaTime                    = Core::Time::Delta{Core::Time::Ms(33)};
+    auto enemy                   = CreateEnemyGameObject();
+
+    characterController->subscribeForEvent(
+        [&](const auto& event)
+        {
+            std::visit(visitor{[&](const GameEngine::EndAttackEvent&)
+                               {
+                                   LOG_DEBUG << "EndAttackEvent recevied. ";
+                                   enemy->SetWorldPosition(vec3(100, 0, 0));
+                               },
+                               [&](const auto& e) { LOG_DEBUG << Utils::GetTypeName(e); }},
+                       event);
+        });
 
     EXPECT_TRUE(routine_->IsRoutineStateOfType<WorkState>());
-    auto enemy = CreateEnemyGameObject();
+
     enemy->SetWorldPosition(vec3(5, 0, 0));
     SimulateTimeSteps(2);
 
     EXPECT_TRUE(routine_->IsRoutineStateOfType<SuspendedState>());
     EXPECT_TRUE(reactionState->isCurrentStateOfType<CombatState>());
 
-    SimulateTimeSteps(100);
+    const int maxSteps = 10000;
+    for (int i = 0; i < maxSteps; ++i)
+    {
+        Update(deltaTime);
 
-    enemy->SetWorldPosition(vec3(100, 0, 0));
-    SimulateTimeSteps(1);
+        if (not reactionState->isCurrentStateOfType<CombatState>())
+        {
+            break;
+        }
+    }
 
     EXPECT_TRUE(routine_->IsRoutineStateOfType<WorkState>());
     EXPECT_TRUE(reactionState->isCurrentStateOfType<PassiveState>());

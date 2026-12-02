@@ -40,7 +40,7 @@ public:
     using ArmedChangeStateBase::update;
     using IdleStateBase::onEnter;
 
-    void onEnter(const CrouchChangeStateEvent&);
+    void onEnter();
     void onEnter(IdleArmedChangeState&, const CrouchChangeStateEvent&);
     void onEnter(DisarmedIdleCrouchState&, const WeaponStateEvent&);
     void onEnter(DisarmedIdleCrouchState&, const DrawArrowEvent&);

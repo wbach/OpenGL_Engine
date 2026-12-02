@@ -84,6 +84,10 @@ const std::optional<File>& AnimationClip::getFile() const
 {
     return file;
 }
+void AnimationClip::SetName(const std::string& n)
+{
+    name = n;
+}
 }  // namespace Animation
 }  // namespace GameEngine
 

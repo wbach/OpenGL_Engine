@@ -39,6 +39,21 @@ namespace Components
 namespace
 {
 Animation::Joint dummyJoint;
+bool isCollision(Physics::IPhysicsApi& physicsApi, const vec3& characterPosition, const vec3& offset)
+{
+    const auto raySource = characterPosition + offset;
+    const auto rayTarget = characterPosition + (200.f * VECTOR_DOWN) + offset;
+
+    if (auto maybeHit = physicsApi.RayTest(raySource, rayTarget))
+    {
+        auto distance = glm::length(maybeHit->pointWorld - raySource);
+        return distance < 2.f;
+    }
+    else
+    {
+        return false;
+    }
+}
 }  // namespace
 
 struct CharacterController::Impl
@@ -51,6 +66,7 @@ struct CharacterController::Impl
     {
         stateMachine_.reset();
         fsmContext.reset();
+        aimController_->reset();
     }
 };
 
@@ -106,34 +122,29 @@ CharacterController::~CharacterController()
 }
 void CharacterController::CleanUp()
 {
-    impl->CleanUp();
-    if (groundEnterSubId)
-    {
-        componentContext_.physicsApi_.celarCollisionCallback(groundEnterSubId);
-    }
-    if (groundExitSubId)
-    {
-        componentContext_.physicsApi_.celarCollisionCallback(groundExitSubId);
-    }
-    isInit = false;
+    LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+              << "Cleanup";
+
+    onPostStartCleanup();
+    onStartCleanup();
+
+    LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+              << "Cleanup done";
 }
 void CharacterController::ReqisterFunctions()
 {
     RegisterFunction(FunctionType::Awake, std::bind(&CharacterController::Awake, this), MakeDependencies<CapsuleShape>());
-    RegisterFunction(FunctionType::OnStart, std::bind(&CharacterController::Init, this));
+    RegisterFunction(FunctionType::OnStart, std::bind(&CharacterController::OnStart, this));
     RegisterFunction(FunctionType::PostStart, std::bind(&CharacterController::PostStart, this));
     RegisterFunction(FunctionType::Update, std::bind(&CharacterController::Update, this));
 }
 
 void CharacterController::Reload()
 {
-    if (isInit)
-    {
-        LOG_WARN << "Reload when object started not implmented yet.";
-    }
-
     CleanUp();
     Awake();
+    OnStart();
+    PostStart();
 }
 
 void CharacterController::Awake()
@@ -144,13 +155,15 @@ void CharacterController::Awake()
         shapeSize_        = capsuleShape->GetRadius() * glm::compMax(vec2(scale.x, scale.z));
     }
 }
-void CharacterController::Init()
+void CharacterController::OnStart()
 {
-    if (isInit)
+    if (onStartCalled)
     {
-        LOG_DEBUG << "Already initialized!";
+        LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+                  << "Already called!";
         return;
     }
+
     rigidbody_ = thisObject_.GetComponent<Rigidbody>();
     animator_  = thisObject_.GetComponent<Animator>();
 
@@ -303,13 +316,17 @@ void CharacterController::Init()
         auto lowerBodyGroupIter = animator_->jointGroups_.find(lowerBodyGroupName);
         if (lowerBodyGroupIter == animator_->jointGroups_.end())
         {
+            LOG_DEBUG << "Animator Insert jointGroup : " << lowerBodyGroupName;
             animator_->jointGroups_.insert({lowerBodyGroupName, {}});
+            lowerBodyGroupNameInAnimator = lowerBodyGroupName;
         }
 
         auto upperBodyGroupIter = animator_->jointGroups_.find(upperBodyGroupName);
         if (upperBodyGroupIter == animator_->jointGroups_.end())
         {
+            LOG_DEBUG << "Animator Insert jointGroup : " << upperBodyGroupName;
             animator_->jointGroups_.insert({upperBodyGroupName, {}});
+            upperBodyGroupNameInAnimator = upperBodyGroupName;
         }
     }
     else
@@ -317,23 +334,7 @@ void CharacterController::Init()
         LOG_WARN << "Animator or rigidbody_ not exist in object";
     }
 
-    isInit = true;
-}
-
-bool isCollision(Physics::IPhysicsApi& physicsApi, const vec3& characterPosition, const vec3& offset)
-{
-    const auto raySource = characterPosition + offset;
-    const auto rayTarget = characterPosition + (200.f * VECTOR_DOWN) + offset;
-
-    if (auto maybeHit = physicsApi.RayTest(raySource, rayTarget))
-    {
-        auto distance = glm::length(maybeHit->pointWorld - raySource);
-        return distance < 2.f;
-    }
-    else
-    {
-        return false;
-    }
+    onStartCalled = true;
 }
 
 void CharacterController::PostStart()
@@ -442,6 +443,7 @@ void CharacterController::PostStart()
                                                          .ignoredList = {},
                                                          .predicate   = isGroundContact});
     LOG_DEBUG << "PostStart end";
+    onPostStartCalled = true;
 }
 void CharacterController::processEvent()
 {
@@ -566,6 +568,56 @@ void CharacterController::notifyEvent(const CharacterControllerEvent& event)
             callback(event);
         }
     }
+}
+void CharacterController::onPostStartCleanup()
+{
+    if (not onPostStartCalled)
+    {
+        LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+                  << "Nothing to do.";
+        return;
+    }
+
+    if (groundEnterSubId)
+    {
+        componentContext_.physicsApi_.celarCollisionCallback(groundEnterSubId);
+        groundEnterSubId.reset();
+    }
+    if (groundExitSubId)
+    {
+        componentContext_.physicsApi_.celarCollisionCallback(groundExitSubId);
+        groundExitSubId.reset();
+    }
+    onPostStartCalled = false;
+}
+void CharacterController::onStartCleanup()
+{
+    if (not onStartCalled)
+    {
+        LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+                  << "Nothing to do.";
+        return;
+    }
+
+    impl->CleanUp();
+
+    if (not lowerBodyGroupNameInAnimator.empty())
+    {
+        if (animator_)
+            animator_->jointGroups_.erase(lowerBodyGroupName);
+        lowerBodyGroupNameInAnimator.clear();
+    }
+    if (not upperBodyGroupNameInAnimator.empty())
+    {
+        if (animator_)
+            animator_->jointGroups_.erase(lowerBodyGroupName);
+        upperBodyGroupNameInAnimator.clear();
+    }
+
+    animator_  = nullptr;
+    rigidbody_ = nullptr;
+
+    onStartCalled = false;
 }
 }  // namespace Components
 }  // namespace GameEngine

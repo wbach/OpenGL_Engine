@@ -21,7 +21,11 @@ void AttackState::onEnter()
     characterControllerEventSubId = combatStateContext.characterController.subscribeForEvent(
         [this](const auto& event)
         {
-            std::visit(visitor{[&](const EndAttackEvent& endAttackEvent) { sendAttackEventToController(); },
+            std::visit(visitor{[&](const GameEngine::EndAttackEvent&)
+                               {
+                                   LOG_DEBUG << "EndAttackEvent recevied";
+                                   sendAttackEventToController();
+                               },
                                [&](const auto& e) { LOG_DEBUG << Utils::GetTypeName(e); }},
                        event);
         });
@@ -67,7 +71,9 @@ void AttackState::sendAttackEventToController()
     LOG_DEBUG << "AttackState: Current position: " << currentPos << ", Target position: " << targetPos
               << ", Distance: " << distance << ", Melee attack radius: " << combatStateContext.controller.getMeleAttackRadius()
               << ", Range attack radius: "
-              << (combatStateContext.controller.getRangeAttackRadius() ? std::to_string(combatStateContext.controller.getRangeAttackRadius().value()) : "N/A")
+              << (combatStateContext.controller.getRangeAttackRadius()
+                      ? std::to_string(combatStateContext.controller.getRangeAttackRadius().value())
+                      : "N/A")
               << ", Target: " << target->GetName();
 
     if (distance <= combatStateContext.controller.getMeleAttackRadius())

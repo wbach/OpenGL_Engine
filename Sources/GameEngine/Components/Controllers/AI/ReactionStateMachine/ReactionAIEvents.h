@@ -27,7 +27,6 @@ struct NoiseHeard
 
 struct TargetLost
 {
-    uint64_t targetId{0};
 };
 
 struct LowHealthReached

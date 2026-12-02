@@ -55,7 +55,7 @@ CharacterControllerTests::CharacterControllerTests()
     componentController_.CallFunctions(FunctionType::OnStart);
     componentController_.CallFunctions(FunctionType::PostStart);
 
-    sut_.Init();
+    sut_.OnStart();
     gpuResourceLoader_.RuntimeGpuTasks();
 }
 CharacterControllerTests::~CharacterControllerTests()
@@ -343,6 +343,10 @@ void CharacterControllerTests::expectAnimsToBeSet(const std::vector<std::string>
         LOG_DEBUG << "Expected : " << name;
     }
 
+    if (animator_->getCurrentAnimationName().empty())
+    {
+        LOG_DEBUG << "Current : -";
+    }
     for (const auto& name : animator_->getCurrentAnimationName())
     {
         LOG_DEBUG << "Current  : " << name;

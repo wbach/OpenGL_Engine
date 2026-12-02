@@ -40,7 +40,7 @@ public:
     using ArmedChangeStateBase::update;
     using IdleStateBase::onEnter;
 
-    void onEnter(const CrouchChangeStateEvent&);
+    void onEnter();
     void onEnter(IdleCrouchArmedChangeState&, const CrouchChangeStateEvent&);
 
     bool entryCondition(DisarmedIdleState&) const;

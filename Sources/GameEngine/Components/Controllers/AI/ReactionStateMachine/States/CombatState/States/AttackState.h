@@ -8,7 +8,6 @@ namespace GameEngine
 {
 namespace Components
 {
-struct EndAttackEvent;
 class ChaseState;
 class AttackState
     : public Utils::StateMachine::Will<Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,

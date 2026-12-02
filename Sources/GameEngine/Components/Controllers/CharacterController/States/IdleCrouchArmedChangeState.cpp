@@ -16,11 +16,9 @@ IdleCrouchArmedChangeState::IdleCrouchArmedChangeState(FsmContext &context)
     , context_{context}
 {
 }
-
-void IdleCrouchArmedChangeState::onEnter(const CrouchChangeStateEvent &)
+void IdleCrouchArmedChangeState::onEnter()
 {
 }
-
 void IdleCrouchArmedChangeState::onEnter(IdleArmedChangeState &, const CrouchChangeStateEvent &)
 {
     idleAnimName_ = context_.animClipNames.armed.posture.crouched.idle;

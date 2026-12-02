@@ -17,11 +17,10 @@ IdleArmedChangeState::IdleArmedChangeState(FsmContext &context)
     , context_{context}
 {
 }
-
-void IdleArmedChangeState::onEnter(const CrouchChangeStateEvent &)
+void IdleArmedChangeState::onEnter()
 {
+    // using IdleStateBase::onEnter, Prevent set idle anim
 }
-
 void IdleArmedChangeState::onEnter(IdleCrouchArmedChangeState &, const CrouchChangeStateEvent &)
 {
     context_.animator.StopAnimation(context_.lowerBodyGroupName);

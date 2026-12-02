@@ -55,6 +55,7 @@ public:
     bool isFromExternalFile() const;
     const std::string& getName() const;
     const std::optional<File>& getFile() const;
+    void SetName(const std::string&);
 
 private:
     float length;

@@ -77,7 +77,8 @@ void Animator::CleanUp()
 }
 void Animator::ReqisterFunctions()
 {
-    LOG_DEBUG << "ReqisterFunctions";
+    LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+              << "ReqisterFunctions";
     RegisterFunction(
         FunctionType::Awake,
         [this]()
@@ -86,12 +87,14 @@ void Animator::ReqisterFunctions()
             auto clipIter = animationClipInfo_.find(startupAnimationClipName);
             if (clipIter != animationClipInfo_.end())
             {
-                LOG_DEBUG << "Startup animation found : " << clipIter->first;
+                LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+                          << "Startup animation found : " << clipIter->first;
                 ChangeAnimation(clipIter->first);
             }
             else
             {
-                LOG_WARN << "Startup animation not found : " << startupAnimationClipName;
+                LOG_WARN << "[" << thisObject_.GetName() << "] "
+                         << "Startup animation not found : " << startupAnimationClipName;
             }
         },
         MakeDependencies<RendererComponent>());
@@ -100,7 +103,8 @@ void Animator::ReqisterFunctions()
 
 void Animator::Reload()
 {
-    LOG_DEBUG << "Relaod";
+    LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+              << "Relaod";
 
     auto oldAnimationClipInfo = std::move(animationClipInfo_);
     auto oldActiveAnimations  = std::move(activeAnimations_);
@@ -120,7 +124,8 @@ void Animator::Reload()
     if (oldActiveAnimations.size() == 1)
     {
         const auto& name = oldActiveAnimations.begin()->second.clipName;
-        LOG_DEBUG << "Restore single animation : " << name;
+        LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+                  << "Restore single animation : " << name;
         SetAnimation(name);
     }
     else if (oldActiveAnimations.size() > 1)
@@ -128,13 +133,15 @@ void Animator::Reload()
         std::vector<AnimationGroup> animationsToSet;
         for (auto& [group, animation] : oldActiveAnimations)
         {
-            LOG_DEBUG << "Restore animations : " << animation.clipName;
+            LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+                      << "Restore animations : " << animation.clipName;
 
             auto clipIter = animationClipInfo_.find(animation.clipName);
 
             if (clipIter == animationClipInfo_.end())
             {
-                LOG_WARN << "Restore animation not found!  : " << animation.clipName;
+                LOG_WARN << "[" << thisObject_.GetName() << "] "
+                         << "Restore animation not found!  : " << animation.clipName;
                 return;
             }
 
@@ -147,12 +154,14 @@ void Animator::Reload()
         auto clipIter = animationClipInfo_.find(startupAnimationClipName);
         if (clipIter != animationClipInfo_.end())
         {
-            LOG_DEBUG << "Startup animation found : " << clipIter->first;
+            LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+                      << "Startup animation found : " << clipIter->first;
             SetAnimation(clipIter->first);
         }
         else
         {
-            LOG_WARN << "Startup animation not found : " << startupAnimationClipName;
+            LOG_WARN << "[" << thisObject_.GetName() << "] "
+                     << "Startup animation not found : " << startupAnimationClipName;
         }
     }
 }
@@ -161,6 +170,7 @@ Animator& Animator::SetAnimation(const std::string& name)
     auto clipIter = animationClipInfo_.find(name);
     if (clipIter != animationClipInfo_.end())
     {
+        LOG_DEBUG << "[" << thisObject_.GetName() << "] " << name;
         pose.rootMontion = clipIter->second.rootMontion;
         machine_.setAnimation(clipIter->second, 0.f);
         activeAnimations_.clear();
@@ -216,12 +226,14 @@ MaybeId Animator::SubscribeForAnimationFrame(std::string_view animName, std::fun
             subscribers.push_back({id, function, frameTimeStamp});
             animationClipInfoSubscriptions_.insert({id, &subscribers});
 
-            LOG_DEBUG << "SubscribeForAnimationFrame " << animName << " id : " << id;
+            LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+                      << "SubscribeForAnimationFrame " << animName << " id : " << id;
             return id;
         }
     }
 
-    LOG_WARN << "SubscribeForAnimationFrame, animation " << animName << " not found or frames are empty!";
+    LOG_WARN << "[" << thisObject_.GetName() << "] "
+             << "SubscribeForAnimationFrame, animation " << animName << " not found or frames are empty!";
     return std::nullopt;
 }
 MaybeId Animator::SubscribeForAnimationFrame(std::string_view animName, std::function<void()> function, float frameTimeStamp)
@@ -241,16 +253,19 @@ MaybeId Animator::SubscribeForAnimationFrame(std::string_view animName, std::fun
         subscribers.push_back({id, function, frameTimeStamp});
         animationClipInfoSubscriptions_.insert({id, &subscribers});
 
-        LOG_DEBUG << "SubscribeForAnimationFrame " << animName << " id : " << id;
+        LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+                  << "SubscribeForAnimationFrame " << animName << " id : " << id;
         return id;
     }
 
-    LOG_WARN << "SubscribeForAnimationFrame, animation " << animName << " not found or frames are empty!";
+    LOG_WARN << "[" << thisObject_.GetName() << "] "
+             << "SubscribeForAnimationFrame, animation " << animName << " not found or frames are empty!";
     return std::nullopt;
 }
 void Animator::UnSubscribeForAnimationFrame(IdType id)
 {
-    LOG_DEBUG << "Try UnSubscribeForAnimationFrame " << id;
+    LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+              << "Try UnSubscribeForAnimationFrame " << id;
     auto iter = animationClipInfoSubscriptions_.find(id);
     if (iter != animationClipInfoSubscriptions_.end())
     {
@@ -310,7 +325,8 @@ void Animator::alignAnimations(const std::string& animName1, const std::string& 
 
     if (clipIter1 == animationClipInfo_.end() or clipIter2 == animationClipInfo_.end())
     {
-        LOG_WARN << "HorizontalAlign not found animation!  : " << animName1 << " or " << animName2;
+        LOG_WARN << "[" << thisObject_.GetName() << "] "
+                 << "HorizontalAlign not found animation!  : " << animName1 << " or " << animName2;
         return;
     }
     auto& clip1       = clipIter1->second.clip;
@@ -321,7 +337,8 @@ void Animator::alignAnimations(const std::string& animName1, const std::string& 
 
     if (clip1Frames.empty() or clip2Frames.empty())
     {
-        LOG_WARN << "HorizontalAlign empty frames!  : " << animName1 << " or " << animName2;
+        LOG_WARN << "[" << thisObject_.GetName() << "] "
+                 << "HorizontalAlign empty frames!  : " << animName1 << " or " << animName2;
         return;
     }
 
@@ -333,9 +350,11 @@ void Animator::alignAnimations(const std::string& animName1, const std::string& 
     }
     else
     {
-        LOG_WARN << "Last frame not found!";
+        LOG_WARN << "[" << thisObject_.GetName() << "] "
+                 << "Last frame not found!";
     }
-    LOG_DEBUG << "Aligned animations: " << animName1 << " and " << animName2;
+    LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+              << "Aligned animations: " << animName1 << " and " << animName2;
 }
 
 bool Animator::isAnimationPlaying(const std::string& name) const
@@ -350,16 +369,19 @@ void Animator::ChangeAnimation(std::string_view name, AnimationChangeType change
 
     if (clipIter == animationClipInfo_.end())
     {
-        LOG_WARN << "Not found!  : " << name;
+        LOG_WARN << "[" << thisObject_.GetName() << "] "
+                 << "Not found!  : " << name;
         return;
     }
 
     if (changeType == AnimationChangeType::direct)
     {
-        LOG_DEBUG << " AnimationChangeType::direct not implemnted go to smooth";
+        LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+                  << " AnimationChangeType::direct not implemnted go to smooth";
     }
 
-    LOG_DEBUG << "change " << name;
+    LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+              << "change " << name;
     handleEvent(ChangeAnimationEvent{0.f, clipIter->second, groupName, onTransitionEnd});
 }
 void createDefaultJointGroup(std::vector<std::string>& group, const Animation::Joint& joint)
@@ -373,12 +395,13 @@ void createDefaultJointGroup(std::vector<std::string>& group, const Animation::J
 }
 void Animator::GetSkeletonAndAnimations()
 {
-    LOG_DEBUG << "";
+    LOG_DEBUG << "[" << thisObject_.GetName() << "] ";
 
     rendererComponents_ = thisObject_.GetComponents<RendererComponent>();
     if (rendererComponents_.empty())
     {
-        LOG_ERROR << "At least one rendererComponent is required for Animator";
+        LOG_ERROR << "[" << thisObject_.GetName() << "] "
+                  << "At least one rendererComponent is required for Animator";
         return;
     }
 
@@ -436,7 +459,8 @@ void Animator::AddAnimationClip(const std::string& name, const Animation::Animat
     }
     else
     {
-        LOG_ERROR << "Clip already exist :" << clip.getName();
+        LOG_ERROR << "[" << thisObject_.GetName() << "] "
+                  << "Clip already exist :" << clip.getName();
     }
 }
 void Animator::applyPoseToJoints(Joint& joint, const mat4& parentTransform)
@@ -461,7 +485,8 @@ void Animator::applyPoseToJoints(Joint& joint, const mat4& parentTransform)
     }
     else
     {
-        LOG_DEBUG << "Joint not found ! " << joint;
+        LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+                  << "Joint not found ! " << joint;
     }
 
     joint.worldTransform    = currentTransform * joint.additionalUserMofiyTransform.getMatrix();
@@ -483,7 +508,8 @@ void Animator::applyPoseToJoints()
         }
         else
         {
-            LOG_DEBUG << "Renderer component not found";
+            LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+                      << "Renderer component not found";
         }
 
         const auto& boneSpaceMoveVector = machine_.context_->moveVectorForRootMontion;
@@ -534,14 +560,16 @@ void Animator::initAnimationClips()
             auto iter = animationClipInfo_.find(animationName);
             if (iter != animationClipInfo_.end())
             {
-                LOG_DEBUG << "Update anim info for : " << animationName;
+                LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+                          << "Update anim info for : " << animationName;
                 auto& [_, info]  = *iter;
                 info.playType    = playType;
                 info.rootMontion = clipToRead.useRootMontion;
             }
             else
             {
-                LOG_DEBUG << "Add animation file based clip : " << clipToRead.file;
+                LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+                          << "Add animation file based clip : " << clipToRead.file;
                 AddAnimationClip(animationName, *clip, playType, clipToRead.useRootMontion);
             }
             continue;
@@ -550,7 +578,8 @@ void Animator::initAnimationClips()
         auto iter = animationClipInfo_.find(clipToRead.name);
         if (iter != animationClipInfo_.end())
         {
-            LOG_DEBUG << "Update anim info for : " << clipToRead.name;
+            LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+                      << "Update anim info for : " << clipToRead.name;
             auto& [_, info]  = *iter;
             info.playType    = playType;
             info.rootMontion = clipToRead.useRootMontion;
@@ -725,7 +754,8 @@ RendererComponent* Animator::resolveMasterRendererComponent()
         }
     }
 
-    LOG_DEBUG << "resolveMasterRendererComponent with file : "
+    LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+              << "resolveMasterRendererComponent with file : "
               << (result ? result->fileName_LOD1.GetFilename() : std::string("-"));
     return result;
 }
@@ -746,12 +776,14 @@ void Animator::initMasterSkeletonData()
             }
             else
             {
-                LOG_WARN << "Montion joint not found : " << montionJointName;
+                LOG_WARN << "[" << thisObject_.GetName() << "] "
+                         << "Montion joint not found : " << montionJointName;
             }
         }
         else
         {
-            LOG_DEBUG << "No root joint " << thisObject_.GetName();
+            LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+                      << "No root joint " << thisObject_.GetName();
         }
 
         masterSkeletonData.createBuffer();
@@ -759,7 +791,8 @@ void Animator::initMasterSkeletonData()
     }
     else
     {
-        LOG_ERROR << "Model not existing in RendererComponent";
+        LOG_ERROR << "[" << thisObject_.GetName() << "] "
+                  << "Model not existing in RendererComponent";
     }
 }
 void Animator::jointsGrupping()
@@ -767,7 +800,8 @@ void Animator::jointsGrupping()
     jointGroupsIds_.clear();
     if (jointGroups_.empty())
     {
-        LOG_DEBUG << "create default joint group";
+        LOG_DEBUG << "[" << thisObject_.GetName() << "] "
+                  << "create default joint group";
         auto& defaultGroup = jointGroups_[CSTR_DEFAULT_JOINT_GROUP];
         const auto& root   = masterSkeletonData.skeleton.getRootJoint();
         defaultGroup.reserve(root.size);
