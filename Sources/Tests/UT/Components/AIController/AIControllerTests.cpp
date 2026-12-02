@@ -12,7 +12,7 @@
 #include <GameEngine/Components/Renderer/Terrain/TerrainRendererComponent.h>
 #include <GameEngine/Time/DayNightCycle.h>
 #include <Time/Time.h>
-
+#include <GameEngine/Time/GameTime.h>
 #include <GameEngine/Components/Controllers/AI/AIControllerImpl.inl>
 #include <GameEngine/Components/Renderer/Entity/RendererComponent.hpp>
 
@@ -95,7 +95,6 @@ struct AIControllerTests : public EngineBasedTest
         const Delta target  = time.to_duration();
 
         auto diff = target - current;
-
         if (diff < Delta::zero())
             diff += DAY_DURATION;
 
@@ -105,15 +104,12 @@ struct AIControllerTests : public EngineBasedTest
         if (deltaTime <= Delta::zero())
             throw std::runtime_error("deltaTime must be positive");
 
-        // Integer division rounded up.
-        const auto steps = diff.count() / deltaTime.count() + (diff.count() % deltaTime.count() != 0);
-
-        return steps;
+        return diff.count() / deltaTime.count() + (diff.count() % deltaTime.count() != 0);
     }
 
     void PrintCurrentTime()
     {
-        LOG_DEBUG << scene->GetDayNightCycle();
+        LOG_DEBUG << scene->GetDayNightCycle().GetHourMinuteSecond();
     }
 
     void SetHour(const Core::Time::HourMinuteSecond& hour)

@@ -3,16 +3,27 @@
 #include <chrono>
 #include <concepts>
 #include <cstdint>
-
+#include <iomanip>
+#include <ostream>
 namespace Core::Time
 {
-using Nanoseconds      = std::chrono::nanoseconds;
-using Microseconds     = std::chrono::microseconds;
-using Milliseconds     = std::chrono::milliseconds;
-using Seconds          = std::chrono::seconds;
-using Minutes          = std::chrono::minutes;
-using Hours            = std::chrono::hours;
-using HourMinuteSecond = std::chrono::hh_mm_ss<Nanoseconds>;
+using Nanoseconds  = std::chrono::nanoseconds;
+using Microseconds = std::chrono::microseconds;
+using Milliseconds = std::chrono::milliseconds;
+using Seconds      = std::chrono::seconds;
+using Minutes      = std::chrono::minutes;
+using Hours        = std::chrono::hours;
+
+struct HourMinuteSecond : std::chrono::hh_mm_ss<Nanoseconds>
+{
+    using Base = std::chrono::hh_mm_ss<Nanoseconds>;
+    using Base::Base;
+
+    constexpr HourMinuteSecond(const Base& value) noexcept
+        : Base(value)
+    {
+    }
+};
 
 using Clock    = std::chrono::steady_clock;
 using Point    = std::chrono::steady_clock::time_point;
@@ -72,5 +83,13 @@ constexpr HourMinuteSecond MakeTime(int h, int m = 0, int s = 0, Nanoseconds ns 
 {
     using namespace std::chrono;
     return HourMinuteSecond{hours{h} + minutes{m} + seconds{s} + nanoseconds{ns}};
+}
+
+inline std::ostream& operator<<(std::ostream& os, const HourMinuteSecond& hms)
+{
+    os << std::setfill('0') << std::setw(2) << hms.hours().count() << ":" << std::setw(2) << hms.minutes().count() << ":"
+       << std::setw(2) << hms.seconds().count();
+
+    return os;
 }
 }  // namespace Core::Time

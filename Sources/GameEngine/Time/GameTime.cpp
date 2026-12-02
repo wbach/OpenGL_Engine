@@ -2,19 +2,17 @@
 
 #include <Logger/Log.h>
 
-namespace GameEngine
-{
 namespace
 {
 constexpr auto GAME_DAY_DURATION = std::chrono::duration_cast<Core::Time::Delta>(std::chrono::hours{24});
-
 int hourminutes_index()
 {
     static const int index = std::ios_base::xalloc();
     return index;
 }
 }  // namespace
-
+namespace GameEngine
+{
 GameTime::GameTime()
     : currentTime_(std::chrono::duration_cast<Core::Time::Delta>(std::chrono::hours{12}))
     , deltaTime_(Core::Time::Delta::zero())
@@ -117,29 +115,22 @@ Core::Time::Delta GameTime::WrapTimeOfDay(Core::Time::Delta time) noexcept
     }
     return Core::Time::Delta{ticks};
 }
-std::ostream& operator<<(std::ostream& os, const GameTime& gameTime)
+std::ostream& operator<<(std::ostream& os, const GameEngine::GameTime& gameTime)
 {
     const auto& hms = gameTime.GetHourMinuteSecond();
-    os << "Current time: " << hms;
+
+    os << "GameTime {\n"
+       << "  Current hms : " << hms << '\n'
+       << "  Ticks       : " << GAME_DAY_DURATION.count() << '\n'
+       << "  Delta time  : " << Core::Time::Sec(gameTime.GetDeltaTime()) << " s\n"
+       << "  Total time  : " << Core::Time::Sec(gameTime.GetTime()) << " s\n"
+       << '}';
+
     return os;
 }
 std::ostream& hourminutes(std::ostream& os)
 {
     os.iword(hourminutes_index()) = 1;
-    return os;
-}
-std::ostream& operator<<(std::ostream& os, const Core::Time::HourMinuteSecond& hms)
-{
-    const bool shortFormat        = os.iword(hourminutes_index()) == 1;
-    os.iword(hourminutes_index()) = 0;
-
-    os << std::setfill('0') << std::setw(2) << hms.hours().count() << ":" << std::setw(2) << hms.minutes().count();
-
-    if (!shortFormat)
-    {
-        os << ":" << std::setw(2) << hms.seconds().count();
-    }
-
     return os;
 }
 }  // namespace GameEngine

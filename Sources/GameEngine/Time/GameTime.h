@@ -50,5 +50,4 @@ protected:
 
 std::ostream& hourminutes(std::ostream&);
 std::ostream& operator<<(std::ostream&, const GameTime&);
-std::ostream& operator<<(std::ostream&, const Core::Time::HourMinuteSecond&);
 }  // namespace GameEngine
