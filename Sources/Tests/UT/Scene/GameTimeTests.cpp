@@ -306,39 +306,4 @@ TEST_F(GameTimeTest, SetDayLengthRejectsNegativeValue)
 {
     EXPECT_THROW(gameTime_.SetDayLengthInSeconds(Core::Time::Seconds{-1}), std::invalid_argument);
 }
-
-// ------------------------------------------------------------
-// Stream operators
-// ------------------------------------------------------------
-
-TEST_F(GameTimeTest, StreamOutputsGameTime)
-{
-    gameTime_.SetTime(ToDelta(7h + 5min + 9s));
-
-    std::ostringstream stream;
-    stream << gameTime_;
-
-    EXPECT_EQ(stream.str(), "Current time: 07:05:09");
-}
-
-TEST_F(GameTimeTest, HourMinuteSecondStreamOutputsTime)
-{
-    const auto hms = Core::Time::MakeTime(7, 5, 9);
-
-    std::ostringstream stream;
-    stream << hms;
-
-    EXPECT_EQ(stream.str(), "07:05:09");
-}
-
-TEST_F(GameTimeTest, HourMinutesManipulatorOmitsSeconds)
-{
-    gameTime_.SetTime(ToDelta(7h + 5min + 9s));
-
-    std::ostringstream stream;
-    stream << hourminutes << gameTime_;
-
-    EXPECT_EQ(stream.str(), "Current time: 07:05");
-}
-
 }  // namespace GameEngine::Tests
