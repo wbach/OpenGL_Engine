@@ -26,16 +26,20 @@ CombatState::~CombatState()
 }
 void CombatState::onEnter()
 {
-    LOG_DEBUG << "creating CombatStateMachine...";
-    combatStateMachine = std::make_unique<CombatStateMachine>(CombatIdleState{}, ChaseState{*combatStateContext},
-                                                              AttackState{*combatStateContext}, DefenseState{});
+    LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] "
+              << "creating CombatStateMachine...";
+    combatStateMachine = std::make_unique<CombatStateMachine>(
+        "[" + reactionStateContext.gameObject.GetName() + "][CombatStateMachine]", CombatIdleState{},
+        ChaseState{*combatStateContext}, AttackState{*combatStateContext}, DefenseState{});
 }
 void CombatState::onEnter(const DamageTaken& event)
 {
-    LOG_DEBUG << "DamageTaken";
+    LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] "
+              << "DamageTaken";
     if (not event.target)
     {
-        LOG_WARN << "Target is empty!";
+        LOG_WARN << "[" << combatStateContext->gameObject.GetName() << "] "
+                 << "Target is empty!";
         reactionStateContext.controller.pushEventToQueue(TargetLostEvent{});
         return;
     }
@@ -44,7 +48,8 @@ void CombatState::onEnter(const DamageTaken& event)
 }
 void CombatState::onEnter(const TargetSpotted& event)
 {
-    LOG_DEBUG << "TargetSpotted! " << (event.target ? event.target->GetName() : "null");
+    LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] "
+              << "TargetSpotted! " << (event.target ? event.target->GetName() : "null");
 
     if (not event.target)
     {
@@ -56,18 +61,21 @@ void CombatState::onEnter(const TargetSpotted& event)
 }
 void CombatState::update(float dt)
 {
-    LOG_DEBUG << "CombatState::update";
+    LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] "
+              << "CombatState::update";
     if (combatStateMachine)
         std::visit([&](auto statePtr) { statePtr->update(dt); }, combatStateMachine->currentState);
 }
 void CombatState::onLeave(const TargetLost&)
 {
-    LOG_DEBUG << "TargetLost";
+    LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] "
+              << "TargetLost";
     reactionStateContext.controller.pushEventToQueue(ThreatEnded{});
 }
 void CombatState::onLeave(const ThreatCleared&)
 {
-    LOG_DEBUG << "TargetLost";
+    LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] "
+              << "TargetLost";
     reactionStateContext.controller.pushEventToQueue(ThreatEnded{});
 }
 void CombatState::onLeave()
@@ -76,17 +84,22 @@ void CombatState::onLeave()
 }
 void CombatState::onEnter(GameObject& target)
 {
-    LOG_DEBUG << "onEnter";
+    LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] "
+              << "onEnter";
     const auto currentPos = reactionStateContext.gameObject.GetWorldTransform().GetPosition();
-    LOG_DEBUG << "currentPos:  " << currentPos;
+    LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] "
+              << "currentPos:  " << currentPos;
     const auto targetPos = target.GetWorldTransform().GetPosition();
-    LOG_DEBUG << "targetPos:  " << targetPos;
+    LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] "
+              << "targetPos:  " << targetPos;
     const auto distance = glm::distance(currentPos, targetPos);
 
-    LOG_DEBUG << "distance:  " << distance;
+    LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] "
+              << "distance:  " << distance;
     if (distance <= reactionStateContext.controller.getMeleAttackRadius())
     {
-        LOG_DEBUG << "InAttack range : " << target.GetName();
+        LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] "
+                  << "InAttack range : " << target.GetName();
         combatStateMachine->handle(TargetInMeleeRangeEvent{.target = &target});
         return;
     }
@@ -94,19 +107,21 @@ void CombatState::onEnter(GameObject& target)
     auto maybeRangeAttackRadius = reactionStateContext.controller.getRangeAttackRadius();
     if (maybeRangeAttackRadius and distance <= maybeRangeAttackRadius.value())
     {
-        LOG_DEBUG << "InAttack range : " << target.GetName();
+        LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] "
+                  << "InAttack range : " << target.GetName();
         combatStateMachine->handle(TargetInRangeAttackRangeEvent{.target = &target});
         return;
     }
 
-    LOG_DEBUG << "TargetOutOfRange : " << target.GetName();
+    LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] "
+              << "TargetOutOfRange : " << target.GetName();
     combatStateMachine->handle(TargetOutOfRange{.target = &target});
 }
 void CombatState::update(const CombatStateEvent& combatStateEvent)
 {
     auto passEventToMachine = [&](const auto& event)
     {
-        LOG_DEBUG << Utils::GetTypeName(event);
+        LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] " << Utils::GetTypeName(event);
         combatStateMachine->handle(event);
     };
     std::visit(passEventToMachine, combatStateEvent);

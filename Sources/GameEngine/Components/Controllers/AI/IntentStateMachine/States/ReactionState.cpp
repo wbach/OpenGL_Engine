@@ -1,9 +1,9 @@
 #include "ReactionState.h"
 
+#include <GameEngine/Objects/GameObject.h>
 #include <Utils/Utils.h>
 
 #include "../IntentContext.h"
-
 namespace GameEngine
 {
 namespace Components
@@ -15,9 +15,10 @@ ReactionState::ReactionState(IntentContext& intentContext)
                                                      .characterController = intentContext.characterController,
                                                      .currentPath         = intentContext.currentPath}}
 {
-    reactionStateMachine_ = std::make_unique<ReactionStateMachine>(PassiveState{*reactionStateContext_}, SuspiciousState{},
-                                                                   CombatState{*reactionStateContext_}, SurrenderedState{},
-                                                                   PanicState{*reactionStateContext_}, RetreatState{});
+    reactionStateMachine_ = std::make_unique<ReactionStateMachine>(
+        "[" + intentContext.gameObject.GetName() + "][ReactionStateMachine]", PassiveState{*reactionStateContext_},
+        SuspiciousState{}, CombatState{*reactionStateContext_}, SurrenderedState{}, PanicState{*reactionStateContext_},
+        RetreatState{});
 }
 ReactionState::~ReactionState()
 {
@@ -31,7 +32,7 @@ void ReactionState::onEnter(const ReactionAIEvent& reactionEvent)
 }
 void ReactionState::update(float dt)
 {
-    LOG_DEBUG << "ReactionState::update";
+    LOG_DEBUG << "[" << reactionStateContext_->gameObject.GetName() << "] ReactionState::update";
     if (reactionStateMachine_)
         std::visit([&](auto statePtr) { statePtr->update(dt); }, reactionStateMachine_->currentState);
 }

@@ -16,14 +16,16 @@ public:
     {
         if (not machine.savedState)
         {
-            LOG_DEBUG << "SavedState state empty";
+            LOG_DEBUG << "[" << machine.name << "] "
+                      << "SavedState state empty";
             return;
         }
 
-#ifdef NOREALTIME_LOG_ENABLED
-        LOG_DEBUG << "Prev saved state : " << typeName<State>();
+        //#ifdef NOREALTIME_LOG_ENABLED
+        LOG_DEBUG << "[" << machine.name << "] "
+                  << "Prev saved state : " << typeName<State>();
         std::visit([](const auto& state) { LOG_DEBUG << "Entering : " << typeName(state); }, machine.savedState.value());
-#endif
+        //#endif
 
         leave(prevState);
         leave(prevState, event);

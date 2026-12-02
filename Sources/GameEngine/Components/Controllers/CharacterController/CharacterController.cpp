@@ -200,6 +200,7 @@ void CharacterController::OnStart()
 
         // clang-format off
         impl->stateMachine_ = std::make_unique<CharacterControllerFsm>(
+            "[" + thisObject_.GetName() + "][CharacterControllerFsm]",
             DisarmedIdleState(context),
             DisarmedIdleCrouchState(context),
             DisarmedAttackState(context),

@@ -74,9 +74,9 @@ void AIController::Init()
                                 .anchorRotation_     = thisObject_.GetWorldTransform().GetRotation().value_});
 
     LOG_DEBUG << "Create fsm";
-    auto& context = *impl->controllerContext_;
-    impl->actionStateMachine_ =
-        std::make_unique<ActionStateMachine>(AIAmbientState{}, AIReturnState{context}, AIMoveToState{context});
+    auto& context             = *impl->controllerContext_;
+    impl->actionStateMachine_ = std::make_unique<ActionStateMachine>(
+        "[" + thisObject_.GetName() + "][ActionStateMachine]", AIAmbientState{}, AIReturnState{context}, AIMoveToState{context});
 
     impl->intentContext_.reset(new IntentContext{.routineComponent    = thisObject_.GetComponent<RoutineComponent>(),
                                                  .gameObject          = thisObject_,
@@ -86,7 +86,8 @@ void AIController::Init()
                                                  .currentPath         = impl->controllerContext_->currentPath});
 
     impl->intentStateMachine_ = std::make_unique<IntentStateMachine>(
-        RoutineState{impl->intentContext_->routineComponent}, ReactionState{*impl->intentContext_}, QuestState{}, DeadState{});
+        "[" + thisObject_.GetName() + "][IntentStateMachine]", RoutineState{impl->intentContext_->routineComponent},
+        ReactionState{*impl->intentContext_}, QuestState{}, DeadState{});
 
     LOG_DEBUG << thisObject_.GetName() << " RoutineComponent " << (impl->intentContext_->routineComponent != nullptr);
 }

@@ -19,7 +19,8 @@ public:
             {
                 if (event.failureCallback)
                 {
-                    LOG_DEBUG << "Executing failure callback.";
+                    LOG_DEBUG << "[" << machine.name << "] "
+                              << "Executing failure callback.";
                     event.failureCallback();
                 }
             }
@@ -28,7 +29,8 @@ public:
         if (not leaveCondition(prevState, event))
         {
             //#ifdef NOREALTIME_LOG_ENABLED
-            LOG_DEBUG << "leaveConditions from " << typeName<State>() + " to "
+            LOG_DEBUG << "[" << machine.name << "] "
+                      << "leaveConditions from " << typeName<State>() + " to "
                       << typeName<TargetState>() + " are not met, return";
             //#endif
 
@@ -43,15 +45,18 @@ public:
         if (not canEnter)
         {
             //#ifdef NOREALTIME_LOG_ENABLED
-            LOG_DEBUG << "entryCondition from " << typeName<State>() + " to " << typeName<TargetState>() + " are not met, return";
+            LOG_DEBUG << "[" << machine.name << "] "
+                      << "entryCondition from " << typeName<State>() + " to " << typeName<TargetState>() + " are not met, return";
             //#endif
             onFailure();
             return;
         }
 
         //#ifdef NOREALTIME_LOG_ENABLED
-        LOG_DEBUG << "PrevState : " << typeName<State>();
-        LOG_DEBUG << "Entering : " << typeName<TargetState>();
+        LOG_DEBUG << "[" << machine.name << "] "
+                  << "PrevState : " << typeName<State>();
+        LOG_DEBUG << "[" << machine.name << "] "
+                  << "Entering : " << typeName<TargetState>();
         //#endif
 
         leave(prevState);

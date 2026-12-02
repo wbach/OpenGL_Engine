@@ -24,6 +24,12 @@ public:
 
     Fsm() = default;
 
+    Fsm(const std::string& name, States... states)
+        : states(std::move(states)...)
+        , name{name}
+    {
+    }
+
     Fsm(States... states)
         : states(std::move(states)...)
     {
@@ -43,18 +49,21 @@ public:
     {
         if (previousState.empty())
         {
-            LOG_ERROR << "No previous state!";
+            LOG_ERROR << "[" << name << "] "
+                      << "No previous state!";
             return;
         }
 
-        LOG_DEBUG << "From : " << getCurrentStateName() << " to " << getStateName(previousState.back());
+        LOG_DEBUG << "[" << name << "] "
+                  << "From : " << getCurrentStateName() << " to " << getStateName(previousState.back());
         setCurrentState(previousState.back());
         previousState.pop_back();
     }
 
     void saveCurrentState()
     {
-        LOG_DEBUG << "Save state : " << getCurrentStateName();
+        LOG_DEBUG << "[" << name << "] "
+                  << "Save state : " << getCurrentStateName();
         savedState = currentState;
     }
 
@@ -62,12 +71,14 @@ public:
     {
         if (previousState.empty())
         {
-            LOG_ERROR << "No previous state!";
+            LOG_ERROR << "[" << name << "] "
+                      << "No previous state!";
             return;
         }
 
         auto prevState = previousState.back();
-        LOG_DEBUG << "Save state : " << getStateName(prevState);
+        LOG_DEBUG << "[" << name << "] "
+                  << "Save state : " << getStateName(prevState);
         savedState = prevState;
     }
 
@@ -75,7 +86,8 @@ public:
     {
         if (not savedState)
         {
-            LOG_ERROR << "No saved state!";
+            LOG_ERROR << "[" << name << "] "
+                      << "No saved state!";
             return false;
         }
 
@@ -95,7 +107,8 @@ public:
     void handleBy(const Event& event, Machine& machine)
     {
         //#ifdef NOREALTIME_LOG_ENABLED
-        LOG_DEBUG << "Handle event : " << typeName<Event>();
+        LOG_DEBUG << "[" << name << "] "
+                  << "Handle event : " << typeName<Event>();
         //#endif
         auto passEventToState = [&machine, &event](auto statePtr)
         {
@@ -161,6 +174,7 @@ public:
     StateHandle currentState{&std::get<0>(states)};
     std::optional<StateHandle> savedState;
     std::deque<StateHandle> previousState{&std::get<0>(states)};
+    std::string name{"noname"};
 };
 }  // namespace StateMachine
 }  // namespace Utils
