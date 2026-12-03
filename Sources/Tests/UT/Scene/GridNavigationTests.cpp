@@ -82,10 +82,8 @@ protected:
         return img;
     }
 
-    TerrainHeightGetter createTerrainHeightGetter(Utils::Image&& image)
+    TerrainHeightGetter createTerrainHeightGetter(const HeightMap& heightMap)
     {
-        HeightMap heightMap(graphicsApi, {}, {}, std::move(image));
-
         vec3 terrainScale(20.0f, 1.0f, 20.0f);
         vec3 terrainPos(0.0f, 0.0f, 0.0f);
 
@@ -342,9 +340,10 @@ TEST_F(GridNavigationTest, BakeTerrainWithRealHeightMap)
     createSut();
 
     // 2. Setup Terrain (Wyspa 0m, potem skok na 10m od połowy mapy)
-    uint32 imgSize    = 64;
-    auto fakeImage    = createFakeHeightImage(imgSize, imgSize);
-    auto heightGetter = createTerrainHeightGetter(std::move(fakeImage));
+    uint32 imgSize = 64;
+    auto fakeImage = createFakeHeightImage(imgSize, imgSize);
+    HeightMap heightMap(graphicsApi, {}, {}, std::move(fakeImage));
+    auto heightGetter = createTerrainHeightGetter(heightMap);
 
     // 3. Bake (Max 30 stopni)
     sut->BakeTerrain(heightGetter, 30.0f);
@@ -386,7 +385,8 @@ TEST_F(GridNavigationTest, RampClimbTest)
     cellSize       = 1.0f;
     createSut();
 
-    auto heightGetter = createTerrainHeightGetter(createRampImage(64, 64));
+    HeightMap heightMap(graphicsApi, {}, {}, createRampImage(64, 64));
+    auto heightGetter = createTerrainHeightGetter(heightMap);
 
     // 30 stopni to dużo więcej niż nasza rampa (0.1m na krok)
     sut->BakeTerrain(heightGetter, 30.0f);
