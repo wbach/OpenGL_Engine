@@ -190,7 +190,7 @@ void CLogger::LogInternal(const std::string& log)
 #else
     localtime_r(&t, &tm);
 #endif
-    char buf[20];
+    char buf[64];
     std::snprintf(buf, sizeof(buf), "%04d-%02d-%02d %02d:%02d:%02d", tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday, tm.tm_hour,
                   tm.tm_min, tm.tm_sec);
 

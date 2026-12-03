@@ -24,6 +24,7 @@ if(BUILD_WX_EDITOR)
             wx::gl
             wx::aui
             wx::propgrid
+            wx::html
         )
             if(TARGET ${target})
                 get_target_property(_real_target ${target} ALIASED_TARGET)
@@ -52,7 +53,10 @@ if(BUILD_WX_EDITOR)
         target_sources(WxEditorExe PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/resource.rc)
     endif()
 
-    target_compile_options(WxEditorExe PRIVATE ${ENGINE_COMPILE_FLAGS})
+    target_compile_options(WxEditorExe PRIVATE
+        $<$<COMPILE_LANGUAGE:CXX>:${CXX_COMPILE_FLAGS}>
+        $<$<COMPILE_LANGUAGE:C>:${C_COMPILE_FLAGS}>
+        )
 
     target_include_directories(WxEditorExe
         PRIVATE

@@ -21,7 +21,10 @@ if(BUILD_GAME)
 
 
     # Flagi kompilacji
-    target_compile_options(GameExe PRIVATE ${ENGINE_COMPILE_FLAGS})
+    target_compile_options(GameExe PRIVATE
+        $<$<COMPILE_LANGUAGE:CXX>:${CXX_COMPILE_FLAGS}>
+        $<$<COMPILE_LANGUAGE:C>:${C_COMPILE_FLAGS}>
+        )
 
 
     if(WIN32)

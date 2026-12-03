@@ -30,7 +30,7 @@ public:
 
 int main(int argc, char* argv[])
 {
-    std::freopen(NULL_DEVICE, "w", stderr);
+    [[maybe_unused]] auto* f = std::freopen(NULL_DEVICE, "w", stderr);
 
     auto args = Utils::parseArguments(argc, argv);
 

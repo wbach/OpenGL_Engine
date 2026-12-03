@@ -25,7 +25,10 @@ if(BUILD_TESTS)
     add_executable(GameEngineTestsExe ${TestsSources})
 
     # Flagi kompilacji
-    target_compile_options(GameEngineTestsExe PRIVATE ${ENGINE_COMPILE_FLAGS})
+    target_compile_options(GameEngineTestsExe PRIVATE
+        $<$<COMPILE_LANGUAGE:CXX>:${CXX_COMPILE_FLAGS}>
+        $<$<COMPILE_LANGUAGE:C>:${C_COMPILE_FLAGS}>
+        )
 
     # Include directories
     target_include_directories(GameEngineTestsExe PRIVATE ${TEST_INCLUDE_DIRS})

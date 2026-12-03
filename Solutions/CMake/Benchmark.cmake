@@ -26,7 +26,10 @@ if(BUILD_BENCHMARK)
     add_executable(Benchmark ${BenchmarkSources})
 
     # Flagi kompilacji
-    target_compile_options(Benchmark PRIVATE ${ENGINE_COMPILE_FLAGS})
+    target_compile_options(Benchmark PRIVATE
+        $<$<COMPILE_LANGUAGE:CXX>:${CXX_COMPILE_FLAGS}>
+        $<$<COMPILE_LANGUAGE:C>:${C_COMPILE_FLAGS}>
+    )
 
     # Include directories
     target_include_directories(Benchmark PRIVATE ${BENCHMARK_INCLUDE_DIRS})

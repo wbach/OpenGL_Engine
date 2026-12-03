@@ -85,7 +85,7 @@ if(UNIX AND NOT APPLE)
 endif()
 
 if(MSVC)
-    set(ENGINE_COMPILE_FLAGS
+    set(CXX_COMPILE_FLAGS
         /W3
         /permissive
         /bigobj
@@ -94,19 +94,24 @@ if(MSVC)
     )
     add_definitions(-D_CRT_SECURE_NO_WARNINGS)
 elseif(EMSCRIPTEN)
-    set(ENGINE_COMPILE_FLAGS
+    set(CXX_COMPILE_FLAGS
         -Wall
         -Wextra
         -pedantic
         -Wno-error=nontrivial-memcall
     )
 else()
-    set(ENGINE_COMPILE_FLAGS
+    set(CXX_COMPILE_FLAGS
         -Wall
         -pedantic
         -Wdelete-incomplete
         -Wno-expansion-to-defined
         -Wno-deprecated
+    )
+    set(C_COMPILE_FLAGS
+        -Wall
+        -pedantic
+        -Wno-expansion-to-defined
     )
 endif()
 

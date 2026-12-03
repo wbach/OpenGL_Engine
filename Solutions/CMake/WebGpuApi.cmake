@@ -33,7 +33,8 @@ if(BUILD_GAME_ENGINE AND BUILD_WEB_GPU_GAME)
     )
 
     target_compile_options(WebGpuApiLib PRIVATE
-        ${ENGINE_COMPILE_FLAGS}
+        $<$<COMPILE_LANGUAGE:CXX>:${CXX_COMPILE_FLAGS}>
+        $<$<COMPILE_LANGUAGE:C>:${C_COMPILE_FLAGS}>
         --use-port=emdawnwebgpu
         -Wno-error=nontrivial-memcall
     )
@@ -65,7 +66,8 @@ if(BUILD_GAME_ENGINE AND BUILD_WEB_GPU_GAME)
     )
 
     target_compile_options(WebGpuGame PRIVATE
-        ${ENGINE_COMPILE_FLAGS}
+        $<$<COMPILE_LANGUAGE:CXX>:${CXX_COMPILE_FLAGS}>
+        $<$<COMPILE_LANGUAGE:C>:${C_COMPILE_FLAGS}>
         -use-port=emdawnwebgpu
     )
 

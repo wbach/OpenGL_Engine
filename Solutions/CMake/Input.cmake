@@ -15,7 +15,10 @@ if(BUILD_GAME_ENGINE OR BUILD_GAME)
     set_target_properties(InputLib PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
     # Flagi kompilacji (tylko dla InputLib)
-    target_compile_options(InputLib PRIVATE ${ENGINE_COMPILE_FLAGS})
+    target_compile_options(InputLib PRIVATE
+        $<$<COMPILE_LANGUAGE:CXX>:${CXX_COMPILE_FLAGS}>
+        $<$<COMPILE_LANGUAGE:C>:${C_COMPILE_FLAGS}>
+        )
 
     # Include directories (jeśli Input ma swoje nagłówki)
     target_include_directories(InputLib

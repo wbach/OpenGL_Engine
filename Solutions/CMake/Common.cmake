@@ -16,7 +16,10 @@ if(BUILD_COMMON)
 
 
     # Flagi kompilacji (tylko dla tego targetu)
-    target_compile_options(CommonLib PRIVATE ${ENGINE_COMPILE_FLAGS})
+    target_compile_options(CommonLib PRIVATE
+        $<$<COMPILE_LANGUAGE:CXX>:${CXX_COMPILE_FLAGS}>
+        $<$<COMPILE_LANGUAGE:C>:${C_COMPILE_FLAGS}>
+        )
 
     # Include directories (nagłówki dla innych modułów)
     target_include_directories(CommonLib

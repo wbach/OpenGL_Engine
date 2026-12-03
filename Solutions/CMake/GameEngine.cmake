@@ -95,7 +95,10 @@ if(BUILD_GAME_ENGINE)
         #WINDOWS_EXPORT_ALL_SYMBOLS TRUE
     )
 
-    target_compile_options(GameEngineLib PRIVATE ${ENGINE_COMPILE_FLAGS})
+    target_compile_options(GameEngineLib PRIVATE
+        $<$<COMPILE_LANGUAGE:CXX>:${CXX_COMPILE_FLAGS}>
+        $<$<COMPILE_LANGUAGE:C>:${C_COMPILE_FLAGS}>
+        )
 
     target_include_directories(GameEngineLib
         PRIVATE

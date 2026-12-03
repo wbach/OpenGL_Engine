@@ -15,7 +15,10 @@ if(BUILD_GAME_ENGINE OR BUILD_GAME)
     set_target_properties(GraphicsApiLib PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
     # Flagi kompilacji
-    target_compile_options(GraphicsApiLib PRIVATE ${ENGINE_COMPILE_FLAGS})
+    target_compile_options(GraphicsApiLib PRIVATE
+        $<$<COMPILE_LANGUAGE:CXX>:${CXX_COMPILE_FLAGS}>
+        $<$<COMPILE_LANGUAGE:C>:${C_COMPILE_FLAGS}>
+        )
 
     # Include directories (jeśli są nagłówki do eksportu)
     target_include_directories(GraphicsApiLib

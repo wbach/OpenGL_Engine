@@ -19,7 +19,10 @@ if(BUILD_UTILS_NETWORK)
     )
 
     # Flagi kompilacji (tylko dla tego targetu)
-    target_compile_options(UtilsNetworkLib PRIVATE ${ENGINE_COMPILE_FLAGS})
+    target_compile_options(UtilsNetworkLib PRIVATE
+        $<$<COMPILE_LANGUAGE:CXX>:${CXX_COMPILE_FLAGS}>
+        $<$<COMPILE_LANGUAGE:C>:${C_COMPILE_FLAGS}>
+        )
 
     # Include directories (nagłówki dla innych modułów, jeśli potrzebne)
     target_include_directories(UtilsNetworkLib

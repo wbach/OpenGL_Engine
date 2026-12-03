@@ -7,7 +7,10 @@ if(BUILD_UTILS_NETWORK_TESTS)
     add_executable(UtilsNetworkTestsExe ${UtilsNetworkTestsSources})
 
     # Flagi kompilacji
-    target_compile_options(UtilsNetworkTestsExe PRIVATE ${ENGINE_COMPILE_FLAGS})
+    target_compile_options(UtilsNetworkTestsExe PRIVATE
+        $<$<COMPILE_LANGUAGE:CXX>:${CXX_COMPILE_FLAGS}>
+        $<$<COMPILE_LANGUAGE:C>:${C_COMPILE_FLAGS}>
+        )
 
     # Include directories (dla nagłówków UtilsNetwork i Core)
     target_include_directories(UtilsNetworkTestsExe

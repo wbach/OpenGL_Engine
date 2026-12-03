@@ -116,7 +116,7 @@ private:
             return true;
         }
 
-        SetValueFromString(newValue, wxPG_FULL_VALUE);
+        SetValueFromString(newValue, wxPGPropValFormatFlags::FullValue);
 
         return true;
     }

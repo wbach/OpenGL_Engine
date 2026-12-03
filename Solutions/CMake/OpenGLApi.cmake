@@ -15,7 +15,10 @@ if(BUILD_GAME_ENGINE OR BUILD_GAME)
     target_compile_definitions(OpenGLApiLib PRIVATE ENGINE_EXPORTS)
 
     # Flagi kompilacji (tylko dla tego targetu)
-    target_compile_options(OpenGLApiLib PRIVATE ${ENGINE_COMPILE_FLAGS})
+    target_compile_options(OpenGLApiLib PRIVATE
+        $<$<COMPILE_LANGUAGE:CXX>:${CXX_COMPILE_FLAGS}>
+        $<$<COMPILE_LANGUAGE:C>:${C_COMPILE_FLAGS}>
+        )
 
     # Include directories (nagłówki API OpenGL, jeśli są w projekcie)
     target_include_directories(OpenGLApiLib

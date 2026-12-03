@@ -95,7 +95,7 @@ protected:
         BoundingBox bb(BoundingBox::NumericLimits{});
         Model model(graphicsApi, bb);
 
-        for (int i = 0; i < meshesBB.size(); ++i)
+        for (size_t i = 0; i < meshesBB.size(); ++i)
         {
             Mesh mesh(GraphicsApi::RenderType::TRIANGLES, graphicsApi);
             mesh.setBoundingBox(meshesBB[i]);

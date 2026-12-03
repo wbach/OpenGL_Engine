@@ -12,7 +12,10 @@ if(BUILD_UTILS)
     set_target_properties(UtilsLib PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 
-    target_compile_options(UtilsLib PRIVATE ${ENGINE_COMPILE_FLAGS})
+    target_compile_options(UtilsLib PRIVATE
+        $<$<COMPILE_LANGUAGE:CXX>:${CXX_COMPILE_FLAGS}>
+        $<$<COMPILE_LANGUAGE:C>:${C_COMPILE_FLAGS}>
+        )
 
     target_include_directories(UtilsLib
         PUBLIC

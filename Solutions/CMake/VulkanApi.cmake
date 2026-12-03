@@ -11,7 +11,10 @@ if(BUILD_GAME_ENGINE OR BUILD_GAME)
     set_target_properties(VulkanApiLib PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
     target_compile_definitions(VulkanApiLib PRIVATE ENGINE_EXPORTS)
-    target_compile_options(VulkanApiLib PRIVATE ${ENGINE_COMPILE_FLAGS})
+    target_compile_options(VulkanApiLib PRIVATE
+        $<$<COMPILE_LANGUAGE:CXX>:${CXX_COMPILE_FLAGS}>
+        $<$<COMPILE_LANGUAGE:C>:${C_COMPILE_FLAGS}>
+        )
 
     target_include_directories(VulkanApiLib
         PUBLIC
