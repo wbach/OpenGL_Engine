@@ -17,6 +17,30 @@ if(BUILD_WX_EDITOR)
         ${CMAKE_CURRENT_BINARY_DIR}/wxWidgets
     )
 
+    if(NOT MSVC)
+        foreach(target
+            wx::base
+            wx::core
+            wx::gl
+            wx::aui
+            wx::propgrid
+        )
+            if(TARGET ${target})
+                get_target_property(_real_target ${target} ALIASED_TARGET)
+
+                if(NOT _real_target)
+                    set(_real_target ${target})
+                endif()
+
+                get_target_property(_imported ${_real_target} IMPORTED)
+
+                if(NOT _imported)
+                    target_compile_options(${_real_target} PRIVATE -w)
+                endif()
+            endif()
+        endforeach()
+    endif()
+
     include_directories(
         ${CMAKE_CURRENT_SOURCE_DIR}/../../Tools/common/wxWidgets/include
          ${CMAKE_CURRENT_BINARY_DIR}/wxWidgets/lib/gcc_x64_dll/mswu

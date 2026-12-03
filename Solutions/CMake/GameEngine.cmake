@@ -25,7 +25,6 @@ if(BUILD_GAME_ENGINE)
     set(BUILD_ENET OFF CACHE BOOL "" FORCE)
     set(BUILD_EXTRAS OFF CACHE BOOL "" FORCE)
 
-
     if(MSVC)
 
     elseif(NOT EMSCRIPTEN)
@@ -54,6 +53,13 @@ if(BUILD_GAME_ENGINE)
         LinearMath
     )
 
+    if(NOT MSVC)
+        foreach(target IN LISTS BULLET_LIBS)
+            if(TARGET ${target})
+                target_compile_options(${target} PRIVATE -w)
+            endif()
+        endforeach()
+    endif()
 
     set(ASSIMP_DLL_DIR "${CMAKE_CURRENT_BINARY_DIR}/assimp/bin")
     add_subdirectory(
@@ -61,6 +67,15 @@ if(BUILD_GAME_ENGINE)
         ${CMAKE_CURRENT_BINARY_DIR}/assimp
     )
 
+    if(NOT MSVC)
+        get_target_property(_assimp_target assimp::assimp ALIASED_TARGET)
+
+        if(NOT _assimp_target)
+            set(_assimp_target assimp::assimp)
+        endif()
+
+        target_compile_options(${_assimp_target} PRIVATE -w)
+    endif()
 
     get_target_property(_deps assimp::assimp INTERFACE_LINK_LIBRARIES)
     message(STATUS "assimp deps: ${_deps}")
