@@ -63,13 +63,17 @@ void PreviewRenderer::subscribe(GameObject& gameObject)
         subcribers_.insert({gameObject.GetId(), previewComponent});
     }
 }
-void PreviewRenderer::unSubscribe(uint32 id)
+void PreviewRenderer::unSubscribe(const Components::IComponent& component)
 {
-    subcribers_.erase(id);
+    static const auto componentTypeId = Components::GetComponentType<Components::PreviewComponent>().id;
+    if (component.GetTypeId() != componentTypeId)
+        return;
+
+    subcribers_.erase(component.getParentGameObject().GetId());
 }
 void PreviewRenderer::unSubscribe(GameObject& gameObject)
 {
-    unSubscribe(gameObject.GetId());
+    subcribers_.erase(gameObject.GetId());
 }
 void PreviewRenderer::unSubscribeAll()
 {
@@ -149,7 +153,7 @@ void PreviewRenderer::prepare()
 
     for (auto id : doneObjects)
     {
-        unSubscribe(id);
+        subcribers_.erase(id);
         context_.scene_->RemoveGameObject(id);
     }
 }

@@ -139,7 +139,7 @@ void TerrainMeshRenderer::subscribe(GameObject& gameObject)
         }
     }
 }
-void TerrainMeshRenderer::unSubscribe(GameObject& gameObject)
+void TerrainMeshRenderer::unSubscribe(const GameObject& gameObject)
 {
     auto iter = std::find_if(subscribes_.begin(), subscribes_.end(),
                              [&gameObject](const auto& obj) { return obj.first == gameObject.GetId(); });
@@ -148,6 +148,22 @@ void TerrainMeshRenderer::unSubscribe(GameObject& gameObject)
     {
         LOG_DEBUG << "unSubscribe goId : " << gameObject.GetId();
         std::lock_guard<std::mutex> lk(subscriberMutex_);
+        subscribes_.erase(iter);
+    }
+}
+void TerrainMeshRenderer::unSubscribe(const Components::IComponent& component)
+{
+    static const auto componentTypeId = Components::GetComponentType<Components::TerrainRendererComponent>().id;
+    if (component.GetTypeId() != componentTypeId)
+        return;
+
+    std::lock_guard<std::mutex> lk(subscriberMutex_);
+    auto iter = std::find_if(subscribes_.begin(), subscribes_.end(),
+                             [&gameObject = component.getParentGameObject()](const auto& obj)
+                             { return obj.first == gameObject.GetId(); });
+
+    if (iter != subscribes_.end())
+    {
         subscribes_.erase(iter);
     }
 }

@@ -145,11 +145,6 @@ void TreeMeshBuilder::appendTransition(const std::vector<RingVertex>& ringA, con
     int ringStride = std::min(ringA.size(), ringB.size());
     int base       = indexOffset;
 
-    float transitionLength = 0.0f;
-    for (int i = 0; i < ringStride; ++i)
-        transitionLength += glm::length(ringB[i].pos - ringA[i].pos);
-    transitionLength /= ringStride;
-
     for (int i = 0; i < ringStride; ++i)
     {
         const auto& v = ringA[i];

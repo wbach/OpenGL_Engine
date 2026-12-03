@@ -20,8 +20,6 @@
 #include <sstream>
 #include <string>
 
-#pragma comment(lib, "dbghelp.lib")
-
 #if defined(__GNUC__) || defined(__clang__)
 #include <cxxabi.h>
 #endif

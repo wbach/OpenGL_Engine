@@ -1,3 +1,4 @@
+
 if(BUILD_GAME_ENGINE)
     if(MSVC)
         set(ASSIMP_BUILD_DLL OFF CACHE BOOL "" FORCE)
@@ -30,11 +31,16 @@ if(BUILD_GAME_ENGINE)
     elseif(NOT EMSCRIPTEN)
         set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-error=maybe-uninitialized")
         set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-class-memaccess")
-    elseif (EMSCRIPTEN)
+    elseif(EMSCRIPTEN)
         add_compile_options(-Wno-error=nontrivial-memcall)
     endif()
 
+    # ---------------------------------------------------------
+    # Bullet
+    # ---------------------------------------------------------
+
     set(BULLET_DLL_DIR "${CMAKE_CURRENT_BINARY_DIR}/lib")
+
     add_subdirectory(
         ${CMAKE_CURRENT_SOURCE_DIR}/../../Tools/common/bullet
         ${CMAKE_CURRENT_BINARY_DIR}/bullet
@@ -53,6 +59,7 @@ if(BUILD_GAME_ENGINE)
         LinearMath
     )
 
+    # Disable warnings in Bullet source files
     if(NOT MSVC)
         foreach(target IN LISTS BULLET_LIBS)
             if(TARGET ${target})
@@ -61,12 +68,18 @@ if(BUILD_GAME_ENGINE)
         endforeach()
     endif()
 
+    # ---------------------------------------------------------
+    # Assimp
+    # ---------------------------------------------------------
+
     set(ASSIMP_DLL_DIR "${CMAKE_CURRENT_BINARY_DIR}/assimp/bin")
+
     add_subdirectory(
         ${CMAKE_CURRENT_SOURCE_DIR}/../../Tools/common/assimp
         ${CMAKE_CURRENT_BINARY_DIR}/assimp
     )
 
+    # Disable warnings in Assimp source files
     if(NOT MSVC)
         get_target_property(_assimp_target assimp::assimp ALIASED_TARGET)
 
@@ -74,13 +87,22 @@ if(BUILD_GAME_ENGINE)
             set(_assimp_target assimp::assimp)
         endif()
 
-        target_compile_options(${_assimp_target} PRIVATE -w)
+        get_target_property(_assimp_imported ${_assimp_target} IMPORTED)
+
+        if(NOT _assimp_imported)
+            target_compile_options(${_assimp_target} PRIVATE -w)
+        endif()
     endif()
 
     get_target_property(_deps assimp::assimp INTERFACE_LINK_LIBRARIES)
     message(STATUS "assimp deps: ${_deps}")
 
+    # ---------------------------------------------------------
+    # GameEngineLib
+    # ---------------------------------------------------------
+
     include(${CMAKE_CURRENT_SOURCE_DIR}/Sources/GameEngineSources.cmake)
+
     if(MSVC OR EMSCRIPTEN)
         add_library(GameEngineLib STATIC ${GameEngineSources})
     else()
@@ -92,18 +114,24 @@ if(BUILD_GAME_ENGINE)
     set_target_properties(GameEngineLib PROPERTIES
         POSITION_INDEPENDENT_CODE ON
         WIN32_EXECUTABLE OFF
-        #WINDOWS_EXPORT_ALL_SYMBOLS TRUE
     )
 
     target_compile_options(GameEngineLib PRIVATE
         $<$<COMPILE_LANGUAGE:CXX>:${CXX_COMPILE_FLAGS}>
         $<$<COMPILE_LANGUAGE:C>:${C_COMPILE_FLAGS}>
-        )
+    )
 
     target_include_directories(GameEngineLib
         PRIVATE
             ${CMAKE_CURRENT_SOURCE_DIR}/Sources
     )
+
+    # Treat Bullet headers as system headers
+    if(NOT MSVC)
+        target_include_directories(GameEngineLib SYSTEM PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../Tools/common/bullet/src
+        )
+    endif()
 
     target_link_libraries(GameEngineLib
         PUBLIC
@@ -111,7 +139,6 @@ if(BUILD_GAME_ENGINE)
             ${BULLET_LIBS}
             GraphicsApiLib
             InputLib
-            #UtilsNetworkLib
             CommonLib
             UtilsLib
             ${LINK_LIBS}
@@ -131,7 +158,10 @@ if(BUILD_GAME_ENGINE)
     endif()
 
     if(EMSCRIPTEN)
-        target_link_libraries(GameEngineLib PUBLIC FreeImageLib SDL2_ttfLib)
+        target_link_libraries(GameEngineLib PUBLIC
+            FreeImageLib
+            SDL2_ttfLib
+        )
     endif()
 
     if(WIN32)
@@ -141,6 +171,7 @@ if(BUILD_GAME_ENGINE)
             PRIVATE
                 dbghelp
         )
+
         copy_dll_to_build_dir(GameEngineLib)
         copy_all_dlls_to_target("${BULLET_DLL_DIR}" GameEngineLib)
         copy_all_dlls_to_target("${ASSIMP_DLL_DIR}" GameEngineLib)

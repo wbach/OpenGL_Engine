@@ -16,24 +16,24 @@ public:
     WxInputManager(const vec2i&, WrapPointerFunc);
     void OnMouseMove(wxMouseEvent&);
 
-    bool GetKey(KeyCodes::Type);
-    bool GetMouseKey(KeyCodes::Type);
-    void SetReleativeMouseMode(bool);
-    vec2i CalcualteMouseMove();
-    vec2i GetPixelMousePosition();
-    vec2 GetMousePosition();
-    void SetKeyToBuffer(Input::KeyInteger, bool);
-    void ClearKeyBuffer();
-    void SetCursorPosition(int, int);
-    void GetPressedKeys();
-    void ShowCursor(bool);
+    bool GetKey(KeyCodes::Type) override;
+    bool GetMouseKey(KeyCodes::Type) override;
+    void SetReleativeMouseMode(bool) override;
+    vec2i CalcualteMouseMove() override;
+    vec2i GetPixelMousePosition() override;
+    vec2 GetMousePosition() override;
+    void SetKeyToBuffer(Input::KeyInteger, bool) override;
+    void ClearKeyBuffer() override;
+    void SetCursorPosition(int, int) override;
+    void GetPressedKeys() override;
+    void ShowCursor(bool) override;
 
     void SetWindowSize(const vec2i&);
 
 protected:
-    KeyCodes::Type ConvertCode(uint32) const;
-    bool IsKeyUpEventType(uint32) const;
-    bool IsKeyDownEventType(uint32) const;
+    KeyCodes::Type ConvertCode(uint32) const override;
+    bool IsKeyUpEventType(uint32) const override;
+    bool IsKeyDownEventType(uint32) const override;
 
 private:
     vec2i windowSize;

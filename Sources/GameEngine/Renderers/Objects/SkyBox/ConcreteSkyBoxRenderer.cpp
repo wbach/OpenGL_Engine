@@ -3,6 +3,7 @@
 #include <GraphicsApi/ShaderProgramType.h>
 #include <Logger/Log.h>
 
+#include "GameEngine/Components/IComponent.h"
 #include "GameEngine/Renderers/RendererContext.h"
 
 namespace GameEngine
@@ -43,5 +44,9 @@ void ConcreteSkyBoxRenderer::unSubscribeAll()
 void ConcreteSkyBoxRenderer::reloadShaders()
 {
     shader_.Reload();
+}
+void ConcreteSkyBoxRenderer::unSubscribe(const Components::IComponent& compnent)
+{
+    skyBoxRenderer_.unSubscribe(compnent);
 }
 }  // namespace GameEngine

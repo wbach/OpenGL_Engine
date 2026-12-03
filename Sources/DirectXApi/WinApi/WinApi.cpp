@@ -164,7 +164,6 @@ LRESULT CALLBACK WinApi::Pimpl::StaticWindowProc(HWND hwnd, UINT msg, WPARAM wPa
 LRESULT WinApi::Pimpl::HandleMessage(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 {
     PAINTSTRUCT ps;
-    HDC hdc;
 
     switch (msg)
     {
@@ -234,7 +233,7 @@ LRESULT WinApi::Pimpl::HandleMessage(HWND hwnd, UINT msg, WPARAM wParam, LPARAM 
             inputManager_->AddKeyEvent(WM_KEYUP, VK_RBUTTON);
             break;
         case WM_PAINT:
-            hdc = BeginPaint(hwnd, &ps);
+            BeginPaint(hwnd, &ps);
             EndPaint(hwnd, &ps);
             break;
         case WM_SIZE:

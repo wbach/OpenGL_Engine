@@ -3,7 +3,7 @@
 
 namespace GameEngine
 {
-enum class ENGINE_API PlayGroup
+enum class PlayGroup
 {
     Master = 0,
     Music,

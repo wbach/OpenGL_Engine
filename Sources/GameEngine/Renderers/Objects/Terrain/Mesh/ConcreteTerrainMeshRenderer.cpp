@@ -50,4 +50,8 @@ void ConcreteTerrainMeshRenderer::cleanUp()
     shader_.Clear();
     terrainMeshRenderer_.cleanUp();
 }
+void ConcreteTerrainMeshRenderer::unSubscribe(const Components::IComponent& component)
+{
+    terrainMeshRenderer_.unSubscribe(component);
+}
 }  // namespace GameEngine

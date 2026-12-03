@@ -197,4 +197,19 @@ void TerrainRenderer::cleanUp()
         perNodeId.reset();
     }
 }
+void TerrainRenderer::unSubscribe(const Components::IComponent& component)
+{
+    static const auto componentTypeId = Components::GetComponentType<Components::TerrainRendererComponent>().id;
+    if (component.GetTypeId() != componentTypeId)
+        return;
+
+    auto iter = std::find_if(subscribes_.begin(), subscribes_.end(),
+                             [&gameObject = component.getParentGameObject()](const auto& obj)
+                             { return obj.first == gameObject.GetId(); });
+
+    if (iter != subscribes_.end())
+    {
+        subscribes_.erase(iter);
+    }
+}
 }  // namespace GameEngine

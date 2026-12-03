@@ -152,7 +152,7 @@ void visualizeBrushWorldHeights(const CircleBrush& brush, const vec3& terrainCen
     std::vector<std::string> lines;
 
     float max = -std::numeric_limits<float>::max();
-    vec2 pos;
+    vec2 pos{0.0f, 0.0f};
     for (float dz = -worldRadius - step; dz <= worldRadius + step; dz += step)
     {
         std::stringstream line;

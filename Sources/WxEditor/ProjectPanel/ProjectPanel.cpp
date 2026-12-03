@@ -460,8 +460,7 @@ void ProjectPanel::contextMenuTriggerAction(wxMouseEvent& event, wxWindow* targe
         wxEVT_COMMAND_MENU_SELECTED,
         [=](wxCommandEvent&)
         {
-            wxString folder = fileName.GetPath();
-            wxString full   = fileName.GetFullPath();
+            wxString full = fileName.GetFullPath();
 
 #if defined(__WXMSW__)
             // Windows - zaznacz plik w Explorerze
@@ -469,6 +468,7 @@ void ProjectPanel::contextMenuTriggerAction(wxMouseEvent& event, wxWindow* targe
 
 #elif defined(__WXGTK__)
             // Linux - sprobuj kilku menedzerow plikow, fallback do xdg-open
+            wxString folder = fileName.GetPath();
             auto IsCommandAvailable = [](const wxString& cmd) -> bool
             { return wxExecute("command -v " + cmd, wxEXEC_SYNC) == 0; };
 

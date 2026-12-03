@@ -266,4 +266,12 @@ void ParticlesRenderer::cleanUp()
     shader_.Clear();
     animatedShader_.Clear();
 }
+void ParticlesRenderer::unSubscribe(const Components::IComponent& component)
+{
+    static const auto componentTypeId = Components::GetComponentType<Components::ParticleEffectComponent>().id;
+    if (component.GetTypeId() != componentTypeId)
+        return;
+
+    subscribers_.erase(component.getParentGameObject().GetId());
+}
 }  // namespace GameEngine

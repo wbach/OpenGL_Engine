@@ -36,7 +36,8 @@ public:
 
     void cleanUp();
     void subscribe(GameObject&);
-    void unSubscribe(GameObject&);
+    void unSubscribe(const GameObject&);
+    void unSubscribe(const Components::IComponent&);
     void unSubscribeAll();
     uint32 renderSubscribers();
 

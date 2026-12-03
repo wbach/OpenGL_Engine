@@ -146,10 +146,25 @@ void SkyBoxRenderer::subscribe(GameObject& gameObject)
     }
 }
 
-void SkyBoxRenderer::unSubscribe(GameObject& gameObject)
+void SkyBoxRenderer::unSubscribe(const GameObject& gameObject)
 {
     std::lock_guard<std::mutex> lk(subscriberMutex_);
     auto iter = subscribes_.find(gameObject.GetId());
+
+    if (iter != subscribes_.end())
+    {
+        subscribes_.erase(iter);
+    }
+}
+
+void SkyBoxRenderer::unSubscribe(const Components::IComponent& component)
+{
+    static const auto componentTypeId = Components::GetComponentType<Components::SkyBoxComponent>().id;
+    if (component.GetTypeId() != componentTypeId)
+        return;
+
+    std::lock_guard<std::mutex> lk(subscriberMutex_);
+    auto iter = subscribes_.find(component.getParentGameObject().GetId());
 
     if (iter != subscribes_.end())
     {

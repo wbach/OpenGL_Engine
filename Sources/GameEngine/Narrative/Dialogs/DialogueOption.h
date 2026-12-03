@@ -8,7 +8,7 @@ namespace GameEngine
 {
 inline constexpr int INVALID_NODE_ID{std::numeric_limits<int>::max()};
 
-enum class ENGINE_API ConditionType
+enum class ConditionType
 {
     REQUIRED,
     FORBIDDEN

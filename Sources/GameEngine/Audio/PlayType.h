@@ -3,7 +3,7 @@
 
 namespace GameEngine
 {
-enum class ENGINE_API PlayType
+enum class PlayType
 {
     Loop,
     Once

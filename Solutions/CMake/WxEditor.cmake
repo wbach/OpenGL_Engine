@@ -12,56 +12,57 @@ if(BUILD_WX_EDITOR)
     include(${CMAKE_CURRENT_SOURCE_DIR}/Sources/WxEditorSources.cmake)
 
     set(WX_WIDGETS_DLL_DIR "${CMAKE_CURRENT_BINARY_DIR}/wxWidgets/lib/gcc_x64_dll")
+
     add_subdirectory(
         ${CMAKE_CURRENT_SOURCE_DIR}/../../Tools/common/wxWidgets/
         ${CMAKE_CURRENT_BINARY_DIR}/wxWidgets
     )
 
+    # Disable warnings in wxWidgets source files
     if(NOT MSVC)
         foreach(target
-            wx::base
-            wx::core
-            wx::gl
-            wx::aui
-            wx::propgrid
-            wx::html
+            wxbase
+            wxbase_net
+            wxbase_xml
+            wxcore
+            wxgl
+            wxaui
+            wxpropgrid
+            wxhtml
+            wxadv
+            wxrichtext
+            wxstc
+            wxwebview
+            wxscintilla
         )
             if(TARGET ${target})
-                get_target_property(_real_target ${target} ALIASED_TARGET)
-
-                if(NOT _real_target)
-                    set(_real_target ${target})
-                endif()
-
-                get_target_property(_imported ${_real_target} IMPORTED)
-
-                if(NOT _imported)
-                    target_compile_options(${_real_target} PRIVATE -w)
-                endif()
+                target_compile_options(${target} PRIVATE -w)
             endif()
         endforeach()
     endif()
 
-    include_directories(
-        ${CMAKE_CURRENT_SOURCE_DIR}/../../Tools/common/wxWidgets/include
-         ${CMAKE_CURRENT_BINARY_DIR}/wxWidgets/lib/gcc_x64_dll/mswu
-    )
-
     add_executable(WxEditorExe ${WxEditorSources})
 
-    if (WIN32 AND MINGW)
-        target_sources(WxEditorExe PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/resource.rc)
+    if(WIN32 AND MINGW)
+        target_sources(WxEditorExe PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}/resource.rc
+        )
     endif()
 
     target_compile_options(WxEditorExe PRIVATE
         $<$<COMPILE_LANGUAGE:CXX>:${CXX_COMPILE_FLAGS}>
         $<$<COMPILE_LANGUAGE:C>:${C_COMPILE_FLAGS}>
-        )
+    )
 
-    target_include_directories(WxEditorExe
-        PRIVATE
-            ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/GameEngine
-            ${CMAKE_CURRENT_SOURCE_DIR}/Sources/WxEditor
+    # wxWidgets headers as SYSTEM
+    target_include_directories(WxEditorExe SYSTEM PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../Tools/common/wxWidgets/include
+        ${CMAKE_CURRENT_BINARY_DIR}/wxWidgets/lib/gcc_x64_dll/mswu
+    )
+
+    target_include_directories(WxEditorExe PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/GameEngine
+        ${CMAKE_CURRENT_SOURCE_DIR}/Sources/WxEditor
     )
 
     target_link_libraries(WxEditorExe
@@ -79,7 +80,6 @@ if(BUILD_WX_EDITOR)
             wx::gl
             wx::aui
             wx::propgrid
-           # ${wxWidgets_LIBRARIES}
             ${BULLET_LIBS}
             ${LINK_LIBS}
     )
@@ -87,4 +87,5 @@ if(BUILD_WX_EDITOR)
     if(WIN32)
         copy_all_dlls_to_target("${WX_WIDGETS_DLL_DIR}" WxEditorExe)
     endif()
+
 endif()
