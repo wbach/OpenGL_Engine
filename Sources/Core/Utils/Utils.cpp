@@ -13,14 +13,14 @@
 #ifndef NOMINMAX
 #define NOMINMAX
 #endif
-#include <Windows.h>
-#include <DbgHelp.h>
+#include <windows.h>
+#include <dbghelp.h>
 // clang-format on
 #include <cstdlib>
 #include <sstream>
 #include <string>
 
-#pragma comment(lib, "Dbghelp.lib")
+#pragma comment(lib, "dbghelp.lib")
 
 #if defined(__GNUC__) || defined(__clang__)
 #include <cxxabi.h>

@@ -485,8 +485,8 @@ void CharacterController::Update()
     if (rigidbody_ and rigidbody_->IsReady())
     {
         LOG_DEBUG << thisObject_.GetName() << " CharacterController::Update: Updating state machine";
-        std::visit([&](auto statePtr) { statePtr->update(Core::Time::Sec(componentContext_.time_.deltaTime)); },
-                   impl->stateMachine_->currentState);
+        impl->stateMachine_->visitCurrentState([&](auto statePtr)
+                                               { statePtr->update(Core::Time::Sec(componentContext_.time_.deltaTime)); });
     }
     else
     {

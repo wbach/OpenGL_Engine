@@ -7,6 +7,8 @@ https://github.com/AdamsPL/state-machine
 #include <optional>
 #include <string>
 #include <tuple>
+#include <type_traits>
+#include <utility>
 #include <variant>
 
 #include "Core/Logger/Log.h"
@@ -16,6 +18,43 @@ namespace Utils
 {
 namespace StateMachine
 {
+namespace Detail
+{
+// Custom std::variant visitor instead of std::visit.
+// std::visit with a large variant (~76 states) causes MinGW to generate
+// excessive COFF sections and symbol names, leading to "string table overflow"
+// / "file too big" errors during assembly.
+// This implementation uses index-based dispatch to reduce generated code
+// and avoid MinGW/binutils COFF limitations.
+
+#ifdef FSM_USE_CUSTOM_VISIT
+template <typename Variant, typename Visitor, std::size_t... Is>
+void visitImpl(Variant&& variant, Visitor&& visitor, std::index_sequence<Is...>)
+{
+    const auto idx = variant.index();
+    if (idx == std::variant_npos)
+    {
+        throw std::bad_variant_access{};
+    }
+
+    ((Is == idx ? (static_cast<void>(std::forward<Visitor>(visitor)(std::get<Is>(std::forward<Variant>(variant)))), true)
+                : false) ||
+     ...);
+}
+#endif
+
+template <typename Variant, typename Visitor>
+void visit(Variant&& variant, Visitor&& visitor)
+{
+#ifndef FSM_USE_CUSTOM_VISIT
+    std::visit(std::forward<Visitor>(visitor), std::forward<Variant>(variant));
+#else
+    using V = std::remove_cv_t<std::remove_reference_t<Variant>>;
+    visitImpl(std::forward<Variant>(variant), std::forward<Visitor>(visitor), std::make_index_sequence<std::variant_size_v<V>>{});
+#endif
+}
+}  // namespace Detail
+
 template <typename... States>
 class Fsm
 {
@@ -103,6 +142,18 @@ public:
         handleBy(event, *this);
     }
 
+    template <typename Visitor>
+    void visitState(const StateHandle& state, Visitor&& visitor) const
+    {
+        Detail::visit(state, std::forward<Visitor>(visitor));
+    }
+
+    template <typename Visitor>
+    void visitCurrentState(Visitor&& visitor) const
+    {
+        visitState(currentState, std::forward<Visitor>(visitor));
+    }
+
     template <typename Event, typename Machine>
     void handleBy(const Event& event, Machine& machine)
     {
@@ -115,7 +166,7 @@ public:
             auto action = statePtr->handle(event);
             action.execute(machine, *statePtr, event);
         };
-        std::visit(passEventToState, currentState);
+        visitCurrentState(passEventToState);
     }
 
     template <class... T>
@@ -147,13 +198,14 @@ public:
         return std::get<State>(states);
     }
 
-private:
     std::string getStateName(const StateHandle& state) const
     {
-        auto passEventToState = [](auto* statePtr) { return typeName<std::decay_t<decltype(*statePtr)>>(); };
-        return std::visit(passEventToState, state);
+        std::string result;
+        visitState(state, [&result](auto* statePtr) { result = typeName<std::decay_t<decltype(*statePtr)>>(); });
+        return result;
     }
 
+private:
     void rememberPreviousState()
     {
         previousState.push_back(currentState);

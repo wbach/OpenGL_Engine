@@ -54,7 +54,11 @@ elseif(MINGW)
     )
 
     set(LINK_LIBS ${BASE_LINK_LIBS} pthread)
+endif()
 
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND MINGW)
+    message(STATUS "Using custom FSM visitor for MinGW GCC")
+    add_compile_definitions(FSM_USE_CUSTOM_VISIT)
 endif()
 
 endif()

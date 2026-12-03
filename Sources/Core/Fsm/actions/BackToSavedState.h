@@ -24,7 +24,7 @@ public:
         //#ifdef NOREALTIME_LOG_ENABLED
         LOG_DEBUG << "[" << machine.name << "] "
                   << "Prev saved state : " << typeName<State>();
-        std::visit([](const auto& state) { LOG_DEBUG << "Entering : " << typeName(state); }, machine.savedState.value());
+        LOG_DEBUG << "Entering : " << machine.getStateName(machine.savedState.value());
         //#endif
 
         leave(prevState);
@@ -37,7 +37,7 @@ public:
         }
 
         LOG_DEBUG << machine.getCurrentStateName();
-        std::visit(
+        machine.visitCurrentState(
             [&](const auto& state)
             {
                 auto& newState = *state;
@@ -47,8 +47,7 @@ public:
                 enter(newState, prevState, event);
                 LOG_DEBUG << "";
                 post(newState);
-            },
-            machine.currentState);
+            });
     }
 
 private:

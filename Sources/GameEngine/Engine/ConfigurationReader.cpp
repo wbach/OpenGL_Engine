@@ -1,3 +1,12 @@
+#if defined(_WIN32) || defined(_WIN64)
+#ifndef _WIN32_WINNT
+#define _WIN32_WINNT 0x0601
+#endif
+#ifndef NTDDI_VERSION
+#define NTDDI_VERSION 0x06010000
+#endif
+#endif
+
 #include "ConfigurationReader.h"
 
 #include <Logger/Log.h>

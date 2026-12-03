@@ -1,6 +1,5 @@
 #include "DirectXApi.h"
 
-#include <DirectXMath.h>
 #include <d3d11.h>
 #include <d3d11shader.h>
 #include <dxgi.h>
