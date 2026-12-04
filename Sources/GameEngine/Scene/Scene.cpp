@@ -174,6 +174,9 @@ void Scene::PostInit()
 
 void Scene::FullUpdate(const Core::Time::Delta& deltaTime)
 {
+    if (navigationManager)
+        navigationManager->Update();
+
     if (inputManager_)
     {
         inputManager_->ProcessKeysEvents();
@@ -212,9 +215,6 @@ void Scene::FullUpdate(const Core::Time::Delta& deltaTime)
     }
 
     componentController_.AlwaysUpdate();
-
-    if (navigationManager)
-        navigationManager->Update();
 
     ProcessEvents();
 }

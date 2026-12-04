@@ -120,8 +120,8 @@ RoutineAIEvent RoutineComponent::CreateEvent(const RoutineStep& step)
         case AIBehaviorState::Rest:
             return RestStarted{};
     }
-    LOG_ERROR << "Invalid behaviorState: " << static_cast<int>(step.behaviorState);
-    LOG_ERROR << "state: " << magic_enum::enum_name(step.behaviorState);
+    LOG_ERROR << "[" << thisObject_.GetName() << "] Invalid behaviorState: " << static_cast<int>(step.behaviorState);
+    LOG_ERROR << "[" << thisObject_.GetName() << "] state: " << magic_enum::enum_name(step.behaviorState);
     throw std::runtime_error("Unknown routine behavior");
 }
 
@@ -152,7 +152,7 @@ void RoutineComponent::Update()
 {
     if (!stateMachine_)
     {
-        LOG_WARN << "stateMachine_ not set";
+        LOG_WARN << "[" << thisObject_.GetName() << "] stateMachine_ not set";
         return;
     }
 
@@ -160,7 +160,7 @@ void RoutineComponent::Update()
 
     if (currentStep && currentStep->behaviorState != currentBehaviorState_)
     {
-        LOG_DEBUG << "Behavior change: " << magic_enum::enum_name(currentStep->behaviorState);
+        LOG_DEBUG << "[" << thisObject_.GetName() << "] Behavior change: " << magic_enum::enum_name(currentStep->behaviorState);
 
         currentBehaviorState_ = currentStep->behaviorState;
 
@@ -175,7 +175,7 @@ void RoutineComponent::Update()
 
 void RoutineComponent::RegisterProfession(ProfessionComponent& component)
 {
-    LOG_DEBUG << "RegisterProfession: " << component.GetTypeName() << " " << thisObject_.GetName();
+    LOG_DEBUG << "[" << thisObject_.GetName() << "] RegisterProfession: " << component.GetTypeName();
     context.profession_ = &component;
 }
 
@@ -222,14 +222,15 @@ void RoutineComponent::HandleEvent(const RoutineAIEvent& event)
     {
         auto passEventToMachine = [&](const auto& e)
         {
-            LOG_DEBUG << Utils::GetTypeName(e) << " current state : " << stateMachine_->getCurrentStateName();
+            LOG_DEBUG << "[" << thisObject_.GetName() << "] HandleEvent: " << Utils::GetTypeName(e)
+                      << " current state : " << stateMachine_->getCurrentStateName();
             stateMachine_->handle(e);
         };
         std::visit(passEventToMachine, event);
     }
     else
     {
-        LOG_WARN << "No stateMachine";
+        LOG_WARN << "[" << thisObject_.GetName() << "] No stateMachine";
     }
 }
 

@@ -61,7 +61,7 @@ void AIController::Init()
 
     if (not characterController)
     {
-        LOG_DEBUG << "CharacterController not found";
+        LOG_DEBUG << "[" << thisObject_.GetName() << "] CharacterController not found";
         return;
     }
 
@@ -73,7 +73,7 @@ void AIController::Init()
                                 .anchorPosition_     = thisObject_.GetWorldTransform().GetPosition(),
                                 .anchorRotation_     = thisObject_.GetWorldTransform().GetRotation().value_});
 
-    LOG_DEBUG << "Create fsm";
+    LOG_DEBUG << "[" << thisObject_.GetName() << "] Create fsm";
     auto& context             = *impl->controllerContext_;
     impl->actionStateMachine_ = std::make_unique<ActionStateMachine>(
         "[" + thisObject_.GetName() + "][ActionStateMachine]", AIAmbientState{}, AIReturnState{context}, AIMoveToState{context});
@@ -86,10 +86,10 @@ void AIController::Init()
                                                  .currentPath         = impl->controllerContext_->currentPath});
 
     impl->intentStateMachine_ = std::make_unique<IntentStateMachine>(
-        "[" + thisObject_.GetName() + "][IntentStateMachine]", RoutineState{impl->intentContext_->routineComponent},
+        "[" + thisObject_.GetName() + "][IntentStateMachine]", RoutineState{*impl->intentContext_},
         ReactionState{*impl->intentContext_}, QuestState{}, DeadState{});
 
-    LOG_DEBUG << thisObject_.GetName() << " RoutineComponent " << (impl->intentContext_->routineComponent != nullptr);
+    LOG_DEBUG << "[" << thisObject_.GetName() << "] RoutineComponent " << (impl->intentContext_->routineComponent != nullptr);
 }
 void AIController::read(const TreeNode& input)
 {
@@ -107,14 +107,14 @@ void AIController::Update()
 
     if (impl->actionStateMachine_)
     {
-        LOG_DEBUG << "AIController::Update: Updating ActionStateMachine";
+        LOG_DEBUG << "[" << thisObject_.GetName() << "] AIController::Update: Updating ActionStateMachine";
         std::visit([&](auto statePtr) { statePtr->update(Core::Time::Sec(componentContext_.time_.deltaTime)); },
                    impl->actionStateMachine_->currentState);
     }
 
     if (impl->intentStateMachine_)
     {
-        LOG_DEBUG << "AIController::Update: Updating IntentStateMachine";
+        LOG_DEBUG << "[" << thisObject_.GetName() << "] AIController::Update: Updating IntentStateMachine";
         std::visit([&](auto statePtr) { statePtr->update(Core::Time::Sec(componentContext_.time_.deltaTime)); },
                    impl->intentStateMachine_->currentState);
     }
@@ -151,7 +151,7 @@ void AIController::handleEvent(const AIEvent& aiEvent)
                        {
                            auto passEventToMachine = [&](const auto& e)
                            {
-                               LOG_DEBUG << Utils::GetTypeName(e);
+                               LOG_DEBUG << "[" << thisObject_.GetName() << "] " << Utils::GetTypeName(e);
                                impl->intentStateMachine_->handle(e);
                            };
                            std::visit(passEventToMachine, event);
@@ -162,7 +162,7 @@ void AIController::handleEvent(const AIEvent& aiEvent)
                        {
                            auto passEventToMachine = [&](const auto& e)
                            {
-                               LOG_DEBUG << Utils::GetTypeName(e);
+                               LOG_DEBUG << "[" << thisObject_.GetName() << "] " << Utils::GetTypeName(e);
                                impl->actionStateMachine_->handle(e);
                            };
                            std::visit(passEventToMachine, event);

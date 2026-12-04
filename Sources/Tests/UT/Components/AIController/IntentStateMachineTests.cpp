@@ -35,7 +35,7 @@ struct IntentStateMachineTests : public BaseComponentTestSchould
                          .navigationManager   = navigationManager,
                          .characterController = characterController_,
                          .currentPath         = currentPath}
-        , sut_(RoutineState(&routineComponent_), ReactionState{intentContext_}, QuestState{}, DeadState{})
+        , sut_(RoutineState(intentContext_), ReactionState{intentContext_}, QuestState{}, DeadState{})
     {
     }
 

@@ -10,6 +10,7 @@
 
 #include "GameEngine/Components/Controllers/AI/AIController.h"
 #include "GameEngine/Components/Controllers/AI/AIControllerEvents.h"
+#include "GameEngine/Components/Controllers/CharacterController/CharacterController.h"
 #include "GameEngine/Components/Gameplay/CharacterStats/CharacterStatsComponent.h"
 #include "GameEngine/Narrative/FactionManager.h"
 #include "GameEngine/Objects/GameObject.h"
@@ -69,8 +70,8 @@ void ScoutProfessionComponent::ExecuteWork(const vec3& workLocation)
     {
         if (isStuckOrTimedOut)
         {
-            LOG_WARN << thisObject_.GetName()
-                     << ". ScoutProfessionComponent: Unit stuck or timed out! Forcing new patrol target. currentPosition: "
+            LOG_WARN << "[" << thisObject_.GetName()
+                     << "]. ScoutProfessionComponent: Unit stuck or timed out! Forcing new patrol target. currentPosition: "
                      << currentPosition << " old target position: " << currentPatrolTarget_
                      << ", distance = " << glm::distance(currentPosition, currentPatrolTarget_)
                      << " | arrivalThreshold : " << arrivalThreshold;
@@ -79,8 +80,15 @@ void ScoutProfessionComponent::ExecuteWork(const vec3& workLocation)
         currentTargetTimer_ = 0.0f;
 
         GenerateNewPatrolTarget(spawnPosition.value_or(workLocation));
-        controller->pushEventToQueue(MoveToTargetEvent{.targetPosition = currentPatrolTarget_, .moveType = AIMoveType::WALK});
-        LOG_DEBUG << thisObject_.GetName() << " currentPatrolTarget_ : " << currentPatrolTarget_;
+
+        auto onFailure = [&](const vec3& targetPosition)
+        {
+            LOG_WARN << "[" << thisObject_.GetName() << "] Can not reach target position: " << targetPosition;
+            hasActiveTarget_ = false;
+        };
+        controller->pushEventToQueue(
+            MoveToTargetEvent{.targetPosition = currentPatrolTarget_, .moveType = AIMoveType::WALK, .onFailure = onFailure});
+        LOG_DEBUG << "[" << thisObject_.GetName() << "] MoveToTargetEvent : " << currentPatrolTarget_;
     }
 
     runPerceptionCheck();
@@ -125,13 +133,13 @@ void ScoutProfessionComponent::GenerateNewPatrolTarget(const vec3& origin)
 
 void ScoutProfessionComponent::runPerceptionCheck()
 {
-    LOG_DEBUG << thisObject_.GetName()
-              << ". ScoutProfessionComponent: Running perception check. detectionRadius: " << detectionRadius;
+    LOG_DEBUG << "[" << thisObject_.GetName()
+              << "]. ScoutProfessionComponent: Running perception check. detectionRadius: " << detectionRadius;
 
     if (auto target = getClosestTarget(detectionRadius))
     {
-        LOG_DEBUG << thisObject_.GetName()
-                  << ". ScoutProfessionComponent: Target detected: " << target->getParentGameObject().GetName()
+        LOG_DEBUG << "[" << thisObject_.GetName()
+                  << "]. ScoutProfessionComponent: Target detected: " << target->getParentGameObject().GetName()
                   << " at position: " << target->getParentGameObject().GetWorldTransform().GetPosition() << " | distance: "
                   << glm::distance(target->getParentGameObject().GetWorldTransform().GetPosition(),
                                    thisObject_.GetWorldTransform().GetPosition())
@@ -171,7 +179,7 @@ CharacterStatsComponent* ScoutProfessionComponent::getClosestTarget(float radius
     CharacterStatsComponent* result{nullptr};
     auto all = componentContext_.componentController_.GetAllActiveComponentsOfType<CharacterStatsComponent>();
 
-    LOG_DEBUG << thisObject_.GetName() << ". ScoutProfessionComponent: getClosestTarget. radius: " << radius
+    LOG_DEBUG << "[" << thisObject_.GetName() << "]. ScoutProfessionComponent: getClosestTarget. radius: " << radius
               << ", all.size(): " << all.size();
 
     auto minDistance{radius};
@@ -180,15 +188,25 @@ CharacterStatsComponent* ScoutProfessionComponent::getClosestTarget(float radius
         const auto& targetObject = characterStatsComponent->GetParentGameObject();
         if (targetObject.GetId() == thisObject_.GetId())
         {
-            LOG_DEBUG << thisObject_.GetName() << ". ScoutProfessionComponent: Skipping self in perception check.";
+            LOG_DEBUG << "[" << thisObject_.GetName() << "]. ScoutProfessionComponent: Skipping self in perception check.";
             continue;
         }
 
         if (not isHostile(*characterStatsComponent))
         {
-            LOG_DEBUG << thisObject_.GetName()
-                      << ". ScoutProfessionComponent: Skipping non-hostile target: " << targetObject.GetName();
+            LOG_DEBUG << "[" << thisObject_.GetName()
+                      << "]. ScoutProfessionComponent: Skipping non-hostile target: " << targetObject.GetName();
             continue;
+        }
+
+        if (auto targetCharaterComponent = targetObject.GetComponent<CharacterController>())
+        {
+            if (not targetCharaterComponent->isAlive())
+            {
+                LOG_DEBUG << "[" << thisObject_.GetName()
+                          << "]. ScoutProfessionComponent: Skipping. Target is dead: " << targetObject.GetName();
+                continue;
+            }
         }
 
         auto distance =
@@ -201,7 +219,7 @@ CharacterStatsComponent* ScoutProfessionComponent::getClosestTarget(float radius
         }
         else
         {
-            LOG_DEBUG << thisObject_.GetName() << ". ScoutProfessionComponent: Target " << targetObject.GetName()
+            LOG_DEBUG << "[" << thisObject_.GetName() << "]. ScoutProfessionComponent: Target " << targetObject.GetName()
                       << " is out of range. distance: " << distance << ", minDistance: " << minDistance;
         }
     }
@@ -209,8 +227,8 @@ CharacterStatsComponent* ScoutProfessionComponent::getClosestTarget(float radius
 }
 bool ScoutProfessionComponent::isHostile(const CharacterStatsComponent& targetStats) const
 {
-    LOG_DEBUG << thisObject_.GetName()
-              << ". ScoutProfessionComponent: isHostile check. Target: " << targetStats.getParentGameObject().GetName()
+    LOG_DEBUG << "[" << thisObject_.GetName()
+              << "]. ScoutProfessionComponent: isHostile check. Target: " << targetStats.getParentGameObject().GetName()
               << ", Target faction: " << targetStats.faction << " (" << targetStats.general.faction
               << "), Self faction: " << characterStats->faction << " (" << characterStats->general.faction << ")"
               << " targetingMode: " << magic_enum::enum_name(targetingMode);

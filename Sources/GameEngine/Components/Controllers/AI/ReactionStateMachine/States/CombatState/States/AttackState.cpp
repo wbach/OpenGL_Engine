@@ -58,6 +58,16 @@ void AttackState::sendAttackEventToController()
         return;
     }
 
+    if (auto targetCharaterComponent = target->GetComponent<CharacterController>())
+    {
+        if (not targetCharaterComponent->isAlive())
+        {
+            LOG_DEBUG << "Target is dead. Send TargetLostEvent";
+            combatStateContext.controller.pushEventToQueue(TargetLostEvent{});
+            return;
+        }
+    }
+
     const auto& currentPos = combatStateContext.gameObject.GetWorldTransform().GetPosition();
     const auto& targetPos  = target->GetWorldTransform().GetPosition();
     const auto distance    = glm::distance(currentPos, targetPos);

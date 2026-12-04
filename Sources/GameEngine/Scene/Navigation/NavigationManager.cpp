@@ -253,6 +253,10 @@ void NavigationManager::UpdateDynamicObjects()
 }
 std::vector<vec3> NavigationManager::CalculatePathImpl(const vec3& start, const vec3& end)
 {
+    if (not navigationProvider)
+    {
+        LOG_WARN  << "navigationProvider is not ready";
+    }
     return navigationProvider ? navigationProvider->CalculatePath(start, end) : std::vector<vec3>{};
 }
 

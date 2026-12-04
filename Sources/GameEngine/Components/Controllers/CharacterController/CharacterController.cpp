@@ -171,7 +171,7 @@ void CharacterController::OnStart()
     {
         auto aimJoint = animator_->GetJoint(aimJointName_);
         if (not aimJoint)
-            LOG_ERROR << "Aim joint not found : " << aimJointName_;
+            LOG_ERROR << "[" << thisObject_.GetName() << "] Aim joint not found : " << aimJointName_;
 
         impl->aimController_ =
             std::make_unique<AimController>(componentContext_.scene_, thisObject_, componentContext_.inputManager_,
@@ -317,7 +317,7 @@ void CharacterController::OnStart()
         auto lowerBodyGroupIter = animator_->jointGroups_.find(lowerBodyGroupName);
         if (lowerBodyGroupIter == animator_->jointGroups_.end())
         {
-            LOG_DEBUG << "Animator Insert jointGroup : " << lowerBodyGroupName;
+            LOG_DEBUG << "[" << thisObject_.GetName() << "] Animator Insert jointGroup : " << lowerBodyGroupName;
             animator_->jointGroups_.insert({lowerBodyGroupName, {}});
             lowerBodyGroupNameInAnimator = lowerBodyGroupName;
         }
@@ -325,14 +325,14 @@ void CharacterController::OnStart()
         auto upperBodyGroupIter = animator_->jointGroups_.find(upperBodyGroupName);
         if (upperBodyGroupIter == animator_->jointGroups_.end())
         {
-            LOG_DEBUG << "Animator Insert jointGroup : " << upperBodyGroupName;
+            LOG_DEBUG << "[" << thisObject_.GetName() << "] Animator Insert jointGroup : " << upperBodyGroupName;
             animator_->jointGroups_.insert({upperBodyGroupName, {}});
             upperBodyGroupNameInAnimator = upperBodyGroupName;
         }
     }
     else
     {
-        LOG_WARN << "Animator or rigidbody_ not exist in object";
+        LOG_WARN << "[" << thisObject_.GetName() << "] Animator or rigidbody_ not exist in object";
     }
 
     onStartCalled = true;
@@ -345,11 +345,11 @@ void CharacterController::PostStart()
         return;
     }
 
-    LOG_DEBUG << "PostStart";
+    LOG_DEBUG << "[" << thisObject_.GetName() << "] PostStart";
     const auto& scale = thisObject_.GetWorldTransform().GetScale();
 
     auto capsuleRadius = shapeSize_ / glm::compMax(vec2(scale.x, scale.z));
-    LOG_DEBUG << "PostStart2 " << scale;
+    LOG_DEBUG << "[" << thisObject_.GetName() << "] PostStart2 " << scale;
 
     // Shared ground filter for enter/exit so wall contacts do not count as landing/leaving ground.
     // Bullet's m_normalWorldOnB points from body B toward A; flip when the character is body B
@@ -390,7 +390,7 @@ void CharacterController::PostStart()
 
                 if (impl->stateMachine_->isCurrentStateOfType<JumpState>())
                 {
-                    LOG_DEBUG << "push JumpConfirmEvent";
+                    LOG_DEBUG << "[" << thisObject_.GetName() << "] push JumpConfirmEvent";
                     pushEventToQueue(JumpConfirmEvent{});
                     return;
                 }
@@ -428,7 +428,7 @@ void CharacterController::PostStart()
             .ignoredList = {},
             .predicate   = isGroundContact,
         });
-    LOG_DEBUG << "PostStart2 " << scale;
+    LOG_DEBUG << "[" << thisObject_.GetName() << "] PostStart2 " << scale;
     groundEnterSubId = componentContext_.physicsApi_.setCollisionCallback(
         rigidbody_->GetId(), Physics::CollisionDetection{.action = Physics::CollisionDetection::Action::onEnter,
                                                          .type   = Physics::CollisionDetection::Type::repeat,
@@ -443,7 +443,7 @@ void CharacterController::PostStart()
                                                          },
                                                          .ignoredList = {},
                                                          .predicate   = isGroundContact});
-    LOG_DEBUG << "PostStart end";
+    LOG_DEBUG << "[" << thisObject_.GetName() << "] PostStart end";
     onPostStartCalled = true;
 }
 void CharacterController::processEvent()
@@ -476,7 +476,7 @@ void CharacterController::Update()
 {
     if (not impl->stateMachine_)
     {
-        LOG_WARN << thisObject_.GetName() << " State machine is not ready!";
+        LOG_WARN << "[" << thisObject_.GetName() << "] State machine is not ready!";
         return;
     }
 
@@ -484,13 +484,13 @@ void CharacterController::Update()
 
     if (rigidbody_ and rigidbody_->IsReady())
     {
-        LOG_DEBUG << thisObject_.GetName() << " CharacterController::Update: Updating state machine";
+        LOG_DEBUG << "[" << thisObject_.GetName() << "] CharacterController::Update: Updating state machine";
         impl->stateMachine_->visitCurrentState([&](auto statePtr)
                                                { statePtr->update(Core::Time::Sec(componentContext_.time_.deltaTime)); });
     }
     else
     {
-        LOG_WARN << thisObject_.GetName() << " Rigidbody is not ready! "
+        LOG_WARN << "[" << thisObject_.GetName() << "] Rigidbody is not ready! "
                  << " rigidbody_ : " << (rigidbody_ ? "ready" : "not ready")
                  << " rigidbody_->IsReady() : " << (rigidbody_ and rigidbody_->IsReady() ? "ready" : "not ready");
     }
@@ -499,12 +499,12 @@ void CharacterController::handleEvent(const CharacterControllerEvent& event)
 {
     if (not impl->stateMachine_)
     {
-        LOG_WARN << thisObject_.GetName() << " State machine is not ready!";
+        LOG_WARN << "[" << thisObject_.GetName() << "] State machine is not ready!";
         return;
     }
     auto passEventToMachine = [&](const auto& e)
     {
-        LOG_DEBUG << thisObject_.GetName() << " Handling event: " << Utils::GetTypeName(e)
+        LOG_DEBUG << "[" << thisObject_.GetName() << "] Handling event: " << Utils::GetTypeName(e)
                   << " in state: " << impl->stateMachine_->getCurrentStateName();
         impl->stateMachine_->handle(e);
     };
@@ -574,8 +574,7 @@ void CharacterController::onPostStartCleanup()
 {
     if (not onPostStartCalled)
     {
-        LOG_DEBUG << "[" << thisObject_.GetName() << "] "
-                  << "Nothing to do.";
+        LOG_DEBUG << "[" << thisObject_.GetName() << "] Nothing to do.";
         return;
     }
 
@@ -595,8 +594,7 @@ void CharacterController::onStartCleanup()
 {
     if (not onStartCalled)
     {
-        LOG_DEBUG << "[" << thisObject_.GetName() << "] "
-                  << "Nothing to do.";
+        LOG_DEBUG << "[" << thisObject_.GetName() << "] Nothing to do.";
         return;
     }
 

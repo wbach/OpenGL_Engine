@@ -12,7 +12,7 @@ class QuestState;
 class DeadState;
 class ReactionState;
 
-class RoutineComponent;
+struct IntentContext;
 
 class RoutineState
     : public Utils::StateMachine::Will<Utils::StateMachine::On<QuestTriggered, Utils::StateMachine::TransitionTo<QuestState>>,
@@ -21,14 +21,14 @@ class RoutineState
                                        Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>>
 {
 public:
-    RoutineState(RoutineComponent*);
+    RoutineState(IntentContext&);
 
     void onEnter();
     void onLeave();
     void update(float);
 
 private:
-    RoutineComponent* routineComponent_{nullptr};
+    IntentContext& intentContext;
 };
 }  // namespace Components
 }  // namespace GameEngine
