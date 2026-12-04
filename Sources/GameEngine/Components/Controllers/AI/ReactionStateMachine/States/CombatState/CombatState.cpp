@@ -40,7 +40,7 @@ void CombatState::onEnter(const DamageTaken& event)
     {
         LOG_WARN << "[" << combatStateContext->gameObject.GetName() << "] "
                  << "Target is empty!";
-        reactionStateContext.controller.pushEventToQueue(TargetLostEvent{});
+        reactionStateContext.controller.pushEventToQueue(TargetLost{});
         return;
     }
 
@@ -53,7 +53,7 @@ void CombatState::onEnter(const TargetSpotted& event)
 
     if (not event.target)
     {
-        reactionStateContext.controller.pushEventToQueue(TargetLostEvent{});
+        reactionStateContext.controller.pushEventToQueue(TargetLost{});
         return;
     }
 
@@ -75,7 +75,7 @@ void CombatState::onLeave(const TargetLost&)
 void CombatState::onLeave(const ThreatCleared&)
 {
     LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] "
-              << "TargetLost";
+              << "ThreatCleared";
     reactionStateContext.controller.pushEventToQueue(ThreatEnded{});
 }
 void CombatState::onLeave()

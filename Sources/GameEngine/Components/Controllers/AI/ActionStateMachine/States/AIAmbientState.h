@@ -10,7 +10,7 @@ namespace Components
 class AIMoveToState;
 class AIAmbientState : public Utils::StateMachine::Will<
                            Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,
-                           Utils::StateMachine::On<MoveToTargetEvent, Utils::StateMachine::TransitionTo<AIMoveToState>>>
+                           Utils::StateMachine::On<MoveToTarget, Utils::StateMachine::TransitionTo<AIMoveToState>>>
 {
 public:
     void onEnter();

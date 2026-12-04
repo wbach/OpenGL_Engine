@@ -15,10 +15,19 @@ PassiveState::PassiveState(ReactionStateContext& reactionStateContext)
 }
 void PassiveState::onEnter(const ThreatCleared&)
 {
+    LOG_DEBUG << "[" << reactionStateContext.gameObject.GetName() << "] "
+              << "ThreatCleared recv, send ThreatEnded";
+    reactionStateContext.controller.pushEventToQueue(ThreatEnded{});
+}
+void PassiveState::onEnter(const TargetLost&)
+{
+    LOG_DEBUG << "[" << reactionStateContext.gameObject.GetName() << "] "
+              << "TargetLost recv, send ThreatEnded";
     reactionStateContext.controller.pushEventToQueue(ThreatEnded{});
 }
 void PassiveState::onEnter()
 {
+    LOG_DEBUG << "[" << reactionStateContext.gameObject.GetName() << "] ";
 }
 void PassiveState::update(float)
 {

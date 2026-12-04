@@ -156,8 +156,16 @@ void AIController::handleEvent(const AIEvent& aiEvent)
                            };
                            std::visit(passEventToMachine, event);
                        },
-                       [&](const ReactionAIEvent& event) { impl->intentStateMachine_->handle(event); },
-                       [&](const CombatStateEvent& event) { impl->intentStateMachine_->handle(event); },
+                       [&](const ReactionAIEvent& event)
+                       {
+                           LOG_DEBUG << "[" << thisObject_.GetName() << "] " << Utils::GetTypeName(event);
+                           impl->intentStateMachine_->handle(event);
+                       },
+                       [&](const CombatStateEvent& event)
+                       {
+                           LOG_DEBUG << "[" << thisObject_.GetName() << "] " << Utils::GetTypeName(event);
+                           impl->intentStateMachine_->handle(event);
+                       },
                        [&](const ActionAIEvent& event)
                        {
                            auto passEventToMachine = [&](const auto& e)

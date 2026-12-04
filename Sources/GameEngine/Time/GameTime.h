@@ -48,6 +48,5 @@ protected:
     Core::Time::Seconds realTimePerGameDay_;
 };
 
-std::ostream& hourminutes(std::ostream&);
 std::ostream& operator<<(std::ostream&, const GameTime&);
 }  // namespace GameEngine

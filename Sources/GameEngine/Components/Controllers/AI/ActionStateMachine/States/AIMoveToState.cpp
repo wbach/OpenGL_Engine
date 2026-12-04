@@ -14,12 +14,12 @@ AIMoveToState::AIMoveToState(AIControllerContext& context)
     : AIStateBase{context}
 {
 }
-void AIMoveToState::onEnter(const MoveToTargetEvent& event)
+void AIMoveToState::onEnter(const MoveToTarget& event)
 {
     startMoveTo(event.targetPosition, event.moveType);
 }
 
-void AIMoveToState::update(const MoveToTargetEvent& event)
+void AIMoveToState::update(const MoveToTarget& event)
 {
     startMoveTo(event.targetPosition, event.moveType);
 }
@@ -28,7 +28,7 @@ void AIMoveToState::update(float)
 {
     if (updateNavigation() != AIStateBase::NavigationStatus::InProgress)
     {
-        context_.controller.pushEventToQueue(TargetReachedEvent{});
+        context_.controller.pushEventToQueue(MoveToTargetComplete{});
     }
 }
 }  // namespace Components

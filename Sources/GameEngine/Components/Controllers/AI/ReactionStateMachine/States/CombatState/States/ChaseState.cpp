@@ -50,8 +50,8 @@ void ChaseState::update(float deltaTime)
     {
         if (not targetCharaterComponent->isAlive())
         {
-            LOG_DEBUG << "Target is dead. Send TargetLostEvent";
-            combatStateContext.controller.pushEventToQueue(TargetLostEvent{});
+            LOG_DEBUG << "Target is dead. Send TargetLost";
+            combatStateContext.controller.pushEventToQueue(TargetLost{});
             return;
         }
     }

@@ -12,7 +12,7 @@ AIReturnState::AIReturnState(AIControllerContext& context)
     : AIStateBase{context}
 {
 }
-void AIReturnState::onEnter(const TargetLostEvent&)
+void AIReturnState::onEnter()
 {
     LOG_DEBUG << "anchorPosition_ : " << context_.anchorPosition_;
 
@@ -23,7 +23,7 @@ void AIReturnState::update(float)
     if (updateNavigation() != AIStateBase::NavigationStatus::InProgress)
     {
         LOG_DEBUG << "NavigationPathCompletedEvent";
-        context_.controller.pushEventToQueue(NavigationPathCompletedEvent{});
+        context_.controller.pushEventToQueue(MoveToTargetComplete{});
     }
 }
 }  // namespace Components

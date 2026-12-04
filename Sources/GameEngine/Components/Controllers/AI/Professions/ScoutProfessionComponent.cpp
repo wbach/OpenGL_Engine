@@ -40,6 +40,11 @@ ScoutProfessionComponent::~ScoutProfessionComponent()
 {
 }
 
+void ScoutProfessionComponent::Start()
+{
+    hasActiveTarget_    = false;
+    currentTargetTimer_ = 0;
+}
 void ScoutProfessionComponent::ExecuteWork(const vec3& workLocation)
 {
     if (not controller)
@@ -84,14 +89,19 @@ void ScoutProfessionComponent::ExecuteWork(const vec3& workLocation)
         auto onFailure = [&](const vec3& targetPosition)
         {
             LOG_WARN << "[" << thisObject_.GetName() << "] Can not reach target position: " << targetPosition;
-            hasActiveTarget_ = false;
+            Stop();
         };
         controller->pushEventToQueue(
-            MoveToTargetEvent{.targetPosition = currentPatrolTarget_, .moveType = AIMoveType::WALK, .onFailure = onFailure});
-        LOG_DEBUG << "[" << thisObject_.GetName() << "] MoveToTargetEvent : " << currentPatrolTarget_;
+            MoveToTarget{.targetPosition = currentPatrolTarget_, .moveType = AIMoveType::WALK, .onFailure = onFailure});
+        LOG_DEBUG << "[" << thisObject_.GetName() << "] MoveToTarget : " << currentPatrolTarget_;
     }
 
     runPerceptionCheck();
+}
+void ScoutProfessionComponent::Stop()
+{
+    hasActiveTarget_    = false;
+    currentTargetTimer_ = 0;
 }
 
 void ScoutProfessionComponent::GenerateNewPatrolTarget(const vec3& origin)

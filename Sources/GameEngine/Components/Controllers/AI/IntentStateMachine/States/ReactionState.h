@@ -32,7 +32,18 @@ public:
     template <typename... T>
     bool isCurrentStateOfType() const
     {
-        return reactionStateMachine_->isCurrentStateOfType<T...>();
+        if (reactionStateMachine_)
+            return reactionStateMachine_->isCurrentStateOfType<T...>();
+        return false;
+    }
+
+    template <typename State>
+    const State* getState() const
+    {
+        if (not reactionStateMachine_)
+            return nullptr;
+
+        return &reactionStateMachine_->getState<State>();
     }
 
 private:

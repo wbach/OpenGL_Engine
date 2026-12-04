@@ -13,7 +13,7 @@ class AIReturnState
     : public AIStateBase,
       public Utils::StateMachine::Will<
           Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,
-          Utils::StateMachine::On<NavigationPathCompletedEvent, Utils::StateMachine::TransitionTo<AIAmbientState>>>
+          Utils::StateMachine::On<MoveToTargetComplete, Utils::StateMachine::TransitionTo<AIAmbientState>>>
 {
 public:
     AIReturnState(AIControllerContext&);
@@ -21,7 +21,7 @@ public:
     using AIStateBase::onEnter;
     using AIStateBase::onLeave;
 
-    void onEnter(const TargetLostEvent&);
+    void onEnter();
     void update(float);
 };
 }  // namespace Components

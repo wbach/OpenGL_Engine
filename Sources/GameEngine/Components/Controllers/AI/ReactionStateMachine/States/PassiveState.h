@@ -28,6 +28,7 @@ public:
 
     void onEnter();
     void onEnter(const ThreatCleared&);
+    void onEnter(const TargetLost&);
     void update(float);
 
 private:

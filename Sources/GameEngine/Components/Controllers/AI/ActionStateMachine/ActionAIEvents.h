@@ -16,50 +16,17 @@ enum AIMoveType
     SPRINT
 };
 
-struct AIUpdateEvent
-{
-    float deltaTime = 0.0f;
-};
-
-struct TargetSpottedEvent
-{
-    GameObject& target;
-};
-
-struct TargetLostEvent
-{
-};
-
-struct TargetInAttackRangeEvent
-{
-    GameObject& target;
-};
-
-struct TargetOutOfAttackRangeEvent
-{
-};
-
-struct MoveToTargetEvent
+struct MoveToTarget
 {
     vec3 targetPosition{0.0f};
     AIMoveType moveType{AIMoveType::RUN};
     std::function<void(const vec3&)> onFailure;
 };
 
-struct TargetReachedEvent
+struct MoveToTargetComplete
 {
 };
 
-struct CurrentTargetDiedEvent
-{
-};
-
-struct NavigationPathCompletedEvent
-{
-};
-
-using ActionAIEvent =
-    std::variant<AIUpdateEvent, TargetSpottedEvent, TargetLostEvent, TargetInAttackRangeEvent, TargetOutOfAttackRangeEvent,
-                 MoveToTargetEvent, TargetReachedEvent, CurrentTargetDiedEvent, NavigationPathCompletedEvent>;
+using ActionAIEvent = std::variant<MoveToTarget, MoveToTargetComplete>;
 }  // namespace Components
 }  // namespace GameEngine

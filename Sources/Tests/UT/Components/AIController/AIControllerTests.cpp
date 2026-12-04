@@ -11,8 +11,9 @@
 #include <GameEngine/Components/Physics/Rigidbody.h>
 #include <GameEngine/Components/Renderer/Terrain/TerrainRendererComponent.h>
 #include <GameEngine/Time/DayNightCycle.h>
-#include <Time/Time.h>
 #include <GameEngine/Time/GameTime.h>
+#include <Time/Time.h>
+
 #include <GameEngine/Components/Controllers/AI/AIControllerImpl.inl>
 #include <GameEngine/Components/Renderer/Entity/RendererComponent.hpp>
 
@@ -331,6 +332,94 @@ TEST_F(AIControllerTests, InterruptRoutineByDamageTakenEventAndBackWhenTargetLos
 
     sut_->pushEventToQueue(TargetLost{});
     SimulateTimeSteps(1);
+
+    EXPECT_TRUE(routine_->IsRoutineStateOfType<RestState>());
+    EXPECT_TRUE(reactionState->isCurrentStateOfType<PassiveState>());
+}
+
+TEST_F(AIControllerTests, TargetDieDuringAttackState)
+{
+    PrepareAnimation();
+
+    routine_->AddStep(RoutineStep{.startHour = 13, .startMinute = 0, .behaviorState = AIBehaviorState::Eat});
+    routine_->AddStep(RoutineStep{.startHour = 13, .startMinute = 15, .behaviorState = AIBehaviorState::Work});
+    routine_->AddStep(RoutineStep{.startHour = 15, .startMinute = 0, .behaviorState = AIBehaviorState::Rest});
+
+    SetHour(Core::Time::MakeTime(20, 13, 59));
+    SimulateTimeSteps(1);
+
+    ASSERT_EQ(routine_->GetCurrentBehaviorState(), AIBehaviorState::Rest);
+    EXPECT_TRUE(routine_->IsRoutineStateOfType<RestState>());
+
+    profession_->detectionRadius = 10.0f;
+    profession_->targetingMode   = ScoutProfessionComponent::AITargetingMode::AttackEverythingExceptSameRace;
+    deltaTime                    = Core::Time::Delta{Core::Time::Ms(33)};
+    auto enemy                   = CreateEnemyGameObject();
+    sut_->pushEventToQueue(DamageTaken{.target = enemy});
+    SimulateTimeSteps(1);
+
+    EXPECT_TRUE(routine_->IsRoutineStateOfType<SuspendedState>());
+    EXPECT_TRUE(reactionState->isCurrentStateOfType<CombatState>());
+    auto combatState = reactionState->getState<CombatState>();
+
+    const int maxSteps = 10000;
+    for (int i = 0; i < maxSteps; ++i)
+    {
+        Update(deltaTime);
+
+        if (combatState->isCurrentStateOfType<AttackState>())
+        {
+            LOG_DEBUG << " Is in AttackState";
+            break;
+        }
+    }
+
+    enemy->GetComponent<CharacterController>()->handleEvent(DeathEvent{});
+    SimulateTimeSteps(100);  // wait for end attack event
+
+    EXPECT_TRUE(routine_->IsRoutineStateOfType<RestState>());
+    EXPECT_TRUE(reactionState->isCurrentStateOfType<PassiveState>());
+}
+
+TEST_F(AIControllerTests, TargetDieDuringChaseState)
+{
+    PrepareAnimation();
+
+    routine_->AddStep(RoutineStep{.startHour = 13, .startMinute = 0, .behaviorState = AIBehaviorState::Eat});
+    routine_->AddStep(RoutineStep{.startHour = 13, .startMinute = 15, .behaviorState = AIBehaviorState::Work});
+    routine_->AddStep(RoutineStep{.startHour = 15, .startMinute = 0, .behaviorState = AIBehaviorState::Rest});
+
+    SetHour(Core::Time::MakeTime(20, 13, 59));
+    SimulateTimeSteps(1);
+
+    ASSERT_EQ(routine_->GetCurrentBehaviorState(), AIBehaviorState::Rest);
+    EXPECT_TRUE(routine_->IsRoutineStateOfType<RestState>());
+
+    profession_->detectionRadius = 10.0f;
+    profession_->targetingMode   = ScoutProfessionComponent::AITargetingMode::AttackEverythingExceptSameRace;
+    deltaTime                    = Core::Time::Delta{Core::Time::Ms(33)};
+    auto enemy                   = CreateEnemyGameObject();
+    sut_->pushEventToQueue(DamageTaken{.target = enemy});
+    SimulateTimeSteps(1);
+
+    EXPECT_TRUE(routine_->IsRoutineStateOfType<SuspendedState>());
+    EXPECT_TRUE(reactionState->isCurrentStateOfType<CombatState>());
+    auto combatState = reactionState->getState<CombatState>();
+
+    const int maxSteps = 10000;
+    for (int i = 0; i < maxSteps; ++i)
+    {
+        Update(deltaTime);
+
+        if (combatState->isCurrentStateOfType<ChaseState>())
+        {
+            LOG_DEBUG << " Is in AttackState";
+            break;
+        }
+    }
+
+    enemy->GetComponent<CharacterController>()->handleEvent(DeathEvent{});
+    SimulateTimeSteps(100);  // wait for end attack event
 
     EXPECT_TRUE(routine_->IsRoutineStateOfType<RestState>());
     EXPECT_TRUE(reactionState->isCurrentStateOfType<PassiveState>());

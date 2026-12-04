@@ -54,7 +54,7 @@ void AttackState::sendAttackEventToController()
     if (not target)
     {
         LOG_WARN << "Target is empty!";
-        combatStateContext.controller.pushEventToQueue(TargetLostEvent{});
+        combatStateContext.controller.pushEventToQueue(TargetLost{});
         return;
     }
 
@@ -62,9 +62,13 @@ void AttackState::sendAttackEventToController()
     {
         if (not targetCharaterComponent->isAlive())
         {
-            LOG_DEBUG << "Target is dead. Send TargetLostEvent";
-            combatStateContext.controller.pushEventToQueue(TargetLostEvent{});
+            LOG_DEBUG << "Target is dead. Send TargetLost";
+            combatStateContext.controller.pushEventToQueue(TargetLost{});
             return;
+        }
+        else
+        {
+            LOG_DEBUG << "Target is alive";
         }
     }
 

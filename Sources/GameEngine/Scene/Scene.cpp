@@ -599,7 +599,7 @@ int Scene::Initialize()
         LOG_DEBUG << "Create hour text";
 
         std::stringstream hour;
-        hour << hourminutes << dayNightCycle.GetHourMinuteSecond();
+        hour << Core::Time::hourminutes << dayNightCycle.GetHourMinuteSecond();
         auto text = guiElementFactory_->createText(hour.str());
         text->setScreenScale(vec2{0.1, 0.05});
         text->setScreenPostion(vec2{0.94, 0.97});
@@ -619,7 +619,7 @@ int Scene::Update(Core::Time::Delta)
     if (hourGuiText_)
     {
         std::stringstream hour;
-        hour << hourminutes << dayNightCycle.GetHourMinuteSecond();
+        hour << Core::Time::hourminutes << dayNightCycle.GetHourMinuteSecond();
         hourGuiText_->setText(hour.str());
         hourGuiText_->activate(true);
     }

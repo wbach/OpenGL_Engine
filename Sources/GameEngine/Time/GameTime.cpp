@@ -5,11 +5,6 @@
 namespace
 {
 constexpr auto GAME_DAY_DURATION = std::chrono::duration_cast<Core::Time::Delta>(std::chrono::hours{24});
-int hourminutes_index()
-{
-    static const int index = std::ios_base::xalloc();
-    return index;
-}
 }  // namespace
 namespace GameEngine
 {
@@ -126,11 +121,6 @@ std::ostream& operator<<(std::ostream& os, const GameEngine::GameTime& gameTime)
        << "  Total time  : " << Core::Time::Sec(gameTime.GetTime()) << " s\n"
        << '}';
 
-    return os;
-}
-std::ostream& hourminutes(std::ostream& os)
-{
-    os.iword(hourminutes_index()) = 1;
     return os;
 }
 }  // namespace GameEngine

@@ -773,7 +773,7 @@ void Console::MoveTo(const Params& args)
             if (auto targetGameObject = scene_.GetGameObject(args[1]))
             {
                 ai->pushEventToQueue(
-                    Components::MoveToTargetEvent{.targetPosition = targetGameObject->GetWorldTransform().GetPosition()});
+                    Components::MoveToTarget{.targetPosition = targetGameObject->GetWorldTransform().GetPosition()});
                 return;
             }
 
@@ -782,7 +782,7 @@ void Console::MoveTo(const Params& args)
                 vec3 target(0);
                 std::from_string(args[1], target);
                 LOG_DEBUG << target;
-                ai->pushEventToQueue(Components::MoveToTargetEvent{.targetPosition = target});
+                ai->pushEventToQueue(Components::MoveToTarget{.targetPosition = target});
             }
             catch (...)
             {

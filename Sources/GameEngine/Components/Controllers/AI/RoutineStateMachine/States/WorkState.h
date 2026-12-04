@@ -31,6 +31,7 @@ public:
     void onEnter(const WorkStarted&);
     void update(float);
     void update(const WorkStarted&);
+    void onLeave();
 
 private:
     RoutineContext& context;

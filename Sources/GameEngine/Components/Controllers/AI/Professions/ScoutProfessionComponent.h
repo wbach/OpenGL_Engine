@@ -44,6 +44,9 @@ public:
     ~ScoutProfessionComponent() override;
 
     void ExecuteWork(const vec3&) override;
+    void Start() override;
+    void Stop() override;
+
     void OnStart();
 
     void read(const TreeNode&) override;

@@ -85,11 +85,28 @@ constexpr HourMinuteSecond MakeTime(int h, int m = 0, int s = 0, Nanoseconds ns 
     return HourMinuteSecond{hours{h} + minutes{m} + seconds{s} + nanoseconds{ns}};
 }
 
+inline int hourminutesIndex()
+{
+    static const int index = std::ios_base::xalloc();
+    return index;
+}
+
+inline std::ostream& hourminutes(std::ostream& os)
+{
+    os.iword(hourminutesIndex()) = 1;
+    return os;
+}
+
 inline std::ostream& operator<<(std::ostream& os, const HourMinuteSecond& hms)
 {
-    os << std::setfill('0') << std::setw(2) << hms.hours().count() << ":" << std::setw(2) << hms.minutes().count() << ":"
-       << std::setw(2) << hms.seconds().count();
+    os << std::setfill('0') << std::setw(2) << hms.hours().count() << ":" << std::setw(2) << hms.minutes().count();
 
+    if (os.iword(hourminutesIndex()) == 0)
+    {
+        os << ":" << std::setw(2) << hms.seconds().count();
+    }
+
+    os.iword(hourminutesIndex()) = 0;
     return os;
 }
 }  // namespace Core::Time

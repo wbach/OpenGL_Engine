@@ -42,6 +42,15 @@ public:
     void onLeave(const TargetLost&);
     void onLeave(const ThreatCleared&);
 
+    template <typename... T>
+    bool isCurrentStateOfType() const
+    {
+        if (combatStateMachine)
+            return combatStateMachine->isCurrentStateOfType<T...>();
+        else
+            return false;
+    }
+
 private:
     void onEnter(GameObject&);
 

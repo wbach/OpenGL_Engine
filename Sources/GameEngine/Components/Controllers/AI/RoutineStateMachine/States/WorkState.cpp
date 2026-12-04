@@ -11,20 +11,22 @@ namespace Components
 WorkState::WorkState(RoutineContext& context)
     : context{context}
 {
-    LOG_DEBUG << "";
+    LOG_DEBUG << "[" << context.gameObject.GetName() << "]";
 }
 void WorkState::onEnter()
 {
+    LOG_DEBUG << "[" << context.gameObject.GetName() << "] Stop";
+    context.profession_->Start();
 }
 void WorkState::onEnter(const WorkStarted& event)
 {
     workLocation = event.workLocation;
-    LOG_DEBUG << "WorkStarted " << event.workLocation;
+    LOG_DEBUG << "[" << context.gameObject.GetName() << "] WorkStarted " << event.workLocation;
 }
 void WorkState::update(const WorkStarted& event)
 {
     workLocation = event.workLocation;
-    LOG_DEBUG << "WorkStarted " << event.workLocation;
+    LOG_DEBUG << "[" << context.gameObject.GetName() << "] WorkStarted " << event.workLocation;
 }
 void WorkState::update(float)
 {
@@ -37,6 +39,11 @@ void WorkState::update(float)
     {
         // LOG_DEBUG << "[" << context.gameObject.GetName() << "] no profession";
     }
+}
+void WorkState::onLeave()
+{
+    LOG_DEBUG << "[" << context.gameObject.GetName() << "] Stop";
+    context.profession_->Stop();
 }
 }  // namespace Components
 }  // namespace GameEngine

@@ -16,6 +16,8 @@ public:
 
     void ReqisterFunctions() override;
     virtual void ExecuteWork(const vec3&) = 0;
+    virtual void Start() = 0;
+    virtual void Stop() = 0;
 
 protected:
     RoutineComponent* routineComponent{nullptr};
