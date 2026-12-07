@@ -4,6 +4,7 @@
 
 #include "BaseState.h"
 #include "CharacterControllerCommonDefs.h"
+#include "Stand.h"
 
 namespace GameEngine
 {
@@ -11,6 +12,7 @@ namespace Components
 {
 class DodgeState
     : public BaseState,
+      public Stand,
       public Utils::StateMachine::Will<
           Utils::StateMachine::ByDefault<Utils::StateMachine::Queue>,
           Utils::StateMachine::On<DodgeDiveEvent, Utils::StateMachine::Nothing>,

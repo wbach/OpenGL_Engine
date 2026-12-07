@@ -1,6 +1,7 @@
 #pragma once
 #include "Armed.h"
 #include "RotatingMoveAndRotateStateBase.h"
+#include "Run.h"
 #include "Stand.h"
 
 namespace GameEngine
@@ -10,6 +11,7 @@ namespace Components
 class ArmedRunAndRotateState
     : public Armed,
       public Stand,
+      public Run,
       public RotatingMoveAndRotateStateBase,
       public Utils::StateMachine::Will<
           Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,

@@ -22,7 +22,7 @@ ArmedRunState::handle(const AttackEvent &)
 
     if (clips.empty())
     {
-        return Utils::StateMachine::Nothing{};
+        return Utils::StateMachine::Failure{};
     }
 
     if (clips.front().stateType == PlayStateType::idle)

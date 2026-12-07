@@ -15,6 +15,7 @@
 #include "GameEngine/Components/VectorOfCustomStructure.h"
 #include "GameEngine/Physics/PhysicsApiTypes.h"
 #include "MoveSpeed.h"
+#include "States/BaseState.h"
 
 namespace GameEngine
 {
@@ -199,6 +200,12 @@ public:
         return iter != eventQueue.end();
     }
 
+    template <typename TagT>
+    bool isCurrentStateTagged() const
+    {
+        return isCurrentStateTaggedImpl(typeid(TagT));
+    }
+
     float getShapeSize() const;
 
     void handleEvent(const CharacterControllerEvent&);
@@ -210,6 +217,8 @@ public:
     void unsubscribeForEvent(IdType);
 
 private:
+    bool isCurrentStateTaggedImpl(const std::type_info&) const;
+
     void processEvent();
     void notifyEvent(const CharacterControllerEvent&);
     void onStartCleanup();

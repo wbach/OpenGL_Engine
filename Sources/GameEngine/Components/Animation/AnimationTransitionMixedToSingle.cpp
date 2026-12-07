@@ -75,19 +75,19 @@ bool AnimationTransitionMixedToSingle::update(float deltaTime)
 
 void AnimationTransitionMixedToSingle::handle(const ChangeAnimationEvent &event)
 {
-    if (event.jointGroupName)
-    {
-        std::vector<CurrentGroupsPlayingInfo> v{{currentAnim.clipInfo, currentAnim.time, {}}};
-
-        for (auto &[name, group] : context_.jointGroups)
+    if (event.jointGroupName and context_.jointGroups.size() > 1)
         {
-            if (name != event.jointGroupName)
+            std::vector<CurrentGroupsPlayingInfo> v{{currentAnim.clipInfo, currentAnim.time, {}}};
+
+            for (auto &[name, group] : context_.jointGroups)
             {
-                v.front().jointGroupNames.push_back(name);
+                if (name != event.jointGroupName)
+                {
+                    v.front().jointGroupNames.push_back(name);
+                }
             }
+            context_.machine.transitionTo<AnimationTransitionToMixed>(context_, v, event);
         }
-        context_.machine.transitionTo<AnimationTransitionToMixed>(context_, v, event);
-    }
     else
     {
         context_.machine.transitionTo<AnimationTransition>(context_, event.info, event.startTime, event.onTransitionEnd);
@@ -96,14 +96,7 @@ void AnimationTransitionMixedToSingle::handle(const ChangeAnimationEvent &event)
 
 void AnimationTransitionMixedToSingle::handle(const StopAnimationEvent &event)
 {
-    if (event.jointGroupName)
-    {
-        context_.machine.transitionTo<EmptyState>(context_);
-    }
-    else
-    {
-        context_.machine.transitionTo<EmptyState>(context_);
-    }
+    context_.machine.transitionTo<EmptyState>(context_);
 }
 
 std::vector<std::string> AnimationTransitionMixedToSingle::getCurrentAnimation() const

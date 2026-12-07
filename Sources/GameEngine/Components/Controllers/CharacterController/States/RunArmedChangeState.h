@@ -4,6 +4,8 @@
 #include "ArmedChangeStateBase.h"
 #include "CharacterControllerCommonDefs.h"
 #include "RotatingMoveState.h"
+#include "Run.h"
+#include "Stand.h"
 
 namespace GameEngine
 {
@@ -12,6 +14,8 @@ namespace Components
 class RunArmedChangeState
     : public ArmedChangeStateBase,
       public RotatingMoveState,
+      public Stand,
+      public Run,
       public Utils::StateMachine::Will<
           Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,
           Utils::StateMachine::On<HurtEvent, Utils::StateMachine::TransitionTo<HurtState>>,

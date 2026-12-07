@@ -112,7 +112,7 @@ void QuestManager::registerDefaultActions()
                 {
                     if (auto ai = go->GetComponent<Components::AIController>())
                     {
-                        ai->pushEventToQueue(Components::MoveToTarget{.targetPosition = target, .moveType = moveType});
+                        ai->pushEventToQueue(Components::MoveToTarget{.target = target, .moveType = moveType});
                     }
                     else
                     {
@@ -161,8 +161,8 @@ void QuestManager::registerDefaultActions()
                         LOG_DEBUG << "GetGameObject " << targetObjectName;
                         if (auto trargetGo = scene->GetGameObject(targetObjectName))
                         {
-                            ai->pushEventToQueue(Components::MoveToTarget{
-                                .targetPosition = trargetGo->GetWorldTransform().GetPosition(), .moveType = moveType});
+                            ai->pushEventToQueue(Components::MoveToTarget{.target = trargetGo->GetWorldTransform().GetPosition(),
+                                                                          .moveType = moveType});
                         }
                         else
                         {

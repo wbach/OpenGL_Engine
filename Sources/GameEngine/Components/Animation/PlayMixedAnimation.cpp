@@ -53,7 +53,7 @@ bool PlayMixedAnimation::update(float deltaTime)
 }
 void PlayMixedAnimation::handle(const ChangeAnimationEvent& event)
 {
-    if (event.jointGroupName)
+    if (event.jointGroupName and context_.jointGroups.size() > 1)
     {
         std::vector<CurrentGroupsPlayingInfo> infos{};
         for (auto& [name, group] : groups_)

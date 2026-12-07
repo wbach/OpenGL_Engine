@@ -27,6 +27,7 @@ ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/EngineApi.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Fsm/actions/BackToPreviousState.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Fsm/actions/BackToSavedState.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Fsm/actions/ByDefault.h
+${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Fsm/actions/Failure.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Fsm/actions/Maybe.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Fsm/actions/Nothing.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Fsm/actions/On.h

@@ -4,6 +4,7 @@
 #include "Disarmed.h"
 #include "RotatingMoveState.h"
 #include "Stand.h"
+#include "Walk.h"
 namespace GameEngine
 {
 namespace Components
@@ -11,6 +12,7 @@ namespace Components
 class DisarmedAttackAndWalkState
     : public Disarmed,
       public Stand,
+      public Walk,
       public AttackStateBase,
       public RotatingMoveState,
       public Utils::StateMachine::Will<

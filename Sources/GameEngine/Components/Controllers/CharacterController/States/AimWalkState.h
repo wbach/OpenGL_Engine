@@ -4,13 +4,14 @@
 #include "CharacterControllerCommonDefs.h"
 #include "MoveStateBase.h"
 #include "Stand.h"
-
+#include "Walk.h"
 namespace GameEngine
 {
 namespace Components
 {
 class AimWalkState : public Armed,
                      public Stand,
+                     public Walk,
                      public AimStateBase,
                      public MoveStateBase,
                      public Utils::StateMachine::Will<

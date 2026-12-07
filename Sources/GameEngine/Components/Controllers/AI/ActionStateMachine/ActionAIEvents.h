@@ -16,9 +16,11 @@ enum AIMoveType
     SPRINT
 };
 
+using AIMoveTarget = std::variant<vec3, GameObject*>;
+
 struct MoveToTarget
 {
-    vec3 targetPosition{0.0f};
+    AIMoveTarget target;
     AIMoveType moveType{AIMoveType::RUN};
     std::function<void(const vec3&)> onFailure;
 };

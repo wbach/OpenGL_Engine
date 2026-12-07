@@ -35,17 +35,17 @@ std::vector<vec3> NavigationManager::CalculatePath(const vec3& start, const vec3
 std::vector<vec3> NavigationManager::CalculatePath(const GameObject& gameObject, const vec3& start, const vec3& end)
 {
     std::lock_guard lk(providerMutex);
-    auto iter = dynamicObjects.find(gameObject.GetId());
-
-    if (iter != dynamicObjects.end())
-        return navigationProvider ? navigationProvider->CalculatePath(start, end, iter->second.grids) : std::vector<vec3>{};
-
-    return CalculatePathImpl(start, end);
+    if (navigationProvider)
+    {
+        return navigationProvider->CalculatePath(start, end, {gameObject.GetId()});
+    }
+    return {};
 }
 void NavigationManager::Update(const SceneNotifEvent& event)
 {
     std::visit(visitor{[&](const AddGameObjectNotifEvent& e)
                        {
+                           LOG_DEBUG << "";
                            if (not e.gameObject)
                                return;
 
@@ -63,17 +63,18 @@ void NavigationManager::Update(const SceneNotifEvent& event)
                            }
                            else if (rigidbody)
                            {
-                               if (not rigidbody->IsStatic())
-                               {
-                                   dynamicObjects[e.gameObject->GetId()] = DynamicObjectInfo{
-                                       .gameObject   = e.gameObject,
-                                       .lastPosition = e.gameObject->GetWorldTransform().GetPosition(),
-                                   };
-                               }
-                               else
+                               if (rigidbody->IsStatic())
                                {
                                    staticObjects.insert({e.gameObject->GetId(), e.gameObject});
                                    isDirty = true;
+                               }
+                               else
+                               {
+                                   LOG_DEBUG << "";
+                                   dynamicObjects[e.gameObject->GetId()] = DynamicObjectInfo{
+                                       .gameObject   = e.gameObject,
+                                       .lastPosition = std::nullopt,
+                                   };
                                }
                            }
                            else if (hasRenderComponent)
@@ -85,6 +86,7 @@ void NavigationManager::Update(const SceneNotifEvent& event)
                        [&](const ModifyGameObjectEvent& e) {}, [&](const ChangeParentEvent&) {},
                        [&](const ClearGameObjectsEvent&)
                        {
+                           LOG_DEBUG << "";
                            staticObjects.clear();
                            dynamicObjects.clear();
                            navigationProvider.reset();
@@ -96,13 +98,14 @@ void NavigationManager::Update(const SceneNotifEvent& event)
                            {
                                isDirty = true;
                            }
-
-                           auto iter = dynamicObjects.find(e.gameObjectId);
-                           if (iter != dynamicObjects.end())
+                           else
                            {
-                               navigationProvider->RemovePhysicsObstacle(iter->second.grids);
-                               dynamicObjects.erase(iter);
+                               dynamicObjects.erase(e.gameObjectId);
                            }
+
+                           if (navigationProvider)
+                               navigationProvider->RemoveObstacle(e.gameObjectId);
+                           LOG_DEBUG << "Done";
                        }},
                event);
 }
@@ -159,7 +162,7 @@ void NavigationManager::ReCreateProvider()
     navigationProvider = std::make_unique<GridNavigation>(origin, w, h, cellSize);
 
     TerrainHeightGetter terrainHeightGetter(*terrain);
-    navigationProvider->BakeTerrain(terrainHeightGetter, 30.0f);
+    navigationProvider->BakeTerrain(terrainObj->GetId(), terrainHeightGetter, 30.0f);
 
     int staticObstacleCount = 0;
     for (auto& [_, obj] : staticObjects)
@@ -171,7 +174,7 @@ void NavigationManager::ReCreateProvider()
         {
             if (auto pBB = physicsApi.getBoundingBox(maybRigidbody->GetId()))
             {
-                navigationProvider->AddPhysicsObstacle(physicsApi, *maybRigidbody->GetId(), *pBB, defaultAgentRadius);
+                navigationProvider->AddObstacle(obj->GetId(), physicsApi, *maybRigidbody->GetId(), *pBB, defaultAgentRadius);
                 staticObstacleCount++;
             }
             else
@@ -202,7 +205,8 @@ std::shared_ptr<INavigationProvider> NavigationManager::GetNavigationProvider() 
     std::lock_guard<std::mutex> lock(providerMutex);
     return navigationProvider;
 }
-bool NavigationManager::Raycast(const vec3& start, const vec3& end)
+bool NavigationManager::Raycast(const vec3& start, const vec3& end,
+                                const INavigationProvider::IgnoredGameObjects& ignoredGameObjects)
 {
     std::lock_guard lk(providerMutex);
     if (not navigationProvider)
@@ -210,15 +214,17 @@ bool NavigationManager::Raycast(const vec3& start, const vec3& end)
         return false;
     }
 
-    return navigationProvider->Raycast(start, end);
+    return navigationProvider->Raycast(start, end, ignoredGameObjects);
 }
 void NavigationManager::UpdateDynamicObjects()
 {
     if (not navigationProvider)
     {
+        LOG_DEBUG << "navigationProvider not set!";
         return;
     }
 
+    LOG_DEBUG << "UpdateDynamicObjects dynamicObjects: " << dynamicObjects.size();
     for (auto& [id, info] : dynamicObjects)
     {
         auto* obj = info.gameObject;
@@ -228,8 +234,14 @@ void NavigationManager::UpdateDynamicObjects()
 
         auto currentPos = obj->GetWorldTransform().GetPosition();
 
-        auto notEqual = glm::epsilonNotEqual(currentPos, info.lastPosition, 0.001f);
-        if (glm::any(notEqual))
+        bool updateNeeded = true;
+        if (info.lastPosition.has_value())
+        {
+            auto notEqual = glm::epsilonNotEqual(currentPos, *info.lastPosition, 0.001f);
+            updateNeeded  = glm::any(notEqual);
+        }
+
+        if (updateNeeded)
         {
             auto rigidbody = obj->GetComponent<Components::Rigidbody>();
             if (not rigidbody)
@@ -237,11 +249,11 @@ void NavigationManager::UpdateDynamicObjects()
 
             std::lock_guard lk(providerMutex);
 
+            LOG_DEBUG << "getBoundingBox";
             if (auto pBB = physicsApi.getBoundingBox(rigidbody->GetId()))
             {
-                navigationProvider->RemovePhysicsObstacle(info.grids);
-
-                info.grids = navigationProvider->AddPhysicsObstacle(physicsApi, *rigidbody->GetId(), *pBB, defaultAgentRadius);
+                navigationProvider->RemoveObstacle(obj->GetId());
+                navigationProvider->AddObstacle(obj->GetId(), physicsApi, *rigidbody->GetId(), *pBB, defaultAgentRadius);
                 info.lastPosition = currentPos;
             }
             else
@@ -249,15 +261,35 @@ void NavigationManager::UpdateDynamicObjects()
                 LOG_DEBUG << "Dynamic BB not ready for partial update : " << obj->GetName();
             }
         }
+        else
+        {
+            LOG_DEBUG << obj->GetName() << " position of object not changed.";
+        }
     }
 }
 std::vector<vec3> NavigationManager::CalculatePathImpl(const vec3& start, const vec3& end)
 {
     if (not navigationProvider)
     {
-        LOG_WARN  << "navigationProvider is not ready";
+        LOG_WARN << "navigationProvider is not ready";
     }
     return navigationProvider ? navigationProvider->CalculatePath(start, end) : std::vector<vec3>{};
 }
-
+size_t NavigationManager::GetStaticObjectsCount() const
+{
+    return staticObjects.size();
+}
+size_t NavigationManager::GetDynamicObjectsCount() const
+{
+    return dynamicObjects.size();
+}
+bool NavigationManager::IsProviderCreated() const
+{
+    return navigationProvider != nullptr;
+}
+size_t NavigationManager::GetInitializedDynamicObjectsCount() const
+{
+    return std::count_if(dynamicObjects.begin(), dynamicObjects.end(),
+                         [](const auto& pair) { return pair.second.lastPosition.has_value(); });
+}
 }  // namespace GameEngine

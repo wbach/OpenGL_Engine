@@ -18,10 +18,13 @@ TerrainHeightGetter::TerrainHeightGetter(Components::TerrainRendererComponent& c
           component.GetParentGameObject().GetWorldTransform().GetScale(),
           [&]() -> HeightMap&
           {
-              auto* texture   = component.GetTexture(TerrainTextureType::heightmap);
+              auto* texture = component.GetTexture(TerrainTextureType::heightmap);
+              if (not texture)
+                  throw std::runtime_error("TerrainHeightGetter: Get heightmap failure!");
+
               auto* heightMap = dynamic_cast<HeightMap*>(texture);
 
-              if (!heightMap)
+              if (not heightMap)
                   throw std::runtime_error("TerrainHeightGetter: heightmap texture is null or invalid type");
 
               return *heightMap;

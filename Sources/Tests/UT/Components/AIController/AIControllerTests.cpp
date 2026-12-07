@@ -41,6 +41,7 @@ struct AIControllerTests : public EngineBasedTest
         PrintCurrentTime();
         for (int i = 0; i < steps; ++i)
         {
+            LOG_DEBUG << deltaTime.count();
             Update(deltaTime);
         }
         PrintCurrentTime();

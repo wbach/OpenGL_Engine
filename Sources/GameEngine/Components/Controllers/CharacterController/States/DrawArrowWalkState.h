@@ -4,6 +4,8 @@
 #include "DrawArrowStateBase.h"
 #include "MoveStateBase.h"
 #include "Stand.h"
+#include "Walk.h"
+
 namespace GameEngine
 {
 namespace Components
@@ -12,6 +14,7 @@ class DrawArrowWalkState
     : public DrawArrowStateBase,
       public Armed,
       public Stand,
+      public Walk,
       public MoveStateBase,
       public Utils::StateMachine::Will<
           Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,

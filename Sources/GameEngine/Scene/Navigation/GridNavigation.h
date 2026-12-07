@@ -4,6 +4,7 @@
 
 #include <mutex>
 #include <set>
+#include <span>
 #include <unordered_map>
 #include <vector>
 
@@ -19,21 +20,21 @@ class ENGINE_API GridNavigation : public INavigationProvider
 public:
     GridNavigation(const vec3&, int w, int h, float size);
 
-    void BakeTerrain(const TerrainHeightGetter&, float maxClimbAngle) override;
+    void BakeTerrain(IdType, const TerrainHeightGetter&, float maxClimbAngle) override;
     std::vector<vec3> CalculatePath(const vec3& startPos, const vec3& targetPos,
-                                    const std::vector<int>& excludeIndices = {}) override;
-    void AddObstacle(const BoundingBox& box) override;
-    void AddObstacle(Model&, const mat4&, float = 0.f) override;
-    std::vector<int> AddPhysicsObstacle(Physics::IPhysicsApi&, IdType, const BoundingBox& worldBB, float agentHeight) override;
-    void RemovePhysicsObstacle(const std::vector<int>&) override;
-    bool Raycast(const vec3&, const vec3&) override;
+                                    const IgnoredGameObjects& excludeIndices = {}) override;
+    void AddObstacle(IdType, const BoundingBox& box) override;
+    void AddObstacle(IdType, Model&, const mat4&, float = 0.f) override;
+    void AddObstacle(IdType, Physics::IPhysicsApi&, IdType, const BoundingBox& worldBB, float agentHeight) override;
+    void RemoveObstacle(IdType) override;
+    bool Raycast(const vec3&, const vec3&, const IgnoredGameObjects& = {}) override;
 
-    bool IsWalkable(const vec3& position);
-    void InObstacleCountInNode(int x, int y);
+    bool IsWalkable(const vec3&, const IgnoredGameObjects& = {});
+    void InObstacleCountInNode(IdType, int x, int y);
     const std::vector<NavNode>& GetNodes() const;
     int GetIndexFromWorldPos(const vec3&);
-    std::vector<vec3> SmoothPath(const std::vector<vec3>& path);
-    bool HasLineOfSight(const vec3& start, const vec3& end);
+    std::vector<vec3> SmoothPath(const std::vector<vec3>& path, const IgnoredGameObjects& = {});
+    bool HasLineOfSight(const vec3& start, const vec3& end, const IgnoredGameObjects& = {});
 
     int GetWidth() const;
     int GetHeight() const;
@@ -42,7 +43,7 @@ public:
 
 private:
     vec2ui WorldToGrid(const vec3&);
-    std::vector<NavNode*> GetNeighbors(NavNode* node);
+    std::vector<NavNode*> GetNeighbors(NavNode* node, const IgnoredGameObjects&);
     std::vector<vec3> RetracePath(NavNode* startNode, NavNode* endNode);
     float GetDistance(NavNode* a, NavNode* b);
     vec3 GetWorldPosFromIndex(int x, int y, float worldHeight = 0.0f);
@@ -53,6 +54,7 @@ private:
     float cellSize;
     vec3 origin;
 
+    std::unordered_map<IdType, std::vector<int>> affectedIdxByObjects;
     mutable std::mutex nodesMutex;
 };
 }  // namespace GameEngine

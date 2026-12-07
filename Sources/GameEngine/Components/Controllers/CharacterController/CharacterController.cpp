@@ -618,5 +618,30 @@ void CharacterController::onStartCleanup()
 
     onStartCalled = false;
 }
+
+template <typename StateT, typename... Tags>
+bool matchesAnyTag(const std::type_info& targetTag)
+{
+    return ((std::derived_from<StateT, Tags> && typeid(Tags) == targetTag) || ...);
+}
+
+bool CharacterController::isCurrentStateTaggedImpl(const std::type_info& tagType) const
+{
+    if (not impl or not impl->stateMachine_)
+        return false;
+
+    return std::visit(
+        [&](auto* statePtr) -> bool
+        {
+            if (not statePtr)
+                return false;
+
+            using ConcreteState = std::remove_pointer_t<decltype(statePtr)>;
+            return typeid(ConcreteState) == tagType ||
+                   matchesAnyTag<ConcreteState, Run, Walk, Sprint, Disarmed, Armed, Stand, Crouch, MoveStateBase, RotateStateBase,
+                                 ArmedChangeStateBase>(tagType);
+        },
+        impl->stateMachine_->currentState);
+}
 }  // namespace Components
 }  // namespace GameEngine

@@ -959,45 +959,43 @@ void BulletAdapter::setAngularDamping(const RigidbodyId& rigidBodyId, float damp
 
 float BulletAdapter::CalculateStoppingDistance(const RigidbodyId& rigidBodyId) const
 {
-    if (not rigidBodyId)
+    // tmp
+    return 0.f;
+
+    if (!rigidBodyId)
+        return 0.f;
+
+    auto rigidbody = impl_->rigidbodies.get(rigidBodyId);
+
+    if (!rigidbody || !rigidbody->btRigidbody_)
     {
+        LOG_ERROR << "Invalid rigidbody in CalculateStoppingDistance: " << *rigidBodyId;
         return 0.f;
     }
 
-    if (auto rigidbody = impl_->rigidbodies.get(rigidBodyId))
-    {
-        if (!rigidbody->btRigidbody_)
-        {
-            LOG_ERROR << "Invalid rigidbody in CalculateStoppingDistance rigidBodyId: " << *rigidBodyId;
-            return 0.f;
-        }
+    const auto* body = rigidbody->btRigidbody_.get();
 
-        const auto damping = rigidbody->btRigidbody_->getLinearDamping();
+    const auto damping = body->getLinearDamping();
 
-        if (damping <= 0.0f)
-            return std::numeric_limits<float>::infinity();
+    auto velocity = body->getLinearVelocity();
+    velocity.setY(0.f);  // Ignore vertical velocity
 
-        if (damping >= 1.0f)
-            return 0.0f;
+    const double speed     = static_cast<double>(velocity.length());
+    const double stopSpeed = static_cast<double>(body->getLinearSleepingThreshold());
 
-        auto velocity = rigidbody->btRigidbody_->getLinearVelocity();
-        velocity.setY(0.0f);  // Ignore vertical velocity for stopping distance calculation
+    // Already below the stopping threshold.
+    if (speed <= stopSpeed)
+        return 0.f;
 
-        const auto speed = velocity.length();
+    if (damping <= 0.f)
+        return std::numeric_limits<float>::infinity();
 
-        if (speed <= 0.0001f)
-            return 0.0f;
+    if (damping >= 1.f)
+        return 0.f;
 
-        const auto k = -std::log(1.0f - damping);
+    const double decayRate = -std::log1p(-static_cast<double>(damping));
 
-        return speed / k;
-    }
-    else
-    {
-        LOG_ERROR << "Rigidbody not found in CalculateStoppingDistance rigidBodyId: " << *rigidBodyId;
-    }
-
-    return 0.f;
+    return static_cast<float>((speed - stopSpeed) / decayRate);
 }
 }  // namespace Bullet
 }  // namespace Physics

@@ -4,12 +4,14 @@
 
 #include "BaseState.h"
 #include "CharacterControllerCommonDefs.h"
+#include "Stand.h"
 
 namespace GameEngine
 {
 namespace Components
 {
 class JumpState : public BaseState,
+                  public Stand,
                   public Utils::StateMachine::Will<
                       Utils::StateMachine::ByDefault<Utils::StateMachine::Queue>,
                       Utils::StateMachine::On<JumpEvent, Utils::StateMachine::Nothing>,

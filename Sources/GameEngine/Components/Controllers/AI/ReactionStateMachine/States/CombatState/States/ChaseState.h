@@ -29,12 +29,18 @@ public:
 private:
     void moveTo(const vec3&);
     float GetStoppingDistance() const;
+    bool isTargetStillAlive() const;
+    bool isTargetEscape(float) const;
+    bool isTargetInAttackRange(float) const;
+    float calculateDistance() const;
+    void sendMoveToEventIfCharacterPosIsChanged();
 
 private:
     CombatStateContext& combatStateContext;
     GameObject* target{nullptr};
     float pathUpdateTimer_{-1.f};
     bool isMoving{false};
+    std::optional<vec3> lastPositionSend;
 };
 }  // namespace Components
 }  // namespace GameEngine

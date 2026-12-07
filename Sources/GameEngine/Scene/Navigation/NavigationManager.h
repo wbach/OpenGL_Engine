@@ -27,7 +27,12 @@ public:
     void lock();
     void unlock();
     void ReCreateProvider();
-    bool Raycast(const vec3&, const vec3&);
+    bool Raycast(const vec3&, const vec3&, const INavigationProvider::IgnoredGameObjects& = {});
+
+    size_t GetDynamicObjectsCount() const;
+    size_t GetInitializedDynamicObjectsCount() const;
+    size_t GetStaticObjectsCount() const;
+    bool IsProviderCreated() const;
 
 private:
     void UpdateDynamicObjects();
@@ -37,7 +42,7 @@ private:
     struct DynamicObjectInfo
     {
         GameObject* gameObject;
-        vec3 lastPosition;
+        std::optional<vec3> lastPosition;
         std::vector<int> grids;
     };
 

@@ -110,6 +110,7 @@ ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Tests/UT/Resources/GpuResourceLoaderTe
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Tests/UT/Resources/TextureLoaderTests.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Tests/UT/Scene/GameTimeTests.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Tests/UT/Scene/GridNavigationTests.cpp
+${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Tests/UT/Scene/NavigationManagerTests.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Tests/UT/Scene/Scene.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Tests/UT/SceneTests.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Tests/UT/Terrain/CircleBrushTest.cpp

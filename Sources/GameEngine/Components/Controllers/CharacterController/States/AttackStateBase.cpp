@@ -85,6 +85,7 @@ void AttackStateBase::update(const AttackEvent&)
 
 void AttackStateBase::update(const ChangeAnimEvent& event)
 {
+    LOG_DEBUG << event.name;
     context_.animator.ChangeAnimation(event.name, Animator::AnimationChangeType::smooth, PlayDirection::forward, jointGroupName);
 
     attackStatesContext.animationSubId = context_.animator.SubscribeForAnimationFrame(
@@ -150,6 +151,7 @@ const std::optional<std::pair<std::string_view, PlayStateType>> AttackStateBase:
 }
 void AttackStateBase::update(const AnimationPlayEndEvent&)
 {
+    LOG_DEBUG << "AnimationPlayEndEvent";
     if (attackStatesContext.animationSubId)
     {
         context_.animator.UnSubscribeForAnimationFrame(*attackStatesContext.animationSubId);
@@ -166,6 +168,7 @@ void AttackStateBase::update(const AnimationPlayEndEvent&)
     if (attackStatesContext.currentSequenceClip < currentSequence.size() - 1)
     {
         ++attackStatesContext.currentSequenceClip;
+        LOG_DEBUG << attackStatesContext.currentSequenceClip;
 
         if (attackStatesContext.currentSequenceClip == attackStatesContext.hitAnimIdxInSeq)
         {
@@ -180,6 +183,7 @@ void AttackStateBase::update(const AnimationPlayEndEvent&)
     }
     else
     {
+        LOG_DEBUG << "";
         attackStatesContext.currentSequenceClip = 0;
         if (attackStatesContext.pendingAttacksCount > 0)
         {
@@ -189,6 +193,7 @@ void AttackStateBase::update(const AnimationPlayEndEvent&)
         else
         {
             attackStatesContext.currentAnimation = 0;
+            LOG_DEBUG << "EndAttackEvent";
             context_.characterController.pushEventToQueue(EndAttackEvent{});
             return;
         }
@@ -202,6 +207,8 @@ void AttackStateBase::startPlayCurrentAnimation()
     {
         const auto& [clipName, stateType]    = *clip;
         attackStatesContext.currentPlayState = stateType;
+
+        LOG_DEBUG << clipName;
         context_.characterController.pushEventToQueue(ChangeAnimEvent{std::string(clipName), stateType});
     }
     else

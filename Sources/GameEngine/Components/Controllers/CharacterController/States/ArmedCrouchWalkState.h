@@ -3,7 +3,7 @@
 #include "CharacterControllerCommonDefs.h"
 #include "Crouch.h"
 #include "RotatingMoveState.h"
-
+#include "Walk.h"
 namespace GameEngine
 {
 namespace Components
@@ -11,6 +11,7 @@ namespace Components
 class ArmedCrouchWalkState
     : public Armed,
       public Crouch,
+      public Walk,
       public RotatingMoveState,
       public Utils::StateMachine::Will<
           Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,

@@ -13,12 +13,17 @@ DisarmedWalkState::DisarmedWalkState(FsmContext &context)
 
 Utils::StateMachine::Maybe<Utils::StateMachine::TransitionTo<DisarmedAttackState>,
                            Utils::StateMachine::TransitionTo<DisarmedAttackAndWalkState> >
-DisarmedWalkState::handle(const AttackEvent &)
+DisarmedWalkState::handle(const AttackEvent & e)
 {
     const auto &clips = context_.animClipNames.disarmed.attack;
 
     if (clips.empty())
     {
+        LOG_DEBUG << "attack clips are empty";
+        if (e.failureCallback)
+        {
+            e.failureCallback();
+        }
         return Utils::StateMachine::Nothing{};
     }
 

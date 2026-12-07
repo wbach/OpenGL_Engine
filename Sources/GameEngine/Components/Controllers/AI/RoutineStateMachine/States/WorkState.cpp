@@ -16,7 +16,9 @@ WorkState::WorkState(RoutineContext& context)
 void WorkState::onEnter()
 {
     LOG_DEBUG << "[" << context.gameObject.GetName() << "] Stop";
-    context.profession_->Start();
+
+    if (context.profession_)
+        context.profession_->Start();
 }
 void WorkState::onEnter(const WorkStarted& event)
 {
@@ -43,7 +45,9 @@ void WorkState::update(float)
 void WorkState::onLeave()
 {
     LOG_DEBUG << "[" << context.gameObject.GetName() << "] Stop";
-    context.profession_->Stop();
+
+    if (context.profession_)
+        context.profession_->Stop();
 }
 }  // namespace Components
 }  // namespace GameEngine

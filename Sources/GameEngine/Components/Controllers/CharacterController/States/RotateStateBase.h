@@ -24,6 +24,8 @@ public:
     RotateStateBase(FsmContext&, const std::optional<std::string>&, float, const RotateAnimationClips&,
                     CameraRotationPolicy = CameraRotationPolicy::rotateOnlyCameraIfAvaiable);
 
+    virtual ~RotateStateBase() = default;
+
     void onEnter(const AnimationPlayEndEvent&);
     void onEnter(const CrouchChangeStateEvent&);
     void onEnter(const EndAttackEvent&);

@@ -2,6 +2,8 @@
 #include "ArmedChangeStateBase.h"
 #include "CharacterControllerCommonDefs.h"
 #include "RotatingMoveAndRotateStateBase.h"
+#include "Run.h"
+#include "Stand.h"
 
 namespace GameEngine
 {
@@ -11,6 +13,8 @@ struct FsmContext;
 class RunAndRotateArmedChangeState
     : public ArmedChangeStateBase,
       public RotatingMoveAndRotateStateBase,
+      public Run,
+      public Stand,
       public Utils::StateMachine::Will<
           Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,
           Utils::StateMachine::On<DeathEvent, Utils::StateMachine::TransitionTo<DeathState>>,

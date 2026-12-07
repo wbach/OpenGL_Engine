@@ -16,12 +16,12 @@ AIMoveToState::AIMoveToState(AIControllerContext& context)
 }
 void AIMoveToState::onEnter(const MoveToTarget& event)
 {
-    startMoveTo(event.targetPosition, event.moveType);
+    startMoveTo(event.target, event.moveType);
 }
 
 void AIMoveToState::update(const MoveToTarget& event)
 {
-    startMoveTo(event.targetPosition, event.moveType);
+    startMoveTo(event.target, event.moveType);
 }
 
 void AIMoveToState::update(float)

@@ -92,7 +92,7 @@ void ScoutProfessionComponent::ExecuteWork(const vec3& workLocation)
             Stop();
         };
         controller->pushEventToQueue(
-            MoveToTarget{.targetPosition = currentPatrolTarget_, .moveType = AIMoveType::WALK, .onFailure = onFailure});
+            MoveToTarget{.target = currentPatrolTarget_, .moveType = AIMoveType::WALK, .onFailure = onFailure});
         LOG_DEBUG << "[" << thisObject_.GetName() << "] MoveToTarget : " << currentPatrolTarget_;
     }
 

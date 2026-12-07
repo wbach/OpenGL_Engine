@@ -4,8 +4,8 @@
 #include "CharacterControllerCommonDefs.h"
 #include "RotateStateBase.h"
 #include "RotatingMoveState.h"
+#include "Run.h"
 #include "Stand.h"
-
 namespace GameEngine
 {
 namespace Components
@@ -13,6 +13,7 @@ namespace Components
 class ArmedAttackAndRunAndRotateState
     : public Armed,
       public Stand,
+      public Run,
       public AttackStateBase,
       public RotateStateBase,
       public RotatingMoveState,

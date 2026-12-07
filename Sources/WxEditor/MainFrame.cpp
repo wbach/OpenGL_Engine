@@ -2406,7 +2406,7 @@ void MainFrame::MenuDebugCalulatePath(wxCommandEvent&)
                 gameObjectsView->SelectItemWhenGameObjectBecomeAvaiable(parent.GetId());
                 LookAtGameObject(parent.GetId());
                 (*iter)->pushEventToQueue(GameEngine::Components::MoveToTarget{
-                    .targetPosition = iter2->second->GetWorldTransform().GetPosition()});
+                    .target = iter2->second->GetWorldTransform().GetPosition()});
             }
         }
     }

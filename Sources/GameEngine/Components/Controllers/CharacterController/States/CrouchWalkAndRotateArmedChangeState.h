@@ -3,6 +3,7 @@
 #include "CharacterControllerCommonDefs.h"
 #include "Crouch.h"
 #include "RotatingMoveAndRotateStateBase.h"
+#include "Walk.h"
 
 namespace GameEngine
 {
@@ -11,6 +12,7 @@ namespace Components
 struct FsmContext;
 class CrouchWalkAndRotateArmedChangeState
     : public Crouch,
+      public Walk,
       public ArmedChangeStateBase,
       public RotatingMoveAndRotateStateBase,
       public Utils::StateMachine::Will<

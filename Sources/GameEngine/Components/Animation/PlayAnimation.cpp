@@ -21,6 +21,7 @@ PlayAnimation::PlayAnimation(Context& context, const AnimationClipInfo& info, fl
 }
 bool PlayAnimation::update(float deltaTime)
 {
+    LOG_DEBUG << "deltaTime " << deltaTime;
     auto& currentPose = context_.currentPose;
     calculateCurrentAnimationPose(currentPose, playInfo_.clipInfo.clip, playInfo_.time);
 
@@ -39,9 +40,7 @@ bool PlayAnimation::update(float deltaTime)
 }
 void PlayAnimation::handle(const ChangeAnimationEvent& event)
 {
-    LOG_DEBUG << event.info.clip.getName();
-
-    if (event.jointGroupName)
+    if (event.jointGroupName and context_.jointGroups.size() > 1)
     {
         std::vector<CurrentGroupsPlayingInfo> v{{playInfo_.clipInfo, playInfo_.time, {}}};
 
@@ -52,6 +51,7 @@ void PlayAnimation::handle(const ChangeAnimationEvent& event)
                 v.front().jointGroupNames.push_back(name);
             }
         }
+
         context_.machine.transitionTo<AnimationTransitionToMixed>(context_, v, event);
     }
     else

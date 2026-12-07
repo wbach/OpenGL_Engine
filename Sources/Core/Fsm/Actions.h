@@ -5,6 +5,7 @@
 #include "actions/ByDefault.h"
 #include "actions/Maybe.h"
 #include "actions/Nothing.h"
+#include "actions/Failure.h"
 #include "actions/On.h"
 #include "actions/OneOf.h"
 #include "actions/Queue.h"

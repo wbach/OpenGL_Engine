@@ -4,6 +4,8 @@
 #include "Crouch.h"
 #include "DrawArrowStateBase.h"
 #include "MoveStateBase.h"
+#include "Walk.h"
+
 namespace GameEngine
 {
 namespace Components
@@ -11,6 +13,7 @@ namespace Components
 class DrawArrowCrouchWalkState
     : public Crouch,
       public Armed,
+      public Walk,
       public DrawArrowStateBase,
       public MoveStateBase,
       public Utils::StateMachine::Will<

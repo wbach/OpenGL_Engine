@@ -3,7 +3,8 @@
 
 #include "ArmedChangeStateBase.h"
 #include "RotatingMoveState.h"
-
+#include "Stand.h"
+#include "Walk.h"
 namespace GameEngine
 {
 namespace Components
@@ -11,6 +12,8 @@ namespace Components
 class WalkArmedChangeState
     : public ArmedChangeStateBase,
       public RotatingMoveState,
+      public Stand,
+      public Walk,
       public Utils::StateMachine::Will<
           Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,
           Utils::StateMachine::On<MoveForwardEvent, Utils::StateMachine::Update>,

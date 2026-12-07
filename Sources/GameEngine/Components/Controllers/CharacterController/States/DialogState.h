@@ -4,6 +4,7 @@
 #include "GameEngine/Components/Controllers/CharacterController/CharacterControllerEvents.h"
 #include "GameEngine/Narrative/Dialogs/Fsm/DialogEvents.h"
 #include "IdleStateBase.h"
+#include "Stand.h"
 
 namespace GameEngine
 {
@@ -11,6 +12,7 @@ namespace Components
 {
 class DialogState : public Disarmed,
                     public IdleStateBase,
+                    public Stand,
                     public Utils::StateMachine::Will<
                         Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,
                         Utils::StateMachine::On<DeathEvent, Utils::StateMachine::TransitionTo<DeathState>>,

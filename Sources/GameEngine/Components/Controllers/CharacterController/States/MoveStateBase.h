@@ -17,6 +17,8 @@ public:
     MoveStateBase(FsmContext &, const std::optional<std::string> &, const MoveSpeed &, const MovmentClipNames &);
     MoveStateBase(FsmContext &, const std::optional<std::string> &, float, const std::string &);
 
+    virtual ~MoveStateBase() = default;
+
     void onEnter(const AnimationPlayEndEvent &);
     void onEnter(const CrouchChangeStateEvent &);
     void onEnter(const SprintStateChangeEvent &);

@@ -15,6 +15,11 @@
 
 using namespace GameEngine;
 
+namespace
+{
+const IdType GAME_OBJECT_ID{100};
+}
+
 class GridNavigationTest : public ::testing::Test
 {
 protected:
@@ -57,6 +62,19 @@ protected:
         }
 
         img.moveData(std::move(heights));
+        return img;
+    }
+
+    Utils::Image createFlatHeightImage(uint32 w, uint32 h, float height = 0.0f)
+    {
+        Utils::Image img;
+        img.width     = w;
+        img.height    = h;
+        img.channels_ = 1;
+
+        std::vector<float> heights(w * h, height);
+        img.moveData(std::move(heights));
+
         return img;
     }
 
@@ -201,9 +219,9 @@ TEST_F(GridNavigationTest, SimpleStraightPath)
 TEST_F(GridNavigationTest, ObstacleAvoidance)
 {
     createSut();
-    sut->InObstacleCountInNode(1, 0);
-    sut->InObstacleCountInNode(1, 1);
-    sut->InObstacleCountInNode(1, 2);
+    sut->InObstacleCountInNode(GAME_OBJECT_ID, 1, 0);
+    sut->InObstacleCountInNode(GAME_OBJECT_ID, 1, 1);
+    sut->InObstacleCountInNode(GAME_OBJECT_ID, 1, 2);
 
     glm::vec3 start(0.5f, 0.0f, 1.5f);
     glm::vec3 end(2.5f, 0.0f, 1.5f);
@@ -222,9 +240,9 @@ TEST_F(GridNavigationTest, ObstacleAvoidance)
 TEST_F(GridNavigationTest, NoPathFound)
 {
     createSut();
-    sut->InObstacleCountInNode(0, 1);
-    sut->InObstacleCountInNode(1, 1);
-    sut->InObstacleCountInNode(1, 0);
+    sut->InObstacleCountInNode(GAME_OBJECT_ID, 0, 1);
+    sut->InObstacleCountInNode(GAME_OBJECT_ID, 1, 1);
+    sut->InObstacleCountInNode(GAME_OBJECT_ID, 1, 0);
 
     glm::vec3 start(0.5f, 0.0f, 0.5f);
     glm::vec3 end(5.5f, 0.0f, 5.5f);
@@ -244,12 +262,12 @@ TEST_F(GridNavigationTest, CustomPath)
 
     for (int x = 2; x < 8; ++x)
     {
-        sut->InObstacleCountInNode(7, x);
+        sut->InObstacleCountInNode(GAME_OBJECT_ID, 7, x);
     }
 
     for (int x = 0; x < 8; ++x)
     {
-        sut->InObstacleCountInNode(x, 7);
+        sut->InObstacleCountInNode(GAME_OBJECT_ID, x, 7);
     }
 
     auto path = sut->CalculatePath(start, end);
@@ -306,17 +324,17 @@ TEST_F(GridNavigationTest, MazeNavigationTest)
 
     for (int y = 0; y < 15; ++y)
     {
-        sut->InObstacleCountInNode(5, y);
+        sut->InObstacleCountInNode(GAME_OBJECT_ID, 5, y);
     }
 
     for (int y = 5; y < 20; ++y)
     {
-        sut->InObstacleCountInNode(10, y);
+        sut->InObstacleCountInNode(GAME_OBJECT_ID, 10, y);
     }
 
     for (int y = 0; y < 15; ++y)
     {
-        sut->InObstacleCountInNode(15, y);
+        sut->InObstacleCountInNode(GAME_OBJECT_ID, 15, y);
     }
 
     auto path = sut->CalculatePath(startPos, endPos);
@@ -346,7 +364,7 @@ TEST_F(GridNavigationTest, BakeTerrainWithRealHeightMap)
     auto heightGetter = createTerrainHeightGetter(heightMap);
 
     // 3. Bake (Max 30 stopni)
-    sut->BakeTerrain(heightGetter, 30.0f);
+    sut->BakeTerrain(GAME_OBJECT_ID, heightGetter, 30.0f);
 
     // 4. Weryfikacja struktury siatki
     const auto& nodes = sut->GetNodes();
@@ -389,7 +407,7 @@ TEST_F(GridNavigationTest, RampClimbTest)
     auto heightGetter = createTerrainHeightGetter(heightMap);
 
     // 30 stopni to dużo więcej niż nasza rampa (0.1m na krok)
-    sut->BakeTerrain(heightGetter, 30.0f);
+    sut->BakeTerrain(GAME_OBJECT_ID, heightGetter, 30.0f);
 
     vec3 startPos(-8.5f, 0.0f, 0.0f);  // Nisko
     vec3 endPos(8.5f, 0.0f, 0.0f);     // Wysoko
@@ -417,20 +435,25 @@ TEST_F(GridNavigationTest, PathSmoothingTest)
 
     for (int y = 0; y < 15; ++y)
     {
-        sut->InObstacleCountInNode(5, y);
+        sut->InObstacleCountInNode(GAME_OBJECT_ID, 5, y);
     }
 
     for (int y = 5; y < 20; ++y)
     {
-        sut->InObstacleCountInNode(10, y);
+        sut->InObstacleCountInNode(GAME_OBJECT_ID, 10, y);
     }
 
     for (int y = 0; y < 15; ++y)
     {
-        sut->InObstacleCountInNode(15, y);
+        sut->InObstacleCountInNode(GAME_OBJECT_ID, 15, y);
     }
 
-    auto rawPath    = sut->CalculatePath(startPos, endPos);
+    auto rawPath = sut->CalculatePath(startPos, endPos);
+    ASSERT_FALSE(rawPath.empty());
+
+    // Zachowujemy kopię raw path przed wygładzaniem.
+    const auto rawPathBeforeSmoothing = rawPath;
+
     auto smoothPath = sut->SmoothPath(rawPath);
 
     LOG_DEBUG << "Raw path nodes: " << rawPath.size();
@@ -439,7 +462,24 @@ TEST_F(GridNavigationTest, PathSmoothingTest)
     DumpGrid(smoothPath, startPos, endPos);
 
     ASSERT_FALSE(smoothPath.empty());
+
+    for (const auto& point : smoothPath)
+    {
+        EXPECT_TRUE(sut->IsWalkable(point)) << "Smoothed path enters obstacle at position: " << point.x << ", " << point.y << ", "
+                                            << point.z;
+    }
+
     EXPECT_LE(smoothPath.size(), rawPath.size());
+
+    // Wygładzanie nie powinno modyfikować oryginalnej ścieżki.
+    ASSERT_EQ(rawPath.size(), rawPathBeforeSmoothing.size());
+
+    for (size_t i = 0; i < rawPath.size(); ++i)
+    {
+        EXPECT_FLOAT_EQ(rawPath[i].x, rawPathBeforeSmoothing[i].x);
+        EXPECT_FLOAT_EQ(rawPath[i].y, rawPathBeforeSmoothing[i].y);
+        EXPECT_FLOAT_EQ(rawPath[i].z, rawPathBeforeSmoothing[i].z);
+    }
 }
 
 TEST_F(GridNavigationTest, RotatedObstacleOBB)
@@ -454,7 +494,7 @@ TEST_F(GridNavigationTest, RotatedObstacleOBB)
     float angle              = glm::radians(45.0f);
     glm::mat4 modelTransform = glm::rotate(glm::mat4(1.0f), angle, vec3(0, 1, 0));
 
-    sut->AddObstacle(model, modelTransform);
+    sut->AddObstacle(GAME_OBJECT_ID, model, modelTransform);
     DumpGrid();
 
     EXPECT_FALSE(sut->IsWalkable(vec3(0.5f, 0.0f, -0.5f)));
@@ -474,7 +514,7 @@ TEST_F(GridNavigationTest, CompareAABBvsOBB)
 
     createSut();
     BoundingBox worldAABB = localBox.transformed(transform);
-    sut->AddObstacle(worldAABB);
+    sut->AddObstacle(GAME_OBJECT_ID, worldAABB);
     LOG_DEBUG << "\n--- SCENARIUSZ A: STARE AABB (Puchnące) ---";
     DumpGrid();
     int aabbCount = 0;
@@ -484,7 +524,7 @@ TEST_F(GridNavigationTest, CompareAABBvsOBB)
 
     createSut();
     auto model = createDummyModel({localBox});
-    sut->AddObstacle(model, transform);
+    sut->AddObstacle(GAME_OBJECT_ID, model, transform);
     LOG_DEBUG << "\n--- SCENARIUSZ B: NOWE OBB (Precyzyjne) ---";
     DumpGrid();
     int obbCount = 0;
@@ -506,9 +546,156 @@ TEST_F(GridNavigationTest, OBBPaddingTest)
 
     auto model = createDummyModel({BoundingBox(vec3(-4.0f, -0.5f, -0.1f), vec3(4.0f, 0.5f, 0.1f))});
 
-    sut->AddObstacle(model, glm::mat4(1.0f), 1.0f);
+    sut->AddObstacle(GAME_OBJECT_ID, model, glm::mat4(1.0f), 1.0f);
 
     DumpGrid();
 
     EXPECT_FALSE(sut->IsWalkable(vec3(0.0f, 0.0f, 0.9f))) << "Punkt w strefie marginesu powinien być zablokowany!";
+}
+
+TEST_F(GridNavigationTest, RaycastOnEmptyFlatGrid)
+{
+    origin = vec3(-10.0f, 0.0f, -10.0f);
+    width = height = 20;
+    cellSize       = 1.0f;
+
+    createSut();
+
+    const vec3 start(-9.5f, 0.0f, -9.5f);
+    const vec3 end(9.5f, 0.0f, 9.5f);
+
+    EXPECT_TRUE(sut->Raycast(start, end)) << "Raycast should succeed on an empty grid!";
+}
+
+TEST_F(GridNavigationTest, RaycastDetectsObstacle)
+{
+    origin = vec3(-10.0f, 0.0f, -10.0f);
+    width = height = 20;
+    cellSize       = 1.0f;
+
+    createSut();
+
+    const vec3 start(-5.5f, 0.0f, 0.5f);
+    const vec3 end(5.5f, 0.0f, 0.5f);
+
+    // Przeszkoda na trasie.
+    sut->InObstacleCountInNode(GAME_OBJECT_ID, 10, 10);
+
+    EXPECT_FALSE(sut->Raycast(start, end)) << "Raycast should detect an obstacle!";
+}
+
+TEST_F(GridNavigationTest, RaycastOnFlatBakedTerrain)
+{
+    origin = vec3(-10.0f, 0.0f, -10.0f);
+    width = height = 20;
+    cellSize       = 1.0f;
+
+    createSut();
+
+    HeightMap heightMap(graphicsApi, {}, {}, createFlatHeightImage(64, 64));
+
+    auto heightGetter = createTerrainHeightGetter(heightMap);
+
+    sut->BakeTerrain(GAME_OBJECT_ID, heightGetter, 30.0f);
+
+    const vec3 start(-9.5f, 0.0f, -9.5f);
+    const vec3 end(9.5f, 0.0f, 9.5f);
+
+    EXPECT_TRUE(sut->Raycast(start, end)) << "Raycast should succeed on flat baked terrain!";
+}
+
+TEST_F(GridNavigationTest, CalculatePathWithExcludedObstacle)
+{
+    origin = vec3(-10.0f, 0.0f, -10.0f);
+    width = height = 20;
+    cellSize       = 1.0f;
+    createSut();
+
+    const vec3 start(-5.5f, 0.0f, 0.5f);
+    const vec3 end(5.5f, 0.0f, 0.5f);
+
+    // Block a cell directly between start and end.
+    const int obstacleX = 10;
+    const int obstacleZ = 10;
+    sut->InObstacleCountInNode(GAME_OBJECT_ID, obstacleX, obstacleZ);
+
+    const int excludedIndex               = obstacleZ * width + obstacleX;
+    const std::vector<int> excludeIndices = {excludedIndex};
+
+    const auto path = sut->CalculatePath(start, end, {GAME_OBJECT_ID});
+
+    ASSERT_FALSE(path.empty()) << "Path should be found when the obstacle is excluded!";
+
+    EXPECT_EQ(path.back(), end);
+}
+
+TEST_F(GridNavigationTest, CalculatePathDoesNotIgnoreOtherObstacles)
+{
+    origin = vec3(-10.0f, 0.0f, -10.0f);
+    width = height = 20;
+    cellSize       = 1.0f;
+    createSut();
+
+    const vec3 start(-5.5f, 0.0f, 0.5f);
+    const vec3 end(5.5f, 0.0f, 0.5f);
+
+    // Add two obstacles.
+    const int excludedX = 8;
+    const int obstacleX = 12;
+    const int obstacleZ = 10;
+
+    sut->InObstacleCountInNode(GAME_OBJECT_ID, excludedX, obstacleZ);
+    sut->InObstacleCountInNode(GAME_OBJECT_ID + 1, obstacleX, obstacleZ);
+
+    // Exclude only the first obstacle.
+    const int excludedIndex               = obstacleZ * width + excludedX;
+    const std::vector<int> excludeIndices = {excludedIndex};
+
+    const auto path = sut->CalculatePath(start, end, {GAME_OBJECT_ID});
+
+    ASSERT_FALSE(path.empty()) << "A* should find an alternative path around the non-excluded obstacle!";
+
+    EXPECT_EQ(path.back(), end);
+}
+
+TEST_F(GridNavigationTest, RaycastBlockedByTerrainSlope)
+{
+    origin = vec3(-10.0f, 0.0f, -10.0f);
+    width = height = 20;
+    cellSize       = 1.0f;
+
+    createSut();
+
+    HeightMap heightMap(graphicsApi, {}, {}, createFakeHeightImage(64, 64));
+    auto heightGetter = createTerrainHeightGetter(heightMap);
+
+    sut->BakeTerrain(GAME_OBJECT_ID, heightGetter, 30.0f);
+
+    const vec3 start(-5.0f, 0.0f, 0.0f);
+    const vec3 end(5.0f, 0.0f, 0.0f);
+
+    EXPECT_FALSE(sut->Raycast(start, end)) << "Raycast should detect the steep terrain slope!";
+}
+
+TEST_F(GridNavigationTest, RaycastOutsideGrid)
+{
+    origin = vec3(-10.0f, 0.0f, -10.0f);
+    width = height = 20;
+    cellSize       = 1.0f;
+
+    createSut();
+
+    const vec3 start(-15.0f, 0.0f, 0.0f);
+    const vec3 end(5.0f, 0.0f, 0.0f);
+
+    EXPECT_FALSE(sut->Raycast(start, end)) << "Raycast should fail when the start position is outside the grid!";
+}
+
+TEST_F(GridNavigationTest, RaycastSamePosition)
+{
+    createSut();
+
+    const vec3 position(5.5f, 0.0f, 5.5f);
+
+    EXPECT_TRUE(sut->Raycast(position, position)) << "Raycast should succeed when start and end positions are identical!";
 }

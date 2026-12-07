@@ -2,7 +2,9 @@
 #include "Armed.h"
 #include "CharacterControllerCommonDefs.h"
 #include "RotatingMoveAndRotateStateBase.h"
+#include "Sprint.h"
 #include "Stand.h"
+
 namespace GameEngine
 {
 namespace Components
@@ -10,6 +12,7 @@ namespace Components
 class ArmedSprintAndRotateState
     : public Armed,
       public Stand,
+      public Sprint,
       public RotatingMoveAndRotateStateBase,
       public Utils::StateMachine::Will<
           Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,

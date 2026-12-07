@@ -33,7 +33,7 @@ bool AnimationTransition::update(float deltaTime)
 }
 void AnimationTransition::handle(const ChangeAnimationEvent& event)
 {
-    if (event.jointGroupName)
+    if (event.jointGroupName and context_.jointGroups.size() > 1)
     {
         std::vector<TransitionGroupsPlaying> currentAnimtionTransitionInfo{{data.clipInfo, data.time, {}, data.onTransitionEnd}};
         auto& jointGroupNames = currentAnimtionTransitionInfo.front();
@@ -68,14 +68,7 @@ void AnimationTransition::handle(const ChangeAnimationEvent& event)
 
 void AnimationTransition::handle(const StopAnimationEvent& event)
 {
-    if (event.jointGroupName)
-    {
-        context_.machine.transitionTo<EmptyState>(context_);
-    }
-    else
-    {
-        context_.machine.transitionTo<EmptyState>(context_);
-    }
+    context_.machine.transitionTo<EmptyState>(context_);
 }
 
 std::vector<std::string> AnimationTransition::getCurrentAnimation() const

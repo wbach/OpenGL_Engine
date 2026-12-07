@@ -4,6 +4,8 @@
 #include "MoveStateBase.h"
 #include "RecoilStateBase.h"
 #include "Stand.h"
+#include "Walk.h"
+
 namespace GameEngine
 {
 namespace Components
@@ -13,6 +15,7 @@ class RecoilWalkState
       public MoveStateBase,
       public Armed,
       public Stand,
+      public Walk,
       public Utils::StateMachine::Will<
           Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,
           Utils::StateMachine::On<WalkChangeStateEvent, Utils::StateMachine::Update>,

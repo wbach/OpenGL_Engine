@@ -19,6 +19,18 @@ namespace GameEngine
 {
 namespace Components
 {
+namespace
+{
+bool isSamePosition(const glm::vec3& pos, const std::optional<glm::vec3>& optPos, float epsilon = 0.001f)
+{
+    if (not optPos.has_value())
+    {
+        return false;
+    }
+
+    return glm::all(glm::epsilonEqual(pos, *optPos, epsilon));
+}
+}  // namespace
 
 ChaseState::ChaseState(CombatStateContext& combatStateContext)
     : combatStateContext{combatStateContext}
@@ -46,111 +58,16 @@ void ChaseState::update(float deltaTime)
         return;
     }
 
-    if (auto targetCharaterComponent = target->GetComponent<CharacterController>())
-    {
-        if (not targetCharaterComponent->isAlive())
-        {
-            LOG_DEBUG << "Target is dead. Send TargetLost";
-            combatStateContext.controller.pushEventToQueue(TargetLost{});
-            return;
-        }
-    }
-
-    const auto currentPos = combatStateContext.gameObject.GetWorldTransform().GetPosition();
-    const auto targetPos  = target->GetWorldTransform().GetPosition();
-
-    const auto distance = glm::distance(currentPos, targetPos);
-
-    if (distance > 10.f)
-    {
-        LOG_DEBUG << "[" << combatStateContext.gameObject.GetName() << "] Target " << target->GetName() << " escape.";
-        combatStateContext.controller.pushEventToQueue(TargetLost{});
+    if (not isTargetStillAlive())
         return;
-    }
 
-    const auto attackRange      = combatStateContext.controller.getMeleAttackRadius() * 0.75f;
-    const auto stoppingDistance = GetStoppingDistance();
-
-    const auto stoppingRange = attackRange + stoppingDistance;
-
-    LOG_DEBUG << "[" << combatStateContext.gameObject.GetName() << "] ChaseState: Current position: " << currentPos
-              << ", Target position: " << targetPos << ", Distance: " << distance << ", Attack range: " << attackRange
-              << ", Stopping distance: " << stoppingDistance << ", Stopping range: " << stoppingRange;
-
-    if (distance <= stoppingRange)
-    {
-        LOG_DEBUG << "[" << combatStateContext.gameObject.GetName() << "] Reached stopping range of target: " << target->GetName()
-                  << ", Sending TargetInMeleeRangeEvent to controller.";
-
-        combatStateContext.controller.pushEventToQueue(TargetInMeleeRangeEvent{.target = target});
-
-        if (isMoving)
-        {
-            combatStateContext.characterController.pushEventToQueue(EndForwardMoveEvent{});
-            isMoving = false;
-        }
-
+    const auto distance = calculateDistance();
+    if (isTargetEscape(distance))
         return;
-    }
+    if (isTargetInAttackRange(distance))
+        return;
 
-    auto& currentPath = combatStateContext.currentPath;
-    pathUpdateTimer_ -= deltaTime;
-
-    if (not combatStateContext.navigationManager.Raycast(currentPos, targetPos))
-    {
-        currentPath.clear();
-        moveTo(targetPos);
-    }
-    else if (pathUpdateTimer_ <= 0.f)
-    {
-        pathUpdateTimer_ = (distance > 20.f) ? 0.6f : 0.3f;
-        currentPath      = combatStateContext.navigationManager.CalculatePath(currentPos, targetPos);
-
-        if (currentPath.size() > 1 and glm::distance(currentPos, currentPath[0]) < 0.5f)
-        {
-            currentPath.erase(currentPath.begin());
-        }
-
-        if (not currentPath.empty())
-        {
-            moveTo(currentPath[0]);
-        }
-    }
-    else
-    {
-        if (not currentPath.empty())
-        {
-            moveTo(currentPath[0]);
-
-            if (glm::distance(currentPos, currentPath[0]) < 0.5f)
-            {
-                currentPath.erase(currentPath.begin());
-            }
-        }
-        else
-        {
-            pathUpdateTimer_ = 0.f;
-        }
-    }
-}
-
-void ChaseState::moveTo(const vec3& targetPos)
-{
-    LOG_DEBUG << "[" << combatStateContext.gameObject.GetName() << "] ChaseState: Moving to target position: " << targetPos;
-
-    combatStateContext.characterController.pushEventToQueue(MoveForwardEvent{});
-    isMoving = true;
-
-    const auto currentPos = combatStateContext.gameObject.GetWorldTransform().GetPosition();
-
-    auto direction = targetPos - currentPos;
-    direction.y    = 0.0f;
-
-    if (glm::length(direction) > 0.0001f)
-    {
-        auto targetRotation = Utils::calculateTargetRotation(glm::normalize(direction));
-        combatStateContext.characterController.pushEventToQueue(RotateTargetEvent{targetRotation});
-    }
+    sendMoveToEventIfCharacterPosIsChanged();
 }
 
 float ChaseState::GetStoppingDistance() const
@@ -165,5 +82,61 @@ float ChaseState::GetStoppingDistance() const
     return rigidBody->CalculateStoppingDistance();
 }
 
+bool ChaseState::isTargetStillAlive() const
+{
+    if (auto targetCharaterComponent = target->GetComponent<CharacterController>())
+    {
+        if (not targetCharaterComponent->isAlive())
+        {
+            LOG_DEBUG << "Target is dead. Send TargetLost";
+            combatStateContext.controller.pushEventToQueue(TargetLost{});
+            return false;
+        }
+    }
+    return true;
+}
+
+bool ChaseState::isTargetEscape(float distance) const
+{
+    if (distance > 10.f)
+    {
+        LOG_DEBUG << "[" << combatStateContext.gameObject.GetName() << "] Target " << target->GetName() << " escape.";
+        combatStateContext.controller.pushEventToQueue(TargetLost{});
+        return true;
+    }
+    return false;
+}
+bool ChaseState::isTargetInAttackRange(float distance) const
+{
+    const auto attackRange      = combatStateContext.controller.getMeleAttackRadius() * 0.75f;
+    const auto stoppingDistance = GetStoppingDistance();
+    const auto stoppingRange    = attackRange + stoppingDistance;
+
+    if (distance <= stoppingRange)
+    {
+        LOG_DEBUG << "[" << combatStateContext.gameObject.GetName() << "] Reached stopping range of target: " << target->GetName()
+                  << ", Sending TargetInMeleeRangeEvent to controller.";
+
+        combatStateContext.controller.pushEventToQueue(TargetInMeleeRangeEvent{.target = target});
+        combatStateContext.controller.pushEventToQueue(MoveToTargetComplete{});
+        return true;
+    }
+
+    return false;
+}
+float ChaseState::calculateDistance() const
+{
+    const auto targetPos  = target->GetWorldTransform().GetPosition();
+    const auto currentPos = combatStateContext.gameObject.GetWorldTransform().GetPosition();
+    return glm::distance(currentPos, targetPos);
+}
+void ChaseState::sendMoveToEventIfCharacterPosIsChanged()
+{
+    if (not isSamePosition(target->GetWorldTransform().GetPosition(), lastPositionSend))
+    {
+        combatStateContext.controller.pushEventToQueue(MoveToTarget{.target = target, .moveType = AIMoveType::RUN});
+        lastPositionSend = target->GetWorldTransform().GetPosition();
+    }
+}
 }  // namespace Components
 }  // namespace GameEngine

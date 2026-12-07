@@ -23,10 +23,10 @@ GridNavigation::GridNavigation(const vec3& orgin, int w, int h, float size)
     {
         for (int x = 0; x < width; ++x)
         {
-            int idx                  = y * width + x;
-            nodes[idx].x             = x;
-            nodes[idx].y             = y;
-            nodes[idx].obstacleCount = 0;
+            int idx              = y * width + x;
+            nodes[idx].x         = x;
+            nodes[idx].y         = y;
+            nodes[idx].obstacles = {};
         }
     }
 
@@ -34,34 +34,9 @@ GridNavigation::GridNavigation(const vec3& orgin, int w, int h, float size)
               << origin.z << ") ---";
 }
 std::vector<vec3> GridNavigation::CalculatePath(const vec3& startPos, const vec3& targetPos,
-                                                const std::vector<int>& excludeIndices)
+                                                const std::vector<IdType>& excludeGameObjectIds)
 {
     std::lock_guard lk(nodesMutex);
-
-    struct ScopedExclude
-    {
-        std::vector<NavNode>& gridNodes;
-        const std::vector<int>& indices;
-
-        ScopedExclude(std::vector<NavNode>& n, const std::vector<int>& idxs)
-            : gridNodes(n)
-            , indices(idxs)
-        {
-            for (int idx : indices)
-            {
-                if (idx >= 0 and idx < static_cast<int>(gridNodes.size()) and gridNodes[idx].obstacleCount > 0)
-                    gridNodes[idx].obstacleCount--;
-            }
-        }
-        ~ScopedExclude()
-        {
-            for (int idx : indices)
-            {
-                if (idx >= 0 and idx < static_cast<int>(gridNodes.size()))
-                    gridNodes[idx].obstacleCount++;
-            }
-        }
-    } excludeHelper(nodes, excludeIndices);
 
     for (auto& node : nodes)
     {
@@ -118,9 +93,9 @@ std::vector<vec3> GridNavigation::CalculatePath(const vec3& startPos, const vec3
         openList.erase(currentIt);
         closedList.insert(currentNode);
 
-        for (auto* neighbor : GetNeighbors(currentNode))
+        for (auto* neighbor : GetNeighbors(currentNode, excludeGameObjectIds))
         {
-            if (not neighbor->IsWalkable() or closedList.count(neighbor))
+            if (not neighbor->IsWalkable(excludeGameObjectIds) or closedList.count(neighbor))
                 continue;
 
             auto newMovementCostToNeighbor = currentNode->gCost + GetDistance(currentNode, neighbor);
@@ -148,7 +123,7 @@ std::vector<vec3> GridNavigation::CalculatePath(const vec3& startPos, const vec3
     LOG_DEBUG << "return empty";
     return {};
 }
-bool GridNavigation::IsWalkable(const vec3& position)
+bool GridNavigation::IsWalkable(const vec3& position, const IgnoredGameObjects& ignoredGameObjects)
 {
     auto index = GetIndexFromWorldPos(position);
 
@@ -157,13 +132,13 @@ bool GridNavigation::IsWalkable(const vec3& position)
         return false;
     }
 
-    return nodes[index].IsWalkable();
+    return nodes[index].IsWalkable(ignoredGameObjects);
 }
-void GridNavigation::InObstacleCountInNode(int x, int y)
+void GridNavigation::InObstacleCountInNode(IdType gameObjectId, int x, int y)
 {
     if (x >= 0 and x < width and y >= 0 and y < height)
     {
-        nodes[y * width + x].obstacleCount++;
+        nodes[y * width + x].obstacles.insert(gameObjectId);
     }
 }
 const std::vector<NavNode>& GridNavigation::GetNodes() const
@@ -188,7 +163,7 @@ int GridNavigation::GetIndexFromWorldPos(const vec3& worldPos)
 
     return z * width + x;
 }
-std::vector<NavNode*> GridNavigation::GetNeighbors(NavNode* node)
+std::vector<NavNode*> GridNavigation::GetNeighbors(NavNode* node, const IgnoredGameObjects& ignoredGameObjects)
 {
     std::vector<NavNode*> neighbors;
 
@@ -206,7 +181,8 @@ std::vector<NavNode*> GridNavigation::GetNeighbors(NavNode* node)
             {
                 if (std::abs(x) == 1 and std::abs(y) == 1)
                 {
-                    if (not nodes[node->y * width + checkX].IsWalkable() or not nodes[checkY * width + node->x].IsWalkable())
+                    if (not nodes[node->y * width + checkX].IsWalkable(ignoredGameObjects) or
+                        not nodes[checkY * width + node->x].IsWalkable(ignoredGameObjects))
                     {
                         continue;
                     }
@@ -244,7 +220,7 @@ float GridNavigation::GetDistance(NavNode* a, NavNode* b)
 
     return 1.41f * dstX + 1.0f * (dstY - dstX);
 }
-void GridNavigation::AddObstacle(const BoundingBox& box)
+void GridNavigation::AddObstacle(IdType gameObjectId, const BoundingBox& box)
 {
     std::lock_guard lk(nodesMutex);
     auto getX = [&](auto worldX) { return static_cast<int>(std::floor((worldX - origin.x) / cellSize)); };
@@ -259,11 +235,11 @@ void GridNavigation::AddObstacle(const BoundingBox& box)
     {
         for (int z = startZ; z <= endZ; ++z)
         {
-            InObstacleCountInNode(x, z);
+            InObstacleCountInNode(gameObjectId, x, z);
         }
     }
 }
-void GridNavigation::BakeTerrain(const TerrainHeightGetter& heightGetter, float maxClimbAngle)
+void GridNavigation::BakeTerrain(IdType gameObjectId, const TerrainHeightGetter& heightGetter, float maxClimbAngle)
 {
     std::lock_guard lk(nodesMutex);
     float maxSlope = std::tan(glm::radians(maxClimbAngle)) * cellSize;
@@ -278,12 +254,12 @@ void GridNavigation::BakeTerrain(const TerrainHeightGetter& heightGetter, float 
             std::optional<float> h = heightGetter.GetHeightofTerrain(worldPos.x, worldPos.z);
             if (h.has_value())
             {
-                nodes[idx].height        = h.value();
-                nodes[idx].obstacleCount = 0;
+                nodes[idx].height = h.value();
+                nodes[idx].obstacles.erase(gameObjectId);
             }
             else
             {
-                nodes[idx].obstacleCount = 1;
+                nodes[idx].obstacles = {gameObjectId};
                 continue;
             }
 
@@ -292,8 +268,8 @@ void GridNavigation::BakeTerrain(const TerrainHeightGetter& heightGetter, float 
                 float hPrevX = nodes[idx - 1].height;
                 if (std::abs(nodes[idx].height - hPrevX) > maxSlope)
                 {
-                    nodes[idx].obstacleCount     = 1;
-                    nodes[idx - 1].obstacleCount = 1;
+                    nodes[idx].obstacles.insert(gameObjectId);
+                    nodes[idx - 1].obstacles.insert(gameObjectId);
                 }
             }
 
@@ -302,8 +278,8 @@ void GridNavigation::BakeTerrain(const TerrainHeightGetter& heightGetter, float 
                 float hPrevY = nodes[idx - width].height;
                 if (std::abs(nodes[idx].height - hPrevY) > maxSlope)
                 {
-                    nodes[idx].obstacleCount         = 1;
-                    nodes[idx - width].obstacleCount = 1;
+                    nodes[idx].obstacles.insert(gameObjectId);
+                    nodes[idx - width].obstacles.insert(gameObjectId);
                 }
             }
         }
@@ -313,7 +289,7 @@ vec3 GridNavigation::GetWorldPosFromIndex(int x, int y, float worldHeight)
 {
     return vec3(origin.x + (x * cellSize) + (cellSize * 0.5f), worldHeight, origin.z + (y * cellSize) + (cellSize * 0.5f));
 }
-std::vector<vec3> GridNavigation::SmoothPath(const std::vector<vec3>& path)
+std::vector<vec3> GridNavigation::SmoothPath(const std::vector<vec3>& path, const IgnoredGameObjects& ignoredGameObjects)
 {
     if (path.size() < 3)
         return path;
@@ -328,7 +304,7 @@ std::vector<vec3> GridNavigation::SmoothPath(const std::vector<vec3>& path)
 
         for (size_t i = currentIndex + 2; i < path.size(); ++i)
         {
-            if (HasLineOfSight(path[currentIndex], path[i]))
+            if (HasLineOfSight(path[currentIndex], path[i], ignoredGameObjects))
             {
                 nextVisibleIndex = i;
             }
@@ -344,7 +320,7 @@ std::vector<vec3> GridNavigation::SmoothPath(const std::vector<vec3>& path)
 
     return smoothedPath;
 }
-bool GridNavigation::HasLineOfSight(const vec3& start, const vec3& end)
+bool GridNavigation::HasLineOfSight(const vec3& start, const vec3& end, const IgnoredGameObjects& ignoredGameObjects)
 {
     float dist     = glm::distance(vec2(start.x, start.z), vec2(end.x, end.z));
     float stepDist = cellSize * 0.3f;
@@ -357,8 +333,10 @@ bool GridNavigation::HasLineOfSight(const vec3& start, const vec3& end)
         vec3 checkPos = start + direction * (static_cast<float>(i) * stepDist);
         int idx       = GetIndexFromWorldPos(checkPos);
 
-        if (idx == -1 or not nodes[idx].IsWalkable())
+        if (idx == -1 or not nodes[idx].IsWalkable(ignoredGameObjects))
+        {
             return false;
+        }
 
         float t              = static_cast<float>(i) / steps;
         float expectedHeight = glm::mix(start.y, end.y, t);
@@ -366,13 +344,13 @@ bool GridNavigation::HasLineOfSight(const vec3& start, const vec3& end)
         float actualHeight = nodes[idx].height;
         if (std::abs(actualHeight - expectedHeight) > (cellSize * 0.5f))
         {
+            LOG_DEBUG << "false";
             return false;
         }
     }
-
     return true;
 }
-void GridNavigation::AddObstacle(Model& model, const glm::mat4& modelTransform, float agentRadius)
+void GridNavigation::AddObstacle(IdType gameObjectId, Model& model, const glm::mat4& modelTransform, float agentRadius)
 {
     std::lock_guard lk(nodesMutex);
     auto worldAABB = model.transformBoundingBox(modelTransform).expanded(agentRadius);
@@ -420,15 +398,16 @@ void GridNavigation::AddObstacle(Model& model, const glm::mat4& modelTransform, 
 
             if (hit)
             {
-                InObstacleCountInNode(x, z);
+                InObstacleCountInNode(gameObjectId, x, z);
             }
         }
     }
 }
-std::vector<int> GridNavigation::AddPhysicsObstacle(Physics::IPhysicsApi& api, IdType currentRigidBodyId,
-                                                    const BoundingBox& worldBB, float agentHeight)
+void GridNavigation::AddObstacle(IdType gameObjectId, Physics::IPhysicsApi& api, IdType currentRigidBodyId,
+                                 const BoundingBox& worldBB, float agentHeight)
 {
-    std::vector<int> affectedIndices;
+    auto& affectedIndices = affectedIdxByObjects[gameObjectId];
+
     std::lock_guard lk(nodesMutex);
     //    LOG_DEBUG << worldBB;
     auto getX = [&](auto worldX) { return static_cast<int>(std::floor((worldX - origin.x) / cellSize)); };
@@ -469,18 +448,17 @@ std::vector<int> GridNavigation::AddPhysicsObstacle(Physics::IPhysicsApi& api, I
             auto it = std::find(hitObjects.begin(), hitObjects.end(), currentRigidBodyId);
             if (it != hitObjects.end())
             {
-                nodes[idx].obstacleCount++;
+                nodes[idx].obstacles.insert(gameObjectId);
                 //  LOG_DEBUG << "nodes[" << idx << "]" << x << "x" << z << ".obstacleCount " << nodes[idx].obstacleCount;
                 affectedIndices.push_back(idx);
             }
         }
     }
-    return affectedIndices;
 }
-bool GridNavigation::Raycast(const vec3& start, const vec3& end)
+bool GridNavigation::Raycast(const vec3& start, const vec3& end, const IgnoredGameObjects& ignoredGameObjects)
 {
     std::lock_guard lk(nodesMutex);
-    return HasLineOfSight(start, end);
+    return HasLineOfSight(start, end, ignoredGameObjects);
 }
 int GridNavigation::GetWidth() const
 {
@@ -498,16 +476,25 @@ const vec3& GridNavigation::GetOrigin() const
 {
     return origin;
 }
-void GridNavigation::RemovePhysicsObstacle(const std::vector<int>& indices)
+void GridNavigation::RemoveObstacle(IdType gameObjectId)
 {
-    for (int idx : indices)
+    auto iter = affectedIdxByObjects.find(gameObjectId);
+
+    if (iter != affectedIdxByObjects.end())
     {
-        if (idx >= 0 and idx < static_cast<int>(nodes.size()))
+        for (int idx : iter->second)
         {
-            if (nodes[idx].obstacleCount > 0)
+            if (idx >= 0 and idx < static_cast<int>(nodes.size()))
             {
-                nodes[idx].obstacleCount--;
+                nodes[idx].obstacles.erase(gameObjectId);
             }
+        }
+    }
+    else
+    {
+        for (auto& node : nodes)
+        {
+            node.obstacles.erase(gameObjectId);
         }
     }
 }

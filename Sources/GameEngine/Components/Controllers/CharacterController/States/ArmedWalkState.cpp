@@ -13,12 +13,17 @@ ArmedWalkState::ArmedWalkState(FsmContext &context)
 
 Utils::StateMachine::Maybe<Utils::StateMachine::TransitionTo<ArmedAttackState>,
                            Utils::StateMachine::TransitionTo<ArmedAttackAndWalkState> >
-ArmedWalkState::handle(const AttackEvent &)
+ArmedWalkState::handle(const AttackEvent & e)
 {
     const auto &clips = context_.animClipNames.armed.attack;
 
     if (clips.empty())
     {
+        LOG_DEBUG << "attack clips are empty";
+        if (e.failureCallback)
+        {
+            e.failureCallback();
+        }
         return Utils::StateMachine::Nothing{};
     }
 

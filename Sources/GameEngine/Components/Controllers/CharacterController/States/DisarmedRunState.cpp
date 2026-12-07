@@ -19,13 +19,13 @@ void DisarmedRunState::onMoveInactivity()
 Utils::StateMachine::Maybe<Utils::StateMachine::TransitionTo<DisarmedAttackState>,
                            Utils::StateMachine::TransitionTo<DisarmedAttackAndWalkState>,
                            Utils::StateMachine::TransitionTo<DisarmedAttackAndRunState>>
-DisarmedRunState::handle(const AttackEvent& e)
+DisarmedRunState::handle(const AttackEvent& )
 {
     const auto& clips = context_.animClipNames.disarmed.attack;
 
     if (clips.empty())
     {
-        return Utils::StateMachine::Nothing{};
+        return Utils::StateMachine::Failure{};
     }
 
     if (clips.front().stateType == PlayStateType::idle)

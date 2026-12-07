@@ -4,7 +4,7 @@
 #include "DisarmedAttackAndWalkAndRotateState.h"
 #include "Fsm/actions/TransitionTo.h"
 #include "RotatingMoveAndRotateStateBase.h"
-
+#include "Walk.h"
 namespace GameEngine
 {
 namespace Components
@@ -12,6 +12,7 @@ namespace Components
 class DisarmedCrouchWalkAndRotateState
     : public Disarmed,
       public Crouch,
+      public Walk,
       public RotatingMoveAndRotateStateBase,
       public Utils::StateMachine::Will<
           Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,

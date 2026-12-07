@@ -2,7 +2,8 @@
 #include "ArmedChangeStateBase.h"
 #include "CharacterControllerCommonDefs.h"
 #include "RotatingMoveAndRotateStateBase.h"
-
+#include "Walk.h"
+#include "Stand.h"
 namespace GameEngine
 {
 namespace Components
@@ -10,6 +11,8 @@ namespace Components
 class WalkAndRotateArmedChangeState
     : public ArmedChangeStateBase,
       public RotatingMoveAndRotateStateBase,
+      public Walk,
+      public Stand,
       public Utils::StateMachine::Will<
           Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,
           Utils::StateMachine::On<WeaponStateEvent, Utils::StateMachine::Update>,

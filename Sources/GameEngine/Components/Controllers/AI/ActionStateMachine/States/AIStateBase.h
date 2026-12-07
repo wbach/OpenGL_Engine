@@ -27,12 +27,11 @@ protected:
     };
 
     NavigationStatus updateNavigation();
-    void startMoveTo(const vec3&, AIMoveType);
+    void startMoveTo(const AIMoveTarget&, AIMoveType);
 
 protected:
     AIControllerContext& context_;
-    AIMoveType moveType_;
-    bool isMovingForward_{false};
+    AIMoveType requestedMoveType_;
 };
 }  // namespace Components
 }  // namespace GameEngine

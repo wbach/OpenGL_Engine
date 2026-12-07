@@ -39,7 +39,7 @@ public:
     using GraphicsApiMock = GraphicsApi::GraphicsApiMock;
 
     Utils::IdPool IdPool;
-    Input::InputManagerMock inputManagerMock;
+    testing::NiceMock<Input::InputManagerMock> inputManagerMock;
     std::unique_ptr<EngineContext> engineContext;
     std::vector<GraphicsApi::DisplayMode> displayModes;
 

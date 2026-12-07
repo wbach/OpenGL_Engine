@@ -35,7 +35,7 @@ void PanicState::onEnter()
         if (not currentPath.empty())
         {
             LOG_DEBUG << "Panic escape path found after " << attempt + 1 << " attempts. Target : " << *targetPosition;
-            reactionStateContext.controller.pushEventToQueue(MoveToTarget{.targetPosition = *targetPosition, .moveType = AIMoveType::SPRINT});
+            reactionStateContext.controller.pushEventToQueue(MoveToTarget{.target = *targetPosition, .moveType = AIMoveType::SPRINT});
             return;
         }
     }
