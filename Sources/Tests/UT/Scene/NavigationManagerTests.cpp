@@ -169,19 +169,10 @@ TEST_F(NavigationManagerTests, EnemyRayCastToPlayerPositionOnEmptyField)
                                { return GetObjectsInBoxMock(center, halfExtents, physicsObjects); }));
 
     Update(Core::Time::Delta::zero());
-    auto grid = dynamic_cast<GridNavigation*>(sut_->GetNavigationProvider().get());
 
-    LOG_DEBUG << "Grid origin: " << grid->GetOrigin();
-    LOG_DEBUG << "Grid width: " << grid->GetWidth();
-    LOG_DEBUG << "Grid height: " << grid->GetHeight();
-    LOG_DEBUG << "Grid cell size: " << grid->GetCellSize();
     EXPECT_EQ(sut_->GetInitializedDynamicObjectsCount(), 2);
     DumpGrid();
     DumpGrid({}, enemyPosition, playerPosition);
-
-    // EXPECT_TRUE(sut_->Raycast(enemyPosition, vec3(0, 0, 0)));
-    // EXPECT_TRUE(sut_->Raycast(vec3(0, 0, 0), playerPosition));
-    // EXPECT_TRUE(sut_->Raycast(playerPosition, vec3(0, 0, 0)));
 
     // prevent self collisions
     INavigationProvider::IgnoredGameObjects ignoredList = {player->GetId(), enemy->GetId()};
