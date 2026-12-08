@@ -54,6 +54,17 @@ std::vector<vec3> GridNavigation::CalculatePath(const vec3& startPos, const vec3
         return {};
     }
 
+    if (not nodes[targetIdx].IsWalkable(excludeGameObjectIds))
+    {
+        const int fallbackIdx = FindNearestWalkableIndex(targetIdx, startIdx, excludeGameObjectIds);
+        if (fallbackIdx == -1)
+        {
+            LOG_DEBUG << "Target and nearby area are unwalkable";
+            return {};
+        }
+        targetIdx = fallbackIdx;
+    }
+
     if (searchState.size() != nodes.size())
     {
         searchState.resize(nodes.size());
@@ -234,6 +245,62 @@ int GridNavigation::GetIndexFromWorldPos(const vec3& worldPos)
         return -1;
 
     return z * width + x;
+}
+int GridNavigation::FindNearestWalkableIndex(int targetIdx, int startIdx, const IgnoredGameObjects& excludeGameObjectIds) const
+{
+    const int targetX = nodes[targetIdx].x;
+    const int targetY = nodes[targetIdx].y;
+    const int startX  = nodes[startIdx].x;
+    const int startY  = nodes[startIdx].y;
+
+    int bestIdx            = -1;
+    uint32_t bestTargetDst = std::numeric_limits<uint32_t>::max();
+    uint32_t bestStartDst  = std::numeric_limits<uint32_t>::max();
+
+    auto considerCell = [&](int x, int y)
+    {
+        if (x < 0 or x >= width or y < 0 or y >= height)
+        {
+            return;
+        }
+        const int idx = y * width + x;
+        if (not nodes[idx].IsWalkable(excludeGameObjectIds))
+        {
+            return;
+        }
+        const uint32_t targetDst = GetDistance(x, y, targetX, targetY);
+        const uint32_t startDst  = GetDistance(x, y, startX, startY);
+        if (targetDst < bestTargetDst or (targetDst == bestTargetDst and startDst < bestStartDst))
+        {
+            bestTargetDst = targetDst;
+            bestStartDst  = startDst;
+            bestIdx       = idx;
+        }
+    };
+
+    constexpr int maxSearchRadius = 64;
+    const int maxRadius           = std::min(maxSearchRadius, std::max(width, height));
+
+    for (int r = 1; r <= maxRadius; ++r)
+    {
+        if (bestIdx != -1 and static_cast<uint32_t>(r) * 100u > bestTargetDst)
+        {
+            break;
+        }
+
+        for (int dx = -r; dx <= r; ++dx)
+        {
+            considerCell(targetX + dx, targetY - r);
+            considerCell(targetX + dx, targetY + r);
+        }
+        for (int dy = -r + 1; dy <= r - 1; ++dy)
+        {
+            considerCell(targetX - r, targetY + dy);
+            considerCell(targetX + r, targetY + dy);
+        }
+    }
+
+    return bestIdx;
 }
 std::vector<vec3> GridNavigation::RetracePath(int startIdx, int endIdx) const
 {

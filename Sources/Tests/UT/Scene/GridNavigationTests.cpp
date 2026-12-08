@@ -699,3 +699,18 @@ TEST_F(GridNavigationTest, RaycastSamePosition)
 
     EXPECT_TRUE(sut->Raycast(position, position)) << "Raycast should succeed when start and end positions are identical!";
 }
+
+TEST_F(GridNavigationTest, CalculatePathToUnwalkableTargetReturnsNearestWalkable)
+{
+    createSut();
+    sut->InObstacleCountInNode(GAME_OBJECT_ID, 5, 5);
+
+    const vec3 start(0.5f, 0.0f, 5.5f);
+    const vec3 target(5.5f, 0.0f, 5.5f);
+
+    const auto path = sut->CalculatePath(start, target);
+
+    ASSERT_FALSE(path.empty());
+    EXPECT_NEAR(path.back().x, 4.5f, 0.1f);
+    EXPECT_NEAR(path.back().z, 5.5f, 0.1f);
+}

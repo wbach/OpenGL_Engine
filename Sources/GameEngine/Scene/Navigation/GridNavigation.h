@@ -68,6 +68,7 @@ private:
     };
 
     vec2ui WorldToGrid(const vec3&);
+    int FindNearestWalkableIndex(int targetIdx, int startIdx, const IgnoredGameObjects& excludeGameObjectIds) const;
     std::vector<vec3> RetracePath(int startIdx, int endIdx) const;
     uint32_t GetDistance(int ax, int ay, int bx, int by) const;
     vec3 GetWorldPosFromIndex(int x, int y, float worldHeight = 0.0f);

@@ -1,30 +1,19 @@
 #pragma once
-#include <limits>
+#include <algorithm>
 #include <set>
 #include <span>
 
 #include "Types.h"
-#include <algorithm>
-
 
 namespace GameEngine
 {
 struct NavNode
 {
     int x{0}, y{0};
+    float height{0.f};
     using GameObjectId = IdType;
 
     std::set<GameObjectId> obstacles;
-    float height{0.f};
-
-    float gCost{std::numeric_limits<float>::max()};
-    float hCost{0.f};
-    NavNode* parent{nullptr};
-
-    float fCost() const
-    {
-        return gCost + hCost;
-    }
 
     bool IsWalkable() const
     {
