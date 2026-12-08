@@ -1,5 +1,10 @@
 #include "GridNavigation.h"
 
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <functional>
+#include <limits>
 #include <mutex>
 
 #include "GameEngine/Components/Physics/Terrain/TerrainHeightGetter.h"
@@ -19,6 +24,7 @@ GridNavigation::GridNavigation(const vec3& orgin, int w, int h, float size)
     , origin(orgin)
 {
     nodes.resize(width * height);
+    searchState.resize(nodes.size());
     for (int y = 0; y < height; ++y)
     {
         for (int x = 0; x < width; ++x)
@@ -38,13 +44,6 @@ std::vector<vec3> GridNavigation::CalculatePath(const vec3& startPos, const vec3
 {
     std::lock_guard lk(nodesMutex);
 
-    for (auto& node : nodes)
-    {
-        node.gCost  = std::numeric_limits<float>::max();
-        node.hCost  = 0;
-        node.parent = nullptr;
-    }
-
     int startIdx  = GetIndexFromWorldPos(startPos);
     int targetIdx = GetIndexFromWorldPos(targetPos);
 
@@ -55,69 +54,142 @@ std::vector<vec3> GridNavigation::CalculatePath(const vec3& startPos, const vec3
         return {};
     }
 
-    auto* startNode  = &nodes[startIdx];
-    auto* targetNode = &nodes[targetIdx];
+    if (searchState.size() != nodes.size())
+    {
+        searchState.resize(nodes.size());
+    }
+
+    if (searchGeneration == std::numeric_limits<uint32_t>::max())
+    {
+        for (auto& state : searchState)
+        {
+            state.seenGeneration   = 0;
+            state.closedGeneration = 0;
+        }
+        searchGeneration = 1;
+    }
+    else
+    {
+        ++searchGeneration;
+    }
+    const uint32_t gen = searchGeneration;
+
+    const int targetX = nodes[targetIdx].x;
+    const int targetY = nodes[targetIdx].y;
 
     LOG_DEBUG << "DEBUG: StartIdx: " << startIdx << " TargetIdx: " << targetIdx;
 
-    startNode->gCost = 0;
-    startNode->hCost = GetDistance(startNode, targetNode);
+    auto& startState           = searchState[startIdx];
+    startState.gCost           = 0.f;
+    startState.hCost           = GetDistance(nodes[startIdx].x, nodes[startIdx].y, targetX, targetY);
+    startState.parent          = -1;
+    startState.seenGeneration  = gen;
 
-    std::vector<NavNode*> openList;
-    std::set<NavNode*> closedList;
+    openHeapBuffer.clear();
+    openHeapBuffer.push_back({startState.hCost, startIdx});
 
-    openList.push_back(startNode);
+    int bestPartialIdx = startIdx;
+    float minHCost     = startState.hCost;
 
-    NavNode* bestPartialNode = startNode;
-    float minHCost           = startNode->hCost;
+    constexpr std::array<std::pair<int, int>, 8> directions = {{
+        {-1, 0},
+        {1, 0},
+        {0, -1},
+        {0, 1},
+        {-1, -1},
+        {-1, 1},
+        {1, -1},
+        {1, 1},
+    }};
+    constexpr float diagonalCost = 1.41f;
+    constexpr float straightCost = 1.0f;
 
-    while (not openList.empty())
+    while (not openHeapBuffer.empty())
     {
-        auto currentIt =
-            std::min_element(openList.begin(), openList.end(), [](NavNode* a, NavNode* b) { return a->fCost() < b->fCost(); });
+        std::pop_heap(openHeapBuffer.begin(), openHeapBuffer.end(), std::greater<OpenNode>{});
+        const int currentIdx = openHeapBuffer.back().index;
+        openHeapBuffer.pop_back();
 
-        auto currentNode = *currentIt;
+        auto& currentState = searchState[currentIdx];
+        if (currentState.closedGeneration == gen)
+        {
+            continue;
+        }
 
-        if (currentNode == targetNode)
+        if (currentIdx == targetIdx)
         {
             LOG_DEBUG << "RetracePath";
-            return RetracePath(startNode, targetNode);
+            return RetracePath(startIdx, targetIdx);
         }
 
-        if (currentNode->hCost < minHCost)
+        currentState.closedGeneration = gen;
+
+        if (currentState.hCost < minHCost)
         {
-            minHCost        = currentNode->hCost;
-            bestPartialNode = currentNode;
+            minHCost       = currentState.hCost;
+            bestPartialIdx = currentIdx;
         }
 
-        openList.erase(currentIt);
-        closedList.insert(currentNode);
+        const int currentX = nodes[currentIdx].x;
+        const int currentY = nodes[currentIdx].y;
+        const float currentG = currentState.gCost;
 
-        for (auto* neighbor : GetNeighbors(currentNode, excludeGameObjectIds))
+        for (const auto& [dx, dy] : directions)
         {
-            if (not neighbor->IsWalkable(excludeGameObjectIds) or closedList.count(neighbor))
-                continue;
+            const int checkX = currentX + dx;
+            const int checkY = currentY + dy;
 
-            auto newMovementCostToNeighbor = currentNode->gCost + GetDistance(currentNode, neighbor);
-
-            auto inOpen = std::find(openList.begin(), openList.end(), neighbor) != openList.end();
-
-            if (newMovementCostToNeighbor < neighbor->gCost or not inOpen)
+            if (checkX < 0 or checkX >= width or checkY < 0 or checkY >= height)
             {
-                neighbor->gCost  = newMovementCostToNeighbor;
-                neighbor->hCost  = GetDistance(neighbor, targetNode);
-                neighbor->parent = currentNode;
+                continue;
+            }
 
-                if (not inOpen)
-                    openList.push_back(neighbor);
+            const int neighborIdx = checkY * width + checkX;
+            auto& neighborState   = searchState[neighborIdx];
+
+            if (neighborState.closedGeneration == gen)
+            {
+                continue;
+            }
+
+            if (not nodes[neighborIdx].IsWalkable(excludeGameObjectIds))
+            {
+                continue;
+            }
+
+            const bool isDiagonal = (dx != 0 and dy != 0);
+            if (isDiagonal)
+            {
+                if (not nodes[currentY * width + checkX].IsWalkable(excludeGameObjectIds) or
+                    not nodes[checkY * width + currentX].IsWalkable(excludeGameObjectIds))
+                {
+                    continue;
+                }
+            }
+
+            const float stepCost = isDiagonal ? diagonalCost : straightCost;
+            const float newG     = currentG + stepCost;
+
+            if (neighborState.seenGeneration != gen or newG < neighborState.gCost)
+            {
+                if (neighborState.seenGeneration != gen)
+                {
+                    neighborState.hCost          = GetDistance(checkX, checkY, targetX, targetY);
+                    neighborState.seenGeneration = gen;
+                }
+                neighborState.gCost  = newG;
+                neighborState.parent = currentIdx;
+
+                openHeapBuffer.push_back({newG + neighborState.hCost, neighborIdx});
+                std::push_heap(openHeapBuffer.begin(), openHeapBuffer.end(), std::greater<OpenNode>{});
             }
         }
     }
 
-    if (bestPartialNode and bestPartialNode != startNode)
+    if (bestPartialIdx != startIdx)
     {
         LOG_DEBUG << "Full path not found, return partial";
-        return RetracePath(startNode, bestPartialNode);
+        return RetracePath(startIdx, bestPartialIdx);
     }
 
     LOG_DEBUG << "return empty";
@@ -163,57 +235,27 @@ int GridNavigation::GetIndexFromWorldPos(const vec3& worldPos)
 
     return z * width + x;
 }
-std::vector<NavNode*> GridNavigation::GetNeighbors(NavNode* node, const IgnoredGameObjects& ignoredGameObjects)
-{
-    std::vector<NavNode*> neighbors;
-
-    for (int x = -1; x <= 1; x++)
-    {
-        for (int y = -1; y <= 1; y++)
-        {
-            if (x == 0 and y == 0)
-                continue;
-
-            int checkX = node->x + x;
-            int checkY = node->y + y;
-
-            if (checkX >= 0 and checkX < width and checkY >= 0 and checkY < height)
-            {
-                if (std::abs(x) == 1 and std::abs(y) == 1)
-                {
-                    if (not nodes[node->y * width + checkX].IsWalkable(ignoredGameObjects) or
-                        not nodes[checkY * width + node->x].IsWalkable(ignoredGameObjects))
-                    {
-                        continue;
-                    }
-                }
-
-                neighbors.push_back(&nodes[checkY * width + checkX]);
-            }
-        }
-    }
-    return neighbors;
-}
-std::vector<vec3> GridNavigation::RetracePath(NavNode* startNode, NavNode* endNode)
+std::vector<vec3> GridNavigation::RetracePath(int startIdx, int endIdx) const
 {
     std::vector<vec3> path;
-    NavNode* currentNode = endNode;
+    int currentIdx = endIdx;
 
-    while (currentNode != startNode)
+    while (currentIdx != startIdx)
     {
-        path.push_back(vec3(origin.x + (currentNode->x * cellSize) + (cellSize * 0.5f), currentNode->height,
-                            origin.z + (currentNode->y * cellSize) + (cellSize * 0.5f)));
+        const auto& currentNode = nodes[currentIdx];
+        path.push_back(vec3(origin.x + (currentNode.x * cellSize) + (cellSize * 0.5f), currentNode.height,
+                            origin.z + (currentNode.y * cellSize) + (cellSize * 0.5f)));
 
-        currentNode = currentNode->parent;
+        currentIdx = searchState[currentIdx].parent;
     }
 
     std::reverse(path.begin(), path.end());
     return path;
 }
-float GridNavigation::GetDistance(NavNode* a, NavNode* b)
+float GridNavigation::GetDistance(int ax, int ay, int bx, int by) const
 {
-    int dstX = std::abs(a->x - b->x);
-    int dstY = std::abs(a->y - b->y);
+    int dstX = std::abs(ax - bx);
+    int dstY = std::abs(ay - by);
 
     if (dstX > dstY)
         return 1.41f * dstY + 1.0f * (dstX - dstY);

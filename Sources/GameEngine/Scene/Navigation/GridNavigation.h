@@ -42,14 +42,36 @@ public:
     const vec3& GetOrigin() const;
 
 private:
+    struct SearchNodeState
+    {
+        float gCost{0.f};
+        float hCost{0.f};
+        int parent{-1};
+        uint32_t seenGeneration{0};
+        uint32_t closedGeneration{0};
+    };
+
+    struct OpenNode
+    {
+        float fCost;
+        int index;
+
+        bool operator>(const OpenNode& other) const
+        {
+            return fCost > other.fCost;
+        }
+    };
+
     vec2ui WorldToGrid(const vec3&);
-    std::vector<NavNode*> GetNeighbors(NavNode* node, const IgnoredGameObjects&);
-    std::vector<vec3> RetracePath(NavNode* startNode, NavNode* endNode);
-    float GetDistance(NavNode* a, NavNode* b);
+    std::vector<vec3> RetracePath(int startIdx, int endIdx) const;
+    float GetDistance(int ax, int ay, int bx, int by) const;
     vec3 GetWorldPosFromIndex(int x, int y, float worldHeight = 0.0f);
 
 private:
     std::vector<NavNode> nodes;
+    std::vector<SearchNodeState> searchState;
+    std::vector<OpenNode> openHeapBuffer;
+    uint32_t searchGeneration{0};
     int width, height;
     float cellSize;
     vec3 origin;

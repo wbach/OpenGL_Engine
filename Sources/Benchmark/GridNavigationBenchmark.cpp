@@ -143,21 +143,35 @@ static void BM_CalculatePath_WithExclude(benchmark::State& state)
 // Rejestracja benchmarkow
 // --------------------------------------------
 
-// Rozmiary siatki: 64x64, 128x128, 256x256
+// Rozmiary siatki: 64x64, 128x128, 256x256, 1024x1024
+// 2048x2048, 4096x4096
 // Cell size: 2.0 metry
 
 BENCHMARK(BM_CalculatePath_Simple)
     ->Args({64, 64, 2})
     ->Args({128, 128, 2})
-    ->Args({256, 256, 2});
+    ->Args({256, 256, 2})
+    ->Args({1024, 1024, 2})
+    ->Args({2048, 2048, 2})
+    ->Args({4096, 4096, 2});
 
 BENCHMARK(BM_CalculatePath_WithObstacles)
     ->Args({64, 64, 2})
     ->Args({128, 128, 2})
-    ->Args({256, 256, 2});
+    ->Args({256, 256, 2})
+    ->Args({1024, 1024, 2})
+    ->Args({2048, 2048, 2})
+    ->Args({4096, 4096, 2});
 
 BENCHMARK(BM_CalculatePath_LongPath)
-    ->Args({256, 256, 2});
+    ->Args({256, 256, 2})
+    ->Args({1024, 1024, 2})
+    ->Args({2048, 2048, 2})
+    ->Args({4096, 4096, 2});
 
 BENCHMARK(BM_CalculatePath_WithExclude)
-    ->Args({256, 256, 2});
+    ->Args({256, 256, 2})
+    ->Args({1024, 1024, 2})
+    ->Args({2048, 2048, 2})
+    ->Args({4096, 4096, 2});
+
