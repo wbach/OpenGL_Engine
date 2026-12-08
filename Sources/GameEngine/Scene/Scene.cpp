@@ -4,6 +4,8 @@
 #include <Core/Time/Timer.h>
 #include <Input/InputManager.h>
 #include <Logger/Log.h>
+#include <Threading/IThreadSync.h>
+#include <Threading/ThreadSubscriber.h>
 #include <Types.h>
 
 #include <algorithm>
@@ -174,9 +176,6 @@ void Scene::PostInit()
 
 void Scene::FullUpdate(const Core::Time::Delta& deltaTime)
 {
-    if (navigationManager)
-        navigationManager->Update();
-
     if (inputManager_)
     {
         inputManager_->ProcessKeysEvents();
@@ -217,6 +216,15 @@ void Scene::FullUpdate(const Core::Time::Delta& deltaTime)
     componentController_.AlwaysUpdate();
 
     ProcessEvents();
+
+    if (navigationManager)
+    {
+        navigationManager->CaptureWorldState();
+        if (not navigationThreadId_)
+        {
+            navigationManager->Update();
+        }
+    }
 }
 
 void Scene::PostUpdate()
@@ -236,6 +244,7 @@ void Scene::Start()
     if (physicsApi_)
         physicsApi_->EnableSimulation();
 
+    StartNavigationThread();
     SendEngineEvent(SceneStartedEvent{});
     LOG_DEBUG << "Started";
 }
@@ -244,8 +253,46 @@ void Scene::Stop()
 {
     LOG_DEBUG << "Stop";
     start_.store(false);
+    StopNavigationThread();
     if (physicsApi_)
         physicsApi_->DisableSimulation();
+}
+
+void Scene::StartNavigationThread()
+{
+    if (navigationThreadId_ or not threadSync_ or not navigationManager)
+    {
+        return;
+    }
+
+    constexpr uint32 navigationUpdateFps = 10;
+    auto id = threadSync_->Subscribe(
+        [this](const Core::Time::Delta&)
+        {
+            if (navigationManager)
+            {
+                navigationManager->Update();
+            }
+        },
+        "Navigation", navigationUpdateFps);
+
+    if (threadSync_->GetSubscriber(id))
+    {
+        navigationThreadId_ = id;
+        LOG_DEBUG << "Navigation thread started at " << navigationUpdateFps << " fps";
+    }
+}
+
+void Scene::StopNavigationThread()
+{
+    if (not navigationThreadId_ or not threadSync_)
+    {
+        return;
+    }
+
+    threadSync_->Unsubscribe(*navigationThreadId_);
+    navigationThreadId_.reset();
+    LOG_DEBUG << "Navigation thread stopped";
 }
 
 bool Scene::isStarted() const

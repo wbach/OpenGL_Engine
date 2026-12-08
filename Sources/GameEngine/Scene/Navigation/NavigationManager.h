@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "GameEngine/Objects/GameObject.h"
+#include "GameEngine/Resources/Models/BoundingBox.h"
 #include "GameEngine/Scene/SceneEvents.h"
 #include "INavigationProvider.h"
 
@@ -19,6 +20,7 @@ class ENGINE_API NavigationManager
 public:
     NavigationManager(Physics::IPhysicsApi&);
 
+    void CaptureWorldState();
     void Update();
     void Update(const SceneNotifEvent&);
     std::vector<vec3> CalculatePath(const vec3&, const vec3&);
@@ -39,8 +41,10 @@ private:
 private:
     struct DynamicObjectInfo
     {
-        GameObject* gameObject;
+        GameObject* gameObject{nullptr};
         std::optional<vec3> lastPosition;
+        std::optional<vec3> capturedPosition;
+        std::optional<BoundingBox> capturedBoundingBox;
         std::vector<int> grids;
     };
 

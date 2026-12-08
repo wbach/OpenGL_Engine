@@ -697,6 +697,7 @@ std::optional<BoundingBox> BulletAdapter::getBoundingBox(const RigidbodyId& rigi
 {
     if (auto rigidbody = impl_->rigidbodies.get(rigidBodyId))
     {
+        std::lock_guard<std::mutex> lk(dynamicWorldMutex);
         btVector3 minAABB, maxAABB;
         rigidbody->btRigidbody_->getAabb(minAABB, maxAABB);
 

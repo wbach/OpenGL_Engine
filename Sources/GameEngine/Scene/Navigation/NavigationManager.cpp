@@ -113,6 +113,28 @@ void NavigationManager::Update(const SceneNotifEvent& event)
                        }},
                event);
 }
+void NavigationManager::CaptureWorldState()
+{
+    std::lock_guard lock(providerMutex);
+    for (auto& [id, info] : dynamicObjects)
+    {
+        if (not info.gameObject)
+        {
+            continue;
+        }
+
+        info.capturedPosition = info.gameObject->GetWorldTransform().GetPosition();
+
+        auto rigidbody = info.gameObject->GetComponent<Components::Rigidbody>();
+        if (not rigidbody or not rigidbody->GetId())
+        {
+            info.capturedBoundingBox.reset();
+            continue;
+        }
+
+        info.capturedBoundingBox = physicsApi.getBoundingBox(rigidbody->GetId());
+    }
+}
 void NavigationManager::Update()
 {
     bool needRebuild = false;
@@ -236,60 +258,52 @@ void NavigationManager::UpdateDynamicObjects()
         return;
     }
 
-    std::vector<DynamicObjectInfo> dynamicSnapshot;
+    struct DynamicSnapshot
+    {
+        IdType id;
+        vec3 position;
+        BoundingBox boundingBox;
+        std::optional<vec3> lastPosition;
+    };
+
+    std::vector<DynamicSnapshot> dynamicSnapshot;
     {
         std::lock_guard lock(providerMutex);
         dynamicSnapshot.reserve(dynamicObjects.size());
         for (const auto& [id, info] : dynamicObjects)
         {
-            dynamicSnapshot.push_back(info);
+            if (not info.capturedPosition or not info.capturedBoundingBox)
+            {
+                continue;
+            }
+
+            dynamicSnapshot.push_back({id, *info.capturedPosition, *info.capturedBoundingBox, info.lastPosition});
         }
         LOG_DEBUG << "UpdateDynamicObjects dynamicObjects: " << dynamicObjects.size();
     }
 
-    for (auto& info : dynamicSnapshot)
+    for (const auto& info : dynamicSnapshot)
     {
-        auto* obj = info.gameObject;
-
-        if (not obj)
-            continue;
-
-        auto currentPos = obj->GetWorldTransform().GetPosition();
-
         bool updateNeeded = true;
         if (info.lastPosition.has_value())
         {
-            auto notEqual = glm::epsilonNotEqual(currentPos, *info.lastPosition, 0.001f);
+            auto notEqual = glm::epsilonNotEqual(info.position, *info.lastPosition, 0.001f);
             updateNeeded  = glm::any(notEqual);
         }
 
-        if (updateNeeded)
+        if (not updateNeeded)
         {
-            auto rigidbody = obj->GetComponent<Components::Rigidbody>();
-            if (not rigidbody)
-                continue;
-
-            LOG_DEBUG << "getBoundingBox";
-            if (auto pBB = physicsApi.getBoundingBox(rigidbody->GetId()))
-            {
-                provider->RemoveObstacle(obj->GetId());
-                provider->AddObstacle(obj->GetId(), physicsApi, *rigidbody->GetId(), *pBB, defaultAgentRadius);
-
-                std::lock_guard lock(providerMutex);
-                auto it = dynamicObjects.find(obj->GetId());
-                if (it != dynamicObjects.end())
-                {
-                    it->second.lastPosition = currentPos;
-                }
-            }
-            else
-            {
-                LOG_DEBUG << "Dynamic BB not ready for partial update : " << obj->GetName();
-            }
+            continue;
         }
-        else
+
+        provider->RemoveObstacle(info.id);
+        provider->AddObstacle(info.id, info.boundingBox);
+
+        std::lock_guard lock(providerMutex);
+        auto it = dynamicObjects.find(info.id);
+        if (it != dynamicObjects.end())
         {
-            LOG_DEBUG << obj->GetName() << " position of object not changed.";
+            it->second.lastPosition = info.position;
         }
     }
 }

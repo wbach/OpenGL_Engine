@@ -189,6 +189,8 @@ private:
     void ProcessEvent(RemoveGameObjectEvent&&);
     void ProcessEvent(ClearGameObjectsEvent&&);
     void ProcessEvent(ChangeParentEvent&&);
+    void StartNavigationThread();
+    void StopNavigationThread();
 
 private:
     std::mutex eventsMutex;
@@ -199,6 +201,7 @@ private:
     std::unordered_map<IdType, std::function<void(const SceneNotifEvent&)>> eventSubscribers;
 
     std::atomic_bool start_;
+    std::optional<uint32> navigationThreadId_;
     std::unique_ptr<Debug::Console> console_;
 
     GUI::Text* hourGuiText_{nullptr};
