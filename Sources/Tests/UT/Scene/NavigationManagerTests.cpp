@@ -1,3 +1,7 @@
+#include <atomic>
+#include <thread>
+#include <vector>
+
 #include "GameEngine/Components/Physics/CapsuleShape.h"
 #include "GameEngine/Components/Physics/Rigidbody.h"
 #include "GameEngine/Components/Renderer/Terrain/TerrainRendererComponent.h"
@@ -177,4 +181,90 @@ TEST_F(NavigationManagerTests, EnemyRayCastToPlayerPositionOnEmptyField)
     // prevent self collisions
     INavigationProvider::IgnoredGameObjects ignoredList = {player->GetId(), enemy->GetId()};
     EXPECT_TRUE(sut_->Raycast(enemyPosition, playerPosition, ignoredList)) << "Raycast should succeed on an empty field!";
+}
+
+TEST_F(NavigationManagerTests, ParallelPathfindingWhileDynamicObjectMoves)
+{
+    const Physics::RigidbodyId playerPhysicsId = 200;
+    vec3 playerPosition(0.f, 0.f, 0.f);
+    auto player = PrepareDynamicGameObject("Player", playerPosition, playerPhysicsId);
+
+    auto makeBb = [](const vec3& p) { return BoundingBox(p, p + vec3(0.5f, 1.80f, 0.5f)); };
+
+    EXPECT_CALL(*GetPhysicsApiMock(), getBoundingBox(playerPhysicsId))
+        .WillRepeatedly(Invoke([&](const Physics::RigidbodyId&) { return makeBb(playerPosition); }));
+
+    std::vector<std::pair<Physics::RigidbodyId, vec3>> physicsObjects = {{playerPhysicsId, playerPosition}};
+    EXPECT_CALL(*GetPhysicsApiMock(), getObjectsInBox(_, _))
+        .WillRepeatedly(Invoke([&](const vec3& center, const vec3& halfExtents)
+                               { return GetObjectsInBoxMock(center, halfExtents, physicsObjects); }));
+
+    Update(Core::Time::Delta::zero());
+    EXPECT_EQ(sut_->GetInitializedDynamicObjectsCount(), 1);
+
+    const std::vector<std::pair<vec3, vec3>> queries = {
+        {{-5.f, 0.f, -5.f}, {5.f, 0.f, 5.f}}, {{5.f, 0.f, -5.f}, {-5.f, 0.f, 5.f}}, {{-5.f, 0.f, 5.f}, {5.f, 0.f, -5.f}},
+        {{5.f, 0.f, 5.f}, {-5.f, 0.f, -5.f}}, {{-6.f, 0.f, 0.f}, {6.f, 0.f, 0.f}},  {{0.f, 0.f, -6.f}, {0.f, 0.f, 6.f}},
+    };
+
+    std::atomic<bool> running{true};
+    std::atomic<int> completedQueries{0};
+    std::atomic<int> nonEmptyPaths{0};
+
+    constexpr int workerCount = 8;
+    std::vector<std::thread> workers;
+    workers.reserve(workerCount);
+
+    for (int i = 0; i < workerCount; ++i)
+    {
+        workers.emplace_back(
+            [&, workerIndex = i]()
+            {
+                while (running.load(std::memory_order_relaxed))
+                {
+                    const auto& [start, end] = queries[workerIndex % queries.size()];
+                    std::vector<vec3> path;
+                    if (workerIndex % 2 == 0)
+                    {
+                        path = sut_->CalculatePath(*player, start, end);
+                    }
+                    else
+                    {
+                        path = sut_->CalculatePath(start, end);
+                    }
+
+                    completedQueries.fetch_add(1, std::memory_order_relaxed);
+                    if (not path.empty())
+                    {
+                        nonEmptyPaths.fetch_add(1, std::memory_order_relaxed);
+                    }
+
+                    sut_->Raycast(start, end, {player->GetId()});
+                }
+            });
+    }
+
+    constexpr int moveSteps = 40;
+    for (int step = 0; step < moveSteps; ++step)
+    {
+        const float t  = static_cast<float>(step) / static_cast<float>(moveSteps - 1);
+        playerPosition = vec3(-4.f + 8.f * t, 0.f, 0.f);
+        player->SetWorldPosition(playerPosition);
+        physicsObjects[0].second = playerPosition;
+        Update(Core::Time::Delta::zero());
+    }
+
+    running = false;
+    for (auto& worker : workers)
+    {
+        worker.join();
+    }
+
+    DumpGrid({}, queries.front().first, queries.front().second, {{'P', playerPosition}});
+
+    LOG_DEBUG << "Parallel queries: " << completedQueries.load() << ", non-empty paths: " << nonEmptyPaths.load();
+
+    EXPECT_GT(completedQueries.load(), workerCount);
+    EXPECT_GT(nonEmptyPaths.load(), 0);
+    EXPECT_TRUE(sut_->IsProviderCreated());
 }

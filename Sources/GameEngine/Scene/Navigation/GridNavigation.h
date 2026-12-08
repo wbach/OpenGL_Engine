@@ -2,8 +2,11 @@
 #include <Logger/Log.h>
 #include <Types.h>
 
+#include <functional>
+#include <memory>
 #include <mutex>
 #include <set>
+#include <shared_mutex>
 #include <span>
 #include <unordered_map>
 #include <vector>
@@ -29,12 +32,13 @@ public:
     void RemoveObstacle(IdType) override;
     bool Raycast(const vec3&, const vec3&, const IgnoredGameObjects& = {}) override;
 
-    bool IsWalkable(const vec3&, const IgnoredGameObjects& = {});
+    bool IsWalkable(const vec3&, const IgnoredGameObjects& = {}) const;
     void InObstacleCountInNode(IdType, int x, int y);
-    const std::vector<NavNode>& GetNodes() const;
-    int GetIndexFromWorldPos(const vec3&);
-    std::vector<vec3> SmoothPath(const std::vector<vec3>& path, const IgnoredGameObjects& = {});
-    bool HasLineOfSight(const vec3& start, const vec3& end, const IgnoredGameObjects& = {});
+    std::vector<NavNode> GetNodes() const;
+    void ReadNodes(const std::function<void(const std::vector<NavNode>&)>&) const;
+    int GetIndexFromWorldPos(const vec3&) const;
+    std::vector<vec3> SmoothPath(const std::vector<vec3>& path, const IgnoredGameObjects& = {}) const;
+    bool HasLineOfSight(const vec3& start, const vec3& end, const IgnoredGameObjects& = {}) const;
 
     int GetWidth() const;
     int GetHeight() const;
@@ -67,22 +71,31 @@ private:
         }
     };
 
-    vec2ui WorldToGrid(const vec3&);
+    struct SearchWorkspace
+    {
+        std::vector<SearchNodeState> searchState;
+        std::vector<OpenNode> openHeapBuffer;
+        uint32_t searchGeneration{0};
+    };
+
+    vec2ui WorldToGrid(const vec3&) const;
     int FindNearestWalkableIndex(int targetIdx, int startIdx, const IgnoredGameObjects& excludeGameObjectIds) const;
-    std::vector<vec3> RetracePath(int startIdx, int endIdx) const;
+    std::vector<vec3> RetracePath(int startIdx, int endIdx, const std::vector<SearchNodeState>& searchState) const;
     uint32_t GetDistance(int ax, int ay, int bx, int by) const;
-    vec3 GetWorldPosFromIndex(int x, int y, float worldHeight = 0.0f);
+    vec3 GetWorldPosFromIndex(int x, int y, float worldHeight = 0.0f) const;
+    bool HasLineOfSightUnlocked(const vec3& start, const vec3& end, const IgnoredGameObjects& = {}) const;
+    void AddObstacleToNodeUnlocked(IdType gameObjectId, int x, int y);
+    void AddObstacleToNodeIndexUnlocked(IdType gameObjectId, int idx);
 
 private:
     std::vector<NavNode> nodes;
-    std::vector<SearchNodeState> searchState;
-    std::vector<OpenNode> openHeapBuffer;
-    uint32_t searchGeneration{0};
     int width, height;
     float cellSize;
     vec3 origin;
 
     std::unordered_map<IdType, std::vector<int>> affectedIdxByObjects;
-    mutable std::mutex nodesMutex;
+    mutable std::shared_mutex nodesMutex;
+    mutable std::mutex searchPoolMutex;
+    mutable std::vector<std::unique_ptr<SearchWorkspace>> searchWorkspaces;
 };
 }  // namespace GameEngine

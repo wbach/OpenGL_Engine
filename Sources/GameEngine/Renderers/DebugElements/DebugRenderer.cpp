@@ -560,9 +560,13 @@ void DebugRenderer::init()
                     {
                         auto camera = rendererContext_.scene_->GetCameraManager().GetMainCamera();
 
-                        result = CreateLineMeshFromGrid(camera, gridProvider->GetNodes(), gridProvider->GetWidth(),
-                                                        gridProvider->GetHeight(), gridProvider->GetCellSize(),
-                                                        gridProvider->GetOrigin());
+                        gridProvider->ReadNodes(
+                            [&](const std::vector<NavNode>& nodes)
+                            {
+                                result = CreateLineMeshFromGrid(camera, nodes, gridProvider->GetWidth(),
+                                                                gridProvider->GetHeight(), gridProvider->GetCellSize(),
+                                                                gridProvider->GetOrigin());
+                            });
                     }
                 }
             }

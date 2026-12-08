@@ -5,7 +5,10 @@
 #include <cstdint>
 #include <functional>
 #include <limits>
+#include <memory>
 #include <mutex>
+#include <shared_mutex>
+#include <utility>
 
 #include "GameEngine/Components/Physics/Terrain/TerrainHeightGetter.h"
 #include "GameEngine/Physics/IPhysicsApi.h"
@@ -24,7 +27,6 @@ GridNavigation::GridNavigation(const vec3& orgin, int w, int h, float size)
     , origin(orgin)
 {
     nodes.resize(width * height);
-    searchState.resize(nodes.size());
     for (int y = 0; y < height; ++y)
     {
         for (int x = 0; x < width; ++x)
@@ -36,14 +38,16 @@ GridNavigation::GridNavigation(const vec3& orgin, int w, int h, float size)
         }
     }
 
+    auto initialWorkspace = std::make_unique<SearchWorkspace>();
+    initialWorkspace->searchState.resize(nodes.size());
+    searchWorkspaces.push_back(std::move(initialWorkspace));
+
     LOG_DEBUG << "\n--- GRID DEBUG (Size: " << width << "x" << height << ", Cell: " << cellSize << ", Origin: " << origin.x << ","
               << origin.z << ") ---";
 }
 std::vector<vec3> GridNavigation::CalculatePath(const vec3& startPos, const vec3& targetPos,
                                                 const std::vector<IdType>& excludeGameObjectIds)
 {
-    std::lock_guard lk(nodesMutex);
-
     int startIdx  = GetIndexFromWorldPos(startPos);
     int targetIdx = GetIndexFromWorldPos(targetPos);
 
@@ -53,6 +57,8 @@ std::vector<vec3> GridNavigation::CalculatePath(const vec3& startPos, const vec3
                  << "," << targetPos.z;
         return {};
     }
+
+    std::shared_lock lk(nodesMutex);
 
     if (not nodes[targetIdx].IsWalkable(excludeGameObjectIds))
     {
@@ -65,10 +71,46 @@ std::vector<vec3> GridNavigation::CalculatePath(const vec3& startPos, const vec3
         targetIdx = fallbackIdx;
     }
 
-    if (searchState.size() != nodes.size())
+    struct ScopedWorkspace
     {
-        searchState.resize(nodes.size());
-    }
+        std::mutex& poolMutex;
+        std::vector<std::unique_ptr<SearchWorkspace>>& pool;
+        std::unique_ptr<SearchWorkspace> workspace;
+
+        ScopedWorkspace(std::mutex& m, std::vector<std::unique_ptr<SearchWorkspace>>& p, size_t nodeCount)
+            : poolMutex(m)
+            , pool(p)
+        {
+            {
+                std::lock_guard poolLk(poolMutex);
+                if (not pool.empty())
+                {
+                    workspace = std::move(pool.back());
+                    pool.pop_back();
+                }
+            }
+            if (not workspace)
+            {
+                workspace = std::make_unique<SearchWorkspace>();
+            }
+            if (workspace->searchState.size() != nodeCount)
+            {
+                workspace->searchState.resize(nodeCount);
+            }
+        }
+
+        ~ScopedWorkspace()
+        {
+            std::lock_guard poolLk(poolMutex);
+            pool.push_back(std::move(workspace));
+        }
+    };
+
+    ScopedWorkspace workspaceGuard(searchPoolMutex, searchWorkspaces, nodes.size());
+    auto& workspace        = *workspaceGuard.workspace;
+    auto& searchState      = workspace.searchState;
+    auto& openHeapBuffer   = workspace.openHeapBuffer;
+    auto& searchGeneration = workspace.searchGeneration;
 
     if (searchGeneration == std::numeric_limits<uint32_t>::max())
     {
@@ -130,7 +172,7 @@ std::vector<vec3> GridNavigation::CalculatePath(const vec3& startPos, const vec3
         if (currentIdx == targetIdx)
         {
             LOG_DEBUG << "RetracePath";
-            return RetracePath(startIdx, targetIdx);
+            return RetracePath(startIdx, targetIdx, searchState);
         }
 
         currentState.closedGeneration = gen;
@@ -200,13 +242,13 @@ std::vector<vec3> GridNavigation::CalculatePath(const vec3& startPos, const vec3
     if (bestPartialIdx != startIdx)
     {
         LOG_DEBUG << "Full path not found, return partial";
-        return RetracePath(startIdx, bestPartialIdx);
+        return RetracePath(startIdx, bestPartialIdx, searchState);
     }
 
     LOG_DEBUG << "return empty";
     return {};
 }
-bool GridNavigation::IsWalkable(const vec3& position, const IgnoredGameObjects& ignoredGameObjects)
+bool GridNavigation::IsWalkable(const vec3& position, const IgnoredGameObjects& ignoredGameObjects) const
 {
     auto index = GetIndexFromWorldPos(position);
 
@@ -215,25 +257,29 @@ bool GridNavigation::IsWalkable(const vec3& position, const IgnoredGameObjects& 
         return false;
     }
 
+    std::shared_lock lk(nodesMutex);
     return nodes[index].IsWalkable(ignoredGameObjects);
 }
 void GridNavigation::InObstacleCountInNode(IdType gameObjectId, int x, int y)
 {
-    if (x >= 0 and x < width and y >= 0 and y < height)
-    {
-        nodes[y * width + x].obstacles.insert(gameObjectId);
-    }
+    std::unique_lock lk(nodesMutex);
+    AddObstacleToNodeUnlocked(gameObjectId, x, y);
 }
-const std::vector<NavNode>& GridNavigation::GetNodes() const
+std::vector<NavNode> GridNavigation::GetNodes() const
 {
-    std::lock_guard lk(nodesMutex);
+    std::shared_lock lk(nodesMutex);
     return nodes;
 }
-vec2ui GridNavigation::WorldToGrid(const vec3& pos)
+void GridNavigation::ReadNodes(const std::function<void(const std::vector<NavNode>&)>& reader) const
+{
+    std::shared_lock lk(nodesMutex);
+    reader(nodes);
+}
+vec2ui GridNavigation::WorldToGrid(const vec3& pos) const
 {
     return {(int)(pos.x / cellSize), (int)(pos.z / cellSize)};
 }
-int GridNavigation::GetIndexFromWorldPos(const vec3& worldPos)
+int GridNavigation::GetIndexFromWorldPos(const vec3& worldPos) const
 {
     float localX = worldPos.x - origin.x;
     float localZ = worldPos.z - origin.z;
@@ -302,7 +348,7 @@ int GridNavigation::FindNearestWalkableIndex(int targetIdx, int startIdx, const 
 
     return bestIdx;
 }
-std::vector<vec3> GridNavigation::RetracePath(int startIdx, int endIdx) const
+std::vector<vec3> GridNavigation::RetracePath(int startIdx, int endIdx, const std::vector<SearchNodeState>& searchState) const
 {
     std::vector<vec3> path;
     int currentIdx = endIdx;
@@ -329,9 +375,25 @@ uint32_t GridNavigation::GetDistance(int ax, int ay, int bx, int by) const
 
     return 141u * dstX + 100u * (dstY - dstX);
 }
+void GridNavigation::AddObstacleToNodeUnlocked(IdType gameObjectId, int x, int y)
+{
+    if (x >= 0 and x < width and y >= 0 and y < height)
+    {
+        AddObstacleToNodeIndexUnlocked(gameObjectId, y * width + x);
+    }
+}
+void GridNavigation::AddObstacleToNodeIndexUnlocked(IdType gameObjectId, int idx)
+{
+    if (idx >= 0 and idx < static_cast<int>(nodes.size()))
+    {
+        if (nodes[idx].obstacles.insert(gameObjectId).second)
+        {
+            affectedIdxByObjects[gameObjectId].push_back(idx);
+        }
+    }
+}
 void GridNavigation::AddObstacle(IdType gameObjectId, const BoundingBox& box)
 {
-    std::lock_guard lk(nodesMutex);
     auto getX = [&](auto worldX) { return static_cast<int>(std::floor((worldX - origin.x) / cellSize)); };
     auto getZ = [&](auto worldZ) { return static_cast<int>(std::floor((worldZ - origin.z) / cellSize)); };
 
@@ -340,27 +402,37 @@ void GridNavigation::AddObstacle(IdType gameObjectId, const BoundingBox& box)
     auto startZ = std::max(0, getZ(box.min().z));
     auto endZ   = std::min(height - 1, getZ(box.max().z));
 
+    std::unique_lock lk(nodesMutex);
     for (int x = startX; x <= endX; ++x)
     {
         for (int z = startZ; z <= endZ; ++z)
         {
-            InObstacleCountInNode(gameObjectId, x, z);
+            AddObstacleToNodeUnlocked(gameObjectId, x, z);
         }
     }
 }
 void GridNavigation::BakeTerrain(IdType gameObjectId, const TerrainHeightGetter& heightGetter, float maxClimbAngle)
 {
-    std::lock_guard lk(nodesMutex);
     float maxSlope = std::tan(glm::radians(maxClimbAngle)) * cellSize;
 
+    std::vector<std::optional<float>> sampledHeights(static_cast<size_t>(width) * static_cast<size_t>(height));
     for (int y = 0; y < height; ++y)
     {
         for (int x = 0; x < width; ++x)
         {
             int idx       = y * width + x;
             vec3 worldPos = GetWorldPosFromIndex(x, y);
+            sampledHeights[idx] = heightGetter.GetHeightofTerrain(worldPos.x, worldPos.z);
+        }
+    }
 
-            std::optional<float> h = heightGetter.GetHeightofTerrain(worldPos.x, worldPos.z);
+    std::unique_lock lk(nodesMutex);
+    for (int y = 0; y < height; ++y)
+    {
+        for (int x = 0; x < width; ++x)
+        {
+            int idx                = y * width + x;
+            const auto& h          = sampledHeights[idx];
             if (h.has_value())
             {
                 nodes[idx].height = h.value();
@@ -394,15 +466,16 @@ void GridNavigation::BakeTerrain(IdType gameObjectId, const TerrainHeightGetter&
         }
     }
 }
-vec3 GridNavigation::GetWorldPosFromIndex(int x, int y, float worldHeight)
+vec3 GridNavigation::GetWorldPosFromIndex(int x, int y, float worldHeight) const
 {
     return vec3(origin.x + (x * cellSize) + (cellSize * 0.5f), worldHeight, origin.z + (y * cellSize) + (cellSize * 0.5f));
 }
-std::vector<vec3> GridNavigation::SmoothPath(const std::vector<vec3>& path, const IgnoredGameObjects& ignoredGameObjects)
+std::vector<vec3> GridNavigation::SmoothPath(const std::vector<vec3>& path, const IgnoredGameObjects& ignoredGameObjects) const
 {
     if (path.size() < 3)
         return path;
 
+    std::shared_lock lk(nodesMutex);
     std::vector<vec3> smoothedPath;
     smoothedPath.push_back(path[0]);
 
@@ -413,7 +486,7 @@ std::vector<vec3> GridNavigation::SmoothPath(const std::vector<vec3>& path, cons
 
         for (size_t i = currentIndex + 2; i < path.size(); ++i)
         {
-            if (HasLineOfSight(path[currentIndex], path[i], ignoredGameObjects))
+            if (HasLineOfSightUnlocked(path[currentIndex], path[i], ignoredGameObjects))
             {
                 nextVisibleIndex = i;
             }
@@ -429,7 +502,12 @@ std::vector<vec3> GridNavigation::SmoothPath(const std::vector<vec3>& path, cons
 
     return smoothedPath;
 }
-bool GridNavigation::HasLineOfSight(const vec3& start, const vec3& end, const IgnoredGameObjects& ignoredGameObjects)
+bool GridNavigation::HasLineOfSight(const vec3& start, const vec3& end, const IgnoredGameObjects& ignoredGameObjects) const
+{
+    std::shared_lock lk(nodesMutex);
+    return HasLineOfSightUnlocked(start, end, ignoredGameObjects);
+}
+bool GridNavigation::HasLineOfSightUnlocked(const vec3& start, const vec3& end, const IgnoredGameObjects& ignoredGameObjects) const
 {
     float dist     = glm::distance(vec2(start.x, start.z), vec2(end.x, end.z));
     float stepDist = cellSize * 0.3f;
@@ -461,7 +539,6 @@ bool GridNavigation::HasLineOfSight(const vec3& start, const vec3& end, const Ig
 }
 void GridNavigation::AddObstacle(IdType gameObjectId, Model& model, const glm::mat4& modelTransform, float agentRadius)
 {
-    std::lock_guard lk(nodesMutex);
     auto worldAABB = model.transformBoundingBox(modelTransform).expanded(agentRadius);
 
     auto getX = [&](auto worldX) { return static_cast<int>(std::round((worldX - origin.x) / cellSize)); };
@@ -485,6 +562,7 @@ void GridNavigation::AddObstacle(IdType gameObjectId, Model& model, const glm::m
         meshData.push_back({glm::inverse(fullMeshTransform), mesh.getBoundingBox().expanded(agentRadius)});
     }
 
+    std::vector<int> hitIndices;
     for (int x = startX; x <= endX; ++x)
     {
         for (int z = startZ; z <= endZ; ++z)
@@ -507,17 +585,26 @@ void GridNavigation::AddObstacle(IdType gameObjectId, Model& model, const glm::m
 
             if (hit)
             {
-                InObstacleCountInNode(gameObjectId, x, z);
+                hitIndices.push_back(z * width + x);
             }
         }
+    }
+
+    if (hitIndices.empty())
+        return;
+
+    std::unique_lock lk(nodesMutex);
+    for (int idx : hitIndices)
+    {
+        AddObstacleToNodeIndexUnlocked(gameObjectId, idx);
     }
 }
 void GridNavigation::AddObstacle(IdType gameObjectId, Physics::IPhysicsApi& api, IdType currentRigidBodyId,
                                  const BoundingBox& worldBB, float agentHeight)
 {
-    auto& affectedIndices = affectedIdxByObjects[gameObjectId];
+    if (width <= 0 or height <= 0)
+        return;
 
-    std::lock_guard lk(nodesMutex);
     //    LOG_DEBUG << worldBB;
     auto getX = [&](auto worldX) { return static_cast<int>(std::floor((worldX - origin.x) / cellSize)); };
     auto getZ = [&](auto worldZ) { return static_cast<int>(std::floor((worldZ - origin.z) / cellSize)); };
@@ -539,35 +626,59 @@ void GridNavigation::AddObstacle(IdType gameObjectId, Physics::IPhysicsApi& api,
     int startZ = std::clamp(std::min(sZ, eZ), 0, height - 1);
     int endZ   = std::clamp(std::max(sZ, eZ), 0, height - 1);
 
-    vec3 halfExtents(cellSize * 0.5f, cellSize * 0.5f, cellSize * 0.5f);
-
-    for (int z = startZ; z <= endZ; ++z)
+    struct CellQuery
     {
-        for (int x = startX; x <= endX; ++x)
+        int x;
+        int z;
+        int idx;
+        float height;
+    };
+    std::vector<CellQuery> queries;
+    queries.reserve(static_cast<size_t>(endX - startX + 1) * static_cast<size_t>(endZ - startZ + 1));
+
+    {
+        std::shared_lock lk(nodesMutex);
+        for (int z = startZ; z <= endZ; ++z)
         {
-            int idx = z * width + x;
-
-            auto cellPos = GetWorldPosFromIndex(x, z, nodes[idx].height);
-
-            vec3 testCenter(cellPos.x, cellPos.y, cellPos.z);
-
-            // LOG_DEBUG << "test center " << testCenter << " halfExtents " << halfExtents;
-            auto hitObjects = api.getObjectsInBox(testCenter, halfExtents);
-
-            auto it = std::find(hitObjects.begin(), hitObjects.end(), currentRigidBodyId);
-            if (it != hitObjects.end())
+            for (int x = startX; x <= endX; ++x)
             {
-                nodes[idx].obstacles.insert(gameObjectId);
-                //  LOG_DEBUG << "nodes[" << idx << "]" << x << "x" << z << ".obstacleCount " << nodes[idx].obstacleCount;
-                affectedIndices.push_back(idx);
+                int idx = z * width + x;
+                queries.push_back({x, z, idx, nodes[idx].height});
             }
         }
+    }
+
+    vec3 halfExtents(cellSize * 0.5f, cellSize * 0.5f, cellSize * 0.5f);
+    std::vector<int> hitIndices;
+
+    for (const auto& q : queries)
+    {
+        auto cellPos = GetWorldPosFromIndex(q.x, q.z, q.height);
+        vec3 testCenter(cellPos.x, cellPos.y, cellPos.z);
+
+        // LOG_DEBUG << "test center " << testCenter << " halfExtents " << halfExtents;
+        auto hitObjects = api.getObjectsInBox(testCenter, halfExtents);
+
+        auto it = std::find(hitObjects.begin(), hitObjects.end(), currentRigidBodyId);
+        if (it != hitObjects.end())
+        {
+            hitIndices.push_back(q.idx);
+        }
+    }
+
+    if (hitIndices.empty())
+        return;
+
+    std::unique_lock lk(nodesMutex);
+    for (int idx : hitIndices)
+    {
+        AddObstacleToNodeIndexUnlocked(gameObjectId, idx);
     }
 }
 bool GridNavigation::Raycast(const vec3& start, const vec3& end, const IgnoredGameObjects& ignoredGameObjects)
 {
-    std::lock_guard lk(nodesMutex);
-    return HasLineOfSight(start, end, ignoredGameObjects);
+    std::shared_lock lk(nodesMutex);
+    return HasLineOfSightUnlocked(start, end, ignoredGameObjects);
 }
 int GridNavigation::GetWidth() const
 {
@@ -587,6 +698,7 @@ const vec3& GridNavigation::GetOrigin() const
 }
 void GridNavigation::RemoveObstacle(IdType gameObjectId)
 {
+    std::unique_lock lk(nodesMutex);
     auto iter = affectedIdxByObjects.find(gameObjectId);
 
     if (iter != affectedIdxByObjects.end())
@@ -598,6 +710,7 @@ void GridNavigation::RemoveObstacle(IdType gameObjectId)
                 nodes[idx].obstacles.erase(gameObjectId);
             }
         }
+        affectedIdxByObjects.erase(iter);
     }
     else
     {

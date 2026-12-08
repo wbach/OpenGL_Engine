@@ -2,12 +2,12 @@
 #include <Types.h>
 
 #include <memory>
-#include <set>
+#include <mutex>
+#include <optional>
 #include <unordered_map>
+#include <vector>
 
-#include "GameEngine/Components/ComponentType.h"
 #include "GameEngine/Objects/GameObject.h"
-#include "GameEngine/Resources/Models/BoundingBox.h"
 #include "GameEngine/Scene/SceneEvents.h"
 #include "INavigationProvider.h"
 
@@ -24,8 +24,7 @@ public:
     std::vector<vec3> CalculatePath(const vec3&, const vec3&);
     std::vector<vec3> CalculatePath(const GameObject&, const vec3&, const vec3&);
     std::shared_ptr<INavigationProvider> GetNavigationProvider() const;
-    void lock();
-    void unlock();
+
     void ReCreateProvider();
     bool Raycast(const vec3&, const vec3&, const INavigationProvider::IgnoredGameObjects& = {});
 
@@ -36,7 +35,6 @@ public:
 
 private:
     void UpdateDynamicObjects();
-    std::vector<vec3> CalculatePathImpl(const vec3&, const vec3&);
 
 private:
     struct DynamicObjectInfo
