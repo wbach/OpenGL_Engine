@@ -44,8 +44,8 @@ public:
 private:
     struct SearchNodeState
     {
-        float gCost{0.f};
-        float hCost{0.f};
+        uint32_t gCost{0};
+        uint32_t hCost{0};
         int parent{-1};
         uint32_t seenGeneration{0};
         uint32_t closedGeneration{0};
@@ -53,18 +53,23 @@ private:
 
     struct OpenNode
     {
-        float fCost;
+        uint32_t fCost;
+        uint32_t hCost;
         int index;
 
         bool operator>(const OpenNode& other) const
         {
-            return fCost > other.fCost;
+            if (fCost != other.fCost)
+            {
+                return fCost > other.fCost;
+            }
+            return hCost > other.hCost;
         }
     };
 
     vec2ui WorldToGrid(const vec3&);
     std::vector<vec3> RetracePath(int startIdx, int endIdx) const;
-    float GetDistance(int ax, int ay, int bx, int by) const;
+    uint32_t GetDistance(int ax, int ay, int bx, int by) const;
     vec3 GetWorldPosFromIndex(int x, int y, float worldHeight = 0.0f);
 
 private:

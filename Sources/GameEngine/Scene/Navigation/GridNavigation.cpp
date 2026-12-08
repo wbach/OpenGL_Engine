@@ -79,17 +79,17 @@ std::vector<vec3> GridNavigation::CalculatePath(const vec3& startPos, const vec3
 
     LOG_DEBUG << "DEBUG: StartIdx: " << startIdx << " TargetIdx: " << targetIdx;
 
-    auto& startState           = searchState[startIdx];
-    startState.gCost           = 0.f;
-    startState.hCost           = GetDistance(nodes[startIdx].x, nodes[startIdx].y, targetX, targetY);
-    startState.parent          = -1;
-    startState.seenGeneration  = gen;
+    auto& startState          = searchState[startIdx];
+    startState.gCost          = 0;
+    startState.hCost          = GetDistance(nodes[startIdx].x, nodes[startIdx].y, targetX, targetY);
+    startState.parent         = -1;
+    startState.seenGeneration = gen;
 
     openHeapBuffer.clear();
-    openHeapBuffer.push_back({startState.hCost, startIdx});
+    openHeapBuffer.push_back({startState.hCost, startState.hCost, startIdx});
 
-    int bestPartialIdx = startIdx;
-    float minHCost     = startState.hCost;
+    int bestPartialIdx  = startIdx;
+    uint32_t minHCost   = startState.hCost;
 
     constexpr std::array<std::pair<int, int>, 8> directions = {{
         {-1, 0},
@@ -101,8 +101,8 @@ std::vector<vec3> GridNavigation::CalculatePath(const vec3& startPos, const vec3
         {1, -1},
         {1, 1},
     }};
-    constexpr float diagonalCost = 1.41f;
-    constexpr float straightCost = 1.0f;
+    constexpr uint32_t diagonalCost = 141;
+    constexpr uint32_t straightCost = 100;
 
     while (not openHeapBuffer.empty())
     {
@@ -130,9 +130,9 @@ std::vector<vec3> GridNavigation::CalculatePath(const vec3& startPos, const vec3
             bestPartialIdx = currentIdx;
         }
 
-        const int currentX = nodes[currentIdx].x;
-        const int currentY = nodes[currentIdx].y;
-        const float currentG = currentState.gCost;
+        const int currentX      = nodes[currentIdx].x;
+        const int currentY      = nodes[currentIdx].y;
+        const uint32_t currentG = currentState.gCost;
 
         for (const auto& [dx, dy] : directions)
         {
@@ -167,8 +167,8 @@ std::vector<vec3> GridNavigation::CalculatePath(const vec3& startPos, const vec3
                 }
             }
 
-            const float stepCost = isDiagonal ? diagonalCost : straightCost;
-            const float newG     = currentG + stepCost;
+            const uint32_t stepCost = isDiagonal ? diagonalCost : straightCost;
+            const uint32_t newG     = currentG + stepCost;
 
             if (neighborState.seenGeneration != gen or newG < neighborState.gCost)
             {
@@ -180,7 +180,7 @@ std::vector<vec3> GridNavigation::CalculatePath(const vec3& startPos, const vec3
                 neighborState.gCost  = newG;
                 neighborState.parent = currentIdx;
 
-                openHeapBuffer.push_back({newG + neighborState.hCost, neighborIdx});
+                openHeapBuffer.push_back({newG + neighborState.hCost, neighborState.hCost, neighborIdx});
                 std::push_heap(openHeapBuffer.begin(), openHeapBuffer.end(), std::greater<OpenNode>{});
             }
         }
@@ -252,15 +252,15 @@ std::vector<vec3> GridNavigation::RetracePath(int startIdx, int endIdx) const
     std::reverse(path.begin(), path.end());
     return path;
 }
-float GridNavigation::GetDistance(int ax, int ay, int bx, int by) const
+uint32_t GridNavigation::GetDistance(int ax, int ay, int bx, int by) const
 {
-    int dstX = std::abs(ax - bx);
-    int dstY = std::abs(ay - by);
+    uint32_t dstX = static_cast<uint32_t>(std::abs(ax - bx));
+    uint32_t dstY = static_cast<uint32_t>(std::abs(ay - by));
 
     if (dstX > dstY)
-        return 1.41f * dstY + 1.0f * (dstX - dstY);
+        return 141u * dstY + 100u * (dstX - dstY);
 
-    return 1.41f * dstX + 1.0f * (dstY - dstX);
+    return 141u * dstX + 100u * (dstY - dstX);
 }
 void GridNavigation::AddObstacle(IdType gameObjectId, const BoundingBox& box)
 {

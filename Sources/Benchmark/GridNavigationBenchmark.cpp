@@ -7,9 +7,8 @@
 // --------------------------------------------
 // Pomocnicze funkcje
 // --------------------------------------------
-static vec3 RandomVec3(float minX, float maxX, float minZ, float maxZ, float minY = 0.0f, float maxY = 10.0f)
+static vec3 RandomVec3(std::mt19937& rng, float minX, float maxX, float minZ, float maxZ, float minY = 0.0f, float maxY = 10.0f)
 {
-    static std::mt19937 rng(42);
     std::uniform_real_distribution<float> distX(minX, maxX);
     std::uniform_real_distribution<float> distZ(minZ, maxZ);
     std::uniform_real_distribution<float> distY(minY, maxY);
@@ -30,9 +29,10 @@ static void BM_CalculatePath_Simple(benchmark::State& state)
     GameEngine::GridNavigation nav(vec3(0.0f, 0.0f, 0.0f), gridWidth, gridHeight, cellSize);
 
     // Przygotuj start i target (na otwartym terenie)
-    vec3 startPos = RandomVec3(0.0f, gridWidth * cellSize * 0.25f, 0.0f, gridHeight * cellSize * 0.25f);
+    std::mt19937 rng(42 + static_cast<uint32_t>(gridWidth));
+    vec3 startPos = RandomVec3(rng, 0.0f, gridWidth * cellSize * 0.25f, 0.0f, gridHeight * cellSize * 0.25f);
     vec3 targetPos =
-        RandomVec3(gridWidth * cellSize * 0.75f, gridWidth * cellSize, gridHeight * cellSize * 0.75f, gridHeight * cellSize);
+        RandomVec3(rng, gridWidth * cellSize * 0.75f, gridWidth * cellSize, gridHeight * cellSize * 0.75f, gridHeight * cellSize);
 
     for (auto _ : state)
     {
@@ -67,9 +67,10 @@ static void BM_CalculatePath_WithObstacles(benchmark::State& state)
     }
 
     // Przygotuj start i target
-    vec3 startPos = RandomVec3(0.0f, gridWidth * cellSize * 0.2f, 0.0f, gridHeight * cellSize * 0.2f);
+    std::mt19937 rng(1337 + static_cast<uint32_t>(gridWidth));
+    vec3 startPos = RandomVec3(rng, 0.0f, gridWidth * cellSize * 0.2f, 0.0f, gridHeight * cellSize * 0.2f);
     vec3 targetPos =
-        RandomVec3(gridWidth * cellSize * 0.8f, gridWidth * cellSize, gridHeight * cellSize * 0.8f, gridHeight * cellSize);
+        RandomVec3(rng, gridWidth * cellSize * 0.8f, gridWidth * cellSize, gridHeight * cellSize * 0.8f, gridHeight * cellSize);
 
     for (auto _ : state)
     {
