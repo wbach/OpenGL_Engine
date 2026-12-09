@@ -12,10 +12,50 @@
 
 namespace
 {
+std::atomic<uint32_t> nextThreadId{1};
+
+thread_local const uint32_t threadId = nextThreadId.fetch_add(1, std::memory_order_relaxed);
+
+uint32_t GetThreadId()
+{
+    return threadId;
+}
 std::filesystem::path PrepareLoggerPath(const std::filesystem::path& filename)
 {
     Utils::CreateDirectories("./Logs");
     return (std::filesystem::absolute("Logs") / filename).lexically_normal();
+}
+std::filesystem::path GetProjectRoot()
+{
+#ifdef PROJECT_ROOT_PATH
+    static const std::filesystem::path projectRoot = std::filesystem::path(PROJECT_ROOT_PATH).lexically_normal();
+
+    return projectRoot;
+#else
+    return {};
+#endif
+}
+std::string MakeProjectRelativePath(const std::filesystem::path& path)
+{
+    namespace fs = std::filesystem;
+
+    if (path.empty())
+        return {};
+
+    std::error_code ec;
+
+    const fs::path absolutePath = fs::absolute(path, ec).lexically_normal();
+    if (ec)
+        return path.generic_string();
+
+    const fs::path projectRoot = GetProjectRoot();
+
+    const fs::path relativePath = absolutePath.lexically_relative(projectRoot);
+
+    if (relativePath.empty() || relativePath.native().starts_with(".."))
+        return path.generic_string();
+
+    return relativePath.generic_string();
 }
 }  // namespace
 
@@ -64,7 +104,24 @@ CLogger& CLogger::Instance()
 CLogger::CLogger()
     : pImpl(new Impl)
 {
+    auto now = std::chrono::system_clock::now();
+    auto t   = std::chrono::system_clock::to_time_t(now);
+
+    std::tm tm{};
+
+#ifdef _WIN32
+    localtime_s(&tm, &t);
+#else
+    localtime_r(&t, &tm);
+#endif
+
+    char buf[32];
+
+    std::snprintf(buf, sizeof(buf), "%04d-%02d-%02d", tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday);
+
+    std::cout << "[" << buf << "] Logger initialized" << std::endl;
 }
+
 CLogger::~CLogger()
 {
     running_.store(false);
@@ -191,11 +248,16 @@ void CLogger::LogInternal(const std::string& log)
     localtime_r(&t, &tm);
 #endif
     char buf[64];
-    std::snprintf(buf, sizeof(buf), "%04d-%02d-%02d %02d:%02d:%02d", tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday, tm.tm_hour,
-                  tm.tm_min, tm.tm_sec);
+    // std::snprintf(buf, sizeof(buf), "%04d-%02d-%02d %02d:%02d:%02d", tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday, tm.tm_hour,
+    //               tm.tm_min, tm.tm_sec);
+    std::snprintf(buf, sizeof(buf), "%02d:%02d:%02d", tm.tm_hour, tm.tm_min, tm.tm_sec);
 
-    std::string finalLog =
-        "[" + std::string(buf) + "][" + std::to_string(std::hash<std::thread::id>{}(std::this_thread::get_id())) + "] " + log;
+    // std::string finalLog =
+    //     "[" + std::string(buf) + "][" + std::to_string(std::hash<std::thread::id>{}(std::this_thread::get_id())) + "] " + log;
+    std::string finalLog = "[" + std::string(buf) +
+                           "]"
+                           "[T" +
+                           std::to_string(GetThreadId()) + "] " + log;
 
     if (!useAsync_)
     {
@@ -232,7 +294,7 @@ CLogStream::CLogStream(LoggingLvl lvl, const char* file, int line, const char* f
     else
     {
         active_ = true;
-        ss_ << file << ":" << line << " " << func << ": ";
+        ss_ << MakeProjectRelativePath(file) << ":" << line << " " << func << ": ";
         ss_ << CLogger::Instance().prefixTotal_;
     }
 }

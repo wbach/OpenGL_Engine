@@ -281,6 +281,15 @@ foreach(opt
     message(STATUS "  ${opt}: ${${opt}}")
 endforeach()
 
+get_filename_component(PROJECT_ROOT_PATH
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../Sources"
+    ABSOLUTE
+)
+
+add_compile_definitions(
+    PROJECT_ROOT_PATH="${PROJECT_ROOT_PATH}"
+)
+
 message(STATUS "CMAKE_CURRENT_SOURCE_DIR: ${CMAKE_CURRENT_SOURCE_DIR}")
 message(STATUS "CMAKE_CURRENT_LIST_DIR:  ${CMAKE_CURRENT_LIST_DIR}")
 message(STATUS "PROJECT_BINARY_DIR:      ${PROJECT_BINARY_DIR}")
