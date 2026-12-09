@@ -129,22 +129,6 @@ CLogger& CLogger::Instance()
 CLogger::CLogger()
     : pImpl(new Impl)
 {
-    auto now = std::chrono::system_clock::now();
-    auto t   = std::chrono::system_clock::to_time_t(now);
-
-    std::tm tm{};
-
-#ifdef _WIN32
-    localtime_s(&tm, &t);
-#else
-    localtime_r(&t, &tm);
-#endif
-
-    char buf[32];
-
-    std::snprintf(buf, sizeof(buf), "%04d-%02d-%02d", tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday);
-
-    std::cout << "[" << buf << "] Logger initialized" << std::endl;
 }
 
 CLogger::~CLogger()
@@ -190,6 +174,26 @@ void CLogger::EnableLogs(LoggingLvl lvl, LogMode mode)
 
     if (useAsync_)
         pImpl->loggerThread_ = std::thread(&Impl::ProcessLogs, pImpl, this);
+
+    if (enabled)
+    {
+        auto now = std::chrono::system_clock::now();
+        auto t   = std::chrono::system_clock::to_time_t(now);
+
+        std::tm tm{};
+
+#ifdef _WIN32
+        localtime_s(&tm, &t);
+#else
+        localtime_r(&t, &tm);
+#endif
+
+        char buf[32];
+
+        std::snprintf(buf, sizeof(buf), "%04d-%02d-%02d", tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday);
+
+        LogInternal(std::string("[") + buf + "] Logger initialized");
+    }
 }
 
 void CLogger::DisableLogs()
