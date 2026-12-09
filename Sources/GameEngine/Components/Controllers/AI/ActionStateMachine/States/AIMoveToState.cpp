@@ -5,6 +5,7 @@
 #include "AIStateBase.h"
 #include "GameEngine/Components/Controllers/AI/AIController.h"
 #include "GameEngine/Components/Controllers/AI/AIControllerContext.h"
+#include "GameEngine/Objects/GameObject.h"
 
 namespace GameEngine
 {
@@ -16,17 +17,18 @@ AIMoveToState::AIMoveToState(AIControllerContext& context)
 }
 void AIMoveToState::onEnter(const MoveToTarget& event)
 {
-    startMoveTo(event.target, event.moveType);
+    startMoveTo(event);
 }
 
 void AIMoveToState::update(const MoveToTarget& event)
 {
-    startMoveTo(event.target, event.moveType);
+    startMoveTo(event);
 }
 
 void AIMoveToState::update(float)
 {
-    if (updateNavigation() != AIStateBase::NavigationStatus::InProgress)
+    auto status = updateNavigation();
+    if (status == AIStateBase::NavigationStatus::Done)
     {
         context_.controller.pushEventToQueue(MoveToTargetComplete{});
     }

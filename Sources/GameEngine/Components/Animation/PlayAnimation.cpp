@@ -21,7 +21,6 @@ PlayAnimation::PlayAnimation(Context& context, const AnimationClipInfo& info, fl
 }
 bool PlayAnimation::update(float deltaTime)
 {
-    LOG_DEBUG << "deltaTime " << deltaTime;
     auto& currentPose = context_.currentPose;
     calculateCurrentAnimationPose(currentPose, playInfo_.clipInfo.clip, playInfo_.time);
 

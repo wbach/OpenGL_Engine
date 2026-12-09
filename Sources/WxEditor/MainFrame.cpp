@@ -2405,8 +2405,14 @@ void MainFrame::MenuDebugCalulatePath(wxCommandEvent&)
                 const auto& parent = (*iter)->GetParentGameObject();
                 gameObjectsView->SelectItemWhenGameObjectBecomeAvaiable(parent.GetId());
                 LookAtGameObject(parent.GetId());
-                (*iter)->pushEventToQueue(GameEngine::Components::MoveToTarget{
-                    .target = iter2->second->GetWorldTransform().GetPosition()});
+                LOG_DEBUG << (**iter).GetParentGameObject().GetName() << " => MoveToTarget : " << *iter2->second;
+                (*iter)->pushEventToQueue(GameEngine::Components::MoveToTarget{.target = iter2->second});
+
+            //     auto currentPath = canvas->GetScene().GetNavigationManager().CalculatePath(
+            // context_.gameObject,
+            // startPos,
+            // targetPosition
+        //);
             }
         }
     }

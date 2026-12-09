@@ -86,9 +86,9 @@ void ScoutProfessionComponent::ExecuteWork(const vec3& workLocation)
 
         GenerateNewPatrolTarget(spawnPosition.value_or(workLocation));
 
-        auto onFailure = [&](const vec3& targetPosition)
+        auto onFailure = [&]()
         {
-            LOG_WARN << "[" << thisObject_.GetName() << "] Can not reach target position: " << targetPosition;
+            LOG_WARN << "[" << thisObject_.GetName() << "] Can not reach currentPatrolTarget_: " << currentPatrolTarget_;
             Stop();
         };
         controller->pushEventToQueue(

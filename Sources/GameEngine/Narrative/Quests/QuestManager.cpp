@@ -112,7 +112,11 @@ void QuestManager::registerDefaultActions()
                 {
                     if (auto ai = go->GetComponent<Components::AIController>())
                     {
-                        ai->pushEventToQueue(Components::MoveToTarget{.target = target, .moveType = moveType});
+                        auto onFailure = [&, goName = gameObjectName, targetPos = target]()
+                        { LOG_WARN << "[" << goName << "] Can not reach target position: " << targetPos; };
+
+                        ai->pushEventToQueue(
+                            Components::MoveToTarget{.target = target, .moveType = moveType, .onFailure = onFailure});
                     }
                     else
                     {
@@ -161,8 +165,13 @@ void QuestManager::registerDefaultActions()
                         LOG_DEBUG << "GetGameObject " << targetObjectName;
                         if (auto trargetGo = scene->GetGameObject(targetObjectName))
                         {
-                            ai->pushEventToQueue(Components::MoveToTarget{.target = trargetGo->GetWorldTransform().GetPosition(),
-                                                                          .moveType = moveType});
+                            auto onFailure = [&, goName = gameObjectName, toGoName = targetObjectName]()
+                            {
+                                LOG_WARN << "[" << goName << "] Can not reach target : " << toGoName;
+                            };
+
+                            ai->pushEventToQueue(
+                                Components::MoveToTarget{.target = trargetGo, .moveType = moveType, .onFailure = onFailure});
                         }
                         else
                         {

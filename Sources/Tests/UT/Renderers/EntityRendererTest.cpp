@@ -3,7 +3,6 @@
 #include <GameEngine/Resources/Models/Model.h>
 #include <Types.h>
 #include <gtest/gtest.h>
-#include <unistd.h>
 
 #include <memory>
 #include <mutex>

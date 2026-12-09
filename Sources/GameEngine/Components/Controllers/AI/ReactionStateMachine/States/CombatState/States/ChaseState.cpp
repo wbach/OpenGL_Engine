@@ -134,7 +134,15 @@ void ChaseState::sendMoveToEventIfCharacterPosIsChanged()
 {
     if (not isSamePosition(target->GetWorldTransform().GetPosition(), lastPositionSend))
     {
-        combatStateContext.controller.pushEventToQueue(MoveToTarget{.target = target, .moveType = AIMoveType::RUN});
+        auto onFailure = [&, goName = combatStateContext.gameObject.GetName()]()
+        {
+            LOG_WARN << "[" << goName << "] Can not reach target, "
+                     << " resend TargetOutOfRange";
+            combatStateContext.controller.pushEventToQueue(TargetOutOfRange{.target = target});
+        };
+
+        combatStateContext.controller.pushEventToQueue(
+            MoveToTarget{.target = target, .moveType = AIMoveType::RUN, .onFailure = onFailure});
         lastPositionSend = target->GetWorldTransform().GetPosition();
     }
 }

@@ -16,7 +16,7 @@ void AIReturnState::onEnter()
 {
     LOG_DEBUG << "anchorPosition_ : " << context_.anchorPosition_;
 
-    startMoveTo(context_.anchorPosition_ + vec3(0, 0.05, 0), AIMoveType::WALK);
+    startMoveTo(MoveToTarget{.target = context_.anchorPosition_ + vec3(0, 0.05, 0), .moveType = AIMoveType::WALK});
 }
 void AIReturnState::update(float)
 {

@@ -279,7 +279,6 @@ void NavigationManager::UpdateDynamicObjects()
 
             dynamicSnapshot.push_back({id, *info.capturedPosition, *info.capturedBoundingBox, info.lastPosition});
         }
-        LOG_DEBUG << "UpdateDynamicObjects dynamicObjects: " << dynamicObjects.size();
     }
 
     for (const auto& info : dynamicSnapshot)

@@ -22,7 +22,8 @@ struct MoveToTarget
 {
     AIMoveTarget target;
     AIMoveType moveType{AIMoveType::RUN};
-    std::function<void(const vec3&)> onFailure;
+
+    std::function<void()> onFailure;
 };
 
 struct MoveToTargetComplete

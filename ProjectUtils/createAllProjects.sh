@@ -58,5 +58,5 @@ echo "Generate VisualStudio Core project"
 echo "Generate VisualStudio UtilsNetwork project"
 ./prepareProject.sh UtilsNetwork $utilsNetworkId StaticLibrary Core > ../Sources/UtilsNetwork/UtilsNetwork.vcxproj
 
-# echo "Generate VisualStudio Tests project"
-# ./prepareProject.sh Tests $TestsId Application GameEngine Input DirectXApi OpenGLApi GraphicsApi Core UtilsNetwork Common > ../Sources/Tests/Tests.vcxproj
+echo "Generate VisualStudio Tests project"
+./prepareProject.sh Tests $TestsId Application GameEngine Input DirectXApi OpenGLApi GraphicsApi Core UtilsNetwork Common > ../Sources/Tests/Tests.vcxproj

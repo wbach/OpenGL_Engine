@@ -35,7 +35,15 @@ void PanicState::onEnter()
         if (not currentPath.empty())
         {
             LOG_DEBUG << "Panic escape path found after " << attempt + 1 << " attempts. Target : " << *targetPosition;
-            reactionStateContext.controller.pushEventToQueue(MoveToTarget{.target = *targetPosition, .moveType = AIMoveType::SPRINT});
+
+            auto onFailure = [&, goName = reactionStateContext.gameObject.GetName(), pos = targetPosition]()
+            {
+                LOG_WARN << "[" << goName << "] Can not reach target position: " << pos << " resend PanicEvent";
+                reactionStateContext.controller.pushEventToQueue(PanicEvent{});
+            };
+
+            reactionStateContext.controller.pushEventToQueue(
+                MoveToTarget{.target = *targetPosition, .moveType = AIMoveType::SPRINT, .onFailure = onFailure});
             return;
         }
     }
@@ -59,5 +67,9 @@ void PanicState::update(float)
     }
 }
 
+void PanicState::update(const PanicEvent&)
+{
+    onEnter();
+}
 }  // namespace Components
 }  // namespace GameEngine

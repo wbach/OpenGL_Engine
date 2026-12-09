@@ -27,7 +27,8 @@ protected:
     };
 
     NavigationStatus updateNavigation();
-    void startMoveTo(const AIMoveTarget&, AIMoveType);
+    void startMoveTo(const MoveToTarget&);
+    vec3 calculateMovementDirection(const vec3&) const;
 
 protected:
     AIControllerContext& context_;
