@@ -61,7 +61,7 @@ private:
 private:
     struct Impl;
     std::unique_ptr<Impl> impl;
-    float meleAttackFovDegrees{5.f};
+    float meleAttackFovDegrees{30.f};
     float meleAttackDistance{1.f};
     std::optional<float> rangeAttackDistance{std::nullopt};
 

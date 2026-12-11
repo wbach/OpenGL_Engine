@@ -31,6 +31,7 @@ public:
 private:
     void sendAttackEventToController();
     bool isFacingTarget(const GameObject&) const;
+    bool isTargetTooHighOrLow(const GameObject&) const;
 
 private:
     CombatStateContext& combatStateContext;

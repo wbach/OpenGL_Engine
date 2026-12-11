@@ -21,6 +21,9 @@ namespace Components
 {
 namespace
 {
+constexpr float FirstAttackThresholdPercentage = 0.75f;
+constexpr float SecondAttackThresholdPercentage = 0.95f;
+
 bool isSamePosition(const glm::vec3& pos, const std::optional<glm::vec3>& optPos, float epsilon = 0.001f)
 {
     if (not optPos.has_value())
@@ -39,6 +42,10 @@ ChaseState::ChaseState(CombatStateContext& combatStateContext)
 
 void ChaseState::onEnter()
 {
+    recoveryAttempts   = 0;
+    stuckTimer         = 0.f;
+    progressCheckTimer = 0.f;
+    lastPositionSend.reset();
 }
 
 void ChaseState::onEnter(const TargetOutOfRange& event)
@@ -46,6 +53,9 @@ void ChaseState::onEnter(const TargetOutOfRange& event)
     LOG_DEBUG << "ChaseState: TargetOutOfRange event received. Target: " << (event.target ? event.target->GetName() : "null");
 
     target = event.target;
+
+    if (target)
+        resetProgressTracking(calculateDistance());
 }
 
 void ChaseState::update(float deltaTime)
@@ -62,9 +72,15 @@ void ChaseState::update(float deltaTime)
         return;
 
     const auto distance = calculateDistance();
+    LOG_DEBUG << "[" << combatStateContext.gameObject.GetName() << "] Distance : " << distance;
+
     if (isTargetEscape(distance))
         return;
-    if (isTargetInAttackRange(distance))
+
+    if (isTargetInAttackRange(distance, FirstAttackThresholdPercentage))
+        return;
+
+    if (updateProgressTracking(deltaTime, distance))
         return;
 
     sendMoveToEventIfCharacterPosIsChanged();
@@ -106,9 +122,9 @@ bool ChaseState::isTargetEscape(float distance) const
     }
     return false;
 }
-bool ChaseState::isTargetInAttackRange(float distance) const
+bool ChaseState::isTargetInAttackRange(float distance, float percentage) const
 {
-    const auto attackRange      = combatStateContext.controller.getMeleAttackRadius() * 0.75f;
+    const auto attackRange      = combatStateContext.controller.getMeleAttackRadius() * percentage;
     const auto stoppingDistance = GetStoppingDistance();
     const auto stoppingRange    = attackRange + stoppingDistance;
 
@@ -134,17 +150,83 @@ void ChaseState::sendMoveToEventIfCharacterPosIsChanged()
 {
     if (not isSamePosition(target->GetWorldTransform().GetPosition(), lastPositionSend))
     {
-        auto onFailure = [&, goName = combatStateContext.gameObject.GetName()]()
-        {
-            LOG_WARN << "[" << goName << "] Can not reach target, "
-                     << " resend TargetOutOfRange";
-            combatStateContext.controller.pushEventToQueue(TargetOutOfRange{.target = target});
-        };
-
-        combatStateContext.controller.pushEventToQueue(
-            MoveToTarget{.target = target, .moveType = AIMoveType::RUN, .onFailure = onFailure});
-        lastPositionSend = target->GetWorldTransform().GetPosition();
+        sendMoveToEvent();
     }
+    else
+    {
+        LOG_DEBUG << "[" << combatStateContext.gameObject.GetName()
+                  << ", target pos not change, target name: " << target->GetName();
+    }
+}
+bool ChaseState::updateProgressTracking(float deltaTime, float distance)
+{
+    progressCheckTimer += deltaTime;
+
+    if (progressCheckTimer < ProgressCheckInterval)
+        return false;
+
+    progressCheckTimer = 0.f;
+
+    const auto progress = lastDistance - distance;
+    if (progress >= MinimumProgress)
+    {
+        stuckTimer       = 0.f;
+        recoveryAttempts = 0;
+    }
+    else
+    {
+        stuckTimer += ProgressCheckInterval;
+    }
+
+    lastDistance = distance;
+
+    if (stuckTimer >= StuckTimeout)
+    {
+        handleStuck();
+        return true;
+    }
+
+    return false;
+}
+void ChaseState::handleStuck()
+{
+    stuckTimer = 0.f;
+    LOG_WARN << "[" << combatStateContext.gameObject.GetName()
+             << "] ChaseState: Stuck while chasing target: " << target->GetName();
+
+    const auto distance = calculateDistance();
+    if (isTargetInAttackRange(distance, SecondAttackThresholdPercentage))
+        return;
+
+    if (recoveryAttempts >= MaxRecoveryAttempts)
+    {
+        LOG_WARN << "[" << combatStateContext.gameObject.GetName()
+                 << "] ChaseState: Max recovery attempts reached. Abandoning target.";
+        combatStateContext.controller.pushEventToQueue(TargetLost{});
+        return;
+    }
+    ++recoveryAttempts;
+
+    resetProgressTracking(distance);
+    sendMoveToEvent();
+}
+void ChaseState::sendMoveToEvent()
+{
+    auto onFailure = [controller = &combatStateContext.controller, goName = combatStateContext.gameObject.GetName(), targetPtr = target]()
+    {
+        LOG_WARN << "[" << goName << "] Cannot reach target, resend TargetOutOfRange";
+        controller->pushEventToQueue(TargetOutOfRange{.target = targetPtr});
+    };
+
+    combatStateContext.controller.pushEventToQueue(
+        MoveToTarget{.target = target, .moveType = AIMoveType::RUN, .onFailure = onFailure});
+    lastPositionSend = target->GetWorldTransform().GetPosition();
+}
+void ChaseState::resetProgressTracking(float distance)
+{
+    stuckTimer         = 0.f;
+    progressCheckTimer = 0.f;
+    lastDistance       = distance;
 }
 }  // namespace Components
 }  // namespace GameEngine

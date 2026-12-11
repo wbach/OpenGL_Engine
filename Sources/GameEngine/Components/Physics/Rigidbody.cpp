@@ -527,5 +527,12 @@ float Rigidbody::CalculateStoppingDistance() const
 
     return componentContext_.physicsApi_.CalculateStoppingDistance(*rigidBodyId_);
 }
+std::optional<BoundingBox> Rigidbody::getBoundingBox() const
+{
+    if (not rigidBodyId_)
+        return std::nullopt;
+
+    return componentContext_.physicsApi_.getBoundingBox(*rigidBodyId_);
+}
 }  // namespace Components
 }  // namespace GameEngine
