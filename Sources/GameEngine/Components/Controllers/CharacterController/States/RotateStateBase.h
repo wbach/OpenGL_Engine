@@ -57,6 +57,12 @@ public:
     void updateAnimationClipNames(const RotateAnimationClips&);
     const RotateAnimationClips& getCurrentAnimationClips() const;
 
+private:
+    void updateFreeRotation(float);
+    void updateRotationToTarget(float);
+    void finishRotation();
+    bool startRotationToTarget(const RotateTargetEvent&);
+
 protected:
     FsmContext& context_;
     std::optional<std::string> jointGroupName_;

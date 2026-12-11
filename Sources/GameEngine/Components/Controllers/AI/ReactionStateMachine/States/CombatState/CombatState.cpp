@@ -23,6 +23,12 @@ CombatState::CombatState(ReactionStateContext& context)
 }
 CombatState::~CombatState()
 {
+    if (not combatStateContext)
+        return;
+
+    LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "]";
+    combatStateMachine.reset();
+    LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] Done";
 }
 void CombatState::onEnter()
 {
@@ -63,8 +69,15 @@ void CombatState::update(float dt)
 {
     LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] "
               << "CombatState::update";
+
     if (combatStateMachine)
+    {
         std::visit([&](auto statePtr) { statePtr->update(dt); }, combatStateMachine->currentState);
+    }
+    else
+    {
+        LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] State Machinte not ready!";
+    }
 }
 void CombatState::onLeave(const TargetLost&)
 {
@@ -84,6 +97,12 @@ void CombatState::onLeave()
 }
 void CombatState::onEnter(GameObject& target)
 {
+    if (not combatStateMachine)
+    {
+        LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] State Machinte not ready!";
+        return;
+    }
+
     LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] "
               << "onEnter";
     const auto currentPos = reactionStateContext.gameObject.GetWorldTransform().GetPosition();
@@ -119,6 +138,12 @@ void CombatState::onEnter(GameObject& target)
 }
 void CombatState::update(const CombatStateEvent& combatStateEvent)
 {
+    if (not combatStateMachine)
+    {
+        LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] State Machinte not ready!";
+        return;
+    }
+
     auto passEventToMachine = [&](const auto& event)
     {
         LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] " << Utils::GetTypeName(event);

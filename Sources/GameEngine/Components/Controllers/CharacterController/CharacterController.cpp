@@ -74,8 +74,8 @@ REGISTER_COMPONENT(CharacterController)
 
 CharacterController::CharacterController(ComponentContext& componentContext, GameObject& gameObject)
     : Component(componentContext, gameObject)
-    , upperBodyGroupName{"upperBody"}
-    , lowerBodyGroupName{"lowerBody"}
+    , upperBodyGroupName{""}
+    , lowerBodyGroupName{""}
     , equipTimeStamp{-1.0}
     , disarmTimeStamp{-1.0}
     , rigidbody_{nullptr}

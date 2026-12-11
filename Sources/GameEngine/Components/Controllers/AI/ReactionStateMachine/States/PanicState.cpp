@@ -34,7 +34,8 @@ void PanicState::onEnter()
 
         if (not currentPath.empty())
         {
-            LOG_DEBUG << "Panic escape path found after " << attempt + 1 << " attempts. Target : " << *targetPosition;
+            LOG_DEBUG << "[" << reactionStateContext.gameObject.GetName() << "] Panic escape path found after " << attempt + 1
+                      << " attempts. Target : " << *targetPosition;
 
             auto onFailure = [&, goName = reactionStateContext.gameObject.GetName(), pos = targetPosition]()
             {
@@ -49,7 +50,7 @@ void PanicState::onEnter()
     }
 
     targetPosition.reset();
-    LOG_DEBUG << "Panic: unable to find escape path";
+    LOG_DEBUG << "[" << reactionStateContext.gameObject.GetName() << "] Panic: unable to find escape path";
 }
 void PanicState::update(float)
 {
@@ -58,10 +59,10 @@ void PanicState::update(float)
         const auto& currentPosition = reactionStateContext.gameObject.GetWorldTransform().GetPosition();
         auto distance               = glm::distance(currentPosition, *targetPosition);
 
-        LOG_DEBUG << "Distance to target: " << distance;
+        LOG_DEBUG << "[" << reactionStateContext.gameObject.GetName() << "] Distance to target: " << distance;
         if (distance < 1.0f)
         {
-            LOG_DEBUG << "Target reached. Sending ThreatCleared";
+            LOG_DEBUG << "[" << reactionStateContext.gameObject.GetName() << "] Target reached. Sending ThreatCleared";
             reactionStateContext.controller.pushEventToQueue(ThreatCleared{});
         }
     }

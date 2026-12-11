@@ -13,6 +13,7 @@ const float DEFAULT_ANIMATION_TRANSITION_TIME{0.125f};
 
 struct Context
 {
+    std::string owner;
     Pose& currentPose;
     StateMachine& machine;
     const JointGroupsIds& jointGroups;

@@ -238,13 +238,18 @@ void Scene::PostUpdate()
 void Scene::Start()
 {
     LOG_DEBUG << "Start";
+    if (navigationManager)
+    {
+        navigationManager->Update();
+    }
+
+    StartNavigationThread();
     start_.store(true);
     componentController_.OnStart();
 
     if (physicsApi_)
         physicsApi_->EnableSimulation();
 
-    StartNavigationThread();
     SendEngineEvent(SceneStartedEvent{});
     LOG_DEBUG << "Started";
 }
@@ -266,7 +271,7 @@ void Scene::StartNavigationThread()
     }
 
     constexpr uint32 navigationUpdateFps = 10;
-    auto id = threadSync_->Subscribe(
+    auto id                              = threadSync_->Subscribe(
         [this](const Core::Time::Delta&)
         {
             if (navigationManager)

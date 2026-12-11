@@ -139,6 +139,14 @@ TEST_F(CharacterControllerTests, DisarmedAttackAndRotateState_EndRotationEvent)
     triggerAndExpect<GameEngine::EndRotationEvent>({disarmedAttackClip1->clipsSequence.front()});
 }
 
+TEST_F(CharacterControllerTests, DisarmedAttackAndRotateState_EndRotationEvent_SingleAttackEvent)
+{
+    sut_.animationClipsNames_.disarmed.posture.stand.rotate.left = "";
+    sut_.Reload();
+    prepareState(*this);
+    triggerAndExpect<GameEngine::EndRotationEvent>({disarmedAttackClip1->clipsSequence.front()});
+}
+
 TEST_F(CharacterControllerTests, DisarmedAttackAndRotateState_RotateLeftEvent)
 {
     prepareState(*this);

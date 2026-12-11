@@ -57,7 +57,7 @@ Animator::Animator(ComponentContext& componentContext, GameObject& gameObject)
     : Component(componentContext, gameObject)
     , montionJointName("")
     , masterSkeletonData(componentContext_.graphicsApi_, componentContext_.gpuResourceLoader_)
-    , machine_(pose, jointGroupsIds_)
+    , machine_(gameObject.GetName(), pose, jointGroupsIds_)
     , montionJoint_{nullptr}
 {
 }

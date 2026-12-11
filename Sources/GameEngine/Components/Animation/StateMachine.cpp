@@ -15,8 +15,8 @@ namespace GameEngine
 {
 namespace Components
 {
-StateMachine::StateMachine(Pose& pose, const JointGroupsIds& jointGroups)
-    : context_{std::make_unique<Context>(pose, *this, jointGroups)}
+StateMachine::StateMachine(const std::string& owner, Pose& pose, const JointGroupsIds& jointGroups)
+    : context_{std::make_unique<Context>(owner, pose, *this, jointGroups)}
 {
     currentState_ = std::make_unique<EmptyState>(*context_);
 }
@@ -52,7 +52,8 @@ void StateMachine::handle(const IncomingEvent& event)
     {
         std::visit(visitor{[&](const auto& event)
                            {
-                               LOG_DEBUG << Utils::GetTypeName(event);
+                               LOG_DEBUG << "[" << context_->owner << "] handle event: " << Utils::GetTypeName(event)
+                                         << ", Current animation name: " << currentState_->getCurrentAnimation();
                                currentState_->handle(event);
                            }},
                    event);
@@ -63,8 +64,10 @@ void StateMachine::LogTransition(const std::string& stateName)
 {
     auto previousAnims = tmpTransitionState_->getCurrentAnimation();
     auto nextAnims     = currentState_->getCurrentAnimation();
-    LOG_DEBUG << "Animation state transition : " << stateName << ", Prev anims: " << Utils::MergeString(previousAnims, " ")
-              << " New anims: " << Utils::MergeString(nextAnims, " ");
+
+    LOG_DEBUG << "[" << context_->owner << "] Animation state transition. New state name:  " << stateName << "\n"
+              << ", Prev anims: " << Utils::MergeString(previousAnims, " ") << "\n"
+              << " New anims: " << Utils::MergeString(nextAnims, " ") << "\n";
 }
 void StateMachine::postNotification(std::function<void()> callback)
 {

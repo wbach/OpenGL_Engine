@@ -12,6 +12,7 @@ namespace Components
 EmptyState::EmptyState(Context &context)
     : AnimationStateBase{context}
 {
+    LOG_DEBUG << "[" << context.owner << "] Enter to EmptyState";
 }
 bool EmptyState::update(float)
 {
@@ -23,7 +24,7 @@ void EmptyState::handle(const ChangeAnimationEvent &event)
 }
 void EmptyState::handle(const StopAnimationEvent &)
 {
-    LOG_DEBUG << "EmptyState StopAnimationEvent?";
+    LOG_WARN << "[" << context_.owner << "] StopAnimationEvent on EmptyState?";
 }
 
 std::vector<std::string> EmptyState::getCurrentAnimation() const

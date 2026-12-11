@@ -30,7 +30,7 @@ struct StateMachine
 {
     using IncomingEvent = std::variant<ChangeAnimationEvent, StopAnimationEvent>;
 
-    StateMachine(Pose&, const JointGroupsIds&);
+    StateMachine(const std::string&, Pose&, const JointGroupsIds&);
     ~StateMachine();
 
     void Reset();
@@ -46,9 +46,9 @@ struct StateMachine
         tmpTransitionState_ = std::move(currentState_);
         currentState_       = std::make_unique<State>(std::forward<Args>(args)...);
 
-#ifdef NOREALTIME_LOG_ENABLED
+//#ifdef NOREALTIME_LOG_ENABLED
         LogTransition(typeName<State>());
-#endif
+//#endif
     }
 
     void postNotification(std::function<void()>);

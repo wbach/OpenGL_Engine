@@ -1,9 +1,11 @@
 #pragma once
+#include <TransactionId.h>
 #include <Types.h>
 
 #include <variant>
 
 #include "PlayStateType.h"
+
 
 namespace GameEngine
 {
@@ -50,9 +52,11 @@ struct RotateRightEvent
 struct RotateTargetEvent
 {
     Quaternion target;
+    TransactionId transactionId{0};
 };
 struct EndRotationEvent
 {
+    TransactionId transactionId{0};
 };
 struct JumpEvent
 {

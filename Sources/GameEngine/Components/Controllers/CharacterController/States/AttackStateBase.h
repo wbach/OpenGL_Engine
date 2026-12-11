@@ -44,6 +44,7 @@ public:
 
 protected:
     void startPlayCurrentAnimation();
+    void stopAnimationOnNotRelatedGroup();
     const std::optional<std::pair<std::string_view, PlayStateType>> getCurrentAnimation() const;
 
 protected:

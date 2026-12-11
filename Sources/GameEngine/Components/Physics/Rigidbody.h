@@ -85,6 +85,7 @@ public:
     common::Transform GetTransform() const;
 
     const std::optional<uint32>& GetId() const;
+    std::optional<BoundingBox> getBoundingBox() const;
 
     void Activate() override;
     void Deactivate() override;
