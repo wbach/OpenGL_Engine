@@ -108,6 +108,8 @@ void IdleState::onEnter(const EndDialog& event)
     sendEventToCharactercontroller(event.playerGameObject, EndDialogEvent{});
     sendEventToCharactercontroller(event.component.GetParentGameObject(), EndDialogEvent{});
     dialogContext.addEngineEvent(SetGameStateFlag{.flag = event.component.GetName() + "_end", .value = 1});
+    dialogContext.currentObject    = nullptr;
+    dialogContext.currentComponent = nullptr;
 }
 
 void IdleState::onLeave(const StartRequested& event)

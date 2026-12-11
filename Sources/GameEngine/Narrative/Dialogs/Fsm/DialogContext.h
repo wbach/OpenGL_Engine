@@ -60,6 +60,9 @@ struct DialogContext
     GUI::VerticalLayout* optionsLayout{nullptr};
 
     TreeNode optionsButtonTemplate;
+
+    GameObject* currentObject{nullptr};
+    Components::DialogueComponent* currentComponent{nullptr};
 };
 void setAnimation(GameObject&, StartDialogEvent::Role);
 }  // namespace GameEngine

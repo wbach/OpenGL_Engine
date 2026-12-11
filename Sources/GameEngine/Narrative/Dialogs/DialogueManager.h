@@ -44,6 +44,7 @@ public:
                     GameState&, ITweenManager&, std::function<void(EngineEvent)>);
 
     void startDialogue(GameObject&, Components::DialogueComponent&);
+    void stopDialogue();
     bool isActive() const;
     void processEvents();
     void handleEvent(const DialogEvent&);

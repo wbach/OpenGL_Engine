@@ -59,6 +59,9 @@ void DialogueManager::startDialogue(GameObject& gameObject, Components::Dialogue
 
     LOG_DEBUG << "StartRequested";
     dialogFsm.handle(StartRequested{.playerGameObject = gameObject, .component = component});
+
+    dialogContext.currentObject    = &gameObject;
+    dialogContext.currentComponent = &component;
 }
 bool DialogueManager::isActive() const
 {
@@ -82,5 +85,12 @@ void DialogueManager::handleEvent(const DialogEvent& event)
 {
     auto passEventToMachine = [&](const auto& event) { dialogFsm.handle(event); };
     std::visit(passEventToMachine, event);
+}
+void DialogueManager::stopDialogue()
+{
+    if (dialogContext.currentObject and dialogContext.currentComponent)
+    {
+        handleEvent(EndDialog{.playerGameObject = *dialogContext.currentObject, .component = *dialogContext.currentComponent});
+    }
 }
 }  // namespace GameEngine

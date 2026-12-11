@@ -8,6 +8,7 @@
 #include "AnimationClipNames.h"
 #include "CharacterControllerFsm.h"
 #include "FsmContext.h"
+#include "GameEngine//Scene/Scene.hpp"
 #include "GameEngine/Components/Animation/Animator.h"
 #include "GameEngine/Components/CommonReadDef.h"
 #include "GameEngine/Components/ComponentController.h"
@@ -274,7 +275,7 @@ void CharacterController::OnStart()
             DrawArrowCrouchRotateState(context),
             DrawArrowCrouchWalkAndRotateState(context),
             FallingState(context),
-            DialogState(context),
+            DialogState(context, *componentContext_.scene_.GetDialogueManager()),
             HurtState(context),
             DeathState(context));
         // clang-format on
