@@ -47,30 +47,30 @@ void AttackStateBase::onEnter(const AttackEvent&)
 void AttackStateBase::onEnter(const EndForwardMoveEvent&)
 {
     attackStatesContext.nextMoveState = AttackStatesContext::NextMoveState::idle;
-    context_.animator.StopAnimation(context_.lowerBodyGroupName);
+    stopAnimationOnNotRelatedGroup();
 }
 
 void AttackStateBase::onEnter(const EndBackwardMoveEvent&)
 {
     attackStatesContext.nextMoveState = AttackStatesContext::NextMoveState::idle;
-    context_.animator.StopAnimation(context_.lowerBodyGroupName);
+    stopAnimationOnNotRelatedGroup();
 }
 
 void AttackStateBase::onEnter(const EndMoveLeftEvent&)
 {
     attackStatesContext.nextMoveState = AttackStatesContext::NextMoveState::idle;
-    context_.animator.StopAnimation(context_.lowerBodyGroupName);
+    stopAnimationOnNotRelatedGroup();
 }
 
 void AttackStateBase::onEnter(const EndMoveRightEvent&)
 {
     attackStatesContext.nextMoveState = AttackStatesContext::NextMoveState::idle;
-    context_.animator.StopAnimation(context_.lowerBodyGroupName);
+    stopAnimationOnNotRelatedGroup();
 }
 
 void AttackStateBase::onEnter(const EndRotationEvent&)
 {
-    context_.animator.StopAnimation(context_.lowerBodyGroupName);
+    stopAnimationOnNotRelatedGroup();
 }
 
 void AttackStateBase::onEnter(const ChangeAnimEvent& event)
@@ -86,14 +86,36 @@ void AttackStateBase::update(const AttackEvent&)
 void AttackStateBase::update(const ChangeAnimEvent& event)
 {
     LOG_DEBUG << event.name;
+
     context_.animator.ChangeAnimation(event.name, Animator::AnimationChangeType::smooth, PlayDirection::forward, jointGroupName);
 
-    attackStatesContext.animationSubId = context_.animator.SubscribeForAnimationFrame(
-        event.name, [&context = context_]() { context.characterController.pushEventToQueue(AnimationPlayEndEvent{}); });
+    attackStatesContext.animationSubId =
+        context_.animator.SubscribeForAnimationFrame(event.name,
+                                                     [&context = context_]()
+                                                     {
+                                                         context.attackStatesContext.attackTimer.reset();
+                                                         context.characterController.pushEventToQueue(AnimationPlayEndEvent{});
+                                                     });
+
+    if (auto clipInfo = context_.animator.getAnimationClipInfo(event.name))
+    {
+        attackStatesContext.attackTimer = clipInfo->clip.GetLength() * 2.1f;
+    }
 }
 
-void AttackStateBase::update(float)
+void AttackStateBase::update(float deltaTime)
 {
+    if (attackStatesContext.attackTimer)
+    {
+        if (attackStatesContext.attackTimer.value() < 0)
+        {
+            LOG_DEBUG << "AnimationPlayEndEvent timeout trigger EndAttackEvent";
+            context_.characterController.pushEventToQueue(EndAttackEvent{});
+            return;
+        }
+
+        attackStatesContext.attackTimer = attackStatesContext.attackTimer.value() - deltaTime;
+    }
 }
 
 void AttackStateBase::onLeave(const EndAttackEvent&)
@@ -119,6 +141,7 @@ void AttackStateBase::onLeave(const EndAttackEvent&)
     attackStatesContext.pendingAttacksCount = 0;
     attackStatesContext.currentAnimation    = 0;
     attackStatesContext.currentSequenceClip = 0;
+    attackStatesContext.attackTimer.reset();
 }
 bool AttackStateBase::entryCondition() const
 {
@@ -215,6 +238,11 @@ void AttackStateBase::startPlayCurrentAnimation()
     {
         LOG_WARN << "Co active clip";
     }
+}
+void AttackStateBase::stopAnimationOnNotRelatedGroup()
+{
+    if (not context_.lowerBodyGroupName.empty())
+        context_.animator.StopAnimation(context_.lowerBodyGroupName);
 }
 }  // namespace Components
 }  // namespace GameEngine

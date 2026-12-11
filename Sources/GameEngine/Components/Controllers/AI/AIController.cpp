@@ -32,6 +32,12 @@ namespace GameEngine
 {
 namespace Components
 {
+namespace
+{
+const char* const CSTR_MELE_ATTACK_FOV_DEGREES = "meleAttackFovDegrees";
+const char* const CSTR_MELE_ATTACK_DISTANCE    = "meleAttackDistance";
+const char* const CSTR_RANGE_ATTACK_DISTANCE   = "rangeAttackDistance";
+}  // namespace
 
 REGISTER_COMPONENT(AIController)
 
@@ -45,6 +51,7 @@ AIController::~AIController()
 }
 void AIController::CleanUp()
 {
+    impl->CleanUp();
 }
 void AIController::ReqisterFunctions()
 {
@@ -54,6 +61,8 @@ void AIController::ReqisterFunctions()
 }
 void AIController::Reload()
 {
+    CleanUp();
+    Init();
 }
 void AIController::Init()
 {
@@ -93,10 +102,16 @@ void AIController::Init()
 }
 void AIController::read(const TreeNode& input)
 {
+    ::Read(input.getChild(CSTR_MELE_ATTACK_FOV_DEGREES), meleAttackFovDegrees);
+    ::Read(input.getChild(CSTR_MELE_ATTACK_DISTANCE), meleAttackDistance);
+    ::Read(input.getChild(CSTR_RANGE_ATTACK_DISTANCE), rangeAttackDistance);
 }
 
 void AIController::write(TreeNode& node) const
 {
+    ::write(node.addChild(CSTR_MELE_ATTACK_FOV_DEGREES), meleAttackFovDegrees);
+    ::write(node.addChild(CSTR_MELE_ATTACK_DISTANCE), meleAttackDistance);
+    ::write(node.addChild(CSTR_RANGE_ATTACK_DISTANCE), rangeAttackDistance);
 }
 void AIController::Update()
 {
@@ -190,15 +205,19 @@ const std::vector<vec3>& AIController::getCurrentPath() const
 };
 float AIController::getMeleAttackRadius() const
 {
-    return 1.0f;
+    return meleAttackDistance;
 }
 std::optional<float> AIController::getRangeAttackRadius() const
 {
-    return std::nullopt;
+    return rangeAttackDistance;
 }
 const AIController::Impl& AIController::getImpl() const
 {
     return *impl;
+}
+float AIController::getAttackFovDegrees() const
+{
+    return meleAttackFovDegrees;
 }
 }  // namespace Components
 }  // namespace GameEngine

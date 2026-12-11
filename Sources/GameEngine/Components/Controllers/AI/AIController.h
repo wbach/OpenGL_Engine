@@ -19,6 +19,13 @@ class ProfessionComponent;
 DECLARE_COMPONENT(AIController)
 {
 public:
+    // clang-format off
+    BEGIN_FIELDS()
+        FIELD_FLOAT(meleAttackFovDegrees)
+        FIELD_FLOAT(meleAttackDistance)
+    END_FIELDS()
+    // clang-format on
+
     using EventQueue = std::deque<AIEvent>;
 
     AIController(ComponentContext&, GameObject&);
@@ -41,6 +48,7 @@ public:
     const std::vector<vec3>& getCurrentPath() const;
     float getMeleAttackRadius() const;
     std::optional<float> getRangeAttackRadius() const;
+    float getAttackFovDegrees() const;
 
 private:
     void handleEvent(const AIEvent&);
@@ -53,6 +61,9 @@ private:
 private:
     struct Impl;
     std::unique_ptr<Impl> impl;
+    float meleAttackFovDegrees{5.f};
+    float meleAttackDistance{1.f};
+    std::optional<float> rangeAttackDistance{std::nullopt};
 
 public:
     const Impl& getImpl() const;

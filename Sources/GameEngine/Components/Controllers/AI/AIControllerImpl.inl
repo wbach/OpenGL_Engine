@@ -25,6 +25,8 @@ struct AIController::Impl
     {
         actionStateMachine_.reset();
         intentStateMachine_.reset();
+        controllerContext_.reset();
+        intentContext_.reset();
     }
 };
 }  // namespace Components

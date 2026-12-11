@@ -44,6 +44,7 @@ struct AttackStatesContext
     };
 
     NextMoveState nextMoveState{NextMoveState::idle};
+    std::optional<float> attackTimer;
 };
 
 struct FsmContext
@@ -119,6 +120,8 @@ struct FsmContext
     std::vector<CharacterControllerEvent> eventsQueue;
 
     bool isOnAir = false;
+
+    TransactionId rotationTransactionId{InvalidTransactionId};
 };
 }  // namespace Components
 }  // namespace GameEngine

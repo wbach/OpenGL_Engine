@@ -46,6 +46,8 @@ public:
     const vec3& GetOrigin() const;
 
 private:
+    std::vector<vec3> CalculatePathImpl(const vec3& startPos, const vec3& targetPos,
+                                        const IgnoredGameObjects& excludeIndices = {});
     struct SearchNodeState
     {
         uint32_t gCost{0};

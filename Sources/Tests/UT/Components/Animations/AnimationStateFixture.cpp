@@ -13,8 +13,8 @@ const std::string incominClipName{"incominClipName"};
 
 AnimationStateFixture::AnimationStateFixture()
     : jointGroups{{lowerJointGroupName, {0}}, {upperJointGroupName, {1}}}
-    , machine{currentPose, jointGroups}
-    , context{currentPose, machine, jointGroups}
+    , machine{"AnimationStateFixture", currentPose, jointGroups}
+    , context{"AnimationStateFixture", currentPose, machine, jointGroups}
     , animationClipInfo{createClip("DummyAnimationClipName")}
 {
 }

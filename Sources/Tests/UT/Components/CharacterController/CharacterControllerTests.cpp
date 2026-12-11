@@ -1,4 +1,8 @@
+
 #include "CharacterControllerTests.h"
+
+#include <algorithm>
+#include <sstream>
 
 #include <GameEngine/Components/Animation/JointPoseUpdater.h>
 #include <GameEngine/Physics/IPhysicsApi.h>
@@ -8,6 +12,41 @@
 #include "GameEngine/Components/Animation/PoseUpdater.h"
 #include "GameEngine/Components/Physics/SphereShape.h"
 #include "GameEngine/Components/Renderer/Entity/RendererComponent.hpp"
+
+namespace
+{
+std::string formatAnimations(const std::vector<std::string>& animations)
+{
+    std::ostringstream stream;
+    stream << "[";
+
+    for (std::size_t i = 0; i < animations.size(); ++i)
+    {
+        if (i > 0)
+            stream << ", ";
+
+        stream << animations[i];
+    }
+
+    stream << "]";
+    return stream.str();
+}
+
+std::string formatVec3(const vec3& value)
+{
+    std::ostringstream stream;
+    stream << "(" << value.x << ", " << value.y << ", " << value.z << ")";
+    return stream.str();
+}
+
+std::string formatQuaternion(const Quaternion& value)
+{
+    std::ostringstream stream;
+    stream << "(" << value.x << ", " << value.y << ", "
+           << value.z << ", " << value.w << ")";
+    return stream.str();
+}
+}  // namespace
 
 MATCHER_P(CollisionDetectionActionMatcher, action, "Action matcher for CollisionDetection")
 {
@@ -25,8 +64,9 @@ CharacterControllerTests::CharacterControllerTests()
     EXPECT_CALL(physicsApiMock_, CreateSphereColider(_, _, _)).WillOnce(Return(shapeId));
     EXPECT_CALL(physicsApiMock_, CreateRigidbody(shapeId, _, _, _, _, _)).WillOnce(Return(rigidbodyid));
 
-    EXPECT_CALL(physicsApiMock_,
-                setCollisionCallback(_, CollisionDetectionActionMatcher(GameEngine::Physics::CollisionDetection::Action::onExit)))
+    EXPECT_CALL(
+        physicsApiMock_,
+        setCollisionCallback(_, CollisionDetectionActionMatcher(GameEngine::Physics::CollisionDetection::Action::onExit)))
         .WillOnce(DoAll(SaveArg<1>(&groundExitSub.second), Return(groundExitSub.first)));
 
     EXPECT_CALL(
@@ -58,12 +98,14 @@ CharacterControllerTests::CharacterControllerTests()
     sut_.OnStart();
     gpuResourceLoader_.RuntimeGpuTasks();
 }
+
 CharacterControllerTests::~CharacterControllerTests()
 {
     // EXPECT_CALL(physicsApiMock_, RemoveShape(shapeId));
     // EXPECT_CALL(physicsApiMock_, RemoveRigidBody(rigidbodyid));
     LOG_DEBUG << "";
 }
+
 void CharacterControllerTests::SetUp()
 {
     EXPECT_CALL(inputManagerMock_, CalcualteMouseMove()).WillRepeatedly(Return(vec2i{0, 0}));
@@ -169,23 +211,21 @@ void CharacterControllerTests::initAnimations()
     clips.armed.dodge.backward = "ADB";
     clips.armed.dodge.left     = "ADL";
     clips.armed.dodge.right    = "ADR";
-    clips.armed.attack         = {
-                AttackAnimation{.clipsSequence = {AnimSequence{.clipNames = {"A1"}}}, .stateType = PlayStateType::idle},
-                AttackAnimation{.clipsSequence = {AnimSequence{.clipNames = {"A2"}}}, .stateType = PlayStateType::idle},
-                AttackAnimation{.clipsSequence = {AnimSequence{.clipNames = {"A3"}}}, .stateType = PlayStateType::idle}};
+
+    clips.armed.attack = {
+        AttackAnimation{.clipsSequence = {AnimSequence{.clipNames = {"A1"}}}, .stateType = PlayStateType::idle},
+        AttackAnimation{.clipsSequence = {AnimSequence{.clipNames = {"A2"}}}, .stateType = PlayStateType::idle},
+        AttackAnimation{.clipsSequence = {AnimSequence{.clipNames = {"A3"}}}, .stateType = PlayStateType::idle}};
 
     armedAttackClip1 = &clips.armed.attack[0];
     armedAttackClip2 = &clips.armed.attack[1];
     armedAttackClip3 = &clips.armed.attack[2];
 
     for (auto& clip : clips.equip.clipNames)
-    {
         addDummyClip(clip);
-    }
+
     for (auto& clip : clips.disarm.clipNames)
-    {
         addDummyClip(clip);
-    }
 
     addDummyClip(clips.aim.idle);
     addDummyClip(clips.aim.draw);
@@ -308,97 +348,159 @@ void CharacterControllerTests::createDummySkeleton()
     model_.setSkeletonRootJoint(std::move(rootJoint));
 }
 
-void CharacterControllerTests::addDummyClip(const std::string& name, AnimationClipInfo::PlayType playType, bool rootMontion)
+void CharacterControllerTests::addDummyClip(
+    const std::string& name,
+    AnimationClipInfo::PlayType playType,
+    bool rootMontion)
 {
     Animation::AnimationClip clip(name);
+
     for (int i = 0; i <= DUMMY_FRAMES; ++i)
     {
         clip.AddFrame(Animation::KeyFrame{{DUMMY_FRAME_TIME_DELTA * (float)i}, {{0, Animation::JointTransform{}}}});
     }
-    LOG_DEBUG << "addDummyClip : " << name << " Length : " << clip.GetLength();
+
+    LOG_DEBUG << "addDummyClip: " << name << " Length: " << clip.GetLength();
     animator_->AddAnimationClip(name, clip, playType, rootMontion);
 }
 
 void CharacterControllerTests::Update(float time)
 {
+    const auto stateBeforeUpdate = sut_.getCurrentStateName();
+
+    SCOPED_TRACE(
+        "CharacterController Update:"
+        "\nDelta time: " + std::to_string(time) +
+        "\nState before update: " + stateBeforeUpdate
+    );
+
     LOG_DEBUG << "Update deltaTime: " << time;
+    LOG_DEBUG << "State before update: " << stateBeforeUpdate;
+
     context_.time_.deltaTime = Core::Time::Sec(time);
-    LOG_DEBUG << "CallFunctions state: " << sut_.getCurrentStateName();
     componentController_.CallFunctions(FunctionType::Update);
-    LOG_DEBUG << "Update end";
+
+    LOG_DEBUG << "State after update: " << sut_.getCurrentStateName();
 }
 
 void CharacterControllerTests::expectAnyRotation()
 {
-    EXPECT_CALL(physicsApiMock_, SetRotation(rigidbodyid, Matcher<const Quaternion&>(_))).Times(AtLeast(1));
+    SCOPED_TRACE("Expected at least one SetRotation call.");
+
+    EXPECT_CALL(physicsApiMock_, SetRotation(rigidbodyid, Matcher<const Quaternion&>(_)))
+        .Times(AtLeast(1));
+
     rotationIsExpected = true;
 }
 
-void CharacterControllerTests::expectAnimsToBeSet(const std::vector<std::string>& names)
+void CharacterControllerTests::expectAnimsToBeSet(const std::vector<std::string>& expected)
 {
-    EXPECT_EQ(animator_->getCurrentAnimationName().size(), names.size());
+    const auto& actual = animator_->getCurrentAnimationName();
 
-    for (const auto& name : names)
-    {
-        LOG_DEBUG << "Expected : " << name;
-    }
+    auto sortedExpected = expected;
+    auto sortedActual   = actual;
 
-    if (animator_->getCurrentAnimationName().empty())
-    {
-        LOG_DEBUG << "Current : -";
-    }
-    for (const auto& name : animator_->getCurrentAnimationName())
-    {
-        LOG_DEBUG << "Current  : " << name;
-        auto iter = std::find(names.begin(), names.end(), name);
-        EXPECT_TRUE(iter != names.end());
-    }
+    std::sort(sortedExpected.begin(), sortedExpected.end());
+    std::sort(sortedActual.begin(), sortedActual.end());
+
+    EXPECT_EQ(sortedActual, sortedExpected)
+        << "\nExpected animations: " << formatAnimations(expected)
+        << "\nActual animations:   " << formatAnimations(actual);
 }
 
 void CharacterControllerTests::expectNoMove()
 {
+    SCOPED_TRACE("Expected no SetVelocityRigidbody calls.");
+
     EXPECT_CALL(physicsApiMock_, SetVelocityRigidbody(rigidbodyid, _)).Times(0);
 }
 
 void CharacterControllerTests::expectNoRotation()
 {
+    SCOPED_TRACE("Expected no SetRotation calls.");
+
     EXPECT_CALL(physicsApiMock_, SetRotation(rigidbodyid, Matcher<const Quaternion&>(_))).Times(0);
     rotationIsExpected = false;
 }
 
-void CharacterControllerTests::expectVelocity(const vec3& dir, const vec3& moveSpeed, const vec3& currentVelocity)
+void CharacterControllerTests::expectVelocity(
+    const vec3& dir,
+    const vec3& moveSpeed,
+    const vec3& currentVelocity)
 {
-    auto normalizedDir = glm::normalize(dir);
-    auto velocity      = normalizedDir * glm::length(moveSpeed * normalizedDir);
-    LOG_DEBUG << "Expected dir : " << dir;
-    LOG_DEBUG << "Expected speed : " << moveSpeed;
-    LOG_DEBUG << "Expected velocity : " << velocity;
-    EXPECT_CALL(physicsApiMock_, GetRotation(rigidbodyid)).WillRepeatedly(Return(Rotation().value_));
-    EXPECT_CALL(physicsApiMock_, GetVelocity(rigidbodyid)).WillRepeatedly(Return(currentVelocity));
+    const auto normalizedDir = glm::normalize(dir);
+    const auto velocity      = normalizedDir * glm::length(moveSpeed * normalizedDir);
+
+    SCOPED_TRACE(
+        "Velocity expectation:"
+        "\nDirection: " + formatVec3(dir) +
+        "\nMove speed: " + formatVec3(moveSpeed) +
+        "\nExpected velocity: " + formatVec3(velocity) +
+        "\nCurrent velocity: " + formatVec3(currentVelocity)
+    );
+
+    LOG_DEBUG << "Expected dir: " << dir;
+    LOG_DEBUG << "Expected speed: " << moveSpeed;
+    LOG_DEBUG << "Expected velocity: " << velocity;
+
+    EXPECT_CALL(physicsApiMock_, GetRotation(rigidbodyid))
+        .WillRepeatedly(Return(Rotation().value_));
+
+    EXPECT_CALL(physicsApiMock_, GetVelocity(rigidbodyid))
+        .WillRepeatedly(Return(currentVelocity));
+
     EXPECT_CALL(physicsApiMock_, SetVelocityRigidbody(rigidbodyid, velocity))
         .Times(AtLeast(1))
         .WillRepeatedly(SaveArg<1>(&lastSetVelocity));
+
     velocityIsExpected = true;
 }
 
 void CharacterControllerTests::expectForwardVelocity(float speed)
 {
-    LOG_DEBUG << "Expected speed : " << speed;
-    EXPECT_CALL(physicsApiMock_, GetRotation(rigidbodyid)).WillRepeatedly(Return(Rotation().value_));
-    EXPECT_CALL(physicsApiMock_, GetVelocity(rigidbodyid)).WillRepeatedly(Return(vec3(0)));
-    EXPECT_CALL(physicsApiMock_, SetVelocityRigidbody(rigidbodyid, vec3(0.0, 0.0, speed)))
+    const vec3 expectedVelocity{0.f, 0.f, speed};
+
+    SCOPED_TRACE(
+        "Forward velocity expectation:"
+        "\nExpected speed: " + std::to_string(speed) +
+        "\nExpected velocity: " + formatVec3(expectedVelocity)
+    );
+
+    LOG_DEBUG << "Expected speed: " << speed;
+
+    EXPECT_CALL(physicsApiMock_, GetRotation(rigidbodyid))
+        .WillRepeatedly(Return(Rotation().value_));
+
+    EXPECT_CALL(physicsApiMock_, GetVelocity(rigidbodyid))
+        .WillRepeatedly(Return(vec3(0)));
+
+    EXPECT_CALL(physicsApiMock_, SetVelocityRigidbody(rigidbodyid, expectedVelocity))
         .Times(AtLeast(1))
         .WillRepeatedly(SaveArg<1>(&lastSetVelocity));
+
     velocityIsExpected = true;
 }
 
 void CharacterControllerTests::expectLeftVelocity(float speed)
 {
-    EXPECT_CALL(physicsApiMock_, GetRotation(rigidbodyid)).WillRepeatedly(Return(Rotation().value_));
-    EXPECT_CALL(physicsApiMock_, GetVelocity(rigidbodyid)).WillRepeatedly(Return(vec3(0)));
-    EXPECT_CALL(physicsApiMock_, SetVelocityRigidbody(rigidbodyid, vec3(speed, 0.0, 0.0)))
+    const vec3 expectedVelocity{speed, 0.f, 0.f};
+
+    SCOPED_TRACE(
+        "Left velocity expectation:"
+        "\nExpected speed: " + std::to_string(speed) +
+        "\nExpected velocity: " + formatVec3(expectedVelocity)
+    );
+
+    EXPECT_CALL(physicsApiMock_, GetRotation(rigidbodyid))
+        .WillRepeatedly(Return(Rotation().value_));
+
+    EXPECT_CALL(physicsApiMock_, GetVelocity(rigidbodyid))
+        .WillRepeatedly(Return(vec3(0)));
+
+    EXPECT_CALL(physicsApiMock_, SetVelocityRigidbody(rigidbodyid, expectedVelocity))
         .Times(AtLeast(1))
         .WillRepeatedly(SaveArg<1>(&lastSetVelocity));
+
     velocityIsExpected = true;
 }
 
@@ -410,11 +512,25 @@ Rotation CharacterControllerTests::createRotaion(float rotateSpeed, float deltaT
 
 void CharacterControllerTests::expectRotatation(float deltaTime, float rotateSpeed)
 {
-    auto rotation = createRotaion(rotateSpeed, deltaTime);
+    const auto rotation = createRotaion(rotateSpeed, deltaTime);
 
-    LOG_ERROR << "Expected rotation : " << rotation.value_;
-    EXPECT_CALL(physicsApiMock_, GetRotation(rigidbodyid)).WillRepeatedly(Return(Rotation().value_));
-    EXPECT_CALL(physicsApiMock_, SetRotation(rigidbodyid, Matcher<const Quaternion&>(rotation.value_))).Times(AtLeast(1));
+    SCOPED_TRACE(
+        "Rotation expectation:"
+        "\nDelta time: " + std::to_string(deltaTime) +
+        "\nRotate speed: " + std::to_string(rotateSpeed) +
+        "\nExpected quaternion: " + formatQuaternion(rotation.value_)
+    );
+
+    LOG_DEBUG << "Expected rotation: " << rotation.value_;
+
+    EXPECT_CALL(physicsApiMock_, GetRotation(rigidbodyid))
+        .WillRepeatedly(Return(Rotation().value_));
+
+    EXPECT_CALL(
+        physicsApiMock_,
+        SetRotation(rigidbodyid, Matcher<const Quaternion&>(rotation.value_)))
+        .Times(AtLeast(1));
+
     rotationIsExpected = true;
 }
 
@@ -432,16 +548,34 @@ void CharacterControllerTests::expectRootboneRotation(const vec3& dir)
 {
     Update(DEFAULT_MOVING_CHANGE_DIR_SPEED);
 
-    auto currentBoneRotation  = glm::quat_cast(animator_->masterSkeletonData.skeleton.getRotation());
-    auto expectedBoneRotation = glm::angleAxis(glm::orientedAngle(VECTOR_FORWARD, glm::normalize(dir), VECTOR_UP), VECTOR_UP);
+    const auto currentBoneRotation =
+        glm::quat_cast(animator_->masterSkeletonData.skeleton.getRotation());
 
-    EXPECT_NEAR(currentBoneRotation.x, expectedBoneRotation.x, std::numeric_limits<float>::epsilon());
-    EXPECT_NEAR(currentBoneRotation.y, expectedBoneRotation.y, std::numeric_limits<float>::epsilon());
-    EXPECT_NEAR(currentBoneRotation.z, expectedBoneRotation.z, std::numeric_limits<float>::epsilon());
-    EXPECT_NEAR(currentBoneRotation.w, expectedBoneRotation.w, std::numeric_limits<float>::epsilon());
+    const auto expectedBoneRotation =
+        glm::angleAxis(
+            glm::orientedAngle(VECTOR_FORWARD, glm::normalize(dir), VECTOR_UP),
+            VECTOR_UP
+        );
 
-    LOG_DEBUG << "Expected bone rotation : " << expectedBoneRotation << ", eurler "
-              << Rotation(expectedBoneRotation).GetEulerDegrees().value;
-    LOG_DEBUG << "Current bone rotation : " << currentBoneRotation << ", eurler "
-              << Rotation(currentBoneRotation).GetEulerDegrees().value;
+    SCOPED_TRACE(
+        "Root bone rotation:"
+        "\nDirection: " + formatVec3(dir) +
+        "\nExpected quaternion: " + formatQuaternion(expectedBoneRotation) +
+        "\nActual quaternion: " + formatQuaternion(currentBoneRotation) +
+        "\nExpected Euler: " + formatVec3(Rotation(expectedBoneRotation).GetEulerDegrees().value) +
+        "\nActual Euler: " + formatVec3(Rotation(currentBoneRotation).GetEulerDegrees().value)
+    );
+
+    LOG_DEBUG << "Expected bone rotation: " << expectedBoneRotation
+              << ", Euler: " << Rotation(expectedBoneRotation).GetEulerDegrees().value;
+
+    LOG_DEBUG << "Current bone rotation: " << currentBoneRotation
+              << ", Euler: " << Rotation(currentBoneRotation).GetEulerDegrees().value;
+
+    constexpr auto epsilon = std::numeric_limits<float>::epsilon();
+
+    EXPECT_NEAR(currentBoneRotation.x, expectedBoneRotation.x, epsilon);
+    EXPECT_NEAR(currentBoneRotation.y, expectedBoneRotation.y, epsilon);
+    EXPECT_NEAR(currentBoneRotation.z, expectedBoneRotation.z, epsilon);
+    EXPECT_NEAR(currentBoneRotation.w, expectedBoneRotation.w, epsilon);
 }

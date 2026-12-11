@@ -14,6 +14,7 @@
 #include "GameEngine/Objects/GameObject.h"
 #include "GameEngine/Scene/Navigation/NavigationManager.h"
 
+
 namespace GameEngine
 {
 namespace Components
@@ -52,9 +53,9 @@ vec3 AIStateBase::calculateMovementDirection(const vec3& currentPos) const
     const auto& path = context_.currentPath;
 
     auto p1 = path[0];
-    p1.y = currentPos.y;
+    p1.y    = currentPos.y;
 
-    auto toP1 = p1 - currentPos;
+    auto toP1               = p1 - currentPos;
     const auto distanceToP1 = glm::length(toP1);
 
     auto direction = toP1;
@@ -62,28 +63,18 @@ vec3 AIStateBase::calculateMovementDirection(const vec3& currentPos) const
     if (path.size() > 1)
     {
         auto p2 = path[1];
-        p2.y = currentPos.y;
+        p2.y    = currentPos.y;
 
         auto toP2 = p2 - currentPos;
 
-        const auto t = glm::clamp(
-            1.0f - distanceToP1 / lookAheadDistance,
-            0.0f,
-            1.0f
-        );
+        const auto t = glm::clamp(1.0f - distanceToP1 / lookAheadDistance, 0.0f, 1.0f);
 
         const auto smoothT = smoothStep(t);
 
-        direction = glm::mix(
-            glm::normalize(toP1),
-            glm::normalize(toP2),
-            smoothT
-        );
+        direction = glm::mix(glm::normalize(toP1), glm::normalize(toP2), smoothT);
     }
 
-    return glm::length(direction) > directionEpsilon
-               ? glm::normalize(direction)
-               : vec3(0.0f);
+    return glm::length(direction) > directionEpsilon ? glm::normalize(direction) : vec3(0.0f);
 }
 
 AIStateBase::NavigationStatus AIStateBase::updateNavigation()
@@ -96,10 +87,7 @@ AIStateBase::NavigationStatus AIStateBase::updateNavigation()
     const auto currentPos   = context_.gameObject.GetWorldTransform().GetPosition();
     const auto nextWaypoint = context_.currentPath.front();
 
-    const auto toTarget = vec2(
-        nextWaypoint.x - currentPos.x,
-        nextWaypoint.z - currentPos.z
-    );
+    const auto toTarget = vec2(nextWaypoint.x - currentPos.x, nextWaypoint.z - currentPos.z);
 
     const auto distance = glm::length(toTarget);
 
@@ -120,10 +108,7 @@ AIStateBase::NavigationStatus AIStateBase::updateNavigation()
     if (glm::length(direction) > directionEpsilon)
     {
         auto targetRotation = Utils::calculateTargetRotation(direction);
-
-        context_.characterController.pushEventToQueue(
-            RotateTargetEvent{targetRotation}
-        );
+        context_.characterController.pushEventToQueue(RotateTargetEvent{targetRotation});
     }
 
     auto isMoving = context_.characterController.isCurrentStateTagged<MoveStateBase>();
@@ -184,26 +169,17 @@ void AIStateBase::startMoveTo(const MoveToTarget& event)
     auto& navManager     = context_.navigationManager;
     const auto& startPos = context_.gameObject.GetWorldTransform().GetPosition();
 
-    INavigationProvider::IgnoredGameObjects ignoredList = {
-        context_.gameObject.GetId()
-    };
+    INavigationProvider::IgnoredGameObjects ignoredList = {context_.gameObject.GetId()};
 
     vec3 targetPosition(startPos);
 
-    std::visit(
-        visitor{
-            [&](const vec3& position)
-            {
-                targetPosition = position;
-            },
-            [&](GameObject* target)
-            {
-                ignoredList.push_back(target->GetId());
-                targetPosition = target->GetWorldTransform().GetPosition();
-            }
-        },
-        event.target
-    );
+    std::visit(visitor{[&](const vec3& position) { targetPosition = position; },
+                       [&](GameObject* target)
+                       {
+                           ignoredList.push_back(target->GetId());
+                           targetPosition = target->GetWorldTransform().GetPosition();
+                       }},
+               event.target);
 
     if (context_.navigationManager.Raycast(startPos, targetPosition, ignoredList))
     {
@@ -211,18 +187,13 @@ void AIStateBase::startMoveTo(const MoveToTarget& event)
     }
     else
     {
-        context_.currentPath = navManager.CalculatePath(
-            context_.gameObject,
-            startPos,
-            targetPosition
-        );
+        context_.currentPath = navManager.CalculatePath(context_.gameObject, startPos, targetPosition);
     }
 
     if (context_.currentPath.empty())
     {
         LOG_WARN << context_.gameObject.GetName()
-                 << ": AIController, Could not find path to target! targetPosition : "
-                 << targetPosition;
+                 << ": AIController, Could not find path to target! targetPosition : " << targetPosition;
 
         if (event.onFailure)
         {

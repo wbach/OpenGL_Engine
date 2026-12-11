@@ -1,5 +1,6 @@
 #pragma once
 #include <Core/Fsm/Actions.h>
+#include <TransactionId.h>
 
 #include "../CombatStateContext.h"
 #include "../CombatStateEvents.h"
@@ -17,6 +18,7 @@ class AttackState
 {
 public:
     AttackState(CombatStateContext&);
+    ~AttackState();
 
     void onEnter();
     void onEnter(const TargetInMeleeRangeEvent&);
@@ -28,11 +30,13 @@ public:
 
 private:
     void sendAttackEventToController();
+    bool isFacingTarget(const GameObject&) const;
 
 private:
     CombatStateContext& combatStateContext;
     GameObject* target{nullptr};
-    IdType characterControllerEventSubId;
+    std::optional<IdType> characterControllerEventSubId;
+    std::optional<TransactionId> rotationTransactionId;
 };
 }  // namespace Components
 }  // namespace GameEngine

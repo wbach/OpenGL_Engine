@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cmath>
 #include <cstdint>
 #include <functional>
 #include <limits>
@@ -47,6 +48,12 @@ GridNavigation::GridNavigation(const vec3& orgin, int w, int h, float size)
 }
 std::vector<vec3> GridNavigation::CalculatePath(const vec3& startPos, const vec3& targetPos,
                                                 const std::vector<IdType>& excludeGameObjectIds)
+{
+    return SmoothPath(CalculatePathImpl(startPos, targetPos, excludeGameObjectIds), excludeGameObjectIds);
+}
+
+std::vector<vec3> GridNavigation::CalculatePathImpl(const vec3& startPos, const vec3& targetPos,
+                                                    const std::vector<IdType>& excludeGameObjectIds)
 {
     int startIdx  = GetIndexFromWorldPos(startPos);
     int targetIdx = GetIndexFromWorldPos(targetPos);
@@ -141,8 +148,8 @@ std::vector<vec3> GridNavigation::CalculatePath(const vec3& startPos, const vec3
     openHeapBuffer.clear();
     openHeapBuffer.push_back({startState.hCost, startState.hCost, startIdx});
 
-    int bestPartialIdx  = startIdx;
-    uint32_t minHCost   = startState.hCost;
+    int bestPartialIdx = startIdx;
+    uint32_t minHCost  = startState.hCost;
 
     constexpr std::array<std::pair<int, int>, 8> directions = {{
         {-1, 0},
@@ -154,8 +161,8 @@ std::vector<vec3> GridNavigation::CalculatePath(const vec3& startPos, const vec3
         {1, -1},
         {1, 1},
     }};
-    constexpr uint32_t diagonalCost = 141;
-    constexpr uint32_t straightCost = 100;
+    constexpr uint32_t diagonalCost                         = 141;
+    constexpr uint32_t straightCost                         = 100;
 
     while (not openHeapBuffer.empty())
     {
@@ -420,8 +427,8 @@ void GridNavigation::BakeTerrain(IdType gameObjectId, const TerrainHeightGetter&
     {
         for (int x = 0; x < width; ++x)
         {
-            int idx       = y * width + x;
-            vec3 worldPos = GetWorldPosFromIndex(x, y);
+            int idx             = y * width + x;
+            vec3 worldPos       = GetWorldPosFromIndex(x, y);
             sampledHeights[idx] = heightGetter.GetHeightofTerrain(worldPos.x, worldPos.z);
         }
     }
@@ -431,8 +438,8 @@ void GridNavigation::BakeTerrain(IdType gameObjectId, const TerrainHeightGetter&
     {
         for (int x = 0; x < width; ++x)
         {
-            int idx                = y * width + x;
-            const auto& h          = sampledHeights[idx];
+            int idx       = y * width + x;
+            const auto& h = sampledHeights[idx];
             if (h.has_value())
             {
                 nodes[idx].height = h.value();
@@ -475,23 +482,28 @@ std::vector<vec3> GridNavigation::SmoothPath(const std::vector<vec3>& path, cons
     if (path.size() < 3)
         return path;
 
+    LOG_DEBUG << "Input path size " << path.size();
+
     std::shared_lock lk(nodesMutex);
+
     std::vector<vec3> smoothedPath;
-    smoothedPath.push_back(path[0]);
+    smoothedPath.reserve(path.size());
+    smoothedPath.push_back(path.front());
 
     size_t currentIndex = 0;
+
     while (currentIndex < path.size() - 1)
     {
         size_t nextVisibleIndex = currentIndex + 1;
 
-        for (size_t i = currentIndex + 2; i < path.size(); ++i)
+        // Szukamy od końca, więc pierwszy znaleziony punkt jest
+        // najdalszym widocznym punktem. Nie zakładamy monotoniczności
+        // widoczności kolejnych punktów.
+        for (size_t i = path.size() - 1; i > currentIndex + 1; --i)
         {
             if (HasLineOfSightUnlocked(path[currentIndex], path[i], ignoredGameObjects))
             {
                 nextVisibleIndex = i;
-            }
-            else
-            {
                 break;
             }
         }
@@ -500,6 +512,7 @@ std::vector<vec3> GridNavigation::SmoothPath(const std::vector<vec3>& path, cons
         currentIndex = nextVisibleIndex;
     }
 
+    LOG_DEBUG << "Output path size " << smoothedPath.size();
     return smoothedPath;
 }
 bool GridNavigation::HasLineOfSight(const vec3& start, const vec3& end, const IgnoredGameObjects& ignoredGameObjects) const
@@ -507,34 +520,164 @@ bool GridNavigation::HasLineOfSight(const vec3& start, const vec3& end, const Ig
     std::shared_lock lk(nodesMutex);
     return HasLineOfSightUnlocked(start, end, ignoredGameObjects);
 }
-bool GridNavigation::HasLineOfSightUnlocked(const vec3& start, const vec3& end, const IgnoredGameObjects& ignoredGameObjects) const
+bool GridNavigation::HasLineOfSightUnlocked(const vec3& start, const vec3& end,
+                                            const IgnoredGameObjects& ignoredGameObjects) const
 {
-    float dist     = glm::distance(vec2(start.x, start.z), vec2(end.x, end.z));
-    float stepDist = cellSize * 0.3f;
-    int steps      = static_cast<int>(dist / stepDist);
-
-    vec3 direction = glm::normalize(end - start);
-
-    for (int i = 1; i < steps; ++i)
+    if (width <= 0 || height <= 0 || cellSize <= 0.0f || !std::isfinite(cellSize))
     {
-        vec3 checkPos = start + direction * (static_cast<float>(i) * stepDist);
-        int idx       = GetIndexFromWorldPos(checkPos);
+        return false;
+    }
 
-        if (idx == -1 or not nodes[idx].IsWalkable(ignoredGameObjects))
+    const double cell = static_cast<double>(cellSize);
+
+    const double startGridX = (static_cast<double>(start.x) - static_cast<double>(origin.x)) / cell;
+    const double startGridZ = (static_cast<double>(start.z) - static_cast<double>(origin.z)) / cell;
+    const double endGridX   = (static_cast<double>(end.x) - static_cast<double>(origin.x)) / cell;
+    const double endGridZ   = (static_cast<double>(end.z) - static_cast<double>(origin.z)) / cell;
+
+    if (!std::isfinite(startGridX) || !std::isfinite(startGridZ) || !std::isfinite(endGridX) || !std::isfinite(endGridZ))
+    {
+        return false;
+    }
+
+    // Punkt dokładnie na prawej/górnej granicy siatki leży już poza
+    // zakresem indeksów, zgodnie z GetIndexFromWorldPos().
+    if (startGridX < 0.0 || startGridX >= static_cast<double>(width) || startGridZ < 0.0 ||
+        startGridZ >= static_cast<double>(height) || endGridX < 0.0 || endGridX >= static_cast<double>(width) || endGridZ < 0.0 ||
+        endGridZ >= static_cast<double>(height))
+    {
+        return false;
+    }
+
+    int x = static_cast<int>(std::floor(startGridX));
+    int z = static_cast<int>(std::floor(startGridZ));
+
+    const int endX = static_cast<int>(std::floor(endGridX));
+    const int endZ = static_cast<int>(std::floor(endGridZ));
+
+    const double dx = endGridX - startGridX;
+    const double dz = endGridZ - startGridZ;
+
+    // Kierunek wyznaczamy z dokładnym znakiem przesunięcia.
+    // Bardzo małe, ale niezerowe przesunięcie nadal ma kierunek.
+    const int stepX = dx > 0.0 ? 1 : (dx < 0.0 ? -1 : 0);
+    const int stepZ = dz > 0.0 ? 1 : (dz < 0.0 ? -1 : 0);
+
+    const double infinity = std::numeric_limits<double>::infinity();
+
+    const double deltaX = stepX != 0 ? 1.0 / std::abs(dx) : infinity;
+    const double deltaZ = stepZ != 0 ? 1.0 / std::abs(dz) : infinity;
+
+    const double nextBoundaryX = stepX > 0 ? static_cast<double>(x + 1) : static_cast<double>(x);
+    const double nextBoundaryZ = stepZ > 0 ? static_cast<double>(z + 1) : static_cast<double>(z);
+
+    double maxX = stepX != 0 ? (nextBoundaryX - startGridX) / dx : infinity;
+    double maxZ = stepZ != 0 ? (nextBoundaryZ - startGridZ) / dz : infinity;
+
+    // Ogranicza drobne ujemne wartości wynikające z zaokrągleń,
+    // gdy punkt startowy leży dokładnie na granicy komórki.
+    maxX = std::max(0.0, maxX);
+    maxZ = std::max(0.0, maxZ);
+
+    auto isCellWalkable = [&](int cellX, int cellZ) -> bool
+    {
+        if (cellX < 0 || cellX >= width || cellZ < 0 || cellZ >= height)
+            return false;
+
+        const int idx = cellZ * width + cellX;
+        return nodes[idx].IsWalkable(ignoredGameObjects);
+    };
+
+    constexpr double boundaryEpsilon = 1e-8;
+
+    // Jeżeli odcinek biegnie dokładnie wzdłuż granicy komórek,
+    // musi być przechodnia komórka po obu stronach tej granicy.
+    const bool verticalBoundaryLine = stepX == 0 && std::abs(startGridX - std::round(startGridX)) <= boundaryEpsilon;
+
+    const bool horizontalBoundaryLine = stepZ == 0 && std::abs(startGridZ - std::round(startGridZ)) <= boundaryEpsilon;
+
+    auto checkCell = [&](int cellX, int cellZ) -> bool
+    {
+        if (!isCellWalkable(cellX, cellZ))
+            return false;
+
+        if (verticalBoundaryLine && !isCellWalkable(cellX - 1, cellZ))
+            return false;
+
+        if (horizontalBoundaryLine && !isCellWalkable(cellX, cellZ - 1))
+            return false;
+
+        if (verticalBoundaryLine && horizontalBoundaryLine && !isCellWalkable(cellX - 1, cellZ - 1))
         {
             return false;
         }
 
-        float t              = static_cast<float>(i) / steps;
-        float expectedHeight = glm::mix(start.y, end.y, t);
+        return true;
+    };
 
-        float actualHeight = nodes[idx].height;
-        if (std::abs(actualHeight - expectedHeight) > (cellSize * 0.5f))
-        {
-            LOG_DEBUG << "false";
+    // Kontrola komórki startowej.
+    if (!checkCell(x, z))
+        return false;
+
+    // Odcinek pozostaje w jednej komórce.
+    if (x == endX && z == endZ)
+        return true;
+
+    // Odcinek w siatce nie może wykonać więcej przejść niż suma
+    // liczby kolumn i wierszy. Limit zabezpiecza przed pętlą przy
+    // nieoczekiwanych błędach numerycznych.
+    const size_t maxIterations = static_cast<size_t>(width) + static_cast<size_t>(height) + 2u;
+
+    size_t iterations = 0;
+
+    while (x != endX || z != endZ)
+    {
+        if (++iterations > maxIterations)
             return false;
+
+        const bool crossesCorner = std::isfinite(maxX) && std::isfinite(maxZ) &&
+                                   std::abs(maxX - maxZ) <= 1e-10 * std::max(1.0, std::max(std::abs(maxX), std::abs(maxZ)));
+
+        if (crossesCorner)
+        {
+            // Linia przechodzi dokładnie przez narożnik czterech
+            // komórek. Sprawdzamy obie komórki boczne, tak samo jak
+            // A* blokuje diagonalny ruch przy przeszkodzie narożnej.
+            if (stepX != 0 && !isCellWalkable(x + stepX, z))
+                return false;
+
+            if (stepZ != 0 && !isCellWalkable(x, z + stepZ))
+                return false;
+
+            x += stepX;
+            z += stepZ;
+
+            maxX += deltaX;
+            maxZ += deltaZ;
+
+            if (!checkCell(x, z))
+                return false;
+        }
+        else if (maxX < maxZ)
+        {
+            // Przecięcie pionowej granicy komórki.
+            x += stepX;
+            maxX += deltaX;
+
+            if (!checkCell(x, z))
+                return false;
+        }
+        else
+        {
+            // Przecięcie poziomej granicy komórki.
+            z += stepZ;
+            maxZ += deltaZ;
+
+            if (!checkCell(x, z))
+                return false;
         }
     }
+
     return true;
 }
 void GridNavigation::AddObstacle(IdType gameObjectId, Model& model, const glm::mat4& modelTransform, float agentRadius)
