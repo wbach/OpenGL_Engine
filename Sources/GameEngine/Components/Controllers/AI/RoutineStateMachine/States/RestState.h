@@ -11,6 +11,7 @@ class WorkState;
 class EatState;
 class SleepState;
 class SuspendedState;
+struct RoutineContext;
 
 class RestState
     : public Utils::StateMachine::Will<Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,
@@ -22,12 +23,14 @@ class RestState
                                        Utils::StateMachine::On<RestStarted, Utils::StateMachine::TransitionTo<RestState>>>
 {
 public:
-    void onEnter()
-    {
-    }
-    void update(float dt)
-    {
-    }
+    RestState(RoutineContext&);
+
+    void onEnter();
+    void update(float);
+
+private:
+    RoutineContext& context;
+    vec3 restLocation{0, 0, 0};
 };
 }  // namespace Components
 }  // namespace GameEngine

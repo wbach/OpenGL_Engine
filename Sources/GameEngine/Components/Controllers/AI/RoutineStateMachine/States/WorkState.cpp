@@ -22,19 +22,19 @@ void WorkState::onEnter()
 }
 void WorkState::onEnter(const WorkStarted& event)
 {
-    workLocation = event.workLocation;
-    LOG_DEBUG << "[" << context.gameObject.GetName() << "] WorkStarted " << event.workLocation;
+    targetId = event.targetId;
+    LOG_DEBUG << "[" << context.gameObject.GetName() << "] WorkStarted " << event.targetId;
 }
 void WorkState::update(const WorkStarted& event)
 {
-    workLocation = event.workLocation;
-    LOG_DEBUG << "[" << context.gameObject.GetName() << "] WorkStarted " << event.workLocation;
+    targetId = event.targetId;
+    LOG_DEBUG << "[" << context.gameObject.GetName() << "] WorkStarted " << event.targetId;
 }
 void WorkState::update(float)
 {
     if (context.profession_)
     {
-        context.profession_->ExecuteWork(workLocation);
+        context.profession_->ExecuteWork(targetId);
         // LOG_DEBUG << "[" << context.gameObject.GetName() << "] ExecuteWork " << workLocation;
     }
     else

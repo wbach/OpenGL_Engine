@@ -16,12 +16,12 @@ namespace Components
 {
 namespace
 {
-const char* const CSTR_SCHEDULE     = "schedule";
-const char* const CSTR_STEP         = "step";
-const char* const CSTR_START_HOUR   = "start_hour";
-const char* const CSTR_START_MINUTE = "start_minute";
-const char* const CSTR_STATE        = "state";
-const char* const CSTR_TARGET_POS   = "target_pos";
+const char* const CSTR_SCHEDULE             = "schedule";
+const char* const CSTR_STEP                 = "step";
+const char* const CSTR_START_HOUR           = "start_hour";
+const char* const CSTR_START_MINUTE         = "start_minute";
+const char* const CSTR_STATE                = "state";
+const char* const CSTR_TARGET_GAMEOBJECT_ID = "targetGameObjectId";
 }  // namespace
 
 void Read(const TreeNode& node, GameEngine::Components::RoutineStep& step)
@@ -29,7 +29,7 @@ void Read(const TreeNode& node, GameEngine::Components::RoutineStep& step)
     ::Read(node.getChild(CSTR_START_HOUR), step.startHour);
     ::Read(node.getChild(CSTR_START_MINUTE), step.startMinute);
     ::Read(node.getChild(CSTR_STATE), step.behaviorState);
-    ::Read(node.getChild(CSTR_TARGET_POS), step.targetPosition);
+    ::Read(node.getChild(CSTR_TARGET_GAMEOBJECT_ID), step.targetGameObjectId);
 }
 
 void write(TreeNode& node, const GameEngine::Components::RoutineStep& step)
@@ -37,7 +37,7 @@ void write(TreeNode& node, const GameEngine::Components::RoutineStep& step)
     ::write(node.addChild(CSTR_START_HOUR), step.startHour);
     ::write(node.addChild(CSTR_START_MINUTE), step.startMinute);
     ::write(node.addChild(CSTR_STATE), step.behaviorState);
-    ::write(node.addChild(CSTR_TARGET_POS), step.targetPosition);
+    ::write(node.addChild(CSTR_TARGET_GAMEOBJECT_ID), step.targetGameObjectId);
 }
 
 void Read(const TreeNode& node, std::vector<GameEngine::Components::RoutineStep>& steps)
@@ -67,7 +67,6 @@ RoutineComponent::RoutineComponent(ComponentContext& componentContext, GameObjec
     , context(RoutineContext{.profession_ = nullptr, .gameObject = gameObject})
 {
     InitializeEditorStructures();
-    InitializeStateMachine();
 }
 
 RoutineComponent::~RoutineComponent()
@@ -85,7 +84,7 @@ void RoutineComponent::InitializeEditorStructures()
                                .fields = {{"Start Hour", FieldType::Int, &newStep.startHour},
                                           {"Start Minute", FieldType::Int, &newStep.startMinute},
                                           MakeEnumField("AI State", &newStep.behaviorState),
-                                          {"Target Pos", FieldType::Vector3f, &newStep.targetPosition}}};
+                                          {"Target", FieldType::Int, &newStep.targetGameObjectId}}};
     };
 
     routineSteps_.createElement = [this, createRoutineStepElement]() { return createRoutineStepElement(schedule_); };
@@ -98,7 +97,7 @@ void RoutineComponent::InitializeEditorStructures()
                                           .fields = {{"Start Hour", FieldType::Int, &step.startHour},
                                                      {"Start Minute", FieldType::Int, &step.startMinute},
                                                      MakeEnumField("AI State", &step.behaviorState),
-                                                     {"Target Pos", FieldType::Vector3f, &step.targetPosition}}});
+                                                     {"Target", FieldType::Int, &step.targetGameObjectId}}});
         }
     };
     routineSteps_.initElements = [this, initElements](std::vector<CustomStructure>& out) { initElements(out, schedule_); };
@@ -109,16 +108,16 @@ RoutineAIEvent RoutineComponent::CreateEvent(const RoutineStep& step)
     switch (step.behaviorState)
     {
         case AIBehaviorState::Work:
-            return WorkStarted{.workLocation = step.targetPosition};
+            return WorkStarted{.targetId = step.targetGameObjectId};
 
         case AIBehaviorState::Eat:
-            return MealStarted{.foodSource = step.targetPosition};
+            return MealStarted{.targetId = step.targetGameObjectId};
 
         case AIBehaviorState::Sleep:
-            return SleepStarted{};
+            return SleepStarted{.targetId = step.targetGameObjectId};
 
         case AIBehaviorState::Rest:
-            return RestStarted{};
+            return RestStarted{.targetId = step.targetGameObjectId};
     }
     LOG_ERROR << "[" << thisObject_.GetName() << "] Invalid behaviorState: " << static_cast<int>(step.behaviorState);
     LOG_ERROR << "[" << thisObject_.GetName() << "] state: " << magic_enum::enum_name(step.behaviorState);
@@ -127,12 +126,14 @@ RoutineAIEvent RoutineComponent::CreateEvent(const RoutineStep& step)
 
 void RoutineComponent::InitializeStateMachine()
 {
-    stateMachine_ =
-        std::make_unique<RoutineStateMachine>(WorkState{context}, RestState{}, EatState{}, SleepState{}, SuspendedState{});
+    LOG_WARN << "[" << thisObject_.GetName() << "] Create stateMachine";
+    stateMachine_ = std::make_unique<RoutineStateMachine>(WorkState{context}, RestState{context}, EatState{context},
+                                                          SleepState{context}, SuspendedState{});
 }
 
 void RoutineComponent::ReqisterFunctions()
 {
+    RegisterFunction(FunctionType::Awake, [this]() { Awake(); });
     RegisterFunction(FunctionType::Update, [this]() { Update(); });
 }
 
@@ -157,15 +158,11 @@ void RoutineComponent::Update()
     }
 
     const auto currentStep = UpdateAndGetCurrentStep(componentContext_.scene_.GetDayNightCycle());
-
     if (currentStep && currentStep->behaviorState != currentBehaviorState_)
     {
         LOG_DEBUG << "[" << thisObject_.GetName() << "] Behavior change: " << magic_enum::enum_name(currentStep->behaviorState);
-
         currentBehaviorState_ = currentStep->behaviorState;
-
-        auto event = CreateEvent(*currentStep);
-
+        auto event            = CreateEvent(*currentStep);
         std::visit([&](auto e) { stateMachine_->handle(e); }, event);
     }
 
@@ -210,9 +207,6 @@ std::optional<RoutineStep> RoutineComponent::UpdateAndGetCurrentStep(const GameT
         it = schedule_.end();
 
     --it;
-
-    debugTargetPosition_ = it->targetPosition;
-
     return *it;
 }
 
@@ -264,6 +258,10 @@ void RoutineComponent::SortRoutineSteps()
     std::sort(schedule_.begin(), schedule_.end(),
               [](const RoutineStep& a, const RoutineStep& b)
               { return a.GetMinutesFromStartOfDay() < b.GetMinutesFromStartOfDay(); });
+}
+void RoutineComponent::Awake()
+{
+    InitializeStateMachine();
 }
 }  // namespace Components
 }  // namespace GameEngine

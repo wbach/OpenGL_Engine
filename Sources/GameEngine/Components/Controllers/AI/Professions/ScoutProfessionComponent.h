@@ -43,7 +43,7 @@ public:
     ScoutProfessionComponent(ComponentContext&, GameObject&);
     ~ScoutProfessionComponent() override;
 
-    void ExecuteWork(const vec3&) override;
+    void ExecuteWork(IdType) override;
     void Start() override;
     void Stop() override;
 

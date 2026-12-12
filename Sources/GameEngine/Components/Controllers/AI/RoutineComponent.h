@@ -21,8 +21,6 @@ public:
     // clang-format off
     BEGIN_FIELDS()
         FIELD_VECTOR_OF_CUSTOM(routineSteps_)
-        FIELD_FLOAT(debugCurrentGameTime_)
-        FIELD_VECTOR3F(debugTargetPosition_)
     END_FIELDS()
     // clang-format on
 
@@ -34,6 +32,7 @@ public:
     void ReqisterFunctions() override;
     void Reload() override;
 
+    void Awake();
     void Update();
     void RegisterProfession(ProfessionComponent&);
 
@@ -73,9 +72,6 @@ private:
 private:
     std::vector<RoutineStep> schedule_;
     VectorOfCustomStructure routineSteps_;
-
-    float debugCurrentGameTime_ = 0.0f;
-    vec3 debugTargetPosition_;
 
     std::unique_ptr<RoutineStateMachine> stateMachine_;
     AIBehaviorState currentBehaviorState_{AIBehaviorState::Work};

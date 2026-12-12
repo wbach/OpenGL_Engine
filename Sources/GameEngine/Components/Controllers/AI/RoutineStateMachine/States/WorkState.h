@@ -35,7 +35,7 @@ public:
 
 private:
     RoutineContext& context;
-    vec3 workLocation{0, 0, 0};
+    IdType targetId;
 };
 }  // namespace Components
 }  // namespace GameEngine

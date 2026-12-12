@@ -12,7 +12,7 @@ struct RoutineStep
     int startHour   = 0;
     int startMinute = 0;
     AIBehaviorState behaviorState{AIBehaviorState::Work};
-    vec3 targetPosition{0.f};
+    IdType targetGameObjectId = 0;
 
     int GetMinutesFromStartOfDay() const;
 };

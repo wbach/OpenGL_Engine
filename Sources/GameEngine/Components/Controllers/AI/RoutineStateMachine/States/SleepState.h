@@ -1,7 +1,7 @@
 #pragma once
 #include <Core/Fsm/Actions.h>
 
-#include "../RoutineAIEvents.h"
+#include "../RoutineCommon.h"
 
 namespace GameEngine
 {
@@ -11,6 +11,7 @@ class WorkState;
 class RestState;
 class EatState;
 class SuspendedState;
+struct RoutineContext;
 
 class SleepState
     : public Utils::StateMachine::Will<Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,
@@ -21,12 +22,13 @@ class SleepState
                                        Utils::StateMachine::On<RestStarted, Utils::StateMachine::TransitionTo<RestState>>>
 {
 public:
-    void onEnter()
-    {
-    }
-    void update(float dt)
-    {
-    }
+    SleepState(RoutineContext&);
+
+    void onEnter();
+    void update(float);
+
+private:
+    RoutineContext& context;
 };
 }  // namespace Components
 }  // namespace GameEngine

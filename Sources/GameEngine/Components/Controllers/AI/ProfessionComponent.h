@@ -15,7 +15,7 @@ public:
     ProfessionComponent(const ComponentType&, ComponentContext&, GameObject&);
 
     void ReqisterFunctions() override;
-    virtual void ExecuteWork(const vec3&) = 0;
+    virtual void ExecuteWork(IdType) = 0;
     virtual void Start() = 0;
     virtual void Stop() = 0;
 

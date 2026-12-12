@@ -17,7 +17,8 @@ struct RoutineStateMachineTests : public BaseComponentTestSchould
         : BaseComponentTestSchould()
         , profession(context_, *obj_)
         , routineContext{&profession, *obj_}
-        , sut_(WorkState{routineContext}, RestState{}, EatState{}, SleepState{}, SuspendedState{})
+        , sut_(WorkState{routineContext}, RestState{routineContext}, EatState{routineContext}, SleepState{routineContext},
+               SuspendedState{})
     {
     }
 

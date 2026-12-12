@@ -9,28 +9,32 @@ namespace Components
 {
 struct WorkStarted
 {
-    vec3 workLocation;
+    IdType targetId;
 };
 
 struct MealStarted
 {
-    vec3 foodSource;
+    IdType targetId;
 };
 
 struct SleepStarted
 {
+    IdType targetId;
 };
 
 struct RestStarted
 {
+    IdType targetId;
 };
 
 struct Suspend
 {
+    IdType targetId;
 };
 
 struct Resume
 {
+    IdType targetId;
 };
 
 using RoutineAIEvent = std::variant<WorkStarted, MealStarted, SleepStarted, Suspend, Resume, RestStarted>;

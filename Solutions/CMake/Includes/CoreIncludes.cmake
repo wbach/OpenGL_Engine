@@ -57,6 +57,7 @@ ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Time/Time.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Time/TimeMeasurer.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Time/Timer.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Time/TimerService.h
+${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/TransactionId.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Types.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Utils/EngineUitls.h
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Utils/FileSystem/TextureSet.h

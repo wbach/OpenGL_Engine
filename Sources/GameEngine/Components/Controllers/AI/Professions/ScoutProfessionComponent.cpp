@@ -14,7 +14,7 @@
 #include "GameEngine/Components/Gameplay/CharacterStats/CharacterStatsComponent.h"
 #include "GameEngine/Narrative/FactionManager.h"
 #include "GameEngine/Objects/GameObject.h"
-
+#include "GameEngine/Scene/Scene.hpp"
 namespace GameEngine
 {
 namespace Components
@@ -45,12 +45,18 @@ void ScoutProfessionComponent::Start()
     hasActiveTarget_    = false;
     currentTargetTimer_ = 0;
 }
-void ScoutProfessionComponent::ExecuteWork(const vec3& workLocation)
+void ScoutProfessionComponent::ExecuteWork(IdType targetId)
 {
     if (not controller)
     {
         LOG_WARN << thisObject_.GetName() << ". ScoutProfessionComponent: controller is null!";
         return;
+    }
+
+    vec3 workLocation{thisObject_.GetWorldTransform().GetPosition()};
+    if (auto maybeTargetGameObject = componentContext_.scene_.GetGameObject(targetId))
+    {
+        workLocation = maybeTargetGameObject->GetWorldTransform().GetPosition();
     }
 
     const auto& currentPosition = thisObject_.GetWorldTransform().GetPosition();
