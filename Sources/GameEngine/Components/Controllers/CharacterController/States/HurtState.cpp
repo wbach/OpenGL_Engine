@@ -85,5 +85,27 @@ void HurtState::onLeave()
 {
     flushEvents();
 }
+HurtState::OnAnimationPlayEndEvent HurtState::handle(const AnimationPlayEndEvent&)
+{
+    LOG_DEBUG << shouldBackToPreviousState;
+    if (shouldBackToPreviousState)
+    {
+        return Utils::StateMachine::BackToPreviousState();
+    }
+    else
+    {
+        return Utils::StateMachine::TransitionTo<DisarmedIdleState>();
+    }
+}
+void HurtState::onEnter(DialogState&, const HurtEvent&)
+{
+    setTypedState<Disarmed>();
+    setDisarmedRelatedClip();
+    shouldBackToPreviousState = false;
+}
+void HurtState::onEnter()
+{
+    shouldBackToPreviousState = true;
+}
 }  // namespace Components
 }  // namespace GameEngine

@@ -18,13 +18,23 @@ class HurtState : public BaseState,
                       Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,
                       Utils::StateMachine::On<StartDialogEvent, Utils::StateMachine::Queue>,
                       Utils::StateMachine::On<StartFallingEvent, Utils::StateMachine::TransitionTo<FallingState>>,
-                      Utils::StateMachine::On<AnimationPlayEndEvent, Utils::StateMachine::BackToPreviousState>,
+                    //  Utils::StateMachine::On<AnimationPlayEndEvent, Utils::StateMachine::BackToPreviousState>,
                       Utils::StateMachine::On<DeathEvent, Utils::StateMachine::Queue>>
 {
 public:
     HurtState(FsmContext&);
 
     bool entryCondition() const;
+
+    using OnAnimationPlayEndEvent = Utils::StateMachine::Maybe<Utils::StateMachine::BackToPreviousState,
+                                                               Utils::StateMachine::TransitionTo<DisarmedIdleState>>;
+
+    OnAnimationPlayEndEvent handle(const AnimationPlayEndEvent&);
+
+    using Will::handle;
+
+    void onEnter();
+    void onEnter(DialogState&, const HurtEvent&);
 
     template <typename PrevState, typename Event>
     requires IsCrouchArmedChange<PrevState>
@@ -105,6 +115,7 @@ private:
 private:
     std::set<std::type_index> type;
     std::optional<IdType> animationSubId;
+    bool shouldBackToPreviousState{true};
 };
 }  // namespace Components
 }  // namespace GameEngine

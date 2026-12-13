@@ -228,5 +228,13 @@ public:
     std::deque<StateHandle> previousState{&std::get<0>(states)};
     std::string name{"noname"};
 };
+
+template <typename Context, typename... States>
+class FsmWithContext : public Fsm<States...>
+{
+public:
+    using Fsm<States...>::Fsm;
+    Context context;
+};
 }  // namespace StateMachine
 }  // namespace Utils

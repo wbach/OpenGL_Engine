@@ -49,37 +49,37 @@ public:
     BaseComponentTestSchould();
     virtual ~BaseComponentTestSchould();
 
-    Scene scene;
+    GraphicsApi::WindowApiMock windowApiMock_;
+    Input::InputManagerMock inputManagerMock_;
+    EngineContext engineContext;
+    ::testing::NiceMock<GraphicsApi::GraphicsApiMock>& graphicsApiMock_;
+    PhysicsApiMock& physicsApiMock_;
     std::function<void(EngineEvent)> addEngineEvent;
     FactionManager factionManager_;
-    PhysicsApiMock physicsApiMock_;
     NavigationManager navigationManager;
     TweenManagerMock tweenManager;
     GameState gameState_;
     CameraManager cameraManager_;
     AudioManagerMock audioManager_;
-    std::vector<GraphicsApi::DisplayMode> displayModes;
     Utils::IdPool gameObjectIdPool;
     ::testing::NiceMock<GpuResourceLoaderMock> gpuResourceLoader_;
     Utils::MeasurementHandler measurementHandler_;
-    Input::InputManagerMock inputManagerMock_;
     std::unique_ptr<GUI::Manager> guiManager_;
     GraphicsApi::FrameBufferMock frameBufferMock_;
     GameTimeContext time_;
     ComponentController componentController_;
-    GraphicsApi::WindowApiMock windowApiMock_;
 
     Frustrum frustrum_;
 
     Utils::Thread::ThreadSync threadSync_;
     Core::Time::TimerServiceMock timerService_;
     ResourceManagerMock resourcesManager_;
-    ::testing::NiceMock<GraphicsApi::GraphicsApiMock> graphicsApiMock_;
     SceneManagerMock sceneManager;
     Renderer::RenderersManager renderersManager_;
     CameraMock cameraMock_;
     GUI::MockElementFactory guiElementFactory_;
     DialogueManager dialogueManager_;
+    Scene scene;
     ComponentContext context_;
     ComponentFactory componentFactory_;
     std::unique_ptr<GameObject> obj_;

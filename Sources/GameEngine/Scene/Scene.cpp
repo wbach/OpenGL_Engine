@@ -261,6 +261,7 @@ void Scene::Stop()
     StopNavigationThread();
     if (physicsApi_)
         physicsApi_->DisableSimulation();
+    LOG_DEBUG << "";
 }
 
 void Scene::StartNavigationThread()
@@ -294,7 +295,7 @@ void Scene::StopNavigationThread()
     {
         return;
     }
-
+    LOG_DEBUG << "";
     threadSync_->Unsubscribe(*navigationThreadId_);
     navigationThreadId_.reset();
     LOG_DEBUG << "Navigation thread stopped";
