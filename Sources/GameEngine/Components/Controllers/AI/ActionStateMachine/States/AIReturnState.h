@@ -9,11 +9,10 @@ namespace Components
 {
 class AIAmbientState;
 
-class AIReturnState
-    : public AIStateBase,
-      public Utils::StateMachine::Will<
-          Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,
-          Utils::StateMachine::On<MoveToTargetComplete, Utils::StateMachine::TransitionTo<AIAmbientState>>>
+class AIReturnState : public AIStateBase,
+                      public Utils::StateMachine::Will<
+                          Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,
+                          Utils::StateMachine::On<MoveToTargetComplete, Utils::StateMachine::TransitionTo<AIAmbientState>>>
 {
 public:
     AIReturnState(AIControllerContext&);

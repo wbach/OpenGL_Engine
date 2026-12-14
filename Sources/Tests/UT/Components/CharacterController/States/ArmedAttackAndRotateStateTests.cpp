@@ -44,7 +44,8 @@ TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_AimStop)
         {armedAttackClip1->clipsSequence.front(), sut_->animationClipsNames_.armed.posture.stand.rotate.left});
     expectAnyRotation();
     triggerAndExpect<GameEngine::AimStopEvent>(
-        {armedAttackClip1->clipsSequence.front(), sut_->animationClipsNames_.armed.posture.stand.rotate.left}, {Core::Time::Delta::zero()});
+        {armedAttackClip1->clipsSequence.front(), sut_->animationClipsNames_.armed.posture.stand.rotate.left},
+        {Core::Time::Delta::zero()});
     expectRotationLeft(ADVANCED_TIME_CLIP_TIME);
     Update(ADVANCED_TIME_CLIP_TIME);
     expectRotationLeft(ADVANCED_TIME_TRANSITION_TIME);

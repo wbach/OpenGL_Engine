@@ -64,7 +64,8 @@ TEST_F(CharacterControllerTests, AimCrouchState_WeaponStateEvent)
 TEST_F(CharacterControllerTests, AimCrouchState_AttackEvent)
 {
     prepareState(*this);
-    triggerAndExpect<AttackEvent>({sut_->animationClipsNames_.aim.recoil, sut_->animationClipsNames_.armed.posture.crouched.idle});
+    triggerAndExpect<AttackEvent>(
+        {sut_->animationClipsNames_.aim.recoil, sut_->animationClipsNames_.armed.posture.crouched.idle});
 }
 TEST_F(CharacterControllerTests, AimCrouchState_AimStopEvent)
 {
@@ -102,7 +103,8 @@ TEST_F(CharacterControllerTests, AimCrouchState_MoveRightEvent)
 {
     prepareState(*this);
     expectLeftVelocity(-DEFAULT_WALK_LEFT_RIGHT_SPEED);
-    triggerAndExpect<MoveRightEvent>({sut_->animationClipsNames_.armed.movement.crouch.right, sut_->animationClipsNames_.aim.idle});
+    triggerAndExpect<MoveRightEvent>(
+        {sut_->animationClipsNames_.armed.movement.crouch.right, sut_->animationClipsNames_.aim.idle});
 }
 
 TEST_F(CharacterControllerTests, AimCrouchState_AnimationPlayEndEvent)

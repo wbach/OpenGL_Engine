@@ -103,7 +103,8 @@ TEST_F(CharacterControllerTests, DisarmedAttackAndWalkAndRotateState_AimStopEven
     ;
     triggerAndExpect<GameEngine::DrawArrowEvent>({clipName, sut_->animationClipsNames_.disarmed.movement.walk.forward});
     expectAnyRotation();
-    triggerAndExpect<GameEngine::AimStopEvent>({clipName, sut_->animationClipsNames_.disarmed.movement.walk.forward}, {Core::Time::Delta::zero()});
+    triggerAndExpect<GameEngine::AimStopEvent>({clipName, sut_->animationClipsNames_.disarmed.movement.walk.forward},
+                                               {Core::Time::Delta::zero()});
 
     expectRotationLeft(ADVANCED_TIME_CLIP_TIME);
     Update(ADVANCED_TIME_CLIP_TIME);

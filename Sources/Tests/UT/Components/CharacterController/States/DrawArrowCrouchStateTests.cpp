@@ -61,7 +61,8 @@ TEST_F(CharacterControllerTests, DrawArowCrouchState_WeaponStateEvent)
 TEST_F(CharacterControllerTests, DrawArowCrouchState_AimStartEvent)
 {
     prepareState(*this);
-    triggerAndExpect<AimStartEvent>({sut_->animationClipsNames_.aim.idle, sut_->animationClipsNames_.armed.posture.crouched.idle});
+    triggerAndExpect<AimStartEvent>(
+        {sut_->animationClipsNames_.aim.idle, sut_->animationClipsNames_.armed.posture.crouched.idle});
 }
 TEST_F(CharacterControllerTests, DrawArowCrouchState_AimStopEvent)
 {
@@ -97,7 +98,8 @@ TEST_F(CharacterControllerTests, DrawArowCrouchState_MoveRightEvent)
 {
     prepareState(*this);
     expectVelocity(VECTOR_RIGHT, vec3(DEFAULT_WALK_LEFT_RIGHT_SPEED, 0.0, 0));
-    triggerAndExpect<MoveRightEvent>({sut_->animationClipsNames_.armed.movement.crouch.right, sut_->animationClipsNames_.aim.draw});
+    triggerAndExpect<MoveRightEvent>(
+        {sut_->animationClipsNames_.armed.movement.crouch.right, sut_->animationClipsNames_.aim.draw});
 }
 
 TEST_F(CharacterControllerTests, DrawArowCrouchState_MoveEvent)

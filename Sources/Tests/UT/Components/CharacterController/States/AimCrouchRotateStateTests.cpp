@@ -108,7 +108,8 @@ TEST_F(CharacterControllerTests, AimCrouchRotateState_MoveRightEvent)
 {
     prepareState(*this);
     expectVelocity(VECTOR_RIGHT, vec3(DEFAULT_WALK_LEFT_RIGHT_SPEED, 0.f, 0.f));
-    triggerAndExpect<MoveRightEvent>({sut_->animationClipsNames_.armed.movement.crouch.right, sut_->animationClipsNames_.aim.idle});
+    triggerAndExpect<MoveRightEvent>(
+        {sut_->animationClipsNames_.armed.movement.crouch.right, sut_->animationClipsNames_.aim.idle});
 }
 TEST_F(CharacterControllerTests, AimCrouchRotateState_DeathEvent)
 {

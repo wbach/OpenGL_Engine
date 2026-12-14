@@ -164,15 +164,6 @@ BENCHMARK(BM_CalculatePath_WithObstacles)
     ->Args({2048, 2048, 2})
     ->Args({4096, 4096, 2});
 
-BENCHMARK(BM_CalculatePath_LongPath)
-    ->Args({256, 256, 2})
-    ->Args({1024, 1024, 2})
-    ->Args({2048, 2048, 2})
-    ->Args({4096, 4096, 2});
+BENCHMARK(BM_CalculatePath_LongPath)->Args({256, 256, 2})->Args({1024, 1024, 2})->Args({2048, 2048, 2})->Args({4096, 4096, 2});
 
-BENCHMARK(BM_CalculatePath_WithExclude)
-    ->Args({256, 256, 2})
-    ->Args({1024, 1024, 2})
-    ->Args({2048, 2048, 2})
-    ->Args({4096, 4096, 2});
-
+BENCHMARK(BM_CalculatePath_WithExclude)->Args({256, 256, 2})->Args({1024, 1024, 2})->Args({2048, 2048, 2})->Args({4096, 4096, 2});

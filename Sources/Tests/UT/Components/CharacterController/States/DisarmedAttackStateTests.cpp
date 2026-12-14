@@ -215,9 +215,9 @@ TEST_F(CharacterControllerTests, DisarmedAttackState_EndAttackEvent)
 TEST_F(CharacterControllerTests, DisarmedAttackState_AttackEvent)
 {
     expectAnimsToBeSet({sut_->animationClipsNames_.disarmed.posture.stand.idle});
-    const auto& clip1                                      = sut_->animationClipsNames_.disarmed.attack[0].clipsSequence.front();
-    const auto& clip3                                      = sut_->animationClipsNames_.disarmed.attack[2].clipsSequence.front();
-    auto& clip2                                            = sut_->animationClipsNames_.disarmed.attack[1].clipsSequence.front();
+    const auto& clip1                                       = sut_->animationClipsNames_.disarmed.attack[0].clipsSequence.front();
+    const auto& clip3                                       = sut_->animationClipsNames_.disarmed.attack[2].clipsSequence.front();
+    auto& clip2                                             = sut_->animationClipsNames_.disarmed.attack[1].clipsSequence.front();
     sut_->animationClipsNames_.disarmed.attack[1].stateType = GameEngine::Components::PlayStateType::run;
 
     triggerAndExpect<AttackEvent>({clip1}, {ADVANCED_TIME_TRANSITION_TIME});

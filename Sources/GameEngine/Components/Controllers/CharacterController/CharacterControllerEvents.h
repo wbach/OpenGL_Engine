@@ -6,7 +6,6 @@
 
 #include "PlayStateType.h"
 
-
 namespace GameEngine
 {
 class GameObject;

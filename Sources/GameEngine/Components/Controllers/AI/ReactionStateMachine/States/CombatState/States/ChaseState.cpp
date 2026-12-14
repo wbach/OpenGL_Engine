@@ -21,7 +21,7 @@ namespace Components
 {
 namespace
 {
-constexpr float FirstAttackThresholdPercentage = 0.75f;
+constexpr float FirstAttackThresholdPercentage  = 0.75f;
 constexpr float SecondAttackThresholdPercentage = 0.95f;
 
 bool isSamePosition(const glm::vec3& pos, const std::optional<glm::vec3>& optPos, float epsilon = 0.001f)
@@ -212,7 +212,8 @@ void ChaseState::handleStuck()
 }
 void ChaseState::sendMoveToEvent()
 {
-    auto onFailure = [controller = &combatStateContext.controller, goName = combatStateContext.gameObject.GetName(), targetPtr = target]()
+    auto onFailure =
+        [controller = &combatStateContext.controller, goName = combatStateContext.gameObject.GetName(), targetPtr = target]()
     {
         LOG_WARN << "[" << goName << "] Cannot reach target, resend TargetOutOfRange";
         controller->pushEventToQueue(TargetOutOfRange{.target = targetPtr});

@@ -43,8 +43,8 @@ typedef std::vector<uint8> Uint8Vec;
 
 typedef std::string InputFileName;
 typedef std::string OutputFileName;
-using IdType        = uint32_t;
-using MaybeId       = std::optional<IdType>;
+using IdType  = uint32_t;
+using MaybeId = std::optional<IdType>;
 
 static constexpr IdType INVALID_ID = std::numeric_limits<IdType>::max();
 

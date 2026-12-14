@@ -41,7 +41,8 @@ TEST_F(CharacterControllerTests, DisarmedAttackAndRotateState_AimStop)
         {disarmedAttackClip1->clipsSequence.front(), sut_->animationClipsNames_.disarmed.posture.stand.rotate.left});
     expectAnyRotation();
     triggerAndExpect<GameEngine::AimStopEvent>(
-        {disarmedAttackClip1->clipsSequence.front(), sut_->animationClipsNames_.disarmed.posture.stand.rotate.left}, {Core::Time::Delta::zero()});
+        {disarmedAttackClip1->clipsSequence.front(), sut_->animationClipsNames_.disarmed.posture.stand.rotate.left},
+        {Core::Time::Delta::zero()});
     expectRotationLeft(ADVANCED_TIME_CLIP_TIME);
     Update(ADVANCED_TIME_CLIP_TIME);
     expectRotationLeft(ADVANCED_TIME_TRANSITION_TIME);
@@ -152,7 +153,8 @@ TEST_F(CharacterControllerTests, DisarmedAttackAndRotateState_EndRotationEvent_S
     expectRotationLeft();
     triggerAndExpect<RotateLeftEvent>(
         {sut_->animationClipsNames_.disarmed.posture.stand.idle});  // rotate.left is not set so animations should not be changed
-    triggerAndExpect<AttackEvent>({disarmedAttackClip1->clipsSequence.front(), sut_->animationClipsNames_.disarmed.posture.stand.idle});
+    triggerAndExpect<AttackEvent>(
+        {disarmedAttackClip1->clipsSequence.front(), sut_->animationClipsNames_.disarmed.posture.stand.idle});
     triggerAndExpect<GameEngine::EndRotationEvent>({disarmedAttackClip1->clipsSequence.front()});
 }
 

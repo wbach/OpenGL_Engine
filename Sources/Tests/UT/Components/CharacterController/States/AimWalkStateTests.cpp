@@ -83,7 +83,8 @@ TEST_F(CharacterControllerTests, AimWalk_WeaponStateEvent)
 TEST_F(CharacterControllerTests, AimWalk_AttackEvent)
 {
     prepareState(*this);
-    triggerAndExpect<AttackEvent>({sut_->animationClipsNames_.aim.recoil, sut_->animationClipsNames_.armed.movement.walk.forward});
+    triggerAndExpect<AttackEvent>(
+        {sut_->animationClipsNames_.aim.recoil, sut_->animationClipsNames_.armed.movement.walk.forward});
 }
 TEST_F(CharacterControllerTests, AimWalk_AimStopEvent)
 {
@@ -139,19 +140,22 @@ TEST_F(CharacterControllerTests, AimWalk_MoveLeftEvent)
 {
     prepareState(*this);
     expectVelocity(VECTOR_FORWARD + VECTOR_LEFT, vec3(DEFAULT_WALK_LEFT_RIGHT_SPEED, 0.0, DEFAULT_WALK_SPEED));
-    triggerAndExpect<MoveLeftEvent>({sut_->animationClipsNames_.armed.movement.walk.forward, sut_->animationClipsNames_.aim.idle});
+    triggerAndExpect<MoveLeftEvent>(
+        {sut_->animationClipsNames_.armed.movement.walk.forward, sut_->animationClipsNames_.aim.idle});
 }
 TEST_F(CharacterControllerTests, AimWalk_MoveRightEvent)
 {
     prepareState(*this);
     expectVelocity(VECTOR_FORWARD + VECTOR_RIGHT, vec3(DEFAULT_WALK_LEFT_RIGHT_SPEED, 0.0, DEFAULT_WALK_SPEED));
-    triggerAndExpect<MoveRightEvent>({sut_->animationClipsNames_.armed.movement.walk.forward, sut_->animationClipsNames_.aim.idle});
+    triggerAndExpect<MoveRightEvent>(
+        {sut_->animationClipsNames_.armed.movement.walk.forward, sut_->animationClipsNames_.aim.idle});
 }
 TEST_F(CharacterControllerTests, AimWalk_MoveLeftEventEndMoveLeft)
 {
     prepareState(*this);
     expectVelocity(VECTOR_FORWARD + VECTOR_LEFT, vec3(DEFAULT_WALK_LEFT_RIGHT_SPEED, 0.0, DEFAULT_WALK_SPEED));
-    triggerAndExpect<MoveLeftEvent>({sut_->animationClipsNames_.armed.movement.walk.forward, sut_->animationClipsNames_.aim.idle});
+    triggerAndExpect<MoveLeftEvent>(
+        {sut_->animationClipsNames_.armed.movement.walk.forward, sut_->animationClipsNames_.aim.idle});
     expectForwardVelocity(DEFAULT_WALK_SPEED);
     triggerAndExpect<EndMoveLeftEvent>(
         {sut_->animationClipsNames_.armed.movement.walk.forward, sut_->animationClipsNames_.aim.idle});
@@ -160,7 +164,8 @@ TEST_F(CharacterControllerTests, AimWalk_MoveRightEventEndMoveRight)
 {
     prepareState(*this);
     expectVelocity(VECTOR_FORWARD + VECTOR_RIGHT, vec3(DEFAULT_WALK_LEFT_RIGHT_SPEED, 0.0, DEFAULT_WALK_SPEED));
-    triggerAndExpect<MoveRightEvent>({sut_->animationClipsNames_.armed.movement.walk.forward, sut_->animationClipsNames_.aim.idle});
+    triggerAndExpect<MoveRightEvent>(
+        {sut_->animationClipsNames_.armed.movement.walk.forward, sut_->animationClipsNames_.aim.idle});
     expectForwardVelocity(DEFAULT_WALK_SPEED);
     triggerAndExpect<EndMoveRightEvent>(
         {sut_->animationClipsNames_.armed.movement.walk.forward, sut_->animationClipsNames_.aim.idle});
@@ -336,7 +341,8 @@ TEST_F(CharacterControllerTests, AimWalk_EndMoveMixed)
     expectNoMove();
     triggerAndExpect<MoveRightEvent>({sut_->animationClipsNames_.aim.idle});
     expectVelocity(VECTOR_RIGHT, vec3(DEFAULT_WALK_LEFT_RIGHT_SPEED, 0.0, 0.0));
-    triggerAndExpect<EndMoveLeftEvent>({sut_->animationClipsNames_.armed.movement.walk.right, sut_->animationClipsNames_.aim.idle});
+    triggerAndExpect<EndMoveLeftEvent>(
+        {sut_->animationClipsNames_.armed.movement.walk.right, sut_->animationClipsNames_.aim.idle});
     expectNoMove();
     triggerAndExpect<EndMoveRightEvent>({sut_->animationClipsNames_.aim.idle});
 }
@@ -344,7 +350,8 @@ TEST_F(CharacterControllerTests, AimWalk_RunEndMoveLeft)
 {
     prepareState(*this);
     expectVelocity(VECTOR_LEFT + VECTOR_FORWARD, vec3(DEFAULT_WALK_LEFT_RIGHT_SPEED, 0.0, DEFAULT_WALK_SPEED));
-    triggerAndExpect<MoveLeftEvent>({sut_->animationClipsNames_.armed.movement.walk.forward, sut_->animationClipsNames_.aim.idle});
+    triggerAndExpect<MoveLeftEvent>(
+        {sut_->animationClipsNames_.armed.movement.walk.forward, sut_->animationClipsNames_.aim.idle});
     expectForwardVelocity(DEFAULT_WALK_SPEED);
     triggerAndExpect<EndMoveLeftEvent>(
         {sut_->animationClipsNames_.armed.movement.walk.forward, sut_->animationClipsNames_.aim.idle});
@@ -355,7 +362,8 @@ TEST_F(CharacterControllerTests, AimWalk_MoveEndForwardWhenMoveLeft)
 {
     prepareState(*this);
     expectVelocity(VECTOR_LEFT + VECTOR_FORWARD, vec3(DEFAULT_WALK_LEFT_RIGHT_SPEED, 0.0, DEFAULT_WALK_SPEED));
-    triggerAndExpect<MoveLeftEvent>({sut_->animationClipsNames_.armed.movement.walk.forward, sut_->animationClipsNames_.aim.idle});
+    triggerAndExpect<MoveLeftEvent>(
+        {sut_->animationClipsNames_.armed.movement.walk.forward, sut_->animationClipsNames_.aim.idle});
     expectLeftVelocity(DEFAULT_WALK_LEFT_RIGHT_SPEED);
     triggerAndExpect<EndForwardMoveEvent>(
         {sut_->animationClipsNames_.armed.movement.walk.left, sut_->animationClipsNames_.aim.idle});

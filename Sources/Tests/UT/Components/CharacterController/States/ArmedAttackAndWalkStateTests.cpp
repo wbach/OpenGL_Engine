@@ -72,7 +72,8 @@ TEST_F(CharacterControllerTests, ArmedAttackAndWalkState_MoveForwardEvent)
     triggerAndExpect<EndForwardMoveEvent>({attackClipName});
 
     expectForwardVelocity(-DEFAULT_RUN_SPEED);
-    triggerAndExpect<MoveBackwardEvent>({attackClipName, sut_->animationClipsNames_.armed.movement.run.forward}, {Core::Time::Delta::zero()});
+    triggerAndExpect<MoveBackwardEvent>({attackClipName, sut_->animationClipsNames_.armed.movement.run.forward},
+                                        {Core::Time::Delta::zero()});
     expectRootboneRotation(VECTOR_BACKWARD);
     expectForwardVelocity(-DEFAULT_WALK_SPEED);
     triggerAndExpect<WalkChangeStateEvent>({attackClipName, sut_->animationClipsNames_.armed.movement.walk.forward});
@@ -95,10 +96,12 @@ TEST_F(CharacterControllerTests, ArmedAttackAndWalkState_MoveLeftEvent_EndMoveLe
     const auto& attackClipName = sut_->animationClipsNames_.armed.attack.front().clipsSequence.front();
 
     expectVelocity(VECTOR_FORWARD + VECTOR_LEFT, vec3(DEFAULT_WALK_SPEED, 0.0, DEFAULT_WALK_SPEED));
-    triggerAndExpect<MoveLeftEvent>({attackClipName, sut_->animationClipsNames_.armed.movement.walk.forward}, {Core::Time::Delta::zero()});
+    triggerAndExpect<MoveLeftEvent>({attackClipName, sut_->animationClipsNames_.armed.movement.walk.forward},
+                                    {Core::Time::Delta::zero()});
     expectRootboneRotation(VECTOR_FORWARD + VECTOR_LEFT);
     expectVelocity(VECTOR_LEFT, vec3(DEFAULT_WALK_SPEED, 0.0, 0.0));
-    triggerAndExpect<EndForwardMoveEvent>({attackClipName, sut_->animationClipsNames_.armed.movement.walk.forward}, {Core::Time::Delta::zero()});
+    triggerAndExpect<EndForwardMoveEvent>({attackClipName, sut_->animationClipsNames_.armed.movement.walk.forward},
+                                          {Core::Time::Delta::zero()});
     expectRootboneRotation(VECTOR_LEFT);
     triggerAndExpect<EndMoveLeftEvent>({attackClipName}, {Core::Time::Delta::zero()});
 }
@@ -109,10 +112,12 @@ TEST_F(CharacterControllerTests, ArmedAttackAndWalkState_MoveRightEvent_EndMoveR
     const auto& attackClipName = sut_->animationClipsNames_.armed.attack.front().clipsSequence.front();
 
     expectVelocity(VECTOR_FORWARD + VECTOR_RIGHT, vec3(DEFAULT_WALK_SPEED, 0.0, DEFAULT_WALK_SPEED));
-    triggerAndExpect<MoveRightEvent>({attackClipName, sut_->animationClipsNames_.armed.movement.walk.forward}, {Core::Time::Delta::zero()});
+    triggerAndExpect<MoveRightEvent>({attackClipName, sut_->animationClipsNames_.armed.movement.walk.forward},
+                                     {Core::Time::Delta::zero()});
     expectRootboneRotation(VECTOR_FORWARD + VECTOR_RIGHT);
     expectVelocity(VECTOR_RIGHT, vec3(DEFAULT_WALK_SPEED, 0.0, 0.0));
-    triggerAndExpect<EndForwardMoveEvent>({attackClipName, sut_->animationClipsNames_.armed.movement.walk.forward}, {Core::Time::Delta::zero()});
+    triggerAndExpect<EndForwardMoveEvent>({attackClipName, sut_->animationClipsNames_.armed.movement.walk.forward},
+                                          {Core::Time::Delta::zero()});
     expectRootboneRotation(VECTOR_RIGHT);
     triggerAndExpect<EndMoveRightEvent>({attackClipName}, {Core::Time::Delta::zero()});
 }
@@ -157,7 +162,8 @@ TEST_F(CharacterControllerTests, ArmedAttackAndWalkState_EndBackwardMoveEvent)
     expectNoMove();
     triggerAndExpect<MoveBackwardEvent>({clipName}, {Core::Time::Delta::zero()});
     expectForwardVelocity(DEFAULT_WALK_SPEED);
-    triggerAndExpect<EndBackwardMoveEvent>({clipName, sut_->animationClipsNames_.armed.movement.walk.forward}, {Core::Time::Delta::zero()});
+    triggerAndExpect<EndBackwardMoveEvent>({clipName, sut_->animationClipsNames_.armed.movement.walk.forward},
+                                           {Core::Time::Delta::zero()});
     triggerAndExpect<EndForwardMoveEvent>({clipName}, {Core::Time::Delta::zero()});
 }
 
@@ -209,8 +215,8 @@ TEST_F(CharacterControllerTests, ArmedAttackAndWalkState_AttackEvent)
 
     Update(ADVANCED_TIME_CLIP_TIME);
     Update(ADVANCED_TIME_TRANSITION_TIME);
-    expectAnimsToBeSet(
-        {sut_->animationClipsNames_.armed.attack[1].clipsSequence.front(), sut_->animationClipsNames_.armed.movement.walk.forward});
+    expectAnimsToBeSet({sut_->animationClipsNames_.armed.attack[1].clipsSequence.front(),
+                        sut_->animationClipsNames_.armed.movement.walk.forward});
 }
 TEST_F(CharacterControllerTests, ArmedAttackAndWalkState_AttackEventWhenWalkBackward)
 {

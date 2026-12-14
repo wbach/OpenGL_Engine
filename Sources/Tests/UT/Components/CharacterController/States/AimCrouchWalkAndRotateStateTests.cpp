@@ -130,189 +130,189 @@ TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_EndBackwardMoveEvent)
 }
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_DeathEvent)
 {
-        prepareState(*this);
-        triggerAndExpect<DeathEvent>({sut_->animationClipsNames_.armed.posture.crouched.death});
+    prepareState(*this);
+    triggerAndExpect<DeathEvent>({sut_->animationClipsNames_.armed.posture.crouched.death});
 }
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_SprintStateChangeEvent)
 {
-        prepareState(*this);
-        expectForwardVelocity(DEFAULT_SPRINT_SPEED);
-        triggerAndExpect<SprintStateChangeEvent>({sut_->animationClipsNames_.armed.sprint});
+    prepareState(*this);
+    expectForwardVelocity(DEFAULT_SPRINT_SPEED);
+    triggerAndExpect<SprintStateChangeEvent>({sut_->animationClipsNames_.armed.sprint});
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_MoveEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_MoveLeftEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_MoveRightEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_EndMoveLeftEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_EndMoveRightEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_RotateLeftEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_RotateRightEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_JumpEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_JumpConfirmEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_DodgeDiveEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_DodgeForwardEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_DodgeBackwardEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_DodgeLeftEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_DodgeRightEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_DodgeEndEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_EndAttackEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_EquipEndStateEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_DisarmEndStateEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_DrawArrowEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_ReloadArrowEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_AimStartEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_StartFallingEvent)
 {
-        prepareState(*this);
-        triggerAndExpect<StartFallingEvent>({sut_->animationClipsNames_.armed.falling});
+    prepareState(*this);
+    triggerAndExpect<StartFallingEvent>({sut_->animationClipsNames_.armed.falling});
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_GroundDetectionEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_HurtEvent)
 {
-        prepareState(*this);
-        triggerAndExpect<HurtEvent>({sut_->animationClipsNames_.armed.posture.crouched.hurt});
+    prepareState(*this);
+    triggerAndExpect<HurtEvent>({sut_->animationClipsNames_.armed.posture.crouched.hurt});
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_AnimationPlayEndEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_ChangeAnimEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_StartDialogEvent)
 {
-        prepareState(*this);
-        expectNoMove();
-        expectNoRotation();
+    prepareState(*this);
+    expectNoMove();
+    expectNoRotation();
 
-        triggerAndExpect({sut_->animationClipsNames_.disarm.front()}, {ADVANCED_TIME_TRANSITION_TIME},
-                         StartDialogEvent{.role = StartDialogEvent::Role::Listener});
+    triggerAndExpect({sut_->animationClipsNames_.disarm.front()}, {ADVANCED_TIME_TRANSITION_TIME},
+                     StartDialogEvent{.role = StartDialogEvent::Role::Listener});
 
-        Update(ADVANCED_TIME_CLIP_TIME);
-        Update(ADVANCED_TIME_TRANSITION_TIME);
+    Update(ADVANCED_TIME_CLIP_TIME);
+    Update(ADVANCED_TIME_TRANSITION_TIME);
 
-        expectAnimsToBeSet({sut_->animationClipsNames_.disarmed.dialog.listen});
+    expectAnimsToBeSet({sut_->animationClipsNames_.disarmed.dialog.listen});
 }
 
 TEST_F(CharacterControllerTests, AimCrouchWalkAndRotate_EndDialogEvent)
 {
-        prepareState(*this);
-        /* TODO: Implement test */
+    prepareState(*this);
+    /* TODO: Implement test */
 }

@@ -166,9 +166,7 @@ void QuestManager::registerDefaultActions()
                         if (auto trargetGo = scene->GetGameObject(targetObjectName))
                         {
                             auto onFailure = [&, goName = gameObjectName, toGoName = targetObjectName]()
-                            {
-                                LOG_WARN << "[" << goName << "] Can not reach target : " << toGoName;
-                            };
+                            { LOG_WARN << "[" << goName << "] Can not reach target : " << toGoName; };
 
                             ai->pushEventToQueue(
                                 Components::MoveToTarget{.target = trargetGo, .moveType = moveType, .onFailure = onFailure});

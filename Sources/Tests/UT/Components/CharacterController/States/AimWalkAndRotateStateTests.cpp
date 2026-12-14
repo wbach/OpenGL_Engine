@@ -71,7 +71,8 @@ TEST_F(CharacterControllerTests, AimWalkAndRotate_WeaponStateEvent)
 TEST_F(CharacterControllerTests, AimWalkAndRotate_AttackEvent)
 {
     prepareState(*this);
-    triggerAndExpect<AttackEvent>({sut_->animationClipsNames_.aim.recoil, sut_->animationClipsNames_.armed.movement.walk.forward});
+    triggerAndExpect<AttackEvent>(
+        {sut_->animationClipsNames_.aim.recoil, sut_->animationClipsNames_.armed.movement.walk.forward});
 }
 TEST_F(CharacterControllerTests, AimWalkAndRotate_AimStopEvent)
 {

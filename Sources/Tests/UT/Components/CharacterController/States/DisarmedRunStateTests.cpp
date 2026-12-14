@@ -395,14 +395,18 @@ TEST_F(CharacterControllerTests, DISABLED_DisarmedRunState_JumpEvent)
     Update(ADVANCED_TIME_CLIP_TIME);
 
     {
-        GameEngine::Physics::RayHit rayHit{
-            .gameObject = sut_->GetParentGameObject(), .pointWorld = vec3(0, -1, 0), .normalWorld = vec3(0, -1, 0), .rigidbodyId = rigidbodyid.value()};
+        GameEngine::Physics::RayHit rayHit{.gameObject  = sut_->GetParentGameObject(),
+                                           .pointWorld  = vec3(0, -1, 0),
+                                           .normalWorld = vec3(0, -1, 0),
+                                           .rigidbodyId = rigidbodyid.value()};
         EXPECT_CALL(*GetPhysicsApiMock(), RayTest(_, _)).WillOnce(Return(rayHit));
         Update(ADVANCED_TIME_TRANSITION_TIME);
     }
     {
-        GameEngine::Physics::RayHit rayHit{
-            .gameObject = sut_->GetParentGameObject(), .pointWorld = vec3(0, 0, 0), .normalWorld = vec3(0, -1, 0), .rigidbodyId = rigidbodyid.value()};
+        GameEngine::Physics::RayHit rayHit{.gameObject  = sut_->GetParentGameObject(),
+                                           .pointWorld  = vec3(0, 0, 0),
+                                           .normalWorld = vec3(0, -1, 0),
+                                           .rigidbodyId = rigidbodyid.value()};
         EXPECT_CALL(*GetPhysicsApiMock(), RayTest(_, _)).WillOnce(Return(rayHit));
         Update(ADVANCED_TIME_TRANSITION_TIME);
     }

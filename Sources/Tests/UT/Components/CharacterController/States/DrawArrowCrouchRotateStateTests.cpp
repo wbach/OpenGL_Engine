@@ -107,7 +107,8 @@ TEST_F(CharacterControllerTests, DrawArowCrouchRotate_RunBackwardEvent)
 {
     prepareState(*this);
     expectVelocity(VECTOR_RIGHT, vec3(DEFAULT_WALK_LEFT_RIGHT_SPEED, 0.0, 0));
-    triggerAndExpect<MoveRightEvent>({sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.movement.crouch.right});
+    triggerAndExpect<MoveRightEvent>(
+        {sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.movement.crouch.right});
 }
 
 TEST_F(CharacterControllerTests, DrawArowCrouchRotate_MoveEvent)

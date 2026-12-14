@@ -2,8 +2,8 @@
 #include "CharacterControllerCommonDefs.h"
 #include "Disarmed.h"
 #include "RotatingMoveState.h"
-#include "Stand.h"
 #include "Sprint.h"
+#include "Stand.h"
 
 namespace GameEngine
 {

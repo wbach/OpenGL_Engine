@@ -16,7 +16,7 @@ TEST_F(CharacterControllerTests, FallingStateTests_EndForwardMoveEvent)
 
     triggerAndExpect<MoveForwardEvent>({sut_->animationClipsNames_.disarmed.movement.run.forward});
     triggerAndExpect<StartFallingEvent>({sut_->animationClipsNames_.disarmed.falling},
-                                        {ADVANCED_TIME_TRANSITION_TIME,  Core::Time::Ms(200), ADVANCED_TIME_TRANSITION_TIME});
+                                        {ADVANCED_TIME_TRANSITION_TIME, Core::Time::Ms(200), ADVANCED_TIME_TRANSITION_TIME});
     triggerAndExpect<EndForwardMoveEvent>({sut_->animationClipsNames_.disarmed.falling});
     expectNoMove();
     triggerAndExpect<GroundDetectionEvent>({sut_->animationClipsNames_.disarmed.posture.stand.idle});

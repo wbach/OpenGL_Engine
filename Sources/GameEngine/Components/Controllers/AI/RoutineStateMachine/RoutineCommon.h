@@ -13,8 +13,8 @@ namespace Components
 {
 namespace Routine
 {
-using Location = std::variant<vec3, GameObject*>;
+using Location          = std::variant<vec3, GameObject*>;
 using AnimationClipName = std::string;
-}
+}  // namespace Routine
 }  // namespace Components
 }  // namespace GameEngine

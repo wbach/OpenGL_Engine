@@ -30,7 +30,8 @@ TEST_F(CharacterControllerTests, ArmedSprintAndRotateState_DrawArrowEvent)
 {
     prepareState(*this);
     expectForwardVelocity(DEFAULT_WALK_SPEED);
-    triggerAndExpect<DrawArrowEvent>({sut_->animationClipsNames_.armed.movement.walk.forward, sut_->animationClipsNames_.aim.draw});
+    triggerAndExpect<DrawArrowEvent>(
+        {sut_->animationClipsNames_.armed.movement.walk.forward, sut_->animationClipsNames_.aim.draw});
 }
 TEST_F(CharacterControllerTests, ArmedSprintAndRotateState_MoveForwardEvent)
 {

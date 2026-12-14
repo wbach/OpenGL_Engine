@@ -20,7 +20,8 @@ void prepareState(CharacterControllerTests& test)
 TEST_F(CharacterControllerTests, ArmedIdleCrouchState_DrawArrowEvent)
 {
     prepareState(*this);
-    triggerAndExpect<DrawArrowEvent>({sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.posture.crouched.idle});
+    triggerAndExpect<DrawArrowEvent>(
+        {sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.posture.crouched.idle});
 }
 
 TEST_F(CharacterControllerTests, ArmedIdleCrouchState_WeaponStateEvent)

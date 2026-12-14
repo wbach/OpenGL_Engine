@@ -8,9 +8,9 @@ namespace GameEngine
 namespace Components
 {
 class AIMoveToState;
-class AIAmbientState : public Utils::StateMachine::Will<
-                           Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,
-                           Utils::StateMachine::On<MoveToTarget, Utils::StateMachine::TransitionTo<AIMoveToState>>>
+class AIAmbientState
+    : public Utils::StateMachine::Will<Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>,
+                                       Utils::StateMachine::On<MoveToTarget, Utils::StateMachine::TransitionTo<AIMoveToState>>>
 {
 public:
     void onEnter();

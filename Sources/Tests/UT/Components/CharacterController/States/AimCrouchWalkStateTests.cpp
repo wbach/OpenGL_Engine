@@ -192,7 +192,8 @@ TEST_F(CharacterControllerTests, AimCrouchWalkState_EndMoveRightEvent)
 {
     prepareAimState(*this);
     expectVelocity(VECTOR_RIGHT, vec3(DEFAULT_WALK_LEFT_RIGHT_SPEED, 0.0, 0));
-    triggerAndExpect<MoveRightEvent>({sut_->animationClipsNames_.armed.movement.crouch.right, sut_->animationClipsNames_.aim.idle});
+    triggerAndExpect<MoveRightEvent>(
+        {sut_->animationClipsNames_.armed.movement.crouch.right, sut_->animationClipsNames_.aim.idle});
     expectNoMove();
     triggerAndExpect<EndMoveRightEvent>(
         {sut_->animationClipsNames_.aim.idle, sut_->animationClipsNames_.armed.posture.crouched.idle});
@@ -203,7 +204,8 @@ TEST_F(CharacterControllerTests, AimCrouchWalkState_EndMoveMixed)
     expectVelocity(VECTOR_LEFT, vec3(DEFAULT_WALK_LEFT_RIGHT_SPEED, 0.0, 0));
     triggerAndExpect<MoveLeftEvent>({sut_->animationClipsNames_.armed.movement.crouch.left, sut_->animationClipsNames_.aim.idle});
     expectNoMove();
-    triggerAndExpect<MoveRightEvent>({sut_->animationClipsNames_.aim.idle, sut_->animationClipsNames_.armed.posture.crouched.idle});
+    triggerAndExpect<MoveRightEvent>(
+        {sut_->animationClipsNames_.aim.idle, sut_->animationClipsNames_.armed.posture.crouched.idle});
     expectVelocity(VECTOR_RIGHT, vec3(DEFAULT_WALK_LEFT_RIGHT_SPEED, 0.0, 0.0));
     triggerAndExpect<EndMoveLeftEvent>(
         {sut_->animationClipsNames_.armed.movement.crouch.right, sut_->animationClipsNames_.aim.idle});

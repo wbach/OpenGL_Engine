@@ -84,7 +84,8 @@ TEST_F(CharacterControllerTests, DrawArrowCrouchWalkState_WalkBackwardEvent)
     prepareState(*this);
     expectNoMove();
     triggerAndExpect<MoveBackwardEvent>(
-        {sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.posture.crouched.idle}, {Core::Time::Delta::zero(), Core::Time::Delta::zero()});
+        {sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.posture.crouched.idle},
+        {Core::Time::Delta::zero(), Core::Time::Delta::zero()});
     expectForwardVelocity(-DEFAULT_BACKWARD_WALK_SPEED);
     triggerAndExpect<EndForwardMoveEvent>(
         {sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.movement.crouch.backward});
@@ -131,12 +132,14 @@ TEST_F(CharacterControllerTests, DrawArrowCrouchWalkState_EndBackwardMoveEvent)
 {
     prepareState(*this);
     triggerAndExpect<EndForwardMoveEvent>(
-        {sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.posture.crouched.idle}, {Core::Time::Delta::zero()});
+        {sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.posture.crouched.idle},
+        {Core::Time::Delta::zero()});
     expectForwardVelocity(-DEFAULT_BACKWARD_WALK_SPEED);
     triggerAndExpect<MoveBackwardEvent>(
         {sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.movement.crouch.backward});
     triggerAndExpect<EndBackwardMoveEvent>(
-        {sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.posture.crouched.idle}, {Core::Time::Delta::zero()});
+        {sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.posture.crouched.idle},
+        {Core::Time::Delta::zero()});
 }
 
 TEST_F(CharacterControllerTests, DrawArrowCrouchWalkState_MoveEvent)

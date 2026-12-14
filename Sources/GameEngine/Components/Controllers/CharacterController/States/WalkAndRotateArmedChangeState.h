@@ -2,8 +2,8 @@
 #include "ArmedChangeStateBase.h"
 #include "CharacterControllerCommonDefs.h"
 #include "RotatingMoveAndRotateStateBase.h"
-#include "Walk.h"
 #include "Stand.h"
+#include "Walk.h"
 namespace GameEngine
 {
 namespace Components

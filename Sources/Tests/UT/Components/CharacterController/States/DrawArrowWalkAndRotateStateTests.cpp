@@ -68,7 +68,8 @@ TEST_F(CharacterControllerTests, DrawArrowWalkAndRotate_WeaponStateEvent)
 TEST_F(CharacterControllerTests, DrawArrowWalkAndRotate_AimStartEvent)
 {
     prepareState(*this);
-    triggerAndExpect<AimStartEvent>({sut_->animationClipsNames_.aim.idle, sut_->animationClipsNames_.armed.movement.walk.forward});
+    triggerAndExpect<AimStartEvent>(
+        {sut_->animationClipsNames_.aim.idle, sut_->animationClipsNames_.armed.movement.walk.forward});
 }
 TEST_F(CharacterControllerTests, DrawArrowWalkAndRotate_AimStopEvent)
 {
@@ -86,7 +87,8 @@ TEST_F(CharacterControllerTests, DrawArrowWalkAndRotate_MoveBackwardEvent)
     prepareState(*this);
     expectNoMove();
     triggerAndExpect<MoveBackwardEvent>(
-        {sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.posture.stand.rotate.right}, {Core::Time::Delta::zero(), Core::Time::Delta::zero()});
+        {sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.posture.stand.rotate.right},
+        {Core::Time::Delta::zero(), Core::Time::Delta::zero()});
     expectForwardVelocity(-DEFAULT_BACKWARD_WALK_SPEED);
     triggerAndExpect<EndForwardMoveEvent>(
         {sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.movement.walk.backward});
@@ -113,13 +115,15 @@ TEST_F(CharacterControllerTests, DrawArrowWalkAndRotate_MoveLeftEvent)
 {
     prepareState(*this);
     expectVelocity(VECTOR_FORWARD + VECTOR_LEFT, vec3(DEFAULT_WALK_LEFT_RIGHT_SPEED, 0.0, DEFAULT_WALK_SPEED));
-    triggerAndExpect<MoveLeftEvent>({sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.movement.walk.forward});
+    triggerAndExpect<MoveLeftEvent>(
+        {sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.movement.walk.forward});
 }
 TEST_F(CharacterControllerTests, DrawArrowWalkAndRotate_MoveRightEvent)
 {
     prepareState(*this);
     expectVelocity(VECTOR_FORWARD + VECTOR_RIGHT, vec3(DEFAULT_WALK_LEFT_RIGHT_SPEED, 0.0, DEFAULT_WALK_SPEED));
-    triggerAndExpect<MoveRightEvent>({sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.movement.walk.forward});
+    triggerAndExpect<MoveRightEvent>(
+        {sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.movement.walk.forward});
 }
 TEST_F(CharacterControllerTests, DrawArrowWalkAndRotate_EndRotationEvent)
 {

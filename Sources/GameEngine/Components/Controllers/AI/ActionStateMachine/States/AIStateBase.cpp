@@ -14,7 +14,6 @@
 #include "GameEngine/Objects/GameObject.h"
 #include "GameEngine/Scene/Navigation/NavigationManager.h"
 
-
 namespace GameEngine
 {
 namespace Components

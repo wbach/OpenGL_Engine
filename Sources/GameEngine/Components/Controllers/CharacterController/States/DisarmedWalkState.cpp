@@ -13,7 +13,7 @@ DisarmedWalkState::DisarmedWalkState(FsmContext &context)
 
 Utils::StateMachine::Maybe<Utils::StateMachine::TransitionTo<DisarmedAttackState>,
                            Utils::StateMachine::TransitionTo<DisarmedAttackAndWalkState> >
-DisarmedWalkState::handle(const AttackEvent & e)
+DisarmedWalkState::handle(const AttackEvent &e)
 {
     const auto &clips = context_.animClipNames.disarmed.attack;
 

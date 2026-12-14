@@ -88,9 +88,8 @@ void AIController::Init()
     characterControllerEventSubId = characterController->subscribeForEvent(
         [this](const auto& event)
         {
-            std::visit(visitor{[this](const GameEngine::HurtEvent& event) {
-                                    pushEventToQueue(DamageTaken{.target = event.sourceOfDamage});
-                               },
+            std::visit(visitor{[this](const GameEngine::HurtEvent& event)
+                               { pushEventToQueue(DamageTaken{.target = event.sourceOfDamage}); },
                                [&](const auto& e) { LOG_DEBUG << Utils::GetTypeName(e); }},
                        event);
         });

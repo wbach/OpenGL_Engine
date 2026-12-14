@@ -2408,11 +2408,11 @@ void MainFrame::MenuDebugCalulatePath(wxCommandEvent&)
                 LOG_DEBUG << (**iter).GetParentGameObject().GetName() << " => MoveToTarget : " << *iter2->second;
                 (*iter)->pushEventToQueue(GameEngine::Components::MoveToTarget{.target = iter2->second});
 
-            //     auto currentPath = canvas->GetScene().GetNavigationManager().CalculatePath(
-            // context_.gameObject,
-            // startPos,
-            // targetPosition
-        //);
+                //     auto currentPath = canvas->GetScene().GetNavigationManager().CalculatePath(
+                // context_.gameObject,
+                // startPos,
+                // targetPosition
+                //);
             }
         }
     }

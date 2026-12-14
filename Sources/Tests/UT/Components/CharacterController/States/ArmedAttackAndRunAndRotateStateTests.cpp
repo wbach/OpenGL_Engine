@@ -105,7 +105,8 @@ TEST_F(CharacterControllerTests, ArmedAttackAndRunAndRotateState_AimStopEvent)
     const auto& clipName = sut_->animationClipsNames_.armed.attack.front().clipsSequence.front();
     triggerAndExpect<GameEngine::DrawArrowEvent>({clipName, sut_->animationClipsNames_.armed.movement.run.forward});
     expectAnyRotation();
-    triggerAndExpect<GameEngine::AimStopEvent>({clipName, sut_->animationClipsNames_.armed.movement.run.forward}, {Core::Time::Delta::zero()});
+    triggerAndExpect<GameEngine::AimStopEvent>({clipName, sut_->animationClipsNames_.armed.movement.run.forward},
+                                               {Core::Time::Delta::zero()});
 
     expectRotationLeft(ADVANCED_TIME_CLIP_TIME);
     Update(ADVANCED_TIME_CLIP_TIME);

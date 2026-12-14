@@ -111,7 +111,8 @@ TEST_F(CharacterControllerTests, RecoilCrouchRotate_MoveLeftEvent)
 {
     prepareState(*this);
     expectVelocity(VECTOR_LEFT, vec3(DEFAULT_WALK_LEFT_RIGHT_SPEED, 0.0, 0));
-    triggerAndExpect<MoveLeftEvent>({sut_->animationClipsNames_.aim.recoil, sut_->animationClipsNames_.armed.movement.crouch.left});
+    triggerAndExpect<MoveLeftEvent>(
+        {sut_->animationClipsNames_.aim.recoil, sut_->animationClipsNames_.armed.movement.crouch.left});
 }
 TEST_F(CharacterControllerTests, RecoilCrouchRotate_MoveRightEvent)
 {

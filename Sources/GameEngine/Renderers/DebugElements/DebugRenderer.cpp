@@ -563,9 +563,9 @@ void DebugRenderer::init()
                         gridProvider->ReadNodes(
                             [&](const std::vector<NavNode>& nodes)
                             {
-                                result = CreateLineMeshFromGrid(camera, nodes, gridProvider->GetWidth(),
-                                                                gridProvider->GetHeight(), gridProvider->GetCellSize(),
-                                                                gridProvider->GetOrigin());
+                                result =
+                                    CreateLineMeshFromGrid(camera, nodes, gridProvider->GetWidth(), gridProvider->GetHeight(),
+                                                           gridProvider->GetCellSize(), gridProvider->GetOrigin());
                             });
                     }
                 }

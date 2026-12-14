@@ -468,7 +468,7 @@ void ProjectPanel::contextMenuTriggerAction(wxMouseEvent& event, wxWindow* targe
 
 #elif defined(__WXGTK__)
             // Linux - sprobuj kilku menedzerow plikow, fallback do xdg-open
-            wxString folder = fileName.GetPath();
+            wxString folder         = fileName.GetPath();
             auto IsCommandAvailable = [](const wxString& cmd) -> bool
             { return wxExecute("command -v " + cmd, wxEXEC_SYNC) == 0; };
 

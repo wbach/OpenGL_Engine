@@ -142,13 +142,15 @@ TEST_F(CharacterControllerTests, RecoilCrouchWalkAndRotate_EndBackwardMoveEvent)
 {
     prepareState(*this);
     triggerAndExpect<EndForwardMoveEvent>(
-        {sut_->animationClipsNames_.armed.posture.crouched.rotate.left, sut_->animationClipsNames_.aim.recoil}, {Core::Time::Delta::zero()});
+        {sut_->animationClipsNames_.armed.posture.crouched.rotate.left, sut_->animationClipsNames_.aim.recoil},
+        {Core::Time::Delta::zero()});
     expectForwardVelocity(-DEFAULT_BACKWARD_WALK_SPEED);
     triggerAndExpect<MoveBackwardEvent>(
         {sut_->animationClipsNames_.armed.movement.crouch.backward, sut_->animationClipsNames_.aim.recoil},
         {ADVANCED_TIME_TRANSITION_TIME});
     triggerAndExpect<EndBackwardMoveEvent>(
-        {sut_->animationClipsNames_.armed.posture.crouched.rotate.left, sut_->animationClipsNames_.aim.recoil}, {Core::Time::Delta::zero()});
+        {sut_->animationClipsNames_.armed.posture.crouched.rotate.left, sut_->animationClipsNames_.aim.recoil},
+        {Core::Time::Delta::zero()});
 }
 
 TEST_F(CharacterControllerTests, RecoilCrouchWalkAndRotate_MoveEvent)

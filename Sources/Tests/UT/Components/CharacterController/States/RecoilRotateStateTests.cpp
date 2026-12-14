@@ -113,7 +113,8 @@ TEST_F(CharacterControllerTests, RecoilRotate_MoveRightEvent)
 {
     prepareState(*this);
     expectVelocity(VECTOR_RIGHT, vec3(DEFAULT_WALK_LEFT_RIGHT_SPEED, 0.0, 0));
-    triggerAndExpect<MoveRightEvent>({sut_->animationClipsNames_.aim.recoil, sut_->animationClipsNames_.armed.movement.walk.right});
+    triggerAndExpect<MoveRightEvent>(
+        {sut_->animationClipsNames_.aim.recoil, sut_->animationClipsNames_.armed.movement.walk.right});
 }
 TEST_F(CharacterControllerTests, RecoilRotate_RotateLeftEvent)
 {

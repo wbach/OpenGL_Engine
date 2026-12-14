@@ -141,7 +141,8 @@ TEST_F(CharacterControllerTests, RecoilCrouchWalk_EndBackwardMoveEvent)
     triggerAndExpect<MoveBackwardEvent>(
         {sut_->animationClipsNames_.aim.recoil, sut_->animationClipsNames_.armed.movement.crouch.backward});
     triggerAndExpect<EndBackwardMoveEvent>(
-        {sut_->animationClipsNames_.aim.recoil, sut_->animationClipsNames_.armed.posture.crouched.idle}, {Core::Time::Delta::zero()});
+        {sut_->animationClipsNames_.aim.recoil, sut_->animationClipsNames_.armed.posture.crouched.idle},
+        {Core::Time::Delta::zero()});
 }
 TEST_F(CharacterControllerTests, RecoilCrouchWalk_ReloadArrowEventWhenRunLeftAndRight)
 {
@@ -149,13 +150,16 @@ TEST_F(CharacterControllerTests, RecoilCrouchWalk_ReloadArrowEventWhenRunLeftAnd
     triggerAndExpect<EndForwardMoveEvent>(
         {sut_->animationClipsNames_.aim.recoil, sut_->animationClipsNames_.armed.posture.crouched.idle});
     expectVelocity(VECTOR_LEFT, vec3(DEFAULT_WALK_LEFT_RIGHT_SPEED, 0.f, 0.f));
-    triggerAndExpect<MoveLeftEvent>({sut_->animationClipsNames_.aim.recoil, sut_->animationClipsNames_.armed.movement.crouch.left});
+    triggerAndExpect<MoveLeftEvent>(
+        {sut_->animationClipsNames_.aim.recoil, sut_->animationClipsNames_.armed.movement.crouch.left});
     expectNoMove();
     triggerAndExpect<MoveRightEvent>(
-        {sut_->animationClipsNames_.aim.recoil, sut_->animationClipsNames_.armed.posture.crouched.idle}, {Core::Time::Delta::zero()});
+        {sut_->animationClipsNames_.aim.recoil, sut_->animationClipsNames_.armed.posture.crouched.idle},
+        {Core::Time::Delta::zero()});
     expectNoMove();
     triggerAndExpect<ReloadArrowEvent>(
-        {sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.posture.crouched.idle}, {Core::Time::Delta::zero()});
+        {sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.posture.crouched.idle},
+        {Core::Time::Delta::zero()});
 }
 TEST_F(CharacterControllerTests, RecoilCrouchWalk_MoveEvent)
 {

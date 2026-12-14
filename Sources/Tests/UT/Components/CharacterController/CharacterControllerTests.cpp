@@ -327,7 +327,8 @@ void CharacterControllerTests::addDummyClip(const std::string& name, AnimationCl
 
     for (int i = 0; i <= DUMMY_FRAMES; ++i)
     {
-        clip.AddFrame(Animation::KeyFrame{{Core::Time::Sec(DUMMY_FRAME_TIME_DELTA) * (float)i}, {{0, Animation::JointTransform{}}}});
+        clip.AddFrame(
+            Animation::KeyFrame{{Core::Time::Sec(DUMMY_FRAME_TIME_DELTA) * (float)i}, {{0, Animation::JointTransform{}}}});
     }
 
     LOG_DEBUG << "addDummyClip: " << name << " Length: " << clip.GetLength();
@@ -502,7 +503,6 @@ void CharacterControllerTests::expectRotationRight(float dt)
     expectRotatation(Core::Time::Sec(dt), -DEFAULT_TURN_SPEED);
 }
 
-
 void CharacterControllerTests::expectRootboneRotation(const vec3& dir)
 {
     Update(Core::Time::Sec(DEFAULT_MOVING_CHANGE_DIR_SPEED));
@@ -535,7 +535,7 @@ void CharacterControllerTests::expectRootboneRotation(const vec3& dir)
 }
 void CharacterControllerTests::prepareSut()
 {
-    model_ = std::make_unique<Model>(*graphicsApi);
+    model_          = std::make_unique<Model>(*graphicsApi);
     auto gameObject = scene->CreateGameObject("Test GameObject");
     EXPECT_CALL(*GetPhysicsApiMock(), SetAngularFactor(_, Matcher<float>(_))).Times(AtLeast(1));
     EXPECT_CALL(*GetPhysicsApiMock(), CreateSphereColider(_, _, _)).WillOnce(Return(shapeId));

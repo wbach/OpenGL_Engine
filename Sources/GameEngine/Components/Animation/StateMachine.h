@@ -46,9 +46,9 @@ struct StateMachine
         tmpTransitionState_ = std::move(currentState_);
         currentState_       = std::make_unique<State>(std::forward<Args>(args)...);
 
-//#ifdef NOREALTIME_LOG_ENABLED
+        //#ifdef NOREALTIME_LOG_ENABLED
         LogTransition(typeName<State>());
-//#endif
+        //#endif
     }
 
     void postNotification(std::function<void()>);

@@ -118,7 +118,8 @@ TEST_F(CharacterControllerTests, DisarmedWalkState_EndBackwardMoveEvent)
                                         {Core::Time::Sec(DEFAULT_MOVING_CHANGE_DIR_SPEED)});
     expectRootboneRotation(VECTOR_FORWARD);
     expectForwardVelocity(DEFAULT_WALK_SPEED);
-    triggerAndExpect<EndBackwardMoveEvent>({sut_->animationClipsNames_.disarmed.movement.walk.forward}, {Core::Time::Delta::zero()});
+    triggerAndExpect<EndBackwardMoveEvent>({sut_->animationClipsNames_.disarmed.movement.walk.forward},
+                                           {Core::Time::Delta::zero()});
     expectRootboneRotation(VECTOR_FORWARD);
 }
 

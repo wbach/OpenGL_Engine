@@ -28,7 +28,8 @@ TEST_F(CharacterControllerTests, ArmedWalk_CrouchChangeStateEvent)
 TEST_F(CharacterControllerTests, ArmedWalk_DrawArrowEvent)
 {
     prepareState(*this);
-    triggerAndExpect<DrawArrowEvent>({sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.movement.walk.forward});
+    triggerAndExpect<DrawArrowEvent>(
+        {sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.movement.walk.forward});
 }
 
 TEST_F(CharacterControllerTests, ArmedWalk_DeathEvent)

@@ -116,8 +116,8 @@ TEST_F(CharacterControllerTests, ArmedIdleStateTests_UpdateRunForwardEventAndClo
 
     triggerAndExpect<MoveForwardEvent>({sut_->animationClipsNames_.armed.movement.run.forward}, {deltaTime});
     // Run anim not ready
-    triggerAndExpect<DrawArrowEvent>({sut_->animationClipsNames_.armed.movement.walk.forward, sut_->animationClipsNames_.aim.draw},
-                                     {deltaTime});
+    triggerAndExpect<DrawArrowEvent>(
+        {sut_->animationClipsNames_.armed.movement.walk.forward, sut_->animationClipsNames_.aim.draw}, {deltaTime});
     triggerAndExpect<AimStopEvent>({sut_->animationClipsNames_.armed.movement.run.forward}, {deltaTime, deltaTime});
     // Make run animation ready
     expectForwardVelocity(DEFAULT_RUN_SPEED);

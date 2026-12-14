@@ -772,8 +772,7 @@ void Console::MoveTo(const Params& args)
         {
             if (auto targetGameObject = scene_.GetGameObject(args[1]))
             {
-                ai->pushEventToQueue(
-                    Components::MoveToTarget{.target = targetGameObject->GetWorldTransform().GetPosition()});
+                ai->pushEventToQueue(Components::MoveToTarget{.target = targetGameObject->GetWorldTransform().GetPosition()});
                 return;
             }
 

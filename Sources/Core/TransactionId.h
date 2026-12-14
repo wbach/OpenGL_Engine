@@ -2,7 +2,7 @@
 #include <atomic>
 #include <cstdint>
 
-using TransactionId = uint64_t;
+using TransactionId                          = uint64_t;
 constexpr TransactionId InvalidTransactionId = 0;
 
 class TransactionIdPool

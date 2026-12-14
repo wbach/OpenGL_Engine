@@ -82,7 +82,8 @@ TEST_F(CharacterControllerTests, DisarmedAttackAndRunState_MoveForwardEvent)
 
     triggerAndExpect<EndForwardMoveEvent>({attackClipName});
     expectForwardVelocity(-DEFAULT_RUN_SPEED);
-    triggerAndExpect<MoveBackwardEvent>({attackClipName, sut_->animationClipsNames_.disarmed.movement.run.forward}, {Core::Time::Delta::zero()});
+    triggerAndExpect<MoveBackwardEvent>({attackClipName, sut_->animationClipsNames_.disarmed.movement.run.forward},
+                                        {Core::Time::Delta::zero()});
     expectRootboneRotation(VECTOR_BACKWARD);
     expectNoMove();
     triggerAndExpect<MoveForwardEvent>({attackClipName});
@@ -104,10 +105,12 @@ TEST_F(CharacterControllerTests, DisarmedAttackAndRunState_MoveLeftEvent_EndMove
     ;
 
     expectVelocity(VECTOR_FORWARD + VECTOR_LEFT, vec3(DEFAULT_RUN_SPEED, 0.0, DEFAULT_RUN_SPEED));
-    triggerAndExpect<MoveLeftEvent>({attackClipName, sut_->animationClipsNames_.disarmed.movement.run.forward}, {Core::Time::Delta::zero()});
+    triggerAndExpect<MoveLeftEvent>({attackClipName, sut_->animationClipsNames_.disarmed.movement.run.forward},
+                                    {Core::Time::Delta::zero()});
     expectRootboneRotation(VECTOR_FORWARD + VECTOR_LEFT);
     expectVelocity(VECTOR_LEFT, vec3(DEFAULT_RUN_SPEED, 0.0, 0.0));
-    triggerAndExpect<EndForwardMoveEvent>({attackClipName, sut_->animationClipsNames_.disarmed.movement.run.forward}, {Core::Time::Delta::zero()});
+    triggerAndExpect<EndForwardMoveEvent>({attackClipName, sut_->animationClipsNames_.disarmed.movement.run.forward},
+                                          {Core::Time::Delta::zero()});
     expectRootboneRotation(VECTOR_LEFT);
     triggerAndExpect<EndMoveLeftEvent>({attackClipName}, {Core::Time::Delta::zero()});
 }
@@ -119,10 +122,12 @@ TEST_F(CharacterControllerTests, DisarmedAttackAndRunState_MoveRightEvent_EndMov
     ;
 
     expectVelocity(VECTOR_FORWARD + VECTOR_RIGHT, vec3(DEFAULT_RUN_SPEED, 0.0, DEFAULT_RUN_SPEED));
-    triggerAndExpect<MoveRightEvent>({attackClipName, sut_->animationClipsNames_.disarmed.movement.run.forward}, {Core::Time::Delta::zero()});
+    triggerAndExpect<MoveRightEvent>({attackClipName, sut_->animationClipsNames_.disarmed.movement.run.forward},
+                                     {Core::Time::Delta::zero()});
     expectRootboneRotation(VECTOR_FORWARD + VECTOR_RIGHT);
     expectVelocity(VECTOR_RIGHT, vec3(DEFAULT_RUN_SPEED, 0.0, 0.0));
-    triggerAndExpect<EndForwardMoveEvent>({attackClipName, sut_->animationClipsNames_.disarmed.movement.run.forward}, {Core::Time::Delta::zero()});
+    triggerAndExpect<EndForwardMoveEvent>({attackClipName, sut_->animationClipsNames_.disarmed.movement.run.forward},
+                                          {Core::Time::Delta::zero()});
     expectRootboneRotation(VECTOR_RIGHT);
     triggerAndExpect<EndMoveRightEvent>({attackClipName}, {Core::Time::Delta::zero()});
 }
@@ -174,7 +179,8 @@ TEST_F(CharacterControllerTests, DisarmedAttackAndRunState_EndBackwardMoveEvent)
     expectNoMove();
     triggerAndExpect<MoveBackwardEvent>({clipName}, {Core::Time::Delta::zero()});
     expectForwardVelocity(DEFAULT_RUN_SPEED);
-    triggerAndExpect<EndBackwardMoveEvent>({clipName, sut_->animationClipsNames_.disarmed.movement.run.forward}, {Core::Time::Delta::zero()});
+    triggerAndExpect<EndBackwardMoveEvent>({clipName, sut_->animationClipsNames_.disarmed.movement.run.forward},
+                                           {Core::Time::Delta::zero()});
     triggerAndExpect<EndForwardMoveEvent>({clipName}, {Core::Time::Delta::zero()});
 }
 
@@ -225,9 +231,9 @@ TEST_F(CharacterControllerTests, DisarmedAttackAndRunState_SprintStateChangeEven
 TEST_F(CharacterControllerTests, DisarmedAttackAndRunState_AttackEventSecondClipIsIdleOnly)
 {
     prepareState(*this);
-    auto& clip1                                            = sut_->animationClipsNames_.disarmed.attack[0].clipsSequence.front();
+    auto& clip1                                             = sut_->animationClipsNames_.disarmed.attack[0].clipsSequence.front();
     sut_->animationClipsNames_.disarmed.attack[0].stateType = GameEngine::Components::PlayStateType::run;
-    auto& clip2                                            = sut_->animationClipsNames_.disarmed.attack[1].clipsSequence.front();
+    auto& clip2                                             = sut_->animationClipsNames_.disarmed.attack[1].clipsSequence.front();
     sut_->animationClipsNames_.disarmed.attack[1].stateType = GameEngine::Components::PlayStateType::idle;
 
     triggerAndExpect<AttackEvent>({clip1, sut_->animationClipsNames_.disarmed.movement.run.forward});
@@ -246,9 +252,9 @@ TEST_F(CharacterControllerTests, DisarmedAttackAndRunState_AttackEventSecondClip
 TEST_F(CharacterControllerTests, DisarmedAttackAndRunState_AttackEvent)
 {
     prepareState(*this);
-    const auto& clip1                                      = sut_->animationClipsNames_.disarmed.attack[0].clipsSequence.front();
-    auto& clip2                                            = sut_->animationClipsNames_.disarmed.attack[1].clipsSequence.front();
-    const auto& clip3                                      = sut_->animationClipsNames_.disarmed.attack[2].clipsSequence.front();
+    const auto& clip1                                       = sut_->animationClipsNames_.disarmed.attack[0].clipsSequence.front();
+    auto& clip2                                             = sut_->animationClipsNames_.disarmed.attack[1].clipsSequence.front();
+    const auto& clip3                                       = sut_->animationClipsNames_.disarmed.attack[2].clipsSequence.front();
     sut_->animationClipsNames_.disarmed.attack[1].stateType = GameEngine::Components::PlayStateType::idle;
 
     triggerAndExpect<AttackEvent>({clip1, sut_->animationClipsNames_.disarmed.movement.run.forward});
@@ -289,7 +295,8 @@ TEST_F(CharacterControllerTests, DisarmedAttackAndRunState_MoveForwardAndLeftEve
     expectVelocity(VECTOR_FORWARD + VECTOR_LEFT, vec3(DEFAULT_RUN_SPEED, 0.0, DEFAULT_RUN_SPEED));
     triggerAndExpect<MoveLeftEvent>({clip, sut_->animationClipsNames_.disarmed.movement.run.forward});
     expectVelocity(VECTOR_LEFT, vec3(DEFAULT_RUN_SPEED, 0.0, 0.0));
-    triggerAndExpect<EndForwardMoveEvent>({clip, sut_->animationClipsNames_.disarmed.movement.run.forward}, {Core::Time::Delta::zero()});
+    triggerAndExpect<EndForwardMoveEvent>({clip, sut_->animationClipsNames_.disarmed.movement.run.forward},
+                                          {Core::Time::Delta::zero()});
     triggerAndExpect<EndMoveLeftEvent>({clip}, {Core::Time::Delta::zero()});
 }
 TEST_F(CharacterControllerTests, DisarmedAttackAndRunState_PR_MoveStopAndGoDuringAttack)
@@ -298,7 +305,8 @@ TEST_F(CharacterControllerTests, DisarmedAttackAndRunState_PR_MoveStopAndGoDurin
     ;
     prepareState(*this);
     triggerAndExpect<EndForwardMoveEvent>({attackClip}, {Core::Time::Delta::zero()});
-    triggerAndExpect<MoveForwardEvent>({attackClip, sut_->animationClipsNames_.disarmed.movement.run.forward}, {Core::Time::Delta::zero()});
+    triggerAndExpect<MoveForwardEvent>({attackClip, sut_->animationClipsNames_.disarmed.movement.run.forward},
+                                       {Core::Time::Delta::zero()});
     Update(ADVANCED_TIME_CLIP_TIME);
     Update(ADVANCED_TIME_CLIP_TIME);
     triggerAndExpect<EndForwardMoveEvent>({sut_->animationClipsNames_.disarmed.posture.stand.idle}, {Core::Time::Delta::zero()});

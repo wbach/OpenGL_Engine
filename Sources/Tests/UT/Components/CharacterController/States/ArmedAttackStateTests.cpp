@@ -131,7 +131,8 @@ TEST_F(CharacterControllerTests, ArmedAttackStateTests_AttackEvent)
     auto& clip     = sut_->animationClipsNames_.armed.attack[1];
     clip.stateType = GameEngine::Components::PlayStateType::run;
 
-    triggerAndExpect<AttackEvent>({sut_->animationClipsNames_.armed.attack.front().clipsSequence.front()}, {Core::Time::Delta::zero()});
+    triggerAndExpect<AttackEvent>({sut_->animationClipsNames_.armed.attack.front().clipsSequence.front()},
+                                  {Core::Time::Delta::zero()});
 
     Update(ADVANCED_TIME_TRANSITION_TIME);
     Update(ADVANCED_TIME_CLIP_TIME);

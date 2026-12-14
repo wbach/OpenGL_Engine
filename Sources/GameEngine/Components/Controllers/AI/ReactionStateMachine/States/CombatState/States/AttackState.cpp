@@ -228,7 +228,7 @@ bool AttackState::isTargetTooHighOrLow(const GameObject& target) const
 bool AttackState::isFacingTarget(const GameObject& target) const
 {
     const auto halfFovRadians = glm::radians(combatStateContext.controller.getAttackFovDegrees() * 0.5f);
-    const auto dotThreshold = glm::cos(halfFovRadians);
+    const auto dotThreshold   = glm::cos(halfFovRadians);
 
     const auto& transform = combatStateContext.gameObject.GetWorldTransform();
     const auto& rotation  = transform.GetRotation().value_;

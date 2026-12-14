@@ -1,8 +1,8 @@
 #pragma once
 #include "Disarmed.h"
 #include "RotatingMoveAndRotateStateBase.h"
-#include "Stand.h"
 #include "Run.h"
+#include "Stand.h"
 
 namespace GameEngine
 {

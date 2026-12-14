@@ -13,7 +13,7 @@ ArmedWalkState::ArmedWalkState(FsmContext &context)
 
 Utils::StateMachine::Maybe<Utils::StateMachine::TransitionTo<ArmedAttackState>,
                            Utils::StateMachine::TransitionTo<ArmedAttackAndWalkState> >
-ArmedWalkState::handle(const AttackEvent & e)
+ArmedWalkState::handle(const AttackEvent &e)
 {
     const auto &clips = context_.animClipNames.armed.attack;
 
