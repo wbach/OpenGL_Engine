@@ -120,7 +120,7 @@ void MeleeAttackComponent::Update()
                 if (auto stats = thisObject_.GetComponent<CharacterStatsComponent>())
                 {
                     LOG_DEBUG << "Take " << stats->offense.meleeDamage << " dmg to : " << enemy->GetParentGameObject().GetName();
-                    enemy->takeDamage(stats->offense.meleeDamage.getValue());
+                    enemy->takeDamage(thisObject_, stats->offense.meleeDamage.getValue());
                 }
             }
             else

@@ -64,6 +64,7 @@ private:
     float meleAttackFovDegrees{30.f};
     float meleAttackDistance{1.f};
     std::optional<float> rangeAttackDistance{std::nullopt};
+    std::optional<IdType> characterControllerEventSubId;
 
 public:
     const Impl& getImpl() const;

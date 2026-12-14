@@ -2,6 +2,7 @@
 #include <optional>
 
 #include "GameEngine/Components/Component.h"
+#include "GameEngine/Objects/GameObject.h"
 
 namespace GameEngine
 {
@@ -26,7 +27,7 @@ public:
     void ReqisterFunctions() override;
     void Reload() override;
 
-    void takeDamage(float);
+    void takeDamage(GameObject&, float);
     void heal(float);
 
 private:

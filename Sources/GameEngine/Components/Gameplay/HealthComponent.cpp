@@ -43,7 +43,7 @@ void HealthComponent::ReqisterFunctions()
                      });
 }
 
-void HealthComponent::takeDamage(float rawDamage)
+void HealthComponent::takeDamage(GameObject& source, float rawDamage)
 {
     if (not canProccess())
     {
@@ -59,7 +59,7 @@ void HealthComponent::takeDamage(float rawDamage)
     {
         attributes.currentLife -= finalDamage;
         LOG_DEBUG << "HP: " << attributes.currentLife;
-        controller->pushEventToQueue(HurtEvent{});
+        controller->pushEventToQueue(HurtEvent{.sourceOfDamage = &source, .dmg = finalDamage});
     }
     else
     {

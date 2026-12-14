@@ -141,6 +141,8 @@ struct GroundDetectionEvent
 
 struct HurtEvent
 {
+    GameObject* sourceOfDamage{nullptr};
+    float dmg{0.f};
 };
 struct AnimationPlayEndEvent
 {

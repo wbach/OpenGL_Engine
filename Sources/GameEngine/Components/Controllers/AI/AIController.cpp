@@ -7,6 +7,7 @@
 
 #include <limits>
 #include <memory>
+#include <variant>
 
 #include "AIControllerContext.h"
 #include "AIControllerImpl.inl"
@@ -51,6 +52,16 @@ AIController::~AIController()
 }
 void AIController::CleanUp()
 {
+    if (not impl)
+    {
+        return;
+    }
+
+    if (characterControllerEventSubId)
+    {
+        impl->controllerContext_->characterController.unsubscribeForEvent(*characterControllerEventSubId);
+        characterControllerEventSubId.reset();
+    }
     impl->CleanUp();
 }
 void AIController::ReqisterFunctions()
@@ -73,6 +84,16 @@ void AIController::Init()
         LOG_DEBUG << "[" << thisObject_.GetName() << "] CharacterController not found";
         return;
     }
+
+    characterControllerEventSubId = characterController->subscribeForEvent(
+        [this](const auto& event)
+        {
+            std::visit(visitor{[this](const GameEngine::HurtEvent& event) {
+                                    pushEventToQueue(DamageTaken{.target = event.sourceOfDamage});
+                               },
+                               [&](const auto& e) { LOG_DEBUG << Utils::GetTypeName(e); }},
+                       event);
+        });
 
     impl->controllerContext_.reset(
         new AIControllerContext{.gameObject          = thisObject_,
