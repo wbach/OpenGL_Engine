@@ -16,10 +16,10 @@ namespace GameEngine
 {
 namespace Components
 {
-RotateStateBase::RotateStateBase(FsmContext& context, const std::optional<std::string>& jointGourpName, float rotateSpeed,
+RotateStateBase::RotateStateBase(FsmContext& context, const std::optional<std::string>& jointGroupName, float rotateSpeed,
                                  const RotateAnimationClips& rotateAnimationClips, CameraRotationPolicy cameraRotationPolicy)
     : context_{context}
-    , jointGroupName_{jointGourpName}
+    , jointGroupName_{jointGroupName}
     , rotateAnimationClips_{rotateAnimationClips}
     , rotateSpeed_{rotateSpeed}
     , cameraComponent_{context.gameObject.GetComponent<ThridPersonCameraComponent>()}
@@ -230,6 +230,7 @@ void RotateStateBase::setRotateLeftAnim()
 {
     if (not rotateAnimationClips_.left.empty() and not context_.animator.isAnimationPlaying(rotateAnimationClips_.left))
     {
+        LOG_DEBUG << jointGroupName_;
         context_.animator.ChangeAnimation(rotateAnimationClips_.left, Animator::AnimationChangeType::smooth,
                                           PlayDirection::forward, jointGroupName_);
     }
@@ -239,6 +240,7 @@ void RotateStateBase::setRotateRightAnim()
 {
     if (not rotateAnimationClips_.right.empty() and not context_.animator.isAnimationPlaying(rotateAnimationClips_.right))
     {
+        LOG_DEBUG << jointGroupName_;
         context_.animator.ChangeAnimation(rotateAnimationClips_.right, Animator::AnimationChangeType::smooth,
                                           PlayDirection::forward, jointGroupName_);
     }

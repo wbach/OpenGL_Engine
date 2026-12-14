@@ -11,22 +11,22 @@ void prepareState(CharacterControllerTests& test)
 
 void prepareStateDuringRun(CharacterControllerTests& test)
 {
-    EXPECT_CALL(test.inputManagerMock_, CalcualteMouseMove()).WillRepeatedly(Return(vec2i{0, 0}));
-    EXPECT_CALL(test.physicsApiMock_, GetVelocity(test.rigidbodyid)).WillRepeatedly(Return(vec3(0)));
-    EXPECT_CALL(test.physicsApiMock_, GetRotation(test.rigidbodyid)).WillRepeatedly(Return(Rotation().value_));
+    EXPECT_CALL(test.inputManagerMock, CalcualteMouseMove()).WillRepeatedly(Return(vec2i{0, 0}));
+    EXPECT_CALL(*test.GetPhysicsApiMock(), GetVelocity(test.rigidbodyid)).WillRepeatedly(Return(vec3(0)));
+    EXPECT_CALL(*test.GetPhysicsApiMock(), GetRotation(test.rigidbodyid)).WillRepeatedly(Return(Rotation().value_));
 
-    test.expectAnimsToBeSet({test.sut_.animationClipsNames_.disarmed.posture.stand.idle});
+    test.expectAnimsToBeSet({test.sut_->animationClipsNames_.disarmed.posture.stand.idle});
     test.expectForwardVelocity(DEFAULT_RUN_SPEED);
-    test.triggerAndExpect<MoveForwardEvent>({test.sut_.animationClipsNames_.disarmed.movement.run.forward});
-    test.triggerAndExpect<DodgeDiveEvent>({test.sut_.animationClipsNames_.disarmed.dodgeDive});
+    test.triggerAndExpect<MoveForwardEvent>({test.sut_->animationClipsNames_.disarmed.movement.run.forward});
+    test.triggerAndExpect<DodgeDiveEvent>({test.sut_->animationClipsNames_.disarmed.dodgeDive});
     test.Update(ADVANCED_TIME_TRANSITION_TIME);
 }
 void prepareStateDuringIdle(CharacterControllerTests& test)
 {
-    EXPECT_CALL(test.inputManagerMock_, CalcualteMouseMove()).WillRepeatedly(Return(vec2i{0, 0}));
+    EXPECT_CALL(test.inputManagerMock, CalcualteMouseMove()).WillRepeatedly(Return(vec2i{0, 0}));
 
-    test.expectAnimsToBeSet({test.sut_.animationClipsNames_.disarmed.posture.stand.idle});
-    test.triggerAndExpect<DodgeDiveEvent>({test.sut_.animationClipsNames_.disarmed.dodgeDive});
+    test.expectAnimsToBeSet({test.sut_->animationClipsNames_.disarmed.posture.stand.idle});
+    test.triggerAndExpect<DodgeDiveEvent>({test.sut_->animationClipsNames_.disarmed.dodgeDive});
     test.Update(ADVANCED_TIME_TRANSITION_TIME);
 }
 }  // namespace
@@ -37,7 +37,7 @@ TEST_F(CharacterControllerTests, DodgeStateTest_Falling)
 
     handleEvent(StartFallingEvent{});
     Update(ADVANCED_TIME_CLIP_TIME);
-    triggerAndExpect<GroundDetectionEvent>({sut_.animationClipsNames_.disarmed.movement.run.forward});
+    triggerAndExpect<GroundDetectionEvent>({sut_->animationClipsNames_.disarmed.movement.run.forward});
 }
 
 TEST_F(CharacterControllerTests, DodgeStateTest_BackToIdle)
@@ -46,7 +46,7 @@ TEST_F(CharacterControllerTests, DodgeStateTest_BackToIdle)
 
     Update(ADVANCED_TIME_CLIP_TIME);
     Update(ADVANCED_TIME_TRANSITION_TIME);
-    expectAnimsToBeSet({sut_.animationClipsNames_.disarmed.posture.stand.idle});
+    expectAnimsToBeSet({sut_->animationClipsNames_.disarmed.posture.stand.idle});
 }
 
 TEST_F(CharacterControllerTests, DodgeStateTest_MoveEvent)
@@ -256,7 +256,7 @@ TEST_F(CharacterControllerTests, DodgeStateTest_CrouchChangeStateEvent)
 TEST_F(CharacterControllerTests, DodgeStateTest_StartFallingEvent)
 {
     prepareState(*this);
-    triggerAndExpect<StartFallingEvent>({sut_.animationClipsNames_.disarmed.falling});
+    triggerAndExpect<StartFallingEvent>({sut_->animationClipsNames_.disarmed.falling});
 }
 
 TEST_F(CharacterControllerTests, DodgeStateTest_GroundDetectionEvent)

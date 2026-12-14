@@ -46,7 +46,7 @@ public:
     }
 
     const std::vector<vec3>& getCurrentPath() const;
-    float getMeleAttackRadius() const;
+    float getMeleeAttackRadius() const;
     std::optional<float> getRangeAttackRadius() const;
     float getAttackFovDegrees() const;
 

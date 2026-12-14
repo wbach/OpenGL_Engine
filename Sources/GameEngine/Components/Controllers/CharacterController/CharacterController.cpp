@@ -346,6 +346,12 @@ void CharacterController::PostStart()
         return;
     }
 
+    if (not impl->stateMachine_)
+    {
+        LOG_WARN << "[" << thisObject_.GetName() << "] State machine is not ready!";
+        return;
+    }
+
     LOG_DEBUG << "[" << thisObject_.GetName() << "] PostStart";
     const auto& scale = thisObject_.GetWorldTransform().GetScale();
 
@@ -542,10 +548,20 @@ void CharacterController::pushEventToQueue(const CharacterControllerEvent& event
 }
 std::string CharacterController::getCurrentStateName() const
 {
+    if (not impl->stateMachine_)
+    {
+        LOG_WARN << "[" << thisObject_.GetName() << "] State machine is not ready!";
+        return {};
+    }
     return impl->stateMachine_->getCurrentStateName();
 }
 bool CharacterController::isAlive() const
 {
+    if (not impl->stateMachine_)
+    {
+        LOG_WARN << "[" << thisObject_.GetName() << "] State machine is not ready!";
+        return {};
+    }
     return not impl->stateMachine_->isCurrentStateOfType<DeathState>();
 }
 IdType CharacterController::subscribeForEvent(EventSubCallback callback)
@@ -629,7 +645,10 @@ bool matchesAnyTag(const std::type_info& targetTag)
 bool CharacterController::isCurrentStateTaggedImpl(const std::type_info& tagType) const
 {
     if (not impl or not impl->stateMachine_)
+    {
+        LOG_WARN << "[" << thisObject_.GetName() << "] not ready!";
         return false;
+    }
 
     return std::visit(
         [&](auto* statePtr) -> bool

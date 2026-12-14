@@ -115,7 +115,7 @@ void CombatState::onEnter(GameObject& target)
 
     LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] "
               << "distance:  " << distance;
-    if (distance <= reactionStateContext.controller.getMeleAttackRadius())
+    if (distance <= reactionStateContext.controller.getMeleeAttackRadius())
     {
         LOG_DEBUG << "[" << combatStateContext->gameObject.GetName() << "] "
                   << "InAttack range : " << target.GetName();

@@ -4,34 +4,34 @@ namespace
 {
 void prepareState(CharacterControllerTests& test)
 {
-    test.triggerAndExpect<StartFallingEvent>({test.sut_.animationClipsNames_.disarmed.falling});
+    test.triggerAndExpect<StartFallingEvent>({test.sut_->animationClipsNames_.disarmed.falling});
 }
 }  // namespace
 
 TEST_F(CharacterControllerTests, FallingStateTests_EndForwardMoveEvent)
 {
-    EXPECT_CALL(physicsApiMock_, GetVelocity(rigidbodyid)).WillRepeatedly(Return(vec3(0)));
-    EXPECT_CALL(physicsApiMock_, GetRotation(rigidbodyid)).WillRepeatedly(Return(Rotation().value_));
+    EXPECT_CALL(*GetPhysicsApiMock(), GetVelocity(rigidbodyid)).WillRepeatedly(Return(vec3(0)));
+    EXPECT_CALL(*GetPhysicsApiMock(), GetRotation(rigidbodyid)).WillRepeatedly(Return(Rotation().value_));
     expectForwardVelocity(DEFAULT_RUN_SPEED);
 
-    triggerAndExpect<MoveForwardEvent>({sut_.animationClipsNames_.disarmed.movement.run.forward});
-    triggerAndExpect<StartFallingEvent>({sut_.animationClipsNames_.disarmed.falling},
-                                        {ADVANCED_TIME_TRANSITION_TIME, 0.2f, ADVANCED_TIME_TRANSITION_TIME});
-    triggerAndExpect<EndForwardMoveEvent>({sut_.animationClipsNames_.disarmed.falling});
+    triggerAndExpect<MoveForwardEvent>({sut_->animationClipsNames_.disarmed.movement.run.forward});
+    triggerAndExpect<StartFallingEvent>({sut_->animationClipsNames_.disarmed.falling},
+                                        {ADVANCED_TIME_TRANSITION_TIME,  Core::Time::Ms(200), ADVANCED_TIME_TRANSITION_TIME});
+    triggerAndExpect<EndForwardMoveEvent>({sut_->animationClipsNames_.disarmed.falling});
     expectNoMove();
-    triggerAndExpect<GroundDetectionEvent>({sut_.animationClipsNames_.disarmed.posture.stand.idle});
+    triggerAndExpect<GroundDetectionEvent>({sut_->animationClipsNames_.disarmed.posture.stand.idle});
 }
 TEST_F(CharacterControllerTests, FallingStateTests_DuringForwardMoveEvent)
 {
-    EXPECT_CALL(physicsApiMock_, GetVelocity(rigidbodyid)).WillRepeatedly(Return(vec3(0)));
-    EXPECT_CALL(physicsApiMock_, GetRotation(rigidbodyid)).WillRepeatedly(Return(Rotation().value_));
+    EXPECT_CALL(*GetPhysicsApiMock(), GetVelocity(rigidbodyid)).WillRepeatedly(Return(vec3(0)));
+    EXPECT_CALL(*GetPhysicsApiMock(), GetRotation(rigidbodyid)).WillRepeatedly(Return(Rotation().value_));
     expectForwardVelocity(DEFAULT_RUN_SPEED);
 
-    triggerAndExpect<MoveForwardEvent>({sut_.animationClipsNames_.disarmed.movement.run.forward});
-    triggerAndExpect<StartFallingEvent>({sut_.animationClipsNames_.disarmed.falling},
-                                        {ADVANCED_TIME_TRANSITION_TIME, 0.2f, ADVANCED_TIME_TRANSITION_TIME});
+    triggerAndExpect<MoveForwardEvent>({sut_->animationClipsNames_.disarmed.movement.run.forward});
+    triggerAndExpect<StartFallingEvent>({sut_->animationClipsNames_.disarmed.falling},
+                                        {ADVANCED_TIME_TRANSITION_TIME, Core::Time::Ms(200), ADVANCED_TIME_TRANSITION_TIME});
     expectForwardVelocity(DEFAULT_RUN_SPEED);
-    triggerAndExpect<GroundDetectionEvent>({sut_.animationClipsNames_.disarmed.movement.run.forward});
+    triggerAndExpect<GroundDetectionEvent>({sut_->animationClipsNames_.disarmed.movement.run.forward});
 }
 
 TEST_F(CharacterControllerTests, FallingStateTests_MoveEvent)

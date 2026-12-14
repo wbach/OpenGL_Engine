@@ -6,44 +6,44 @@ namespace
 {
 void prepareState(CharacterControllerTests& test)
 {
-    test.triggerAndExpect({test.sut_.animationClipsNames_.disarmed.posture.stand.idle}, {ADVANCED_TIME_TRANSITION_TIME},
+    test.triggerAndExpect({test.sut_->animationClipsNames_.disarmed.posture.stand.idle}, {ADVANCED_TIME_TRANSITION_TIME},
                           StartDialogEvent{.role = StartDialogEvent::Role::Waiting});
 }
 }  // namespace
 
 TEST_F(CharacterControllerTests, DialogState_StartDialogEvent_Listen)
 {
-    expectAnimsToBeSet({sut_.animationClipsNames_.disarmed.posture.stand.idle});
+    expectAnimsToBeSet({sut_->animationClipsNames_.disarmed.posture.stand.idle});
 
-    triggerAndExpect({sut_.animationClipsNames_.disarmed.dialog.listen}, {ADVANCED_TIME_TRANSITION_TIME},
+    triggerAndExpect({sut_->animationClipsNames_.disarmed.dialog.listen}, {ADVANCED_TIME_TRANSITION_TIME},
                      StartDialogEvent{.role = StartDialogEvent::Role::Listener});
 }
 
 TEST_F(CharacterControllerTests, DialogState_StartDialogEvent_Speaker)
 {
-    expectAnimsToBeSet({sut_.animationClipsNames_.disarmed.posture.stand.idle});
+    expectAnimsToBeSet({sut_->animationClipsNames_.disarmed.posture.stand.idle});
 
-    triggerAndExpect({sut_.animationClipsNames_.disarmed.dialog.say}, {ADVANCED_TIME_TRANSITION_TIME},
+    triggerAndExpect({sut_->animationClipsNames_.disarmed.dialog.say}, {ADVANCED_TIME_TRANSITION_TIME},
                      StartDialogEvent{.role = StartDialogEvent::Role::Speaker});
 }
 
 TEST_F(CharacterControllerTests, DialogState_StartDialogEvent_UpdateListenerToSpeaker)
 {
-    expectAnimsToBeSet({sut_.animationClipsNames_.disarmed.posture.stand.idle});
+    expectAnimsToBeSet({sut_->animationClipsNames_.disarmed.posture.stand.idle});
     prepareState(*this);
 
-    triggerAndExpect({sut_.animationClipsNames_.disarmed.dialog.say}, {ADVANCED_TIME_TRANSITION_TIME},
+    triggerAndExpect({sut_->animationClipsNames_.disarmed.dialog.say}, {ADVANCED_TIME_TRANSITION_TIME},
                      StartDialogEvent{.role = StartDialogEvent::Role::Speaker});
 }
 
 TEST_F(CharacterControllerTests, DialogState_EndDialogEvent)
 {
-    expectAnimsToBeSet({sut_.animationClipsNames_.disarmed.posture.stand.idle});
+    expectAnimsToBeSet({sut_->animationClipsNames_.disarmed.posture.stand.idle});
     prepareState(*this);
 
-    triggerAndExpect({sut_.animationClipsNames_.disarmed.dialog.say}, {ADVANCED_TIME_TRANSITION_TIME},
+    triggerAndExpect({sut_->animationClipsNames_.disarmed.dialog.say}, {ADVANCED_TIME_TRANSITION_TIME},
                      StartDialogEvent{.role = StartDialogEvent::Role::Speaker});
-    triggerAndExpect<EndDialogEvent>({sut_.animationClipsNames_.disarmed.posture.stand.idle}, {ADVANCED_TIME_TRANSITION_TIME});
+    triggerAndExpect<EndDialogEvent>({sut_->animationClipsNames_.disarmed.posture.stand.idle}, {ADVANCED_TIME_TRANSITION_TIME});
 }
 
 TEST_F(CharacterControllerTests, DialogState_MoveEvent)
@@ -199,7 +199,7 @@ TEST_F(CharacterControllerTests, DialogState_EndAttackEvent)
 TEST_F(CharacterControllerTests, DialogState_DeathEvent)
 {
     prepareState(*this);
-    triggerAndExpect<DeathEvent>({sut_.animationClipsNames_.disarmed.posture.stand.death});
+    triggerAndExpect<DeathEvent>({sut_->animationClipsNames_.disarmed.posture.stand.death});
 }
 
 TEST_F(CharacterControllerTests, DialogState_WeaponStateEvent)
@@ -253,7 +253,7 @@ TEST_F(CharacterControllerTests, DialogState_CrouchChangeStateEvent)
 TEST_F(CharacterControllerTests, DialogState_StartFallingEvent)
 {
     prepareState(*this);
-    triggerAndExpect<StartFallingEvent>({sut_.animationClipsNames_.disarmed.falling});
+    triggerAndExpect<StartFallingEvent>({sut_->animationClipsNames_.disarmed.falling});
 }
 
 TEST_F(CharacterControllerTests, DialogState_GroundDetectionEvent)
@@ -265,11 +265,11 @@ TEST_F(CharacterControllerTests, DialogState_GroundDetectionEvent)
 TEST_F(CharacterControllerTests, DialogState_HurtEvent)
 {
     prepareState(*this);
-    triggerAndExpect<HurtEvent>({sut_.animationClipsNames_.disarmed.posture.stand.hurt});
+    triggerAndExpect<HurtEvent>({sut_->animationClipsNames_.disarmed.posture.stand.hurt});
     Update(ADVANCED_TIME_TRANSITION_TIME);
     Update(ADVANCED_TIME_CLIP_TIME);
     Update(ADVANCED_TIME_TRANSITION_TIME);
-    expectAnimsToBeSet({sut_.animationClipsNames_.disarmed.posture.stand.idle});
+    expectAnimsToBeSet({sut_->animationClipsNames_.disarmed.posture.stand.idle});
 }
 
 TEST_F(CharacterControllerTests, DialogState_AnimationPlayEndEvent)

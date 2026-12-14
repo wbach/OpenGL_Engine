@@ -8,18 +8,18 @@ namespace
 {
 void prepareState(CharacterControllerTests& test)
 {
-    EXPECT_CALL(test.physicsApiMock_, GetVelocity(test.rigidbodyid)).WillRepeatedly(Return(vec3(0)));
-    EXPECT_CALL(test.physicsApiMock_, GetRotation(test.rigidbodyid)).WillRepeatedly(Return(Rotation().value_));
+    EXPECT_CALL(*test.GetPhysicsApiMock(), GetVelocity(test.rigidbodyid)).WillRepeatedly(Return(vec3(0)));
+    EXPECT_CALL(*test.GetPhysicsApiMock(), GetRotation(test.rigidbodyid)).WillRepeatedly(Return(Rotation().value_));
     test.expectNoMove();
 
-    test.expectAnimsToBeSet({test.sut_.animationClipsNames_.disarmed.posture.stand.idle});
+    test.expectAnimsToBeSet({test.sut_->animationClipsNames_.disarmed.posture.stand.idle});
     test.triggerAndExpect<WeaponStateEvent>(
-        {test.sut_.animationClipsNames_.armed.posture.stand.idle},
+        {test.sut_->animationClipsNames_.armed.posture.stand.idle},
         {ADVANCED_TIME_TRANSITION_TIME, ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_TRANSITION_TIME});
     test.expectRotationLeft();
-    test.triggerAndExpect<RotateLeftEvent>({test.sut_.animationClipsNames_.armed.posture.stand.rotate.left});
+    test.triggerAndExpect<RotateLeftEvent>({test.sut_->animationClipsNames_.armed.posture.stand.rotate.left});
     test.triggerAndExpect<AttackEvent>(
-        {test.armedAttackClip1->clipsSequence.front(), test.sut_.animationClipsNames_.armed.posture.stand.rotate.left});
+        {test.armedAttackClip1->clipsSequence.front(), test.sut_->animationClipsNames_.armed.posture.stand.rotate.left});
 }
 }  // namespace
 
@@ -28,41 +28,41 @@ TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_DrawArrowEvent)
     prepareState(*this);
     expectRotationLeft();
     triggerAndExpect<GameEngine::DrawArrowEvent>(
-        {armedAttackClip1->clipsSequence.front(), sut_.animationClipsNames_.armed.posture.stand.rotate.left});
+        {armedAttackClip1->clipsSequence.front(), sut_->animationClipsNames_.armed.posture.stand.rotate.left});
 
     expectRotationLeft(ADVANCED_TIME_CLIP_TIME);
     Update(ADVANCED_TIME_CLIP_TIME);
     expectRotationLeft(ADVANCED_TIME_TRANSITION_TIME);
     Update(ADVANCED_TIME_TRANSITION_TIME);
-    expectAnimsToBeSet({sut_.animationClipsNames_.aim.draw, sut_.animationClipsNames_.armed.posture.stand.rotate.left});
+    expectAnimsToBeSet({sut_->animationClipsNames_.aim.draw, sut_->animationClipsNames_.armed.posture.stand.rotate.left});
 }
 TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_AimStop)
 {
     prepareState(*this);
     expectRotationLeft();
     triggerAndExpect<GameEngine::DrawArrowEvent>(
-        {armedAttackClip1->clipsSequence.front(), sut_.animationClipsNames_.armed.posture.stand.rotate.left});
+        {armedAttackClip1->clipsSequence.front(), sut_->animationClipsNames_.armed.posture.stand.rotate.left});
     expectAnyRotation();
     triggerAndExpect<GameEngine::AimStopEvent>(
-        {armedAttackClip1->clipsSequence.front(), sut_.animationClipsNames_.armed.posture.stand.rotate.left}, {0});
+        {armedAttackClip1->clipsSequence.front(), sut_->animationClipsNames_.armed.posture.stand.rotate.left}, {Core::Time::Delta::zero()});
     expectRotationLeft(ADVANCED_TIME_CLIP_TIME);
     Update(ADVANCED_TIME_CLIP_TIME);
     expectRotationLeft(ADVANCED_TIME_TRANSITION_TIME);
     Update(ADVANCED_TIME_TRANSITION_TIME);
-    expectAnimsToBeSet({sut_.animationClipsNames_.armed.posture.stand.rotate.left});
+    expectAnimsToBeSet({sut_->animationClipsNames_.armed.posture.stand.rotate.left});
 }
 TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_CrouchChangeStateEvent)
 {
     prepareState(*this);
     triggerAndExpect<GameEngine::CrouchChangeStateEvent>(
-        {armedAttackClip1->clipsSequence.front(), sut_.animationClipsNames_.armed.posture.stand.rotate.left});
+        {armedAttackClip1->clipsSequence.front(), sut_->animationClipsNames_.armed.posture.stand.rotate.left});
 
     expectRotationLeft(ADVANCED_TIME_CLIP_TIME);
     Update(ADVANCED_TIME_CLIP_TIME);
     expectRotationLeft(ADVANCED_TIME_TRANSITION_TIME);
     Update(ADVANCED_TIME_TRANSITION_TIME);
 
-    expectAnimsToBeSet({sut_.animationClipsNames_.armed.posture.crouched.rotate.left});
+    expectAnimsToBeSet({sut_->animationClipsNames_.armed.posture.crouched.rotate.left});
 }
 TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_MoveForwardEvent)
 {
@@ -70,7 +70,7 @@ TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_MoveForwardEvent)
     expectRotationLeft();
     expectForwardVelocity(GameEngine::Components::DEFAULT_RUN_SPEED);
     triggerAndExpect<GameEngine::MoveForwardEvent>(
-        {armedAttackClip1->clipsSequence.front(), sut_.animationClipsNames_.armed.movement.run.forward});
+        {armedAttackClip1->clipsSequence.front(), sut_->animationClipsNames_.armed.movement.run.forward});
 }
 TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_MoveBackwardEvent)
 {
@@ -78,7 +78,7 @@ TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_MoveBackwardEvent)
     expectAnyRotation();
     expectForwardVelocity(-GameEngine::Components::DEFAULT_RUN_SPEED);
     triggerAndExpect<GameEngine::MoveBackwardEvent>(
-        {armedAttackClip1->clipsSequence.front(), sut_.animationClipsNames_.armed.movement.run.forward});
+        {armedAttackClip1->clipsSequence.front(), sut_->animationClipsNames_.armed.movement.run.forward});
     expectRootboneRotation(VECTOR_BACKWARD);
 }
 TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_MoveLeftEvent)
@@ -87,7 +87,7 @@ TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_MoveLeftEvent)
     expectAnyRotation();
     expectVelocity(VECTOR_LEFT, vec3(GameEngine::Components::DEFAULT_RUN_SPEED, 0.0, 0.0));
     triggerAndExpect<GameEngine::MoveLeftEvent>(
-        {armedAttackClip1->clipsSequence.front(), sut_.animationClipsNames_.armed.movement.run.forward});
+        {armedAttackClip1->clipsSequence.front(), sut_->animationClipsNames_.armed.movement.run.forward});
     expectRootboneRotation(VECTOR_LEFT);
 }
 TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_MoveRighEvent)
@@ -96,32 +96,32 @@ TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_MoveRighEvent)
     expectAnyRotation();
     expectVelocity(VECTOR_RIGHT, vec3(GameEngine::Components::DEFAULT_RUN_SPEED, 0.0, 0.0));
     triggerAndExpect<GameEngine::MoveRightEvent>(
-        {armedAttackClip1->clipsSequence.front(), sut_.animationClipsNames_.armed.movement.run.forward});
+        {armedAttackClip1->clipsSequence.front(), sut_->animationClipsNames_.armed.movement.run.forward});
     expectRootboneRotation(VECTOR_RIGHT);
 }
 TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_DeathEvent)
 {
     prepareState(*this);
-    triggerAndExpect<DeathEvent>({sut_.animationClipsNames_.armed.posture.stand.death});
+    triggerAndExpect<DeathEvent>({sut_->animationClipsNames_.armed.posture.stand.death});
 }
 TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_AttackEvent)
 {
     prepareState(*this);
-    triggerAndExpect<AttackEvent>({sut_.animationClipsNames_.armed.attack.front().clipsSequence.front(),
-                                   sut_.animationClipsNames_.armed.posture.stand.rotate.left});
+    triggerAndExpect<AttackEvent>({sut_->animationClipsNames_.armed.attack.front().clipsSequence.front(),
+                                   sut_->animationClipsNames_.armed.posture.stand.rotate.left});
 
     expectRotationLeft(ADVANCED_TIME_CLIP_TIME);
     Update(ADVANCED_TIME_CLIP_TIME);
     expectRotationLeft(ADVANCED_TIME_TRANSITION_TIME);
     Update(ADVANCED_TIME_TRANSITION_TIME);
-    expectAnimsToBeSet({sut_.animationClipsNames_.armed.attack[1].clipsSequence.front(),
-                        sut_.animationClipsNames_.armed.posture.stand.rotate.left});
+    expectAnimsToBeSet({sut_->animationClipsNames_.armed.attack[1].clipsSequence.front(),
+                        sut_->animationClipsNames_.armed.posture.stand.rotate.left});
 
     expectRotationLeft(ADVANCED_TIME_CLIP_TIME);
     Update(ADVANCED_TIME_CLIP_TIME);
     expectRotationLeft(ADVANCED_TIME_TRANSITION_TIME);
     Update(ADVANCED_TIME_TRANSITION_TIME);
-    expectAnimsToBeSet({sut_.animationClipsNames_.armed.posture.stand.rotate.left});
+    expectAnimsToBeSet({sut_->animationClipsNames_.armed.posture.stand.rotate.left});
 }
 
 TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_EndRotationEvent)
@@ -134,7 +134,7 @@ TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_RotateLeftEvent)
 {
     prepareState(*this);
     triggerAndExpect<RotateLeftEvent>(
-        {armedAttackClip1->clipsSequence.front(), sut_.animationClipsNames_.armed.posture.stand.rotate.left});
+        {armedAttackClip1->clipsSequence.front(), sut_->animationClipsNames_.armed.posture.stand.rotate.left});
 }
 
 TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_RotateRightEvent)
@@ -142,19 +142,19 @@ TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_RotateRightEvent)
     prepareState(*this);
     expectRotationRight();
     triggerAndExpect<RotateRightEvent>(
-        {armedAttackClip1->clipsSequence.front(), sut_.animationClipsNames_.armed.posture.stand.rotate.right});
+        {armedAttackClip1->clipsSequence.front(), sut_->animationClipsNames_.armed.posture.stand.rotate.right});
 }
 
 TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_RotateTargetEvent)
 {
     prepareState(*this);
 
-    EXPECT_CALL(physicsApiMock_, SetRotation(rigidbodyid, Matcher<const Quaternion&>(_))).Times(AtLeast(1));
+    EXPECT_CALL(*GetPhysicsApiMock(), SetRotation(rigidbodyid, Matcher<const Quaternion&>(_))).Times(AtLeast(1));
 
     auto targetRotation = createRotaion(DEFAULT_TURN_SPEED, ADVANCED_TIME_TRANSITION_TIME);
     triggerAndExpect<RotateTargetEvent>(
         RotateTargetEvent{targetRotation.value_},
-        {armedAttackClip1->clipsSequence.front(), sut_.animationClipsNames_.armed.posture.stand.rotate.right});
+        {armedAttackClip1->clipsSequence.front(), sut_->animationClipsNames_.armed.posture.stand.rotate.right});
 }
 
 TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_MoveEvent)
@@ -292,7 +292,7 @@ TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_AimStopEvent)
 TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_StartFallingEvent)
 {
     prepareState(*this);
-    triggerAndExpect<StartFallingEvent>({sut_.animationClipsNames_.armed.falling});
+    triggerAndExpect<StartFallingEvent>({sut_->animationClipsNames_.armed.falling});
 }
 
 TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_GroundDetectionEvent)
@@ -304,7 +304,7 @@ TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_GroundDetectionEvent)
 TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_HurtEvent)
 {
     prepareState(*this);
-    triggerAndExpect<HurtEvent>({sut_.animationClipsNames_.armed.posture.stand.hurt});
+    triggerAndExpect<HurtEvent>({sut_->animationClipsNames_.armed.posture.stand.hurt});
 }
 
 TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_AnimationPlayEndEvent)
@@ -324,13 +324,13 @@ TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_StartDialogEvent)
     prepareState(*this);
 
     // Queue, start dialog after finish attack
-    triggerAndExpect({armedAttackClip1->clipsSequence.front(), sut_.animationClipsNames_.armed.posture.stand.rotate.left},
+    triggerAndExpect({armedAttackClip1->clipsSequence.front(), sut_->animationClipsNames_.armed.posture.stand.rotate.left},
                      {ADVANCED_TIME_TRANSITION_TIME}, StartDialogEvent{.role = StartDialogEvent::Role::Listener});
 
     Update(ADVANCED_TIME_CLIP_TIME);
     Update(ADVANCED_TIME_TRANSITION_TIME);
 
-    expectAnimsToBeSet({sut_.animationClipsNames_.disarm.front()});
+    expectAnimsToBeSet({sut_->animationClipsNames_.disarm.front()});
 
     Update(ADVANCED_TIME_CLIP_TIME);
 
@@ -338,7 +338,7 @@ TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_StartDialogEvent)
     expectNoRotation();
     Update(ADVANCED_TIME_TRANSITION_TIME);
 
-    expectAnimsToBeSet({sut_.animationClipsNames_.disarmed.dialog.listen});
+    expectAnimsToBeSet({sut_->animationClipsNames_.disarmed.dialog.listen});
 }
 
 TEST_F(CharacterControllerTests, ArmedAttackAndRotateState_EndDialogEvent)

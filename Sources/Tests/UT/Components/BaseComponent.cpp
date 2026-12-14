@@ -47,7 +47,7 @@ BaseComponentTestSchould::BaseComponentTestSchould()
                timerService_,   dialogueManager_,  tweenManager,         audioManager_,      gameState_,   navigationManager,
                factionManager_}
     , componentFactory_(context_)
-    , obj_{std::make_unique<GameEngine::GameObject>("Test GameObject", componentController_, componentFactory_, gameObjectIdPool)}
+
 {
     ON_CALL(graphicsApiMock_, GetWindowApi()).WillByDefault(ReturnRef(windowApiMock_));
     EXPECT_CALL(frameBufferMock_, Init()).WillRepeatedly(Return(false));
@@ -57,6 +57,8 @@ BaseComponentTestSchould::BaseComponentTestSchould()
     EXPECT_CALL(graphicsApiMock_, CreateFrameBuffer(_)).WillRepeatedly(ReturnRef(frameBufferMock_));
     renderersManager_.Init();
     scene.InitResources(engineContext);
+
+    obj_ = std::make_unique<GameEngine::GameObject>("Test GameObject", componentController_, componentFactory_, gameObjectIdPool);
 }
 
 BaseComponentTestSchould::~BaseComponentTestSchould()

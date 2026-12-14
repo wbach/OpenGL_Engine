@@ -4,6 +4,7 @@
 
 #include "../CombatStateContext.h"
 #include "../CombatStateEvents.h"
+#include "GameEngine/Components/Controllers/CharacterController/CharacterControllerEvents.h"
 
 namespace GameEngine
 {
@@ -29,9 +30,10 @@ public:
     void onLeave();
 
 private:
-    void sendAttackEventToController();
+    void processAttack();
     bool isFacingTarget(const GameObject&) const;
     bool isTargetTooHighOrLow(const GameObject&) const;
+    std::optional<std::variant<MeleeAttackEvent, RangeAttackEvent>> getAttackEventBasedOnDistance(float) const;
 
 private:
     CombatStateContext& combatStateContext;

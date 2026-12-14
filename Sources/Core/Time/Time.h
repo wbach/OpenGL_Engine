@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <iomanip>
 #include <ostream>
+
 namespace Core::Time
 {
 using Nanoseconds  = std::chrono::nanoseconds;

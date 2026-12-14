@@ -10,7 +10,6 @@
 
 #include "GameEngine/Components/Controllers/AI/AIController.h"
 #include "GameEngine/Components/Controllers/CharacterController/CharacterController.h"
-#include "GameEngine/Components/Controllers/CharacterController/CharacterControllerEvents.h"
 #include "GameEngine/Components/Physics/Rigidbody.h"
 #include "GameEngine/Objects/GameObject.h"
 
@@ -18,11 +17,11 @@ namespace GameEngine
 {
 namespace Components
 {
-
 namespace
 {
 constexpr float HeightDifferenceThresholdMultiplier = 0.5f;
-}
+constexpr float DirectionEpsilon                    = 1e-6f;
+}  // namespace
 
 AttackState::AttackState(CombatStateContext& combatStateContext)
     : combatStateContext{combatStateContext}
@@ -46,7 +45,7 @@ void AttackState::onEnter()
             std::visit(visitor{[&](const GameEngine::EndAttackEvent&)
                                {
                                    LOG_DEBUG << "[" << combatStateContext.gameObject.GetName() << "] EndAttackEvent received";
-                                   sendAttackEventToController();
+                                   processAttack();
                                },
                                [&](const GameEngine::EndRotationEvent& event)
                                {
@@ -64,11 +63,9 @@ void AttackState::onEnter()
                                        return;
                                    }
 
-                                   rotationTransactionId.reset();
-
                                    LOG_DEBUG << "[" << combatStateContext.gameObject.GetName() << "] EndRotationEvent received";
-
-                                   sendAttackEventToController();
+                                   rotationTransactionId.reset();
+                                   processAttack();
                                },
                                [&](const auto& e) { LOG_DEBUG << Utils::GetTypeName(e); }},
                        event);
@@ -78,13 +75,13 @@ void AttackState::onEnter()
 void AttackState::onEnter(const TargetInMeleeRangeEvent& event)
 {
     target = event.target;
-    sendAttackEventToController();
+    processAttack();
 }
 
 void AttackState::onEnter(const TargetInRangeAttackRangeEvent& event)
 {
     target = event.target;
-    sendAttackEventToController();
+    processAttack();
 }
 
 void AttackState::update(float)
@@ -96,9 +93,7 @@ void AttackState::onLeave()
     if (characterControllerEventSubId)
     {
         LOG_DEBUG << "[" << combatStateContext.gameObject.GetName() << "] unsubscribeForEvent in characterController";
-
         combatStateContext.characterController.unsubscribeForEvent(*characterControllerEventSubId);
-
         characterControllerEventSubId.reset();
     }
 
@@ -106,12 +101,11 @@ void AttackState::onLeave()
     rotationTransactionId.reset();
 }
 
-void AttackState::sendAttackEventToController()
+void AttackState::processAttack()
 {
     if (not target)
     {
         LOG_WARN << "[" << combatStateContext.gameObject.GetName() << "] Target is empty!";
-
         combatStateContext.controller.pushEventToQueue(TargetLost{});
         return;
     }
@@ -122,7 +116,6 @@ void AttackState::sendAttackEventToController()
         {
             LOG_DEBUG << "[" << combatStateContext.gameObject.GetName() << "] Target " << target->GetName()
                       << " is dead. Send TargetLost.";
-
             combatStateContext.controller.pushEventToQueue(TargetLost{});
             return;
         }
@@ -133,15 +126,20 @@ void AttackState::sendAttackEventToController()
     const auto& currentPos = combatStateContext.gameObject.GetWorldTransform().GetPosition();
     const auto& targetPos  = target->GetWorldTransform().GetPosition();
 
-    const auto distance = glm::distance(currentPos, targetPos);
+    const auto distance   = glm::distance(currentPos, targetPos);
+    auto maybeAttackEvent = getAttackEventBasedOnDistance(distance);
+    if (not maybeAttackEvent)
+    {
+        LOG_DEBUG << "[" << combatStateContext.gameObject.GetName() << "] Target is out of range.";
+        combatStateContext.controller.pushEventToQueue(TargetOutOfRange{.target = target});
+        return;
+    }
 
     // Check whether the target is on a sufficiently similar height level.
     if (isTargetTooHighOrLow(*target))
     {
         LOG_DEBUG << "[" << combatStateContext.gameObject.GetName() << "] Target is out of range due to height difference.";
-
         combatStateContext.controller.pushEventToQueue(TargetOutOfRange{.target = target});
-
         return;
     }
 
@@ -167,43 +165,27 @@ void AttackState::sendAttackEventToController()
     auto failureCallback = [this]()
     {
         LOG_DEBUG << "[" << combatStateContext.gameObject.GetName() << "] Attack failed.";
-
         combatStateContext.controller.pushEventToQueue(PanicEvent{});
     };
 
     LOG_DEBUG << "[" << combatStateContext.gameObject.GetName() << "] AttackState: Current position: " << currentPos
               << ", Target position: " << targetPos << ", Distance: " << distance
-              << ", Melee attack radius: " << combatStateContext.controller.getMeleAttackRadius() << ", Range attack radius: "
+              << ", Melee attack radius: " << combatStateContext.controller.getMeleeAttackRadius() << ", Range attack radius: "
               << (combatStateContext.controller.getRangeAttackRadius()
                       ? std::to_string(combatStateContext.controller.getRangeAttackRadius().value())
                       : "N/A")
               << ", Target: " << target->GetName();
 
-    if (distance <= combatStateContext.controller.getMeleAttackRadius())
-    {
-        LOG_DEBUG << "[" << combatStateContext.gameObject.GetName() << "] Melee attack";
+    // TO DO: if separete events MeleeAttackEvent and RangeAttackEvent will be handle properly by  CharacterController
+    std::visit(
+        visitor{
+            [&](const MeleeAttackEvent&) { LOG_DEBUG << "[" << combatStateContext.gameObject.GetName() << "] Melee attack"; },
+            [&](const RangeAttackEvent&) { LOG_DEBUG << "[" << combatStateContext.gameObject.GetName() << "] Range attack"; },
+        },
+        *maybeAttackEvent);
 
-        combatStateContext.characterController.pushEventToQueue(
-            AttackEvent{.target = target, .failureCallback = std::move(failureCallback)});
-
-        return;
-    }
-
-    const auto maybeRangeAttackRadius = combatStateContext.controller.getRangeAttackRadius();
-
-    if (maybeRangeAttackRadius and distance <= maybeRangeAttackRadius.value())
-    {
-        LOG_DEBUG << "[" << combatStateContext.gameObject.GetName() << "] Range attack";
-
-        combatStateContext.characterController.pushEventToQueue(
-            AttackEvent{.target = target, .failureCallback = std::move(failureCallback)});
-
-        return;
-    }
-
-    LOG_DEBUG << "[" << combatStateContext.gameObject.GetName() << "] Target is out of range.";
-
-    combatStateContext.controller.pushEventToQueue(TargetOutOfRange{.target = target});
+    combatStateContext.characterController.pushEventToQueue(
+        AttackEvent{.target = target, .failureCallback = std::move(failureCallback)});
 }
 
 bool AttackState::isTargetTooHighOrLow(const GameObject& target) const
@@ -234,8 +216,7 @@ bool AttackState::isTargetTooHighOrLow(const GameObject& target) const
     const auto targetHeight = targetBB->size().y;
 
     const auto maxHeightDifference = std::min(ownHeight, targetHeight) * HeightDifferenceThresholdMultiplier;
-
-    const auto heightDifference = std::abs(targetBB->center().y - ownBB->center().y);
+    const auto heightDifference    = std::abs(targetBB->center().y - ownBB->center().y);
 
     LOG_DEBUG << "[" << combatStateContext.gameObject.GetName() << "] Height difference: " << heightDifference
               << ", Max allowed height difference: " << maxHeightDifference << ", Own height: " << ownHeight
@@ -247,7 +228,6 @@ bool AttackState::isTargetTooHighOrLow(const GameObject& target) const
 bool AttackState::isFacingTarget(const GameObject& target) const
 {
     const auto halfFovRadians = glm::radians(combatStateContext.controller.getAttackFovDegrees() * 0.5f);
-
     const auto dotThreshold = glm::cos(halfFovRadians);
 
     const auto& transform = combatStateContext.gameObject.GetWorldTransform();
@@ -259,10 +239,20 @@ bool AttackState::isFacingTarget(const GameObject& target) const
 
     auto direction = target.GetWorldTransform().GetPosition() - transform.GetPosition();
     direction.y    = 0.f;
-    direction      = glm::normalize(direction);
 
-    const auto dot = glm::dot(forward, direction);
+    const auto forwardLength   = glm::length(forward);
+    const auto directionLength = glm::length(direction);
 
+    // If there is no horizontal direction to compare, facing the target is not meaningful.
+    if (forwardLength <= DirectionEpsilon or directionLength <= DirectionEpsilon)
+    {
+        return true;
+    }
+
+    forward /= forwardLength;
+    direction /= directionLength;
+
+    const auto dot   = glm::dot(forward, direction);
     const auto angle = glm::degrees(glm::acos(glm::clamp(dot, -1.f, 1.f)));
 
     LOG_DEBUG << "[" << combatStateContext.gameObject.GetName() << "] Horizontal angle to target: " << angle << " degrees";
@@ -270,5 +260,20 @@ bool AttackState::isFacingTarget(const GameObject& target) const
     return dot >= dotThreshold;
 }
 
+std::optional<std::variant<MeleeAttackEvent, RangeAttackEvent>> AttackState::getAttackEventBasedOnDistance(float distance) const
+{
+    const auto meleeAttackRadius = combatStateContext.controller.getMeleeAttackRadius();
+    if (distance <= meleeAttackRadius)
+    {
+        return MeleeAttackEvent{};
+    }
+
+    const auto maybeRangeAttackRadius = combatStateContext.controller.getRangeAttackRadius();
+    if (maybeRangeAttackRadius and distance <= maybeRangeAttackRadius.value())
+    {
+        return RangeAttackEvent{};
+    }
+    return std::nullopt;
+}
 }  // namespace Components
 }  // namespace GameEngine

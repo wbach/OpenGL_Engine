@@ -223,7 +223,7 @@ Example:
 
 ```cpp
 expectAnimsToBeSet({
-    sut_.animationClipsNames_.disarmed.movement.run.forward
+    sut_->animationClipsNames_.disarmed.movement.run.forward
 });
 ```
 
@@ -313,7 +313,7 @@ For example:
 ```cpp
 triggerAndExpect(
     MoveForwardEvent{},
-    {sut_.animationClipsNames_.disarmed.movement.run.forward}
+    {sut_->animationClipsNames_.disarmed.movement.run.forward}
 );
 ```
 
@@ -325,7 +325,7 @@ handleEvent(MoveForwardEvent{});
 Update(ADVANCED_TIME_TRANSITION_TIME);
 
 expectAnimsToBeSet({
-    sut_.animationClipsNames_.disarmed.movement.run.forward
+    sut_->animationClipsNames_.disarmed.movement.run.forward
 });
 ```
 
@@ -376,14 +376,14 @@ TEST_F(CharacterControllerTests, Mixed_ArmedChangeDuringDiveDoge)
     Update(ADVANCED_TIME_TRANSITION_TIME);
 
     expectAnimsToBeSet({
-        sut_.animationClipsNames_.disarmed.movement.run.forward
+        sut_->animationClipsNames_.disarmed.movement.run.forward
     });
 
     handleEvent(DodgeDiveEvent{});
     Update(ADVANCED_TIME_TRANSITION_TIME);
 
     expectAnimsToBeSet({
-        sut_.animationClipsNames_.disarmed.dodgeDive
+        sut_->animationClipsNames_.disarmed.dodgeDive
     });
 
     handleEvent(WeaponStateEvent{});
@@ -391,8 +391,8 @@ TEST_F(CharacterControllerTests, Mixed_ArmedChangeDuringDiveDoge)
     Update(ADVANCED_TIME_TRANSITION_TIME);
 
     expectAnimsToBeSet({
-        sut_.animationClipsNames_.equip.front(),
-        sut_.animationClipsNames_.armed.movement.run.forward
+        sut_->animationClipsNames_.equip.front(),
+        sut_->animationClipsNames_.armed.movement.run.forward
     });
 
     Update(ADVANCED_TIME_CLIP_TIME);

@@ -161,6 +161,7 @@ void Scene::InitResources(EngineContext& context)
     componentFactory_ = std::make_unique<Components::ComponentFactory>(*componentContext_);
 
     rootGameObject_ = CreateGameObject("root");
+    LOG_DEBUG << "created: " << rootGameObject_;
 
     graphicsApi_->SetBackgroundColor(backgroundColor);
 }
@@ -548,17 +549,18 @@ void Scene::UnSubscribeForSceneEvent(IdType id)
 
 void Scene::AddGameObject(std::unique_ptr<GameObject> object, GameObject* parent)
 {
-    LOG_DEBUG << "AddGameObject to queue: " << object->GetName();
+    // LOG_DEBUG << "AddGameObject to queue: " << object->GetName();
 
     if (parent and GetGameObject(parent->GetId()) != nullptr)
     {
         // Parent already exist in scene
+        LOG_DEBUG << "Parent already exist in scene add to queue: " << object->GetName() << " parent : " << *parent;
         AddGameObjectEvent event{.parentGameObject = parent->GetId(), .gameObject = std::move(object)};
         SendEvent(std::move(event));
     }
     else if (parent)
     {
-        LOG_DEBUG << "Parent object is not added to scene. AddChild directly.";
+        LOG_DEBUG << "Parent object is not added to scene. AddChild directly to: " << *parent;
         parent->AddChild(std::move(object));
     }
     else
@@ -568,6 +570,8 @@ void Scene::AddGameObject(std::unique_ptr<GameObject> object, GameObject* parent
             LOG_WARN << "Root game object is not set!";
             return;
         }
+
+        LOG_DEBUG << "AddGameObject to queue: " << object->GetName();
         AddGameObjectEvent event{.parentGameObject = rootGameObject_->GetId(), .gameObject = std::move(object)};
         SendEvent(std::move(event));
     }
@@ -605,14 +609,14 @@ void Scene::ClearGameObjects()
 
 GameObject* Scene::GetGameObject(uint32 id) const
 {
+    if (not rootGameObject_)
+        return nullptr;
+
     if (id == 0)
         return rootGameObject_.get();
 
     if (gameObjectsIds_.count(id))
         return gameObjectsIds_.at(id);
-
-    if (id == 0)
-        return rootGameObject_.get();
 
     return rootGameObject_->GetChild(id);
 }

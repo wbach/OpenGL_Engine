@@ -37,6 +37,7 @@ struct IntentStateMachineTests : public BaseComponentTestSchould
                          .currentPath         = currentPath}
         , sut_(RoutineState(intentContext_), ReactionState{intentContext_}, QuestState{}, DeadState{})
     {
+        routineComponent_.Awake();
     }
 
     template <typename State>

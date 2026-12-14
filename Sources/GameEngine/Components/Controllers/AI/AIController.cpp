@@ -203,7 +203,7 @@ const std::vector<vec3>& AIController::getCurrentPath() const
     static std::vector<vec3> result;
     return result;
 };
-float AIController::getMeleAttackRadius() const
+float AIController::getMeleeAttackRadius() const
 {
     return meleAttackDistance;
 }

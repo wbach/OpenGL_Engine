@@ -4,17 +4,17 @@ namespace
 {
 void prepareState(CharacterControllerTests& test)
 {
-    EXPECT_CALL(test.inputManagerMock_, CalcualteMouseMove()).WillRepeatedly(Return(vec2i{0, 0}));
-    EXPECT_CALL(test.physicsApiMock_, GetRotation(test.rigidbodyid)).WillRepeatedly(Return(Rotation().value_));
+    EXPECT_CALL(test.inputManagerMock, CalcualteMouseMove()).WillRepeatedly(Return(vec2i{0, 0}));
+    EXPECT_CALL(*test.GetPhysicsApiMock(), GetRotation(test.rigidbodyid)).WillRepeatedly(Return(Rotation().value_));
 
-    test.expectAnimsToBeSet({test.sut_.animationClipsNames_.disarmed.posture.stand.idle});
+    test.expectAnimsToBeSet({test.sut_->animationClipsNames_.disarmed.posture.stand.idle});
     test.triggerAndExpect<WeaponStateEvent>(
-        {test.sut_.animationClipsNames_.armed.posture.stand.idle},
+        {test.sut_->animationClipsNames_.armed.posture.stand.idle},
         {ADVANCED_TIME_TRANSITION_TIME, ADVANCED_TIME_CLIP_TIME, ADVANCED_TIME_TRANSITION_TIME});
 
-    test.triggerAndExpect<CrouchChangeStateEvent>({test.sut_.animationClipsNames_.armed.posture.crouched.idle});
+    test.triggerAndExpect<CrouchChangeStateEvent>({test.sut_->animationClipsNames_.armed.posture.crouched.idle});
     test.triggerAndExpect<DrawArrowEvent>(
-        {test.sut_.animationClipsNames_.aim.draw, test.sut_.animationClipsNames_.armed.posture.crouched.idle});
+        {test.sut_->animationClipsNames_.aim.draw, test.sut_->animationClipsNames_.armed.posture.crouched.idle});
     test.Update(ADVANCED_TIME_CLIP_TIME);
     test.Update(ADVANCED_TIME_TRANSITION_TIME);
 }
@@ -23,7 +23,7 @@ void prepareState(CharacterControllerTests& test)
 TEST_F(CharacterControllerTests, AimCrouchState_CrouchChangeStateEvent)
 {
     prepareState(*this);
-    triggerAndExpect<CrouchChangeStateEvent>({sut_.animationClipsNames_.aim.idle});
+    triggerAndExpect<CrouchChangeStateEvent>({sut_->animationClipsNames_.aim.idle});
 }
 
 TEST_F(CharacterControllerTests, AimCrouchState_RotateLeftEvent)
@@ -31,78 +31,78 @@ TEST_F(CharacterControllerTests, AimCrouchState_RotateLeftEvent)
     prepareState(*this);
     expectRotationLeft();
     triggerAndExpect<RotateLeftEvent>(
-        {sut_.animationClipsNames_.aim.idle, sut_.animationClipsNames_.armed.posture.crouched.rotate.left});
+        {sut_->animationClipsNames_.aim.idle, sut_->animationClipsNames_.armed.posture.crouched.rotate.left});
 }
 TEST_F(CharacterControllerTests, AimCrouchState_RotateRightEvent)
 {
     prepareState(*this);
     expectRotationRight();
     triggerAndExpect<RotateRightEvent>(
-        {sut_.animationClipsNames_.aim.idle, sut_.animationClipsNames_.armed.posture.crouched.rotate.right});
+        {sut_->animationClipsNames_.aim.idle, sut_->animationClipsNames_.armed.posture.crouched.rotate.right});
 }
 TEST_F(CharacterControllerTests, AimCrouchState_RotateTargetEvent)
 {
     prepareState(*this);
-    EXPECT_CALL(physicsApiMock_, SetRotation(rigidbodyid, Matcher<const Quaternion&>(_))).Times(AtLeast(1));
+    EXPECT_CALL(*GetPhysicsApiMock(), SetRotation(rigidbodyid, Matcher<const Quaternion&>(_))).Times(AtLeast(1));
 
     auto targetRotation = createRotaion(DEFAULT_TURN_SPEED, ADVANCED_TIME_TRANSITION_TIME);
     triggerAndExpect<RotateTargetEvent>(
         RotateTargetEvent{targetRotation.value_},
-        {sut_.animationClipsNames_.aim.idle, sut_.animationClipsNames_.armed.posture.crouched.rotate.right});
+        {sut_->animationClipsNames_.aim.idle, sut_->animationClipsNames_.armed.posture.crouched.rotate.right});
 }
 TEST_F(CharacterControllerTests, AimCrouchState_WeaponStateEvent)
 {
     prepareState(*this);
     triggerAndExpect<WeaponStateEvent>(
-        {sut_.animationClipsNames_.disarm.front(), sut_.animationClipsNames_.armed.posture.crouched.idle});
+        {sut_->animationClipsNames_.disarm.front(), sut_->animationClipsNames_.armed.posture.crouched.idle});
 
     Update(ADVANCED_TIME_CLIP_TIME);
     Update(ADVANCED_TIME_TRANSITION_TIME);
 
-    expectAnimsToBeSet({sut_.animationClipsNames_.disarmed.posture.crouched.idle});
+    expectAnimsToBeSet({sut_->animationClipsNames_.disarmed.posture.crouched.idle});
 }
 TEST_F(CharacterControllerTests, AimCrouchState_AttackEvent)
 {
     prepareState(*this);
-    triggerAndExpect<AttackEvent>({sut_.animationClipsNames_.aim.recoil, sut_.animationClipsNames_.armed.posture.crouched.idle});
+    triggerAndExpect<AttackEvent>({sut_->animationClipsNames_.aim.recoil, sut_->animationClipsNames_.armed.posture.crouched.idle});
 }
 TEST_F(CharacterControllerTests, AimCrouchState_AimStopEvent)
 {
     prepareState(*this);
-    triggerAndExpect<AimStopEvent>({sut_.animationClipsNames_.armed.posture.crouched.idle});
+    triggerAndExpect<AimStopEvent>({sut_->animationClipsNames_.armed.posture.crouched.idle});
 }
 TEST_F(CharacterControllerTests, AimCrouchState_MoveForwardEvent)
 {
     prepareState(*this);
-    EXPECT_CALL(physicsApiMock_, GetVelocity(rigidbodyid)).WillRepeatedly(Return(vec3(0)));
+    EXPECT_CALL(*GetPhysicsApiMock(), GetVelocity(rigidbodyid)).WillRepeatedly(Return(vec3(0)));
     expectForwardVelocity(DEFAULT_WALK_SPEED);
     triggerAndExpect<MoveForwardEvent>(
-        {sut_.animationClipsNames_.aim.idle, sut_.animationClipsNames_.armed.movement.crouch.forward});
+        {sut_->animationClipsNames_.aim.idle, sut_->animationClipsNames_.armed.movement.crouch.forward});
 }
 TEST_F(CharacterControllerTests, AimCrouchState_MoveBackwardEvent)
 {
     prepareState(*this);
-    EXPECT_CALL(physicsApiMock_, GetVelocity(rigidbodyid)).WillRepeatedly(Return(vec3(0)));
+    EXPECT_CALL(*GetPhysicsApiMock(), GetVelocity(rigidbodyid)).WillRepeatedly(Return(vec3(0)));
     expectForwardVelocity(-DEFAULT_BACKWARD_WALK_SPEED);
     triggerAndExpect<MoveBackwardEvent>(
-        {sut_.animationClipsNames_.aim.idle, sut_.animationClipsNames_.armed.movement.crouch.backward});
+        {sut_->animationClipsNames_.aim.idle, sut_->animationClipsNames_.armed.movement.crouch.backward});
 }
 TEST_F(CharacterControllerTests, AimCrouchState_DeathEvent)
 {
     prepareState(*this);
-    triggerAndExpect<DeathEvent>({sut_.animationClipsNames_.armed.posture.crouched.death});
+    triggerAndExpect<DeathEvent>({sut_->animationClipsNames_.armed.posture.crouched.death});
 }
 TEST_F(CharacterControllerTests, AimCrouchState_MoveLeftEvent)
 {
     prepareState(*this);
     expectLeftVelocity(DEFAULT_WALK_LEFT_RIGHT_SPEED);
-    triggerAndExpect<MoveLeftEvent>({sut_.animationClipsNames_.armed.movement.crouch.left, sut_.animationClipsNames_.aim.idle});
+    triggerAndExpect<MoveLeftEvent>({sut_->animationClipsNames_.armed.movement.crouch.left, sut_->animationClipsNames_.aim.idle});
 }
 TEST_F(CharacterControllerTests, AimCrouchState_MoveRightEvent)
 {
     prepareState(*this);
     expectLeftVelocity(-DEFAULT_WALK_LEFT_RIGHT_SPEED);
-    triggerAndExpect<MoveRightEvent>({sut_.animationClipsNames_.armed.movement.crouch.right, sut_.animationClipsNames_.aim.idle});
+    triggerAndExpect<MoveRightEvent>({sut_->animationClipsNames_.armed.movement.crouch.right, sut_->animationClipsNames_.aim.idle});
 }
 
 TEST_F(CharacterControllerTests, AimCrouchState_AnimationPlayEndEvent)
@@ -219,7 +219,7 @@ TEST_F(CharacterControllerTests, AimCrouchState_AimStartEvent)
 TEST_F(CharacterControllerTests, AimCrouchState_StartFallingEvent)
 {
     prepareState(*this);
-    triggerAndExpect<StartFallingEvent>({sut_.animationClipsNames_.armed.falling});
+    triggerAndExpect<StartFallingEvent>({sut_->animationClipsNames_.armed.falling});
 }
 TEST_F(CharacterControllerTests, AimCrouchState_GroundDetectionEvent)
 {
@@ -229,7 +229,7 @@ TEST_F(CharacterControllerTests, AimCrouchState_GroundDetectionEvent)
 TEST_F(CharacterControllerTests, AimCrouchState_HurtEvent)
 {
     prepareState(*this);
-    triggerAndExpect<HurtEvent>({sut_.animationClipsNames_.armed.posture.crouched.hurt});
+    triggerAndExpect<HurtEvent>({sut_->animationClipsNames_.armed.posture.crouched.hurt});
 }
 TEST_F(CharacterControllerTests, AimCrouchState_ChangeAnimEvent)
 {
@@ -243,13 +243,13 @@ TEST_F(CharacterControllerTests, AimCrouchState_StartDialogEvent)
     expectNoMove();
     expectNoRotation();
 
-    triggerAndExpect({sut_.animationClipsNames_.disarm.front()}, {ADVANCED_TIME_TRANSITION_TIME},
+    triggerAndExpect({sut_->animationClipsNames_.disarm.front()}, {ADVANCED_TIME_TRANSITION_TIME},
                      StartDialogEvent{.role = StartDialogEvent::Role::Listener});
 
     Update(ADVANCED_TIME_CLIP_TIME);
     Update(ADVANCED_TIME_TRANSITION_TIME);
 
-    expectAnimsToBeSet({sut_.animationClipsNames_.disarmed.dialog.listen});
+    expectAnimsToBeSet({sut_->animationClipsNames_.disarmed.dialog.listen});
 }
 TEST_F(CharacterControllerTests, AimCrouchState_EndDialogEvent)
 {

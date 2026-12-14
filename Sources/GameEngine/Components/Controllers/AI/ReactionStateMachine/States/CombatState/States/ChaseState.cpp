@@ -124,7 +124,7 @@ bool ChaseState::isTargetEscape(float distance) const
 }
 bool ChaseState::isTargetInAttackRange(float distance, float percentage) const
 {
-    const auto attackRange      = combatStateContext.controller.getMeleAttackRadius() * percentage;
+    const auto attackRange      = combatStateContext.controller.getMeleeAttackRadius() * percentage;
     const auto stoppingDistance = GetStoppingDistance();
     const auto stoppingRange    = attackRange + stoppingDistance;
 
