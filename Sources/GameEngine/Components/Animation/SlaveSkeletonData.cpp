@@ -70,8 +70,7 @@ void SlaveSkeletonData::initializeBindPoseBuffer()
 
     auto& transforms = buffer->GetData().bonesTransforms;
 
-    const auto identity =
-        api_.get().PrepareMatrixToLoad(mat4(1.0f));
+    const auto identity = api_.get().PrepareMatrixToLoad(mat4(1.0f));
 
     for (auto& transform : transforms)
     {

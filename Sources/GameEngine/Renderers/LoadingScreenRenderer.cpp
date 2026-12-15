@@ -118,7 +118,7 @@ void LoadingScreenRenderer::CreateBuffers()
     if (not circleBufferId_)
     {
         circleBufferId_ = graphicsApi_.CreateShaderBuffer(PER_OBJECT_UPDATE_BIND_LOCATION, sizeof(PerObjectUpdate),
-                                                          GraphicsApi::DrawFlag::Static);
+                                                          GraphicsApi::DrawFlag::Dynamic);
 
         vec3 circlePosition(0.81, -0.75, 0.1);
 

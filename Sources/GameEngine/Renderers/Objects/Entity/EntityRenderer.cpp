@@ -169,7 +169,7 @@ uint32 EntityRenderer::renderEntityWithGrouping(ShaderProgram& singleEntityShade
 
     const auto groupedEntities = groupEntities();
 
-    if (!groupedEntities.singleEntitiesToRender_.empty())
+    if (not groupedEntities.singleEntitiesToRender_.empty())
     {
         singleEntityShader.Start();
 
@@ -184,11 +184,11 @@ uint32 EntityRenderer::renderEntityWithGrouping(ShaderProgram& singleEntityShade
         return 0;
     }
 
-    if (!groupedEntities.groupsToRender_.empty())
+    if (not groupedEntities.groupsToRender_.empty())
     {
         instancedEntityShader.Start();
 
-        if (!perInstanceBuffer_ || !perMeshBuffer_)
+        if (not perInstanceBuffer_ or not perMeshBuffer_)
         {
             LOG_ERROR << "Instanced rendering buffers are not initialized.";
         }
@@ -197,7 +197,7 @@ uint32 EntityRenderer::renderEntityWithGrouping(ShaderProgram& singleEntityShade
             const auto perInstancesApiId = perInstanceBuffer_->GetGraphicsObjectId();
             const auto perMeshApiId      = perMeshBuffer_->GetGraphicsObjectId();
 
-            if (!perInstancesApiId || !perMeshApiId)
+            if (not perInstancesApiId or not perMeshApiId)
             {
                 LOG_ERROR << "Instanced rendering GPU buffer IDs are not available.";
             }
@@ -205,12 +205,12 @@ uint32 EntityRenderer::renderEntityWithGrouping(ShaderProgram& singleEntityShade
             {
                 for (const auto& [model, groups] : groupedEntities.groupsToRender_)
                 {
-                    if (!model)
+                    if (not model)
                         continue;
 
                     for (const auto& instances : groups)
                     {
-                        if (instances.empty() || instances.size() > MAX_INSTANCES)
+                        if (instances.empty() or instances.size() > MAX_INSTANCES)
                             continue;
 
                         auto& data = perInstanceBuffer_->GetData();
@@ -220,8 +220,8 @@ uint32 EntityRenderer::renderEntityWithGrouping(ShaderProgram& singleEntityShade
                         for (size_t i = 0; i < instances.size(); ++i)
                         {
                             const auto& instance = instances[i];
-                            if (!instance.subscriber || !instance.subscriber->gameObject || !instance.renderComponent ||
-                                !instance.renderComponent->IsActive())
+                            if (not instance.subscriber or not instance.subscriber->gameObject or not instance.renderComponent or
+                                not instance.renderComponent->IsActive())
                             {
                                 validGroup = false;
                                 break;
@@ -231,14 +231,14 @@ uint32 EntityRenderer::renderEntityWithGrouping(ShaderProgram& singleEntityShade
                                 instance.subscriber->gameObject->GetWorldTransform().CalculateCurrentMatrix());
                         }
 
-                        if (!validGroup)
+                        if (not validGroup)
                             continue;
 
                         perInstanceBuffer_->UpdateGpuPass();
 
                         for (const auto& mesh : model->GetMeshes())
                         {
-                            if (!mesh.GetGraphicsObjectId())
+                            if (not mesh.GetGraphicsObjectId())
                                 continue;
 
                             if (const auto& meshBuffer = mesh.GetMaterialShaderBufferId())
@@ -288,8 +288,8 @@ EntityRenderer::GroupedEntities EntityRenderer::groupEntities() const
                 auto isVisible = context_.frustrum_.intersection(renderComponent->getWorldSpaceBoundingBox());
                 if (isVisible)
                 {
-                    const bool hasCustomMaterials = !renderComponent->GetCustomMaterials().empty();
-                    const bool canBeInstanced     = sub.animator == nullptr && !model->getSkeleton() && !hasCustomMaterials;
+                    const bool hasCustomMaterials = not renderComponent->GetCustomMaterials().empty();
+                    const bool canBeInstanced = sub.animator == nullptr and not model->getSkeleton() and not hasCustomMaterials;
 
                     const GroupedEntities::RenderInstance instance{&sub, renderComponent};
                     if (canBeInstanced)
@@ -430,7 +430,7 @@ const std::pair<GraphicsApi::ID, const Material*> EntityRenderer::getMaterial(
 void EntityRenderer::bindMaterial(const Material& material) const
 {
     // ===== Culling =====
-    if (material.flags & MAT_DOUBLE_SIDED || (material.flags & MAT_FOLIAGE))
+    if (material.flags & MAT_DOUBLE_SIDED or (material.flags & MAT_FOLIAGE))
     {
         context_.graphicsApi_.DisableCulling();
     }

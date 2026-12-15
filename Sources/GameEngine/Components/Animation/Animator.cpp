@@ -83,7 +83,7 @@ void Animator::ReqisterFunctions()
         FunctionType::Awake,
         [this]()
         {
-            LOG_DEBUG <<  "Awake : "<< thisObject_.GetName();
+            LOG_DEBUG << "Awake : " << thisObject_.GetName();
             Animator::GetSkeletonAndAnimations();
             auto clipIter = animationClipInfo_.find(startupAnimationClipName);
             if (clipIter != animationClipInfo_.end())
