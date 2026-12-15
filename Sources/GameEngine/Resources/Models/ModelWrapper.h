@@ -25,7 +25,7 @@ public:
     void Update(Model*, LevelOfDetail);
     Model* Get(LevelOfDetail = LevelOfDetail::L1);
     const Model* Get(LevelOfDetail = LevelOfDetail::L1) const;
-    Model* get(DistanceToCamera);
+    Model* get(DistanceToCamera) const;
     const std::unordered_map<LevelOfDetail, Model*>& GetAll() const;
     std::vector<Model*> PopModels();
     void clear();

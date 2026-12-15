@@ -33,18 +33,20 @@ void ConcreteEntityRenderer::init()
 
 void ConcreteEntityRenderer::render()
 {
-    if (shader_.IsReady())
+    if (not shader_.IsReady())
     {
-        if (EngineConf.renderer.useInstanceRendering)
-        {
-            *measurementValue_ = std::to_string(entityRenderer_.renderEntityWithGrouping(shader_, instancesShader_));
-        }
-        else
-        {
-            shader_.Start();
-            *measurementValue_ = std::to_string(entityRenderer_.renderEntitiesWithoutGrouping());
-            shader_.Stop();
-        }
+        return;
+    }
+
+    if (instancesShader_.IsReady() and EngineConf.renderer.useInstanceRendering)
+    {
+        *measurementValue_ = std::to_string(entityRenderer_.renderEntityWithGrouping(shader_, instancesShader_));
+    }
+    else
+    {
+        shader_.Start();
+        *measurementValue_ = std::to_string(entityRenderer_.renderEntitiesWithoutGrouping());
+        shader_.Stop();
     }
 }
 

@@ -83,6 +83,7 @@ void Animator::ReqisterFunctions()
         FunctionType::Awake,
         [this]()
         {
+            LOG_DEBUG <<  "Awake : "<< thisObject_.GetName();
             Animator::GetSkeletonAndAnimations();
             auto clipIter = animationClipInfo_.find(startupAnimationClipName);
             if (clipIter != animationClipInfo_.end())
@@ -839,6 +840,7 @@ void Animator::initSlavesSkeletonsData()
                 auto& data    = slaveSkeletonData.back();
                 data.skeleton = *maybeSkeleton;
                 data.createMapping(masterSkeletonData.skeleton);
+                data.initializeBindPoseBuffer();
                 skeletonDataView.insert({rendererComponent, &data});
             }
         }

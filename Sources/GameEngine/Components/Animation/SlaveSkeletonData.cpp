@@ -61,5 +61,24 @@ void SlaveSkeletonData::createMapping(const Animation::Skeleton& master)
 
     mapJoints(skeleton.getRootJoint());
 }
+void SlaveSkeletonData::initializeBindPoseBuffer()
+{
+    if (!buffer)
+    {
+        createBuffer();
+    }
+
+    auto& transforms = buffer->GetData().bonesTransforms;
+
+    const auto identity =
+        api_.get().PrepareMatrixToLoad(mat4(1.0f));
+
+    for (auto& transform : transforms)
+    {
+        transform = identity;
+    }
+
+    gpuLoader_.get().AddObjectToUpdateGpuPass(*buffer);
+}
 }  // namespace Components
 }  // namespace GameEngine

@@ -2,7 +2,9 @@
 #include <GraphicsApi/IGraphicsApi.h>
 
 #include <Threading/Mutex.hpp>
+#include <set>
 #include <unordered_map>
+#include <vector>
 
 #include "GameEngine/Renderers/IRenderer.h"
 #include "GameEngine/Resources/ShaderBufferObject.h"
@@ -31,18 +33,24 @@ class RendererComponent;
 struct EntitySubscriber
 {
     GameObject* gameObject{nullptr};
-    std::vector<Components::RendererComponent*> renderComponents{nullptr};
+    std::vector<Components::RendererComponent*> renderComponents;
     Components::Animator* animator{nullptr};
 };
 
-typedef std::vector<EntitySubscriber> EnitySubscribers;
+using EnitySubscribers = std::vector<EntitySubscriber>;
 
 class EntityRenderer
 {
     struct GroupedEntities
     {
-        std::unordered_map<Model*, std::vector<const EntitySubscriber*>> singleEntitiesToRender_;
-        std::unordered_map<Model*, std::vector<std::vector<const EntitySubscriber*>>> groupsToRender_;
+        struct RenderInstance
+        {
+            const EntitySubscriber* subscriber{nullptr};
+            const Components::RendererComponent* renderComponent{nullptr};
+        };
+
+        std::unordered_map<Model*, std::vector<RenderInstance>> singleEntitiesToRender_;
+        std::unordered_map<Model*, std::vector<std::vector<RenderInstance>>> groupsToRender_;
     };
 
 public:

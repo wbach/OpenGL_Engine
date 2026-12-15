@@ -50,7 +50,7 @@ Renderer::Renderer()
     , lodDistance0{50.f, {0.f, 25.f, 50.f, 75.f, 100.f}}
     , lodDistance1{100.f, {25.f, 50.f, 75.f, 100.f, 125.f, 150.f, 175.f, 200.f}}
     , lodDistance2{150.f, {25.f, 50.f, 75.f, 100.f, 125.f, 150.f, 175.f, 200.f}}
-    , useInstanceRendering{true, {false, true}}
+    , useInstanceRendering{false, {false, true}}
 {
     preset.subscribeForChange(
         [this]()

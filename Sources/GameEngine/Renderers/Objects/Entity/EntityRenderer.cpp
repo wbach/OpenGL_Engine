@@ -20,6 +20,7 @@
 
 namespace GameEngine
 {
+static_assert(MAX_INSTANCES > 0, "MAX_INSTANCES must be greater than zero.");
 EntityRenderer::EntityRenderer(RendererContext& context)
     : context_(context)
 {
@@ -166,82 +167,100 @@ uint32 EntityRenderer::renderEntityWithGrouping(ShaderProgram& singleEntityShade
     renderedMeshes_ = 0;
     std::lock_guard<std::mutex> lk(subscriberMutex_);
 
-    auto groupedEntities = groupEntities();
+    const auto groupedEntities = groupEntities();
 
-    if (not groupedEntities.singleEntitiesToRender_.empty())
+    if (!groupedEntities.singleEntitiesToRender_.empty())
     {
         singleEntityShader.Start();
-        for (const auto& [model, subscribers] : groupedEntities.singleEntitiesToRender_)
+
+        for (const auto& [model, instances] : groupedEntities.singleEntitiesToRender_)
         {
-            for (auto& subscriber : subscribers)
+            for (const auto& instance : instances)
             {
-                for (auto& renderComponent : subscriber->renderComponents)
-                    renderModel(*renderComponent, subscriber->animator, *model);
+                renderModel(*instance.renderComponent, instance.subscriber->animator, *model);
             }
         }
+        singleEntityShader.Stop();
+        return 0;
     }
 
-    if (not groupedEntities.groupsToRender_.empty())
+    if (!groupedEntities.groupsToRender_.empty())
     {
         instancedEntityShader.Start();
-        for (const auto& [model, group] : groupedEntities.groupsToRender_)
+
+        if (!perInstanceBuffer_ || !perMeshBuffer_)
         {
-            for (auto& subscribers : group)
+            LOG_ERROR << "Instanced rendering buffers are not initialized.";
+        }
+        else
+        {
+            const auto perInstancesApiId = perInstanceBuffer_->GetGraphicsObjectId();
+            const auto perMeshApiId      = perMeshBuffer_->GetGraphicsObjectId();
+
+            if (!perInstancesApiId || !perMeshApiId)
             {
-                const auto perInstancesApiId = perInstanceBuffer_->GetGraphicsObjectId();
-                const auto perMeshApiId      = perMeshBuffer_->GetGraphicsObjectId();
-
-                if (perInstancesApiId and perMeshApiId)
+                LOG_ERROR << "Instanced rendering GPU buffer IDs are not available.";
+            }
+            else
+            {
+                for (const auto& [model, groups] : groupedEntities.groupsToRender_)
                 {
-                    auto& data = perInstanceBuffer_->GetData();
-                    context_.graphicsApi_.BindShaderBuffer(*perInstancesApiId);
+                    if (!model)
+                        continue;
 
-                    for (size_t i = 0; i < subscribers.size(); ++i)
+                    for (const auto& instances : groups)
                     {
-                        auto& sub          = subscribers[i];
-                        data.transforms[i] = context_.graphicsApi_.PrepareMatrixToLoad(
-                            sub->gameObject->GetWorldTransform().CalculateCurrentMatrix());
-                    }
-                    perInstanceBuffer_->UpdateGpuPass();
-
-                    for (const auto& mesh : model->GetMeshes())
-                    {
-                        if (not mesh.GetGraphicsObjectId())
+                        if (instances.empty() || instances.size() > MAX_INSTANCES)
                             continue;
 
-                        if (const auto& meshBuffer = mesh.GetMaterialShaderBufferId())
+                        auto& data = perInstanceBuffer_->GetData();
+                        context_.graphicsApi_.BindShaderBuffer(*perInstancesApiId);
+
+                        bool validGroup = true;
+                        for (size_t i = 0; i < instances.size(); ++i)
                         {
-                            context_.graphicsApi_.BindShaderBuffer(*meshBuffer);
+                            const auto& instance = instances[i];
+                            if (!instance.subscriber || !instance.subscriber->gameObject || !instance.renderComponent ||
+                                !instance.renderComponent->IsActive())
+                            {
+                                validGroup = false;
+                                break;
+                            }
+
+                            data.transforms[i] = context_.graphicsApi_.PrepareMatrixToLoad(
+                                instance.subscriber->gameObject->GetWorldTransform().CalculateCurrentMatrix());
                         }
 
-                        perMeshBuffer_->GetData().TransformationMatrix =
-                            context_.graphicsApi_.PrepareMatrixToLoad(mesh.GetMeshTransform());
-                        perMeshBuffer_->UpdateGpuPass();
-                        context_.graphicsApi_.BindShaderBuffer(*perMeshApiId);
+                        if (!validGroup)
+                            continue;
 
-                        // for (size_t i = 0; i < subscribers.size(); ++i)
-                        // {
-                        //     auto& sub = subscribers[i];
-                        //     if (sub->renderComponent->GetCustomMaterials().size() > 0)
-                        //     {
-                        //         LOG_WARN << "Custom material not supported with grouping renderer. gameObject: "
-                        //                  << sub->gameObject->GetName() << ", model :" << model->GetFile().GetFilename();
-                        //     }
-                        // }
+                        perInstanceBuffer_->UpdateGpuPass();
 
-                        bindMaterial(mesh.GetMaterial());
-                        context_.graphicsApi_.RenderMeshInstanced(*mesh.GetGraphicsObjectId(),
-                                                                  static_cast<uint32>(subscribers.size()));
-                        unBindMaterial(mesh.GetMaterial());
-                        renderedMeshes_ += static_cast<uint32>(subscribers.size());
+                        for (const auto& mesh : model->GetMeshes())
+                        {
+                            if (!mesh.GetGraphicsObjectId())
+                                continue;
+
+                            if (const auto& meshBuffer = mesh.GetMaterialShaderBufferId())
+                                context_.graphicsApi_.BindShaderBuffer(*meshBuffer);
+
+                            perMeshBuffer_->GetData().TransformationMatrix =
+                                context_.graphicsApi_.PrepareMatrixToLoad(mesh.GetMeshTransform());
+                            perMeshBuffer_->UpdateGpuPass();
+                            context_.graphicsApi_.BindShaderBuffer(*perMeshApiId);
+
+                            bindMaterial(mesh.GetMaterial());
+                            context_.graphicsApi_.RenderMeshInstanced(*mesh.GetGraphicsObjectId(),
+                                                                      static_cast<uint32>(instances.size()));
+                            unBindMaterial(mesh.GetMaterial());
+
+                            renderedMeshes_ += static_cast<uint32>(instances.size());
+                        }
                     }
                 }
             }
         }
-    }
 
-    if (not groupedEntities.singleEntitiesToRender_.empty() or not groupedEntities.groupsToRender_.empty())
-    {
         instancedEntityShader.Stop();
     }
 
@@ -251,80 +270,61 @@ uint32 EntityRenderer::renderEntityWithGrouping(ShaderProgram& singleEntityShade
 EntityRenderer::GroupedEntities EntityRenderer::groupEntities() const
 {
     GroupedEntities result;
+
+    decltype(result.singleEntitiesToRender_) instancableCandidates;
+
     for (const auto& sub : subscribes_)
     {
         auto distance = glm::length(context_.camera_->GetPosition() - sub.gameObject->GetWorldTransform().GetPosition());
-
-        for (const auto& renderComponent : sub.renderComponents)
+        for (auto renderComponent : sub.renderComponents)
         {
+            if (not renderComponent or not renderComponent->IsActive())
+            {
+                continue;
+            }
+
             if (auto model = renderComponent->GetModelWrapper().get(distance))
             {
-                // TO DO : fix
-                // const auto& objectTransform = sub.gameObject->GetWorldTransform();
-                // auto radius                 = glm::compMax(objectTransform.GetScale());
-
-                // BoundingBox translateBoundingBox(const BoundingBox& modelBB, const mat4& transform)
-                //{
-                //     auto newMin = transform * vec4(modelBB.min(), 1.f);
-                //     auto newMax = transform * vec4(modelBB.max(), 1.f);
-                //     return BoundingBox();
-                // }
-
-                // auto isVisible = context_.frustrum_.intersection(translateBoundingBox(model->getBoundingBox(),
-                // objectTransform.GetMatrix()));
-                // if (not isVisible)
-                //    continue;
-
-                if ((sub.animator and model->getSkeleton()))
+                auto isVisible = context_.frustrum_.intersection(renderComponent->getWorldSpaceBoundingBox());
+                if (isVisible)
                 {
-                    auto classificatedToSingleIter = result.singleEntitiesToRender_.find(model);
-                    if (classificatedToSingleIter != result.singleEntitiesToRender_.end())
+                    const bool hasCustomMaterials = !renderComponent->GetCustomMaterials().empty();
+                    const bool canBeInstanced     = sub.animator == nullptr && !model->getSkeleton() && !hasCustomMaterials;
+
+                    const GroupedEntities::RenderInstance instance{&sub, renderComponent};
+                    if (canBeInstanced)
                     {
-                        classificatedToSingleIter->second.push_back(&sub);
+                        instancableCandidates[model].push_back(instance);
                     }
                     else
                     {
-                        result.singleEntitiesToRender_.insert({model, {&sub}});
-                    }
-                }
-                else
-                {
-                    auto classificatedToSingleIter = result.singleEntitiesToRender_.find(model);
-                    if (classificatedToSingleIter != result.singleEntitiesToRender_.end())
-                    {
-                        if (classificatedToSingleIter->second.size() > 1)
-                        {
-                            LOG_WARN << "Multiple single should be only for animated models";
-                            continue;
-                        }
-
-                        result.groupsToRender_.insert(
-                            {classificatedToSingleIter->first, {{classificatedToSingleIter->second.front(), &sub}}});
-                        result.singleEntitiesToRender_.erase(classificatedToSingleIter);
-                    }
-                    else
-                    {
-                        auto iter = result.groupsToRender_.find(model);
-                        if (iter != result.groupsToRender_.end())
-                        {
-                            if (iter->second.back().size() >= MAX_INSTANCES)
-                            {
-                                iter->second.push_back({&sub});
-                            }
-                            else
-                            {
-                                iter->second.back().push_back(&sub);
-                            }
-                        }
-                        else
-                        {
-                            result.singleEntitiesToRender_.insert({model, {&sub}});
-                        }
+                        result.singleEntitiesToRender_[model].push_back(instance);
                     }
                 }
             }
         }
     }
+
+    for (const auto& [model, instances] : instancableCandidates)
+    {
+        if (instances.empty())
+            continue;
+
+        if (instances.size() == 1)
+        {
+            result.singleEntitiesToRender_[model].push_back(instances.front());
+            continue;
+        }
+
+        for (size_t offset = 0; offset < instances.size(); offset += MAX_INSTANCES)
+        {
+            const size_t count = std::min<size_t>(MAX_INSTANCES, instances.size() - offset);
+            auto& batches      = result.groupsToRender_[model];
+            batches.emplace_back(instances.begin() + static_cast<std::ptrdiff_t>(offset),
+                                 instances.begin() + static_cast<std::ptrdiff_t>(offset + count));
+        }
+    }
+
     return result;
 }
 
@@ -336,7 +336,14 @@ void EntityRenderer::renderModel(const Components::RendererComponent& renderComp
         const auto& perPoseBuffer = animator->getPerPoseBufferId(renderComponent);
 
         if (perPoseBuffer)
+        {
             context_.graphicsApi_.BindShaderBuffer(*perPoseBuffer);
+        }
+        else
+        {
+            LOG_ERROR << "PerPoseBuffer not found! GameObject: " << renderComponent.getParentGameObject();
+            return;
+        }
     }
 
     const auto& meshes = model.GetMeshes();

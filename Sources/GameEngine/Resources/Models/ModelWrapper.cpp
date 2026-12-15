@@ -41,7 +41,7 @@ const Model* ModelWrapper::Get(LevelOfDetail lvl) const
     auto iter = models_.find(lvl);
     return iter != models_.end() ? iter->second : nullptr;
 }
-Model* ModelWrapper::get(DistanceToCamera distance)
+Model* ModelWrapper::get(DistanceToCamera distance) const
 {
     std::lock_guard<std::mutex> lk(mutex_);
 

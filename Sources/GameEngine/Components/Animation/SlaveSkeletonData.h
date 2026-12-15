@@ -12,6 +12,7 @@ public:
 
     void createMapping(const Animation::Skeleton&);
     void updateBufferTransform(const Animation::Skeleton&);
+    void initializeBindPoseBuffer();
 
 private:
     std::array<Animation::JointId, MAX_BONES> jointIdMapping;
