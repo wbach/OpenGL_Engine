@@ -67,7 +67,9 @@ if(BUILD_GAME_ENGINE OR BUILD_GAME)
 
     if(WIN32)
         copy_dll_to_build_dir(VulkanApiLib)
-        set(VULKAN_WIN64_BIN_DIR "${CMAKE_SOURCE_DIR}/Tools/Dlls/Vulkan")
+        set(VULKAN_WIN64_BIN_DIR
+            "${CMAKE_CURRENT_SOURCE_DIR}/../../Tools/Dlls/Vulkan"
+        )
         copy_all_dlls_to_target("${VULKAN_WIN64_BIN_DIR}" VulkanApiLib)
     endif()
 

@@ -289,3 +289,6 @@ ModelManifest.xml
 .fake/
 *.7z
 ProjectUtils/prepareSolution.sh
+
+# wyjątek dla wybranego katalogu (i jego podkatalogów)
+!Docs/Images/**/*.png
