@@ -8,7 +8,7 @@
 #       -e DISPLAY=$DISPLAY \
 #       -v /tmp/.X11-unix:/tmp/.X11-unix \
 #       --device /dev/dri \
-#       -v /home/$USER/Documents/GitHub/OpenGL_Engine/:/home/baszek/OpenGL_Engine \
+#       -v /home/$USER/Documents/GitHub/BEngine/:/home/baszek/BEngine \
 #       --name game-engine \
 #       dev-env
 #    Notka: -v ścieżka/host:ścieżka/docker

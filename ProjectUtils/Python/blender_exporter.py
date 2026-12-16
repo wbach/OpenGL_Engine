@@ -2,8 +2,8 @@ import bpy
 import xml.etree.cElementTree as ET
 import copy
 
-#dataPath="E:\\Projects\\OpenGL_Engine\\Data\\"
-dataPath="/home/baszek/Projects/OpenGL_Engine/Data/"
+#dataPath="E:\\Projects\\BEngine\\Data\\"
+dataPath="/home/baszek/Projects/BEngine/Data/"
 
 class Vector:
     def __init__(self, x = 0.0, y = 0.0, z = 0.0):

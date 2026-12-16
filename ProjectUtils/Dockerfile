@@ -8,7 +8,7 @@
 #       -e DISPLAY=$DISPLAY \
 #       -v /tmp/.X11-unix:/tmp/.X11-unix \
 #       --device /dev/dri \
-#       -v /home/$USER/Documents/GitHub/OpenGL_Engine/:/var/fpwork/OpenGL_Engine \
+#       -v /home/$USER/Documents/GitHub/BEngine/:/var/fpwork/BEngine \
 #       -v /home/$USER/piServer/:/var/fpwork/piServer \
 #       --name game-engine \
 #       dev-env

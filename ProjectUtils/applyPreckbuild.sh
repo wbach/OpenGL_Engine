@@ -1,7 +1,7 @@
 #!/bin/bash
 
 location="/srv/dev-disk-by-uuid-523ce0f3-9a7d-48d5-81ce-f8860be8f8f8/fpwork/prebuild"
-cd $location'/OpenGL_Engine'
+cd $location'/BEngine'
 
 echo "Used threads : "`nproc`
 revision=`cat ../toCommit.revision`
@@ -14,7 +14,7 @@ git reset --hard $revision
 git rev-parse HEAD
 git apply ../toCommit.diff
 
-cd $location'/OpenGL_Engine/ProjectUtils'
+cd $location'/BEngine/ProjectUtils'
 echo `pwd`
 getAllSourcesAndIncludes.sh
 cd ..

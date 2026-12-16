@@ -26,12 +26,12 @@ Do not blindly change code to make an assertion pass. Understand the intended sc
 
 The test build directory is:
 
-`/mnt/nvme256/OpenGL_Engine/build/ubuntu`
+`/mnt/nvme256/BEngine/build/ubuntu`
 
 Run an individual failing test using its fully qualified Google Test name:
 
 ```bash
-cd /mnt/nvme256/OpenGL_Engine/build/ubuntu
+cd /mnt/nvme256/BEngine/build/ubuntu
 
 ./GameEngineTestsExe --verbose \
   --gtest_filter="CharacterControllerTests.Mixed_ArmedChangeDuringDiveDoge"
@@ -42,7 +42,7 @@ Replace the example test name with the actual failing test.
 Rebuild after modifying production code or test code:
 
 ```bash
-cd /mnt/nvme256/OpenGL_Engine/build/ubuntu
+cd /mnt/nvme256/BEngine/build/ubuntu
 ninja
 ```
 
@@ -70,7 +70,7 @@ For example:
 
 ```bash
 grep -R -n 'Mixed_ArmedChangeDuringDiveDoge' \
-  /mnt/nvme256/OpenGL_Engine \
+  /mnt/nvme256/BEngine \
   --include='*.cpp' \
   --include='*.hpp' \
   --include='*.h'

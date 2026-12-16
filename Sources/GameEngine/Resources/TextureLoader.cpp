@@ -425,7 +425,7 @@ Texture* TextureLoader::GetTextureIfLoaded(const std::string& name, const Textur
 void convertImageToCpp(const Utils::Image& image)
 {
     /* LOG TO FIX*/ LOG_ERROR << ("createCppFile...");
-    std::ofstream ofs("/home/bach/Projects/OpenGL_Engine/Data/textureNotFound.h", std::ofstream::out);
+    std::ofstream ofs("/home/bach/Projects/BEngine/Data/textureNotFound.h", std::ofstream::out);
     ofs << "#pragma once\n\n";
     // ofs << "#include <array>\n";
     ofs << "namespace GameEngine\n";

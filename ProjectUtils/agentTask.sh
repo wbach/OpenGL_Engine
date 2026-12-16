@@ -3,7 +3,7 @@
 
 set -u
 
-STATES_DIR="/mnt/nvme256/OpenGL_Engine/Sources/Tests/UT/Components/CharacterController/States"
+STATES_DIR="/mnt/nvme256/BEngine/Sources/Tests/UT/Components/CharacterController/States"
 
 # Sprawdź ścieżki przed rozpoczęciem
 if [ ! -d "$STATES_DIR" ]; then

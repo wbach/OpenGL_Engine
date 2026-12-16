@@ -12,7 +12,7 @@ using namespace GameEngine;
 std::string GetTestAbsoluteDataBasePath()
 {
 #ifdef _WIN32
-    return std::filesystem::path("C:/Users/basze/Documents/GitHub/OpenGL_Engine/Data/").lexically_normal().string();
+    return std::filesystem::path("C:/Users/basze/Documents/GitHub/BEngine/Data/").lexically_normal().string();
 #else
     return std::filesystem::path("/home/baszek/Projects/RPG/Data/").lexically_normal().string();
 #endif
