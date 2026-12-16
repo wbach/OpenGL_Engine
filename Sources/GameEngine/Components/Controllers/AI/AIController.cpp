@@ -110,13 +110,14 @@ void AIController::Init()
     impl->intentContext_.reset(new IntentContext{.routineComponent    = thisObject_.GetComponent<RoutineComponent>(),
                                                  .gameObject          = thisObject_,
                                                  .controller          = *this,
+                                                 .currentScene        = componentContext_.scene_,
                                                  .navigationManager   = componentContext_.navigationManager,
                                                  .characterController = *characterController,
                                                  .currentPath         = impl->controllerContext_->currentPath});
 
     impl->intentStateMachine_ = std::make_unique<IntentStateMachine>(
         "[" + thisObject_.GetName() + "][IntentStateMachine]", RoutineState{*impl->intentContext_},
-        ReactionState{*impl->intentContext_}, QuestState{}, DeadState{});
+        ReactionState{*impl->intentContext_}, QuestState{*impl->intentContext_}, DeadState{});
 
     LOG_DEBUG << "[" << thisObject_.GetName() << "] RoutineComponent " << (impl->intentContext_->routineComponent != nullptr);
 }
@@ -191,16 +192,6 @@ void AIController::handleEvent(const AIEvent& aiEvent)
                            };
                            std::visit(passEventToMachine, event);
                        },
-                       [&](const ReactionAIEvent& event)
-                       {
-                           LOG_DEBUG << "[" << thisObject_.GetName() << "] " << Utils::GetTypeName(event);
-                           impl->intentStateMachine_->handle(event);
-                       },
-                       [&](const CombatStateEvent& event)
-                       {
-                           LOG_DEBUG << "[" << thisObject_.GetName() << "] " << Utils::GetTypeName(event);
-                           impl->intentStateMachine_->handle(event);
-                       },
                        [&](const ActionAIEvent& event)
                        {
                            auto passEventToMachine = [&](const auto& e)
@@ -209,6 +200,21 @@ void AIController::handleEvent(const AIEvent& aiEvent)
                                impl->actionStateMachine_->handle(e);
                            };
                            std::visit(passEventToMachine, event);
+                       },
+                       [&](const ReactionAIEvent& event)
+                       {
+                           LOG_DEBUG << "[" << thisObject_.GetName() << "] " << Utils::GetTypeName(event);
+                           impl->intentStateMachine_->handle(event);
+                       },
+                       [&](const QuestEvent& event)
+                       {
+                           LOG_DEBUG << "[" << thisObject_.GetName() << "] " << Utils::GetTypeName(event);
+                           impl->intentStateMachine_->handle(event);
+                       },
+                       [&](const CombatStateEvent& event)
+                       {
+                           LOG_DEBUG << "[" << thisObject_.GetName() << "] " << Utils::GetTypeName(event);
+                           impl->intentStateMachine_->handle(event);
                        }},
                aiEvent);
 }

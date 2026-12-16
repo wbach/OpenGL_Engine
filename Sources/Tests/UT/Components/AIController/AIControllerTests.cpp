@@ -5,6 +5,7 @@
 #include <GameEngine/Components/Controllers/AI/ReactionStateMachine/States/CombatState/CombatState.h>
 #include <GameEngine/Components/Controllers/AI/RoutineComponent.h>
 #include <GameEngine/Components/Controllers/CharacterController/CharacterController.h>
+#include <GameEngine/Components/Dialogue/DialogueComponent.h>
 #include <GameEngine/Components/Gameplay/CharacterStats/CharacterStatsComponent.h>
 #include <GameEngine/Components/Gameplay/HealthComponent.h>
 #include <GameEngine/Components/Physics/CapsuleShape.h>
@@ -219,9 +220,9 @@ struct AIControllerTests : public EngineBasedTest
         routine_->AddStep(RoutineStep{.startHour = 21, .startMinute = 0, .behaviorState = AIBehaviorState::Sleep});
     }
 
-    GameObject* CreateEnemyGameObject()
+    GameObject* CreateCharacterGameObject(const std::string& name)
     {
-        auto gameObject    = scene->CreateGameObject("Enemy");
+        auto gameObject    = scene->CreateGameObject(name);
         auto gameObjectPtr = gameObject.get();
         gameObject->AddComponent<CharacterController>();
         gameObject->AddComponent<Rigidbody>();
@@ -325,7 +326,7 @@ TEST_F(AIControllerTests, InterruptRoutineByDamageTakenEventAndBackWhenTargetLos
     ASSERT_EQ(routine_->GetCurrentBehaviorState(), AIBehaviorState::Rest);
     EXPECT_TRUE(routine_->IsRoutineStateOfType<RestState>());
 
-    sut_->pushEventToQueue(DamageTaken{.target = CreateEnemyGameObject()});
+    sut_->pushEventToQueue(DamageTaken{.target = CreateCharacterGameObject("Enemy")});
     SimulateTimeSteps(1);
 
     EXPECT_TRUE(routine_->IsRoutineStateOfType<SuspendedState>());
@@ -355,7 +356,7 @@ TEST_F(AIControllerTests, TargetDieDuringAttackState)
     profession_->detectionRadius = 10.0f;
     profession_->targetingMode   = ScoutProfessionComponent::AITargetingMode::AttackEverythingExceptSameRace;
     deltaTime                    = Core::Time::Delta{Core::Time::Ms(33)};
-    auto enemy                   = CreateEnemyGameObject();
+    auto enemy                   = CreateCharacterGameObject("Enemy");
     sut_->pushEventToQueue(DamageTaken{.target = enemy});
     SimulateTimeSteps(1);
 
@@ -399,7 +400,7 @@ TEST_F(AIControllerTests, TargetDieDuringChaseState)
     profession_->detectionRadius = 10.0f;
     profession_->targetingMode   = ScoutProfessionComponent::AITargetingMode::AttackEverythingExceptSameRace;
     deltaTime                    = Core::Time::Delta{Core::Time::Ms(33)};
-    auto enemy                   = CreateEnemyGameObject();
+    auto enemy                   = CreateCharacterGameObject("Enemy");
     sut_->pushEventToQueue(DamageTaken{.target = enemy});
     SimulateTimeSteps(1);
 
@@ -444,7 +445,7 @@ TEST_F(AIControllerTests, InterruptRoutineByTargetSpotedEventAndPanicWhenCannotA
     deltaTime                    = Core::Time::Delta{Core::Time::Ms(33)};
 
     EXPECT_TRUE(routine_->IsRoutineStateOfType<WorkState>());
-    auto enemy = CreateEnemyGameObject();
+    auto enemy = CreateCharacterGameObject("Enemy");
     enemy->SetWorldPosition(vec3(5, 0, 0));
     SimulateTimeSteps(2);
 
@@ -491,7 +492,7 @@ TEST_F(AIControllerTests, InterruptRoutineByTargetSpotedEventAndBackWhenTargetLo
     profession_->detectionRadius = 10.0f;
     profession_->targetingMode   = ScoutProfessionComponent::AITargetingMode::AttackEverythingExceptSameRace;
     deltaTime                    = Core::Time::Delta{Core::Time::Ms(33)};
-    auto enemy                   = CreateEnemyGameObject();
+    auto enemy                   = CreateCharacterGameObject("Enemy");
 
     characterController->subscribeForEvent(
         [&](const auto& event)
@@ -526,4 +527,21 @@ TEST_F(AIControllerTests, InterruptRoutineByTargetSpotedEventAndBackWhenTargetLo
 
     EXPECT_TRUE(routine_->IsRoutineStateOfType<WorkState>());
     EXPECT_TRUE(reactionState->isCurrentStateOfType<PassiveState>());
+}
+
+TEST_F(AIControllerTests, StartQuestDialogDuringRoutine)
+{
+    PrepareFullCycle();
+    SetHour(Core::Time::MakeTime(8, 13, 59));
+    SimulateTimeSteps(1);
+    auto npc                     = CreateCharacterGameObject("Npc");
+    auto& targetDialogeComponent = npc->AddComponent<DialogueComponent>();
+    SimulateTimeSteps(1);
+
+    sut_->pushEventToQueue(
+        QuestStartDialogue{.sourceGameObject = sut_->GetParentGameObject(), .targetComponent = targetDialogeComponent});
+    SimulateTimeSteps(1);
+
+    const auto& impl = sut_->getImpl();
+    impl.intentStateMachine_->isCurrentStateOfType<QuestState>();
 }

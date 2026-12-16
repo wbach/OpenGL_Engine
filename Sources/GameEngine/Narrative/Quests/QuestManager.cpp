@@ -116,7 +116,7 @@ void QuestManager::registerDefaultActions()
                         { LOG_WARN << "[" << goName << "] Can not reach target position: " << targetPos; };
 
                         ai->pushEventToQueue(
-                            Components::MoveToTarget{.target = target, .moveType = moveType, .onFailure = onFailure});
+                            Components::QuestMoveToTarget{.target = target, .moveType = moveType, .onFailure = onFailure});
                     }
                     else
                     {
@@ -169,7 +169,7 @@ void QuestManager::registerDefaultActions()
                             { LOG_WARN << "[" << goName << "] Can not reach target : " << toGoName; };
 
                             ai->pushEventToQueue(
-                                Components::MoveToTarget{.target = trargetGo, .moveType = moveType, .onFailure = onFailure});
+                                Components::QuestMoveToTarget{.target = trargetGo, .moveType = moveType, .onFailure = onFailure});
                         }
                         else
                         {
@@ -198,46 +198,41 @@ void QuestManager::registerDefaultActions()
                        if (params.size() < 2)
                            return;
 
-                       const std::string& playerName = params[0];
-                       const std::string& npcName    = params[1];
-                       const std::string& dialogFile = params[2];
+                       const std::string& soruceObjectName = params[0];
+                       const std::string& targetName       = params[1];
+                       const std::string& dialogFile       = params[2];
 
                        if (auto scene = sceneManager.GetActiveScene())
                        {
-                           if (auto player = scene->GetGameObject(playerName))
+                           if (auto soruceObject = scene->GetGameObject(soruceObjectName))
                            {
-                               if (auto npc = scene->GetGameObject(npcName))
+                               if (auto targetObject = scene->GetGameObject(targetName))
                                {
-                                   auto& component        = npc->AddComponent<Components::DialogueComponent>();
-                                   component.dialogueFile = dialogFile;
-                                   component.readFile();
-
-                                   if (auto dialogManager = scene->GetDialogueManager())
+                                   if (auto npcAIController = targetObject->GetComponent<Components::AIController>())
                                    {
-                                       LOG_DEBUG << "startDialogue";
-                                       dialogManager->startDialogue(*player, component);
-                                       LOG_DEBUG << "startDialogue end";
-                                   }
+                                       auto& taregetDialogComponent = targetObject->AddComponent<Components::DialogueComponent>();
+                                       taregetDialogComponent.dialogueFile = dialogFile;
+                                       taregetDialogComponent.readFile();
 
-                                   //    // Add dialog component with based on  params[2]?
-                                   //    if (auto maybeDialogComponent = npc->GetComponent<Components::DialogueComponent>())
-                                   //    {
-                                   //        if (auto dialogManager = scene->GetDialogueManager())
-                                   //            dialogManager->startDialogue(*player, *maybeDialogComponent);
-                                   //    }
-                                   //    else
-                                   //    {
-                                   //        LOG_WARN << "Npc not have dialog component." << npcName;
-                                   //    }
+                                       LOG_DEBUG << "pushEventToQueue: Components::QuestStartDialogue: sourceGameObject"
+                                                 << *soruceObject
+                                                 << ", target : " << taregetDialogComponent.GetParentGameObject();
+                                       npcAIController->pushEventToQueue(Components::QuestStartDialogue{
+                                           .sourceGameObject = *soruceObject, .targetComponent = taregetDialogComponent});
+                                   }
+                                   else
+                                   {
+                                       LOG_DEBUG << "ai controller not found : " << soruceObjectName;
+                                   }
                                }
                                else
                                {
-                                   LOG_WARN << "Npc not found. GameObject name : " << npcName;
+                                   LOG_WARN << "Target not found. GameObject name : " << targetName;
                                }
                            }
                            else
                            {
-                               LOG_WARN << "Player not found. GameObject name : " << playerName;
+                               LOG_WARN << "Source not found. GameObject name : " << soruceObjectName;
                            }
                        }
                        else

@@ -4,19 +4,13 @@
 #include <functional>
 #include <variant>
 
+#include "GameEngine/Components/Controllers/AI/AIMoveType.h"
+
 namespace GameEngine
 {
 class GameObject;
 namespace Components
 {
-enum AIMoveType
-{
-    WALK,
-    RUN,
-    SPRINT
-};
-
-using AIMoveTarget = std::variant<vec3, GameObject*>;
 
 struct MoveToTarget
 {

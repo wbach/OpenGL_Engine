@@ -32,10 +32,11 @@ struct IntentStateMachineTests : public BaseComponentTestSchould
         , intentContext_{.routineComponent    = &routineComponent_,
                          .gameObject          = *obj_,
                          .controller          = controller_,
+                         .currentScene        = scene,
                          .navigationManager   = navigationManager,
                          .characterController = characterController_,
                          .currentPath         = currentPath}
-        , sut_(RoutineState(intentContext_), ReactionState{intentContext_}, QuestState{}, DeadState{})
+        , sut_(RoutineState(intentContext_), ReactionState{intentContext_}, QuestState{intentContext_}, DeadState{})
     {
         routineComponent_.Awake();
     }
@@ -60,13 +61,13 @@ TEST_F(IntentStateMachineTests, StartsInRoutineState)
 
 TEST_F(IntentStateMachineTests, Routine_QuestTriggered_GoesToQuest)
 {
-    handle(QuestTriggered{});
+    handle(QuestEvent{});
     expectState<QuestState>();
 }
 
 TEST_F(IntentStateMachineTests, Routine_QuestTriggered_GoesToReactionDruringQuest)
 {
-    handle(QuestTriggered{});
+    handle(QuestEvent{});
     expectState<QuestState>();
     EXPECT_TRUE(routineComponent_.IsRoutineStateOfType<SuspendedState>());
     handle(ThreatEnded{});
@@ -98,21 +99,21 @@ TEST_F(IntentStateMachineTests, Routine_UnrelatedEvents_StayInRoutine)
 
 TEST_F(IntentStateMachineTests, Quest_QuestEnded_GoesToRoutine)
 {
-    handle(QuestTriggered{});
+    handle(QuestEvent{});
     handle(QuestEnded{});
     expectState<RoutineState>();
 }
 
 TEST_F(IntentStateMachineTests, Quest_EntityDiedEvent_GoesToDead)
 {
-    handle(QuestTriggered{});
+    handle(QuestEvent{});
     handle(EntityDiedEvent{});
     expectState<DeadState>();
 }
 
 TEST_F(IntentStateMachineTests, Quest_ReactionAIEvent_GoesToReaction)
 {
-    handle(QuestTriggered{});
+    handle(QuestEvent{});
     handle(ReactionAIEvent{DamageTaken{}});
     expectState<ReactionState>();
 }
@@ -121,7 +122,7 @@ TEST_F(IntentStateMachineTests, Reaction_NoIntentTransitionsYet)
 {
     handle(ReactionAIEvent{TargetSpotted{}});
 
-    handle(QuestTriggered{});
+    handle(QuestEvent{});
     handle(QuestEnded{});
     handle(TargetLost{});
 
@@ -132,7 +133,7 @@ TEST_F(IntentStateMachineTests, Dead_IsTerminal)
 {
     handle(EntityDiedEvent{});
 
-    handle(QuestTriggered{});
+    handle(QuestEvent{});
     handle(QuestEnded{});
     handle(ReactionAIEvent{TargetSpotted{}});
     handle(ThreatEnded{});

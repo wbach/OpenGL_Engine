@@ -5,6 +5,7 @@ namespace GameEngine
 {
 class GameObject;
 class NavigationManager;
+class Scene;
 namespace Components
 {
 class RoutineComponent;
@@ -16,6 +17,7 @@ struct IntentContext
     RoutineComponent* routineComponent{nullptr};
     GameObject& gameObject;
     AIController& controller;
+    Scene& currentScene;
     NavigationManager& navigationManager;
     CharacterController& characterController;
     std::vector<vec3>& currentPath;
