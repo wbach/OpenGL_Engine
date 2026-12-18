@@ -206,7 +206,7 @@ void AIController::handleEvent(const AIEvent& aiEvent)
                            LOG_DEBUG << "[" << thisObject_.GetName() << "] " << Utils::GetTypeName(event);
                            impl->intentStateMachine_->handle(event);
                        },
-                       [&](const QuestEvent& event)
+                       [&](const AI::Quests::Event& event)
                        {
                            LOG_DEBUG << "[" << thisObject_.GetName() << "] " << Utils::GetTypeName(event);
                            impl->intentStateMachine_->handle(event);
@@ -244,6 +244,16 @@ const AIController::Impl& AIController::getImpl() const
 float AIController::getAttackFovDegrees() const
 {
     return meleAttackFovDegrees;
+}
+void AIController::HandleGameplayEvent(const GamePlayEvent& gameplayEvent)
+{
+    std::visit(visitor{[&](const auto& event)
+                       {
+                           LOG_DEBUG << "[" << thisObject_.GetName()
+                                     << "] Handle gameplay event: " << Utils::GetFullTypeName(event);
+                           handleEvent(AI::Quests::DialogEnd{});
+                       }},
+               gameplayEvent);
 }
 }  // namespace Components
 }  // namespace GameEngine

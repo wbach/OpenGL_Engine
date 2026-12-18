@@ -41,7 +41,7 @@ class ENGINE_API DialogueManager
 {
 public:
     DialogueManager(IAudioManager&, Core::Time::ITimerService&, Input::InputManager&, GUI::IElementFactory&, GUI::Manager&,
-                    GameState&, ITweenManager&, std::function<void(EngineEvent)>);
+                    GameState&, ITweenManager&, Core::EventQueue<GamePlayEvent>&, std::function<void(EngineEvent)>);
 
     void startDialogue(GameObject&, Components::DialogueComponent&);
     void stopDialogue();

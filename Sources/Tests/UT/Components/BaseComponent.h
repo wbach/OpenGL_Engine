@@ -49,6 +49,7 @@ public:
     BaseComponentTestSchould();
     virtual ~BaseComponentTestSchould();
 
+    Core::EventQueue<GamePlayEvent> gameplayEvents;
     GraphicsApi::WindowApiMock windowApiMock_;
     Input::InputManagerMock inputManagerMock_;
     EngineContext engineContext;

@@ -1,7 +1,13 @@
 set(CoreSources
+${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Containers/IdPool.cpp
+${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Diagnostics/MeasurementHandler.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Image/Image.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Image/ImageFilters.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Image/ImageUtils.cpp
+${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Logger/Log.cpp
+${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Math/Beizer.cpp
+${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Math/GLM/GLMUtils.cpp
+${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Math/Rotation.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Serialization/Json/JsonReader.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Serialization/Json/JsonUtils.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Serialization/Json/JsonWriter.cpp
@@ -14,12 +20,6 @@ ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Serialization/XML/SerializedMetho
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Serialization/XML/XmlReader.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Serialization/XML/XMLUtils.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Serialization/XML/XmlWriter.cpp
-${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Containers/IdPool.cpp
-${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Diagnostics/MeasurementHandler.cpp
-${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Logger/Log.cpp
-${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Math/Beizer.cpp
-${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Math/GLM/GLMUtils.cpp
-${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Math/Rotation.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Threading/ThreadSubscriber.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Threading/ThreadSync.cpp
 ${CMAKE_CURRENT_SOURCE_DIR}/../../Sources/Core/Threading/Worker.cpp

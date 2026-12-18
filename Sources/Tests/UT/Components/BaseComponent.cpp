@@ -40,7 +40,7 @@ BaseComponentTestSchould::BaseComponentTestSchould()
     , renderersManager_(graphicsApiMock_, physicsApiMock_, gpuResourceLoader_, measurementHandler_, threadSync_, time_,
                         std::make_unique<RendererFactory>(graphicsApiMock_))
     , dialogueManager_(audioManager_, timerService_, inputManagerMock_, guiElementFactory_, *guiManager_, gameState_,
-                       tweenManager, addEngineEvent)
+                       tweenManager, gameplayEvents, addEngineEvent)
     , scene("TestScene")
     , context_{scene,           sceneManager,      graphicsApiMock_,     gpuResourceLoader_, time_,        inputManagerMock_,
                physicsApiMock_, resourcesManager_, componentController_, renderersManager_,  *guiManager_, guiElementFactory_,

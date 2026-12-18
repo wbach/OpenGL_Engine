@@ -1,4 +1,5 @@
 #pragma once
+#include <Containers/EventQueue.h>
 #include <Containers/IdPool.h>
 #include <GraphicsApi/IGraphicsApi.h>
 #include <Time/TimerService.h>
@@ -25,11 +26,11 @@
 #include "GameEngine/Renderers/GUI/Manager.h"
 #include "GameEngine/Resources/IResourceManager.hpp"
 #include "GameEngine/Time/DayNightCycle.h"
+#include "GamePlayEvents.h"
 #include "Navigation/NavigationManager.h"
 #include "SceneEvents.h"
 #include "TweenManager.h"
 #include "WindParams.h"
-
 namespace Input
 {
 class InputManager;
@@ -199,6 +200,8 @@ private:
     Utils::IdPool eventSubscribersPool;
     std::mutex eventSubscribersMutex;
     std::unordered_map<IdType, std::function<void(const SceneNotifEvent&)>> eventSubscribers;
+
+    Core::EventQueue<GamePlayEvent> gameplayEvents;
 
     std::atomic_bool start_;
     std::optional<uint32> navigationThreadId_;

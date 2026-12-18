@@ -116,7 +116,7 @@ void QuestManager::registerDefaultActions()
                         { LOG_WARN << "[" << goName << "] Can not reach target position: " << targetPos; };
 
                         ai->pushEventToQueue(
-                            Components::QuestMoveToTarget{.target = target, .moveType = moveType, .onFailure = onFailure});
+                            Components::AI::Quests::MoveToTarget{.target = target, .moveType = moveType, .onFailure = onFailure});
                     }
                     else
                     {
@@ -168,8 +168,8 @@ void QuestManager::registerDefaultActions()
                             auto onFailure = [&, goName = gameObjectName, toGoName = targetObjectName]()
                             { LOG_WARN << "[" << goName << "] Can not reach target : " << toGoName; };
 
-                            ai->pushEventToQueue(
-                                Components::QuestMoveToTarget{.target = trargetGo, .moveType = moveType, .onFailure = onFailure});
+                            ai->pushEventToQueue(Components::AI::Quests::MoveToTarget{
+                                .target = trargetGo, .moveType = moveType, .onFailure = onFailure});
                         }
                         else
                         {
@@ -217,7 +217,7 @@ void QuestManager::registerDefaultActions()
                                        LOG_DEBUG << "pushEventToQueue: Components::QuestStartDialogue: sourceGameObject"
                                                  << *soruceObject
                                                  << ", target : " << taregetDialogComponent.GetParentGameObject();
-                                       npcAIController->pushEventToQueue(Components::QuestStartDialogue{
+                                       npcAIController->pushEventToQueue(Components::AI::Quests::StartDialogue{
                                            .sourceGameObject = *soruceObject, .targetComponent = taregetDialogComponent});
                                    }
                                    else

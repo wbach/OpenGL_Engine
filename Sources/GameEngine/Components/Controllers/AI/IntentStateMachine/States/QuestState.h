@@ -3,7 +3,9 @@
 
 #include "../../ReactionStateMachine/ReactionAIEvents.h"
 #include "../IntentStateEvents.h"
-#include "../QuestEvents.h"
+#include "../QuestStateMachine/Context.h"
+#include "../QuestStateMachine/Events.h"
+#include "../QuestStateMachine/StateMachine.h"
 
 namespace GameEngine
 {
@@ -15,7 +17,7 @@ class ReactionState;
 struct IntentContext;
 
 class QuestState
-    : public Utils::StateMachine::Will<Utils::StateMachine::On<QuestEvent, Utils::StateMachine::Update>,
+    : public Utils::StateMachine::Will<Utils::StateMachine::On<AI::Quests::Event, Utils::StateMachine::Update>,
                                        Utils::StateMachine::On<QuestEnded, Utils::StateMachine::TransitionTo<RoutineState>>,
                                        Utils::StateMachine::On<EntityDiedEvent, Utils::StateMachine::TransitionTo<DeadState>>,
                                        Utils::StateMachine::On<ReactionAIEvent, Utils::StateMachine::TransitionTo<ReactionState>>,
@@ -23,19 +25,22 @@ class QuestState
 {
 public:
     QuestState(IntentContext&);
+
     void onEnter();
-    void onEnter(const QuestEvent&);
+    void onEnter(const AI::Quests::Event&);
     void update(float);
-    void update(const QuestEvent&);
+    void update(const AI::Quests::Event&);
     void onLeave();
 
 private:
-    void handleEvent(const QuestEvent&);
-    void StartDialog(const QuestStartDialogue&);
+    void handleEvent(const AI::Quests::Event&);
 
 private:
     IntentContext& context;
     bool dialogIsStarted{false};
+
+    std::unique_ptr<AI::Quests::Context> machineContext;
+    std::unique_ptr<AI::Quests::StateMachine> stateMachine;
 };
 }  // namespace Components
 }  // namespace GameEngine

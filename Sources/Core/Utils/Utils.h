@@ -89,6 +89,19 @@ std::string GetTypeName(const T&)
 {
     return GetTypeName<T>();
 }
+
+template <typename T>
+std::string GetFullTypeName()
+{
+    return Demangle(typeid(T).name());
+}
+
+template <typename T>
+std::string GetFullTypeName(const T&)
+{
+    return GetFullTypeName<T>();
+}
+
 uint32_t HashString(std::string_view);
 
 std::string RetrieveCallStack();

@@ -45,6 +45,7 @@ struct DialogContext
     ITweenManager& tweenManager;
     std::function<void(DialogEvent&&)> sendEvent;
     std::function<void(EngineEvent)> addEngineEvent;
+    Core::EventQueue<GamePlayEvent>& gameplayEventQueue;
 
     struct GuiWindow
     {

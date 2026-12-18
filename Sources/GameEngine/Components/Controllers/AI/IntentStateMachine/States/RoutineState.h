@@ -3,7 +3,8 @@
 
 #include "../../ReactionStateMachine/ReactionAIEvents.h"
 #include "../IntentStateEvents.h"
-#include "../QuestEvents.h"
+#include "../QuestStateMachine/Events.h"
+
 namespace GameEngine
 {
 namespace Components
@@ -15,7 +16,7 @@ class ReactionState;
 struct IntentContext;
 
 class RoutineState
-    : public Utils::StateMachine::Will<Utils::StateMachine::On<QuestEvent, Utils::StateMachine::TransitionTo<QuestState>>,
+    : public Utils::StateMachine::Will<Utils::StateMachine::On<AI::Quests::Event, Utils::StateMachine::TransitionTo<QuestState>>,
                                        Utils::StateMachine::On<EntityDiedEvent, Utils::StateMachine::TransitionTo<DeadState>>,
                                        Utils::StateMachine::On<ReactionAIEvent, Utils::StateMachine::TransitionTo<ReactionState>>,
                                        Utils::StateMachine::ByDefault<Utils::StateMachine::Nothing>>

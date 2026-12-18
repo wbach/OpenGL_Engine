@@ -11,6 +11,7 @@
 #include "ComponentDependencies.h"
 #include "FunctionType.h"
 #include "GameEngine/Components/ComponentType.h"
+#include "GameEngine/Scene/IGameplayEventListener.h"
 #include "IComponent.h"
 
 namespace GameEngine
@@ -18,6 +19,7 @@ namespace GameEngine
 namespace Components
 {
 typedef std::unordered_map<uint32, IComponent*> RegistredComponentsMap;
+typedef std::unordered_map<uint32, IGameplayEventListener*> RegistredGamePlayEventListenersMap;
 
 class ComponentController final
 {
@@ -39,9 +41,10 @@ public:
         FunctionMeta meta;
     };
 
-    using FunctionBucket      = std::unordered_map<FunctionType, std::vector<ComponentFunction>>;
-    using ComponentFunctions  = std::unordered_map<GameObjectId, FunctionBucket>;
-    using ComponentsContainer = std::unordered_map<ComponentTypeID, RegistredComponentsMap>;
+    using FunctionBucket         = std::unordered_map<FunctionType, std::vector<ComponentFunction>>;
+    using ComponentFunctions     = std::unordered_map<GameObjectId, FunctionBucket>;
+    using ComponentsContainer    = std::unordered_map<ComponentTypeID, RegistredComponentsMap>;
+    using GamePlayEventContainer = std::unordered_map<ComponentTypeID, RegistredGamePlayEventListenersMap>;
 
     ComponentController();
     ~ComponentController();
@@ -60,6 +63,7 @@ public:
     void callComponentFunction(GameObjectId, FunctionType, FunctionId);
     void CallFunctions(FunctionType);
     void CallGameObjectFunctions(FunctionType, IdType);
+    void HandleGameplayEvent(const GamePlayEvent&);
 
     ComponentId RegisterComponent(ComponentTypeID, IComponent*);
     void UnRegisterComponent(ComponentTypeID, ComponentId);
@@ -84,6 +88,8 @@ private:
     ComponentFunctions functions_;
     ComponentFunctions tmpfunctions_;
     ComponentsContainer registredComponents_;
+    GamePlayEventContainer gameplayEventListeners_;
+
     Utils::IdPool functionIdsPool_;
     uint32 componentId;
     bool isStarted;

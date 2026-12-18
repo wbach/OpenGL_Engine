@@ -61,13 +61,13 @@ TEST_F(IntentStateMachineTests, StartsInRoutineState)
 
 TEST_F(IntentStateMachineTests, Routine_QuestTriggered_GoesToQuest)
 {
-    handle(QuestEvent{});
+    handle(AI::Quests::Event{});
     expectState<QuestState>();
 }
 
 TEST_F(IntentStateMachineTests, Routine_QuestTriggered_GoesToReactionDruringQuest)
 {
-    handle(QuestEvent{});
+    handle(AI::Quests::Event{});
     expectState<QuestState>();
     EXPECT_TRUE(routineComponent_.IsRoutineStateOfType<SuspendedState>());
     handle(ThreatEnded{});
@@ -99,21 +99,21 @@ TEST_F(IntentStateMachineTests, Routine_UnrelatedEvents_StayInRoutine)
 
 TEST_F(IntentStateMachineTests, Quest_QuestEnded_GoesToRoutine)
 {
-    handle(QuestEvent{});
+    handle(AI::Quests::Event{});
     handle(QuestEnded{});
     expectState<RoutineState>();
 }
 
 TEST_F(IntentStateMachineTests, Quest_EntityDiedEvent_GoesToDead)
 {
-    handle(QuestEvent{});
+    handle(AI::Quests::Event{});
     handle(EntityDiedEvent{});
     expectState<DeadState>();
 }
 
 TEST_F(IntentStateMachineTests, Quest_ReactionAIEvent_GoesToReaction)
 {
-    handle(QuestEvent{});
+    handle(AI::Quests::Event{});
     handle(ReactionAIEvent{DamageTaken{}});
     expectState<ReactionState>();
 }
@@ -122,7 +122,7 @@ TEST_F(IntentStateMachineTests, Reaction_NoIntentTransitionsYet)
 {
     handle(ReactionAIEvent{TargetSpotted{}});
 
-    handle(QuestEvent{});
+    handle(AI::Quests::Event{});
     handle(QuestEnded{});
     handle(TargetLost{});
 
@@ -133,7 +133,7 @@ TEST_F(IntentStateMachineTests, Dead_IsTerminal)
 {
     handle(EntityDiedEvent{});
 
-    handle(QuestEvent{});
+    handle(AI::Quests::Event{});
     handle(QuestEnded{});
     handle(ReactionAIEvent{TargetSpotted{}});
     handle(ThreatEnded{});

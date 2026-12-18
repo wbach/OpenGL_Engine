@@ -23,69 +23,40 @@ void QuestState::onEnter()
 {
     dialogIsStarted = false;
 }
-void QuestState::onEnter(const QuestEvent& questEvent)
+void QuestState::onEnter(const AI::Quests::Event& questEvent)
 {
     handleEvent(questEvent);
 }
-void QuestState::update(const QuestEvent& questEvent)
+void QuestState::update(const AI::Quests::Event& questEvent)
 {
     handleEvent(questEvent);
 }
-void QuestState::handleEvent(const QuestEvent& questEvent)
+void QuestState::handleEvent(const AI::Quests::Event& questEvent)
 {
-    std::visit(visitor{[&](const QuestStartDialogue& event)
-                       {
-                           LOG_DEBUG << "Start dialog: ";
-                           LOG_DEBUG << "Source: " << event.sourceGameObject
-                                     << " target : " << event.targetComponent.GetParentGameObject();
-                           StartDialog(event);
-                       },
-                       [&](const QuestMoveToTarget& event)
-                       {
-                           LOG_DEBUG << "MoveToTarget target: "
-                                     << std::visit(
-                                            [](const auto& target) -> std::string
-                                            {
-                                                std::stringstream ss;
-                                                ss << target;
-                                                return ss.str();
-                                            },
-                                            event.target)
-                                     << " moveType: " << magic_enum::enum_name(event.moveType);
-                           context.controller.pushEventToQueue(
-                               MoveToTarget{.target = event.target, .moveType = event.moveType, .onFailure = event.onFailure});
-                       },
-                       [&](const auto& event)
-                       {
-                           LOG_DEBUG << "Event type: " << Utils::GetTypeName(event);
-                           // reactionStateMachine_->handle(event);
-                       }},
-               questEvent);
+    if (not stateMachine)
+    {
+        machineContext.reset(new AI::Quests::Context{
+            .gameObject = context.gameObject, .currentScene = context.currentScene, .controller = context.controller});
+        stateMachine = std::make_unique<AI::Quests::StateMachine>(
+            "AI::Quests::StateMachine", AI::Quests::IdleState{}, AI::Quests::DialogState{*machineContext},
+            AI::Quests::MoveState{*machineContext}, AI::Quests::WaitState{});
+    }
+
+    //stateMachine->handle(questEvent);
+
+    auto passEventToMachine = [&](const auto& event)
+    {
+        LOG_DEBUG << "[" << context.gameObject.GetName() << "] " << Utils::GetTypeName(event);
+        stateMachine->handle(event);
+    };
+    std::visit(passEventToMachine, questEvent);
 }
 void QuestState::update(float)
 {
 }
-void QuestState::StartDialog(const QuestStartDialogue& event)
-{
-    if (auto dialogManager = context.currentScene.GetDialogueManager())
-    {
-        LOG_DEBUG << "startDialogue";
-        dialogManager->startDialogue(event.sourceGameObject, event.targetComponent);
-        dialogIsStarted = true;
-        LOG_DEBUG << "startDialogue end";
-    }
-}  // namespace Components
+
 void QuestState::onLeave()
 {
-    if (dialogIsStarted)
-    {
-        if (auto dialogManager = context.currentScene.GetDialogueManager())
-        {
-            dialogManager->stopDialogue();
-            dialogIsStarted = false;
-            LOG_DEBUG << "startDialogue end";
-        }
-    }
 }
 }  // namespace Components
 }  // namespace GameEngine

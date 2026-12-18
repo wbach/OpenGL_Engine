@@ -30,7 +30,8 @@ namespace GameEngine
 {
 DialogueManager::DialogueManager(IAudioManager& audioManager, Core::Time::ITimerService& timerService,
                                  Input::InputManager& inputManager, GUI::IElementFactory& factory, GUI::Manager& manager,
-                                 GameState& gs, ITweenManager& tweenManager, std::function<void(EngineEvent)> addEngineEvent)
+                                 GameState& gs, ITweenManager& tweenManager, Core::EventQueue<GamePlayEvent>& gameplayEventsQueue,
+                                 std::function<void(EngineEvent)> addEngineEvent)
     : dialogContext{.timerService = timerService,
                     .audioManager = audioManager,
                     .inputManager = inputManager,
@@ -44,8 +45,9 @@ DialogueManager::DialogueManager(IAudioManager& audioManager, Core::Time::ITimer
                         std::lock_guard lk(eventQueueMutex);
                         eventQueue.push_back(std::move(event));
                     },
-                    .addEngineEvent = addEngineEvent}
-    , dialogFsm{IdleState{dialogContext}, TransitionState{dialogContext}, ShowingSentence{dialogContext},
+                    .addEngineEvent     = addEngineEvent,
+                    .gameplayEventQueue = gameplayEventsQueue}
+    , dialogFsm{"DialogueManagerFsm", IdleState{dialogContext}, TransitionState{dialogContext}, ShowingSentence{dialogContext},
                 WaitingForInput{dialogContext}}
 {
 }
@@ -54,6 +56,7 @@ void DialogueManager::startDialogue(GameObject& gameObject, Components::Dialogue
     if (component.GetDialog().empty())
     {
         LOG_DEBUG << "Can not start empty dialog in gameObject : " << component.GetParentGameObject().GetName();
+        dialogContext.gameplayEventQueue.pushEventToQueue(Dialog::Finished{.status = Dialog::Status::Failure});
         return;
     }
 

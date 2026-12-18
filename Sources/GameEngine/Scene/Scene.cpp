@@ -133,7 +133,7 @@ void Scene::InitResources(EngineContext& context)
     debugOverlay_      = std::make_unique<DebugOverlay>(context.GetMeasurmentHandler(), *guiManager_, *guiElementFactory_);
     dialogueManager_ =
         std::make_unique<DialogueManager>(context.GetAudioManager(), *timerService_, *inputManager_, *guiElementFactory_,
-                                          *guiManager_, context.GetGameState(), tweenManager, addEngineEvent);
+                                          *guiManager_, context.GetGameState(), tweenManager, gameplayEvents, addEngineEvent);
     navigationManager = std::make_unique<NavigationManager>(context.GetPhysicsApi());
 
     console_ = std::make_unique<Debug::Console>(*this);
@@ -205,6 +205,10 @@ void Scene::FullUpdate(const Core::Time::Delta& deltaTime)
         Update(deltaTime);
         dayNightCycle.Update(deltaTime);
         componentController_.Update();
+
+        auto events = gameplayEvents.PopAll();
+        for (auto& event : events)
+            componentController_.HandleGameplayEvent(event);
     }
 
     tweenManager.Update(deltaTime);

@@ -538,8 +538,8 @@ TEST_F(AIControllerTests, StartQuestDialogDuringRoutine)
     auto& targetDialogeComponent = npc->AddComponent<DialogueComponent>();
     SimulateTimeSteps(1);
 
-    sut_->pushEventToQueue(
-        QuestStartDialogue{.sourceGameObject = sut_->GetParentGameObject(), .targetComponent = targetDialogeComponent});
+    sut_->pushEventToQueue(Components::AI::Quests::StartDialogue{.sourceGameObject = sut_->GetParentGameObject(),
+                                                                 .targetComponent  = targetDialogeComponent});
     SimulateTimeSteps(1);
 
     const auto& impl = sut_->getImpl();

@@ -1,5 +1,6 @@
 #include "ComponentController.h"
 
+#include <Logger/Log.h>
 #include <Types.h>
 
 #include <algorithm>
@@ -7,8 +8,6 @@
 #include <mutex>
 #include <queue>
 #include <stdexcept>
-
-#include "Logger/Log.h"
 
 namespace GameEngine
 {
@@ -59,6 +58,12 @@ ComponentController::ComponentId ComponentController::RegisterComponent(Componen
     auto currentComponentId = componentId++;
 
     registredComponents_[type].insert({currentComponentId, component});
+
+    if (auto* listener = dynamic_cast<IGameplayEventListener*>(component))
+    {
+        gameplayEventListeners_[type].insert({currentComponentId, listener});
+    }
+
     return currentComponentId;
 }
 
@@ -77,6 +82,18 @@ void ComponentController::UnRegisterComponent(ComponentTypeID type, ComponentId 
     else
     {
         LOG_WARN << "ComponentsType not found. TypeId : " << type;
+    }
+
+    {
+        auto iter = gameplayEventListeners_.find(type);
+        if (iter != gameplayEventListeners_.end())
+        {
+            iter->second.erase(id);
+            if (iter->second.empty())
+            {
+                gameplayEventListeners_.erase(iter);
+            }
+        }
     }
 }
 void ComponentController::UnRegisterFunction(ComponentController::GameObjectId gameObjectId, FunctionType type, IdType id)
@@ -179,7 +196,8 @@ void ComponentController::callComponentFunction(ComponentController::GameObjectI
 
             if (functionIter != typeIter->second.end() and functionIter->function)
             {
-                functionIter->function();
+                if (functionIter->meta.isActive)
+                    functionIter->function();
             }
             else
             {
@@ -204,6 +222,7 @@ void ComponentController::UnRegisterAll()
     functions_.clear();
     tmpfunctions_.clear();
     registredComponents_.clear();
+    gameplayEventListeners_.clear();
 }
 void ComponentController::OnObjectCreated(IdType gameObjectId)
 {
@@ -428,7 +447,8 @@ void ComponentController::CallGameObjectFunctionsImpl(FunctionType funcType, IdT
         {
             for (auto& componentFunction : iter->second)
             {
-                componentFunction.function();
+                if (componentFunction.meta.isActive)
+                    componentFunction.function();
             }
         }
     }
@@ -440,6 +460,17 @@ const ComponentController::ComponentFunctions& ComponentController::getComponent
 const ComponentController::ComponentsContainer& ComponentController::getComponentsContainer() const
 {
     return registredComponents_;
+}
+void ComponentController::HandleGameplayEvent(const GamePlayEvent& event)
+{
+    std::lock_guard<std::mutex> lk(functionsMutex_);
+    for (auto& [_, listeners] : gameplayEventListeners_)
+    {
+        for (auto& [_, component] : listeners)
+        {
+            component->HandleGameplayEvent(event);
+        }
+    }
 }
 }  // namespace Components
 }  // namespace GameEngine

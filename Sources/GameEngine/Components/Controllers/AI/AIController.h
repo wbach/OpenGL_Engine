@@ -5,6 +5,7 @@
 #include "AIControllerEvents.h"
 #include "GameEngine/Components/Component.h"
 #include "GameEngine/Components/ComponentCore.h"
+#include "GameEngine/Scene/IGameplayEventListener.h"
 
 namespace GameEngine
 {
@@ -16,7 +17,7 @@ class CharacterStatsComponent;
 class RoutineComponent;
 class ProfessionComponent;
 
-DECLARE_COMPONENT(AIController)
+DECLARE_COMPONENT(AIController), public IGameplayEventListener
 {
 public:
     // clang-format off
@@ -34,6 +35,7 @@ public:
     void CleanUp() override;
     void ReqisterFunctions() override;
     void Reload() override;
+    void HandleGameplayEvent(const GamePlayEvent&) override;
 
     void Init();
     void Update();
